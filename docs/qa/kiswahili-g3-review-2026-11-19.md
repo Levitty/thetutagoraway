@@ -254,53 +254,53 @@ Read the question, the right answer and what a child is told after a wrong one. 
 
 Skill `SARUFI.T1_MATUMIZI_YA_YEYE_NA_.NAFSI`, outcome `a`, form direct, rung 1.
 
-**Q:** "Mama na baba wako sokoni. ___ wananunua nyanya." Neno lipi linajaza pengo hili?
-Options: Mimi | Yeye | Sisi | **Wao**
-- If a child answers "Mimi": Ukiulizwa kwa "wewe", unajibu kwa "mimi".
-- If a child answers "Yeye": Mtu mmoja ni yeye; watu wengi ni wao.
+**Q:** "Babu yuko shambani. ___ analima mahindi." Chagua neno linalofaa.
+Options: Sisi | **Yeye** | Wao | Wewe
+- If a child answers "Sisi": Tunamzungumzia mtu mwingine, si mimi wala wewe: tunasema "yeye" kwa mmoja na "wao" kwa wengi.
+- If a child answers "Wao": Mtu mmoja ni yeye; watu wengi ni wao.
 
 ### kiswahili3.nafsi.kitenzi.choose
 
 Skill `SARUFI.T1_MATUMIZI_YA_YEYE_NA_.NAFSI`, outcome `b`, form direct, rung 1.
 
-**Q:** "Wao ___ mpira uwanjani." Neno lipi linajaza pengo hili?
-Options: unacheza | anacheza | ninacheza | **wanacheza**
-- If a child answers "unacheza": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
-- If a child answers "anacheza": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
+**Q:** "Yeye ___ ng'ombe malishoni." Chagua kitenzi kinachofaa.
+Options: wanachunga | tunachunga | **anachunga** | unachunga
+- If a child answers "wanachunga": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
+- If a child answers "tunachunga": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
 
 ### kiswahili3.nafsi.kitenzi.gap
 
 Skill `SARUFI.T1_MATUMIZI_YA_YEYE_NA_.NAFSI`, outcome `b`, form direct, rung 2.
 
-**Q:** Jaza pengo kwa kuandika neno moja: "Yeye ___ maji kisimani."
-Answer: **anachota**
-- If a child answers "wanachota": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
-- If a child answers "tunachota": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
+**Q:** Andika kitenzi kinachokosekana: "Yeye ___ shuleni kila siku."
+Answer: **anaenda**
+- If a child answers "wanaenda": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
+- If a child answers "ninaenda": Kitendo hufuata nafsi: Wao wanacheza; Yeye anacheza.
 
 ### kiswahili3.nafsi.kitenzi.spot
 
 Skill `SARUFI.T1_MATUMIZI_YA_YEYE_NA_.NAFSI`, outcome `b`, form spot, rung 3.
 
-**Q:** Wafula aliandika sentensi nne za yeye na wao. Moja ina kosa. Ni ipi?
-Steps: Yeye anachota maji kisimani. / Yeye anachunga ng'ombe malishoni. / **Yeye wanaenda shuleni kila siku.** / Wao wanakula chakula mezani.
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Mugambi aliandika sentensi nne za yeye na wao. Moja ina kosa. Ni ipi?
+Steps: **Yeye tunachota maji kisimani.** / Wao wanaimba wimbo wa taifa. / Yeye anachunga ng'ombe malishoni. / Yeye anaandika barua kwa bibi.
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili3.wingi2.badili.choose
 
 Skill `SARUFI.T2_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `b`, form direct, rung 2.
 
 **Q:** Wingi wa "Ng'ombe anakula nyasi." ni upi?
-Options: Ng'ombe anakula nyasi. | **Ng'ombe wanakula nyasi.** | Mang'ombe wanakula nyasi. | Ving'ombe vinakula nyasi.
+Options: Ving'ombe vinakula nyasi. | Ng'ombe anakula nyasi. | Mang'ombe wanakula nyasi. | **Ng'ombe wanakula nyasi.**
+- If a child answers "Ving'ombe vinakula nyasi.": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
 - If a child answers "Ng'ombe anakula nyasi.": Sentensi nzima hubadilika: Vitabu vimeanguka.
-- If a child answers "Mang'ombe wanakula nyasi.": Baadhi ya nomino hazibadiliki, na baadhi hubadilika kwa njia yake.
 
 ### kiswahili3.wingi2.badili.spot
 
 Skill `SARUFI.T2_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `b`, form spot, rung 3.
 
-**Q:** Wambui aliandika sentensi nne za wingi. Moja ina kosa. Ni ipi?
-Steps: **Manyumba yamejengwa.** / Vikombe vimejaa maji. / Watoto wanalala. / Miti imeanguka.
+**Q:** Muthoni aliandika sentensi nne za wingi. Moja ina kosa. Ni ipi?
+Steps: **Viti vimeanguka.** / Vikombe vimejaa maji. / Majembe yamevunjika. / Ng'ombe wanakula nyasi.
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -308,118 +308,118 @@ Steps: **Manyumba yamejengwa.** / Vikombe vimejaa maji. / Watoto wanalala. / Mit
 
 Skill `SARUFI.T2_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni sentensi ipi iko katika umoja?
-Options: Vitabu vimeanguka. | **Mti umeota.** | Miti imeota. | Watoto wanacheza.
-- If a child answers "Vitabu vimeanguka.": Kimoja ni kitabu; vingi ni vitabu.
-- If a child answers "Miti imeota.": Kimoja ni kitabu; vingi ni vitabu.
+**Q:** Ni sentensi ipi inataja vitu vingi?
+Options: Jembe liko shambani. | Kitabu kiko mezani. | Mtoto yuko darasani. | **Vitabu viko mezani.**
+- If a child answers "Jembe liko shambani.": Kimoja ni kitabu; vingi ni vitabu.
+- If a child answers "Kitabu kiko mezani.": Kimoja ni kitabu; vingi ni vitabu.
 
 ### kiswahili3.yule.choose
 
 Skill `SARUFI.T3_MATUMIZI_YA_MANENO_Y.VIONYESHI`, outcome `a`, form direct, rung 1.
 
-**Q:** "Wanafunzi ___ walio karibu nami ni wenzangu." Neno lipi linajaza pengo hili?
-Options: hii | **hawa** | huyu | wale
-- If a child answers "hii": Kitabu hiki; mtoto huyu; nyumba hii.
-- If a child answers "huyu": Watoto ni wengi: watoto hawa.
+**Q:** Chagua neno linalofaa: "Mwalimu ___ aliye mbali anafundisha."
+Options: **yule** | huyu | wale | hii
+- If a child answers "huyu": Huyu ni karibu nami; yule ni mbali.
+- If a child answers "wale": Watoto ni wengi: watoto hawa.
 
 ### kiswahili3.yule.gap
 
 Skill `SARUFI.T3_MATUMIZI_YA_MANENO_Y.VIONYESHI`, outcome `b`, form direct, rung 2.
 
-**Q:** Andika neno linalofaa: "Kiti ___ kilicho mbali ni kizuri."
-Answer: **kile**
-- If a child answers "yule": Kitu cha ngeli ya ki-vi huonyeshwa kwa hiki; mtu huonyeshwa kwa huyu.
-- If a child answers "hii": Kitabu hiki; mtoto huyu; nyumba hii.
+**Q:** Jaza pengo kwa kuandika neno moja: "Watoto ___ walio mbali wanacheza."
+Answer: **wale**
+- If a child answers "yule": Watoto ni wengi: watoto hawa.
+- If a child answers "hawa": Huyu ni karibu nami; yule ni mbali.
 
 ### kiswahili3.yule.spot
 
 Skill `SARUFI.T3_MATUMIZI_YA_MANENO_Y.VIONYESHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Njeri aliandika sentensi nne za huyu, yule na wale. Moja ina kosa. Ni ipi?
-Steps: **Mwalimu wale aliye mbali anafundisha.** / Mtoto huyu aliye karibu nami ni rafiki yangu. / Kiti kile kilicho mbali ni kizuri. / Wazee wale walio mbali wanazungumza.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Achieng aliandika sentensi nne za huyu, yule na wale. Moja ina kosa. Ni ipi?
+Steps: Wazee wale walio mbali wanazungumza. / Mwalimu yule aliye mbali anafundisha. / **Mkulima hii aliye mbali shambani ni babu yangu.** / Wanafunzi hawa walio karibu nami ni wenzangu.
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili3.wingi4.kitenzi.choose
 
 Skill `SARUFI.T4_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `a`, form direct, rung 1.
 
-**Q:** "Wakulima ___ mahindi shambani." Neno lipi linajaza pengo hili?
-Options: **wanavuna** | yanavuna | inavuna | anavuna
-- If a child answers "yanavuna": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
-- If a child answers "inavuna": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
+**Q:** Chagua kitenzi kinachofaa: "Wapishi ___ chakula jikoni."
+Options: **wanapika** | anapika | inapika | vinapika
+- If a child answers "anapika": Sentensi nzima hubadilika: Vitabu vimeanguka.
+- If a child answers "inapika": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
 
 ### kiswahili3.wingi4.kitenzi.gap
 
 Skill `SARUFI.T4_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `b`, form direct, rung 2.
 
-**Q:** Jaza pengo kwa kuandika neno moja: "Madaktari ___ wagonjwa hospitalini."
-Answer: **wanatibu**
-- If a child answers "anatibu": Sentensi nzima hubadilika: Vitabu vimeanguka.
-- If a child answers "yanatibu": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
+**Q:** Jaza pengo kwa kuandika neno moja: "Meno yangu ___ sana leo."
+Answer: **yanauma**
+- If a child answers "linauma": Sentensi nzima hubadilika: Vitabu vimeanguka.
+- If a child answers "wanauma": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
 
 ### kiswahili3.wingi4.kitenzi.spot
 
 Skill `SARUFI.T4_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `b`, form spot, rung 3.
 
-**Q:** Amina aliandika sentensi nne kuhusu kazi za watu. Moja ina kosa. Ni ipi?
-Steps: Madaktari wanatibu wagonjwa hospitalini. / Madereva wanaendesha magari barabarani. / **Meno yangu wanauma sana leo.** / Wakulima wanavuna mahindi shambani.
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Kioko aliandika sentensi nne kuhusu kazi za watu. Moja ina kosa. Ni ipi?
+Steps: **Wapishi inapika chakula jikoni.** / Madaktari wanatibu wagonjwa hospitalini. / Meno yangu yanauma sana leo. / Madereva wanaendesha magari barabarani.
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili3.wingi4.badili.choose
 
 Skill `SARUFI.T4_UMOJA_NA_WINGI_WA_SE.UMOJA_WINGI`, outcome `b`, form direct, rung 2.
 
-**Q:** Wingi wa "Jino linauma." ni upi?
-Options: Meno linauma. | Majino yanauma. | **Meno yanauma.** | Majino linauma.
-- If a child answers "Meno linauma.": Sentensi nzima hubadilika: Vitabu vimeanguka.
-- If a child answers "Majino yanauma.": Baadhi ya nomino hazibadiliki, na baadhi hubadilika kwa njia yake.
+**Q:** Umoja wa "Wakulima wanalima." ni upi?
+Options: **Mkulima analima.** | Kikulima kinalima. | Wakulima analima. | Mkulima wanalima.
+- If a child answers "Kikulima kinalima.": Kila ngeli ina wingi wake: kitabu - vitabu, mtoto - watoto.
+- If a child answers "Wakulima analima.": Sentensi nzima hubadilika: Vitabu vimeanguka.
 
 ### kiswahili3.ake.choose
 
 Skill `SARUFI.T5_MATUMIZI_YA_AKE_NA_A.VIMILIKISHI`, outcome `a`, form direct, rung 1.
 
-**Q:** "Watoto wana mpira. Ni mpira ___." Neno lipi linajaza pengo hili?
-Options: yao | chao | **wao** | wake
-- If a child answers "yao": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
+**Q:** "Watoto wana mpira. Ni mpira ___." Chagua neno linalofaa.
+Options: wake | chao | yao | **wao**
+- If a child answers "wake": Mwenye kitu ni nani? Mimi: changu; yeye: chake; wao: chao.
 - If a child answers "chao": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
 
 ### kiswahili3.ake.gap
 
 Skill `SARUFI.T5_MATUMIZI_YA_AKE_NA_A.VIMILIKISHI`, outcome `b`, form direct, rung 2.
 
-**Q:** Jaza pengo kwa kuandika neno moja: "Amina ana kalamu. Kalamu ___ ni nyekundu."
-Answer: **yake**
-- If a child answers "chake": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
-- If a child answers "yao": Mwenye kitu ni nani? Mimi: changu; yeye: chake; wao: chao.
+**Q:** Andika neno linalokosekana: "Juma ana viatu vipya. Viatu ___ ni vyeusi."
+Answer: **vyake**
+- If a child answers "chake": Vitabu vyangu: vyote viwili hubadilika.
+- If a child answers "yake": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
 
 ### kiswahili3.ake.spot
 
 Skill `SARUFI.T5_MATUMIZI_YA_AKE_NA_A.VIMILIKISHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Kamau aliandika sentensi nne za -ake na -ao. Moja ina kosa. Ni ipi?
-Steps: Amina ana kalamu. Kalamu yake ni nyekundu. / **Watoto wana mpira. Ni mpira chao.** / Wanafunzi wana vitabu. Vitabu vyao viko mezani. / Juma ana viatu vipya. Viatu vyake ni vyeusi.
+**Q:** Nyambura aliandika sentensi nne za -ake na -ao. Moja ina kosa. Ni ipi?
+Steps: Juma ana viatu vipya. Viatu vyake ni vyeusi. / Mama ana kikapu. Kikapu chake kimejaa matunda. / **Juma ana kiti. Kiti vyake kimevunjika.** / Wanafunzi wana vitabu. Vitabu vyao viko mezani.
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili3.ake.sentensi.choose
 
 Skill `SARUFI.T5_MATUMIZI_YA_AKE_NA_A.VIMILIKISHI`, outcome `b`, form direct, rung 1.
 
-**Q:** Ni sentensi ipi imeandikwa vizuri?
-Options: **Vitabu vyao ni vipya.** | Vitabu yao ni vipya. | Vitabu chao ni vipya. | Vyao vitabu ni vipya.
-- If a child answers "Vitabu yao ni vipya.": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
+**Q:** Gusa sentensi iliyo sahihi.
+Options: Vitabu chao ni vipya. | Vitabu yao ni vipya. | Vyao vitabu ni vipya. | **Vitabu vyao ni vipya.**
 - If a child answers "Vitabu chao ni vipya.": Vitabu vyangu: vyote viwili hubadilika.
+- If a child answers "Vitabu yao ni vipya.": Kitabu changu; kiti chake: kimilikishi hufuata ngeli.
 
 ### kiswahili3.rangi.choose
 
 Skill `SARUFI.T6_MATUMIZI_YA_EUPE_EUS.VIVUMISHI`, outcome `b`, form direct, rung 1.
 
-**Q:** "Juma ana kikombe ___ (-ekundu)." Neno lipi linajaza pengo hili?
-Options: nyekundu | **chekundu** | mwekundu | kiekundu
-- If a child answers "nyekundu": Kivumishi hufuata ngeli: kiti kizuri.
+**Q:** "Juma ana kikombe ___ (-ekundu)." Chagua neno linalofaa.
+Options: **chekundu** | mwekundu | kiekundu | nyekundu
 - If a child answers "mwekundu": Kivumishi hufuata ngeli: kiti kizuri.
+- If a child answers "kiekundu": Kiti cheupe; nguo nyeupe; mtoto mweusi.
 
 ### kiswahili3.rangi.gap
 
@@ -434,8 +434,8 @@ Answer: **vyeusi**
 
 Skill `SARUFI.T6_MATUMIZI_YA_EUPE_EUS.VIVUMISHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Karimi aliandika sentensi nne za rangi. Moja ina kosa. Ni ipi?
-Steps: Juma ana kikombe chekundu (-ekundu). / Mama amenunua kiti cheupe (-eupe). / **Bendera yetu ina rangi chekundu (-ekundu).** / Dada amevaa nguo nyeusi (-eusi).
+**Q:** Wafula aliandika sentensi nne za rangi. Moja ina kosa. Ni ipi?
+Steps: Baba amenunua viatu vyeusi (-eusi). / Kuku ametaga mayai meupe (-eupe). / **Bendera yetu ina rangi ekundu (-ekundu).** / Juma ana kikombe chekundu (-ekundu).
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -443,25 +443,25 @@ Steps: Juma ana kikombe chekundu (-ekundu). / Mama amenunua kiti cheupe (-eupe).
 
 Skill `SARUFI.T6_MATUMIZI_YA_EUPE_EUS.VIVUMISHI`, outcome `a`, form direct, rung 1.
 
-**Q:** Sentensi ipi haina kosa?
-Options: Vyekundu viatu ni vipya. | **Viatu vyekundu ni vipya.** | Viatu chekundu ni vipya. | Viatu viekundu ni vipya.
-- If a child answers "Vyekundu viatu ni vipya.": Nomino kwanza: mtoto mzuri.
-- If a child answers "Viatu chekundu ni vipya.": Watoto wazuri: vyote hubadilika.
+**Q:** Gusa sentensi iliyo sahihi.
+Options: Kiti mweusi kiko darasani. | **Kiti cheusi kiko darasani.** | Cheusi kiti kiko darasani. | Kiti kieusi kiko darasani.
+- If a child answers "Kiti mweusi kiko darasani.": Kivumishi hufuata ngeli: kiti kizuri.
+- If a child answers "Cheusi kiti kiko darasani.": Nomino kwanza: mtoto mzuri.
 
 ### kiswahili3.kanusha.choose
 
 Skill `SARUFI.T7_UKANUSHAJI_WA_NAFSI_.UKANUSHAJI`, outcome `b`, form direct, rung 1.
 
 **Q:** Chagua neno linalofaa: "Mtoto amelala, kwa hiyo ___ sasa."
-Options: **hachezi** | hacheza | hawachezi | hanachezi
+Options: hanachezi | **hachezi** | hacheza | hawachezi
+- If a child answers "hanachezi": Hasomi: hakuna -na- katika ukanushaji huu.
 - If a child answers "hacheza": Katika ukanushaji wa wakati uliopo, -a inakuwa -i: hasomi.
-- If a child answers "hawachezi": Wao hawasomi; mimi sisomi.
 
 ### kiswahili3.kanusha.gap
 
 Skill `SARUFI.T7_UKANUSHAJI_WA_NAFSI_.UKANUSHAJI`, outcome `b`, form direct, rung 2.
 
-**Q:** Andika neno linalofaa: "Wakulima wamechoka, kwa hiyo ___ leo."
+**Q:** Jaza pengo kwa kuandika neno moja: "Wakulima wamechoka, kwa hiyo ___ leo."
 Answer: **hawalimi**
 - If a child answers "hawalima": Katika ukanushaji wa wakati uliopo, -a inakuwa -i: hasomi.
 - If a child answers "hawanalimi": Hasomi: hakuna -na- katika ukanushaji huu.
@@ -470,70 +470,70 @@ Answer: **hawalimi**
 
 Skill `SARUFI.T7_UKANUSHAJI_WA_NAFSI_.UKANUSHAJI`, outcome `b`, form spot, rung 3.
 
-**Q:** Mwangi aliandika sentensi nne za ukanushaji. Moja ina kosa. Ni ipi?
-Steps: Wageni wameshiba, kwa hiyo hawali wali tena. / **Wakulima wamechoka, kwa hiyo hawanalimi leo.** / Juma ni mgonjwa, kwa hiyo haendi shuleni leo. / Mtoto amelala, kwa hiyo hachezi sasa.
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Mugambi aliandika sentensi nne za ukanushaji. Moja ina kosa. Ni ipi?
+Steps: **Duka limefungwa. Muuzaji hanauzi sukari leo.** / Wakulima wamechoka, kwa hiyo hawalimi leo. / Juma ni mgonjwa, kwa hiyo haendi shuleni leo. / Wageni wameshiba, kwa hiyo hawali wali tena.
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili3.kanusha.sentensi.choose
 
 Skill `SARUFI.T7_UKANUSHAJI_WA_NAFSI_.UKANUSHAJI`, outcome `a`, form direct, rung 2.
 
-**Q:** Kanusha: "Wateja wanapanga foleni."
-Options: Wateja hawapanga foleni. | Wateja hapangi foleni. | **Wateja hawapangi foleni.** | Wateja si wanapanga foleni.
-- If a child answers "Wateja hawapanga foleni.": Katika ukanushaji wa wakati uliopo, -a inakuwa -i: hasomi.
-- If a child answers "Wateja hapangi foleni.": Wao hawasomi; mimi sisomi.
+**Q:** Kanusha: "Yeye ananunua mkate."
+Options: Yeye si ananunua mkate. | Yeye hananunui mkate. | Yeye hanunua mkate. | **Yeye hanunui mkate.**
+- If a child answers "Yeye si ananunua mkate.": Kitendo hukanushwa kwa ha-: Yeye hasomi.
+- If a child answers "Yeye hananunui mkate.": Hasomi: hakuna -na- katika ukanushaji huu.
 
 ### kiswahili3.hili.choose
 
 Skill `SARUFI.T8_MATUMIZI_YA_MANENO_H.VIONYESHI`, outcome `a`, form direct, rung 1.
 
-**Q:** "Jani ___ ni la kijani." Neno lipi linajaza pengo hili?
-Options: **hili** | haya | huyu | hii
+**Q:** Chagua neno linalofaa: "Embe ___ limeiva."
+Options: haya | hii | huyu | **hili**
 - If a child answers "haya": Watoto ni wengi: watoto hawa.
-- If a child answers "huyu": Kitu cha ngeli ya ki-vi huonyeshwa kwa hiki; mtu huonyeshwa kwa huyu.
+- If a child answers "hii": Kitabu hiki; mtoto huyu; nyumba hii.
 
 ### kiswahili3.hili.gap
 
 Skill `SARUFI.T8_MATUMIZI_YA_MANENO_H.VIONYESHI`, outcome `b`, form direct, rung 2.
 
-**Q:** Andika neno linalofaa: "Mayai ___ ni mabovu."
-Answer: **haya**
-- If a child answers "hili": Watoto ni wengi: watoto hawa.
+**Q:** Jaza pengo kwa kuandika neno moja: "Jembe ___ ni la babu."
+Answer: **hili**
 - If a child answers "hii": Kitabu hiki; mtoto huyu; nyumba hii.
+- If a child answers "huyu": Kitu cha ngeli ya ki-vi huonyeshwa kwa hiki; mtu huonyeshwa kwa huyu.
 
 ### kiswahili3.hili.spot
 
 Skill `SARUFI.T8_MATUMIZI_YA_MANENO_H.VIONYESHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Omondi aliandika sentensi nne za hili na haya. Moja ina kosa. Ni ipi?
-Steps: **Majani hawa yamekauka.** / Yai hili ni bovu. / Macho haya yanaona vizuri. / Jani hili ni la kijani.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Cherono aliandika sentensi nne za hili na haya. Moja ina kosa. Ni ipi?
+Steps: Jembe hili ni la babu. / Majani haya yamekauka. / Embe hili limeiva. / **Jani hii ni la kijani.**
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili3.hili.wingi.choose
 
 Skill `SARUFI.T8_MATUMIZI_YA_MANENO_H.VIONYESHI`, outcome `b`, form direct, rung 2.
 
-**Q:** Wingi wa "yai hili" ni upi?
-Options: mayai hili | **mayai haya** | mayai hii | mayai hawa
-- If a child answers "mayai hili": Watoto ni wengi: watoto hawa.
-- If a child answers "mayai hii": Kitabu hiki; mtoto huyu; nyumba hii.
+**Q:** Umoja wa "matunda haya" ni upi?
+Options: **tunda hili** | matunda hili | tunda hii | tunda haya
+- If a child answers "matunda hili": Watoto ni wengi: watoto hawa.
+- If a child answers "tunda hii": Kitabu hiki; mtoto huyu; nyumba hii.
 
 ### kiswahili3.mahali.choose
 
 Skill `SARUFI.T9_YA_JUU_YA.VIHUSISHI`, outcome `b`, form direct, rung 1.
 
-**Q:** Chagua neno linalofaa: "Kofia iko ___ ya kichwa cha babu."
-Options: chini | **juu** | nyuma | ndani
-- If a child answers "chini": Angalia tena mpira ulipo.
-- If a child answers "nyuma": Angalia tena mpira ulipo.
+**Q:** "Maziwa yamo ___ ya chupa." Chagua neno linalofaa.
+Options: **ndani** | mbele | nje | juu
+- If a child answers "mbele": Angalia tena mpira ulipo.
+- If a child answers "nje": Angalia tena mpira ulipo.
 
 ### kiswahili3.mahali.gap
 
 Skill `SARUFI.T9_YA_JUU_YA.VIHUSISHI`, outcome `b`, form direct, rung 2.
 
-**Q:** Jaza pengo kwa kuandika neno moja: "Mwalimu anasimama ___ ya darasa ili wanafunzi wote wamwone."
+**Q:** Andika neno linalokosekana: "Mwalimu anasimama ___ ya darasa ili wanafunzi wote wamwone."
 Answer: **mbele**
 - If a child answers "nyuma": Angalia tena mpira ulipo.
 - If a child answers "chini": Angalia tena mpira ulipo.
@@ -542,37 +542,37 @@ Answer: **mbele**
 
 Skill `SARUFI.T9_YA_JUU_YA.VIHUSISHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Fatuma aliandika sentensi nne za mahali. Moja ina kosa. Ni ipi?
-Steps: Maziwa yamo ndani ya chupa. / Kofia iko juu ya kichwa cha babu. / Mwalimu anasimama mbele ya darasa ili wanafunzi wote wamwone. / **Sahani ziko nyuma ya meza tayari kwa chakula.**
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Musa aliandika sentensi nne za mahali. Moja ina kosa. Ni ipi?
+Steps: **Maziwa yamo juu ya chupa.** / Ndege ameketi juu ya paa la nyumba. / Mwalimu anasimama mbele ya darasa ili wanafunzi wote wamwone. / Kofia iko juu ya kichwa cha babu.
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili3.mahali.sentensi.choose
 
 Skill `SARUFI.T9_YA_JUU_YA.VIHUSISHI`, outcome `a`, form direct, rung 1.
 
-**Q:** Chagua sentensi sahihi.
-Options: Ndizi ziko juu kwa meza. | Ndizi ziko juu meza. | **Ndizi ziko juu ya meza.** | Ndizi ziko juu ya mezani.
-- If a child answers "Ndizi ziko juu kwa meza.": Tunasema "ndani ya sanduku".
-- If a child answers "Ndizi ziko juu meza.": Tunasema "juu ya meza".
+**Q:** Sentensi ipi haina kosa?
+Options: Mwalimu amesimama mbele darasa. | **Mwalimu amesimama mbele ya darasa.** | Mwalimu amesimama mbele ya darasani. | Mwalimu amesimama mbele kwa darasa.
+- If a child answers "Mwalimu amesimama mbele darasa.": Tunasema "juu ya meza".
+- If a child answers "Mwalimu amesimama mbele ya darasani.": Sema "ndani ya sanduku" au "sandukuni", si vyote viwili.
 
 ### kiswahili3.kinyume.neno.choose
 
 Skill `SARUFI.T10_VINYUME_VYA_VITENDO.VINYUME`, outcome `a`, form direct, rung 1.
 
-**Q:** Kinyume cha "simama" ni nini?
-Options: usisimame | inuka | **keti** | simamua
-- If a child answers "usisimame": Kinyume cha kitendo ni kitendo kingine: fungua - funga.
-- If a child answers "inuka": Kinyume ni kitendo kinachopingana.
+**Q:** Kinyume cha "keti" ni nini?
+Options: ketua | kaa | usiketi | **simama**
+- If a child answers "ketua": Kinyume hakipatikani kwa kuongeza -ua kwa kila kitenzi; ni kitendo kingine kinachopingana nacho.
+- If a child answers "kaa": Kinyume ni kitendo kinachopingana.
 
 ### kiswahili3.kinyume.choose
 
 Skill `SARUFI.T10_VINYUME_VYA_VITENDO.VINYUME`, outcome `b`, form direct, rung 1.
 
-**Q:** "Wanafunzi huingia darasani asubuhi na ___ jioni." Neno lipi linajaza pengo hili?
-Options: hawaingii | huingia | **hutoka** | nje
-- If a child answers "hawaingii": Kinyume cha kitendo ni kitendo kingine: fungua - funga.
-- If a child answers "huingia": Kinyume ni kitendo kinachopingana.
+**Q:** Chagua neno linalofaa: "Mtoto analia akiumia na ___ akifurahi."
+Options: furaha | analia | halii | **anacheka**
+- If a child answers "furaha": Kinyume cha kitendo ni kitendo kingine, si jina la mahali au la kitu.
+- If a child answers "analia": Kinyume ni kitendo kinachopingana.
 
 ### kiswahili3.kinyume.gap
 
@@ -587,8 +587,8 @@ Answer: **anaamka**
 
 Skill `SARUFI.T10_VINYUME_VYA_VITENDO.VINYUME`, outcome `b`, form spot, rung 3.
 
-**Q:** Cherono aliandika sentensi nne za vinyume. Moja ina kosa. Ni ipi?
-Steps: Wanafunzi huingia darasani asubuhi na hutoka jioni. / Mama ananunua mboga na mkulima anauza mboga. / Tunapanda mlima, kisha tunashuka chini. / **Mtoto analala usiku na kitandani asubuhi.**
+**Q:** Mutua aliandika sentensi nne za vinyume. Moja ina kosa. Ni ipi?
+Steps: Mama ananunua mboga na mkulima anauza mboga. / Tunapanda mlima, kisha tunashuka chini. / **Mtoto analia akiumia na analia akifurahi.** / Mtoto analala usiku na anaamka asubuhi.
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -597,30 +597,30 @@ Steps: Wanafunzi huingia darasani asubuhi na hutoka jioni. / Mama ananunua mboga
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `a`, form word, rung 1.
 
 > Jumatatu Shuleni: Kila Jumatatu, wanafunzi wa Shule ya Amani hukusanyika uwanjani. Wanaimba wimbo wa taifa huku bendera ikipandishwa. Wote husimama wima kwa heshima. Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. Mwalimu Mkuu huwasalimu wanafunzi na kuwapa habari za wiki. Kengele inapolia, wanafunzi hupanga mistari.
-**Q:** Soma tena sentensi yenye neno "heshima". Neno hilo lina maana gani?
-Options: hasira kubwa | mchezo wa uwanjani | hesabu ya namba | **kuonyesha adabu**
-- If a child answers "hasira kubwa": Heshima ni kuonyesha adabu. Neno linalofanana nalo kwa sura halina maana sawa.
-- If a child answers "mchezo wa uwanjani": Heshima ni kuonyesha adabu. Neno linalofanana nalo kwa sura halina maana sawa.
+**Q:** Soma tena sentensi yenye neno "wima". Neno hilo lina maana gani?
+Options: kwa haraka sana | kwa kelele | **kusimama sawasawa** | kukaa chini
+- If a child answers "kwa haraka sana": Soma tena: wote husimama wima, yaani wamesimama sawasawa.
+- If a child answers "kwa kelele": Soma tena: wote husimama wima, yaani wamesimama sawasawa.
 
 ### kiswahili3.uzalendo.ujumbe
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Jumatatu Shuleni: Kila Jumatatu, wanafunzi wa Shule ya Amani hukusanyika uwanjani. Wanaimba wimbo wa taifa huku bendera ikipandishwa. Wote husimama wima kwa heshima. Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. Mwalimu Mkuu huwasalimu wanafunzi na kuwapa habari za wiki. Kengele inapolia, wanafunzi hupanga mistari.
-**Q:** Mwandishi anataka tujue nini?
-Options: Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. | Wanafunzi hukusanyika uwanjani kila siku ya Jumatatu. | Mwalimu Mkuu huwapa wanafunzi habari za wiki nzima. | **Tunaheshimu wimbo wa taifa na bendera ya nchi yetu.**
-- If a child answers "Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
-- If a child answers "Wanafunzi hukusanyika uwanjani kila siku ya Jumatatu.": Hilo ni tukio moja. Ujumbe ni: Tunaheshimu wimbo wa taifa na bendera ya nchi yetu.
+**Q:** Ujumbe wa kifungu ni upi?
+Options: **Tunaheshimu wimbo wa taifa na bendera ya nchi yetu.** | Mwalimu Mkuu huwapa wanafunzi habari za wiki nzima. | Kengele hulia na wanafunzi hupanga mistari uwanjani. | Wanafunzi hukusanyika uwanjani kila siku ya Jumatatu.
+- If a child answers "Mwalimu Mkuu huwapa wanafunzi habari za wiki nzima.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+- If a child answers "Kengele hulia na wanafunzi hupanga mistari uwanjani.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
 
 ### kiswahili3.uzalendo.tabiri
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `c`, form word, rung 2.
 
 > Jumatatu Shuleni: Kila Jumatatu, wanafunzi wa Shule ya Amani hukusanyika uwanjani. Wanaimba wimbo wa taifa huku bendera ikipandishwa. Wote husimama wima kwa heshima. Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. Mwalimu Mkuu huwasalimu wanafunzi na kuwapa habari za wiki. Kengele inapolia, wanafunzi hupanga mistari.
-**Q:** Tabiri: Wimbo wa taifa ukiisha na wanafunzi wakipanga mistari, watafanya nini?
-Options: Watakula chakula cha mchana uwanjani. | Wataenda nyumbani kulala mchana. | **Wataenda madarasani kuanza masomo.** | Watapanda juu ya mlingoti wa bendera.
+**Q:** Wimbo wa taifa ukiisha na wanafunzi wakipanga mistari, watafanya nini?
+Options: Watakula chakula cha mchana uwanjani. | Watapanda juu ya mlingoti wa bendera. | Wataenda nyumbani kulala mchana. | **Wataenda madarasani kuanza masomo.**
 - If a child answers "Watakula chakula cha mchana uwanjani.": Kifungu hakina dalili ya jambo hilo. Tabiri kwa kutumia yaliyosemwa kwenye kifungu.
-- If a child answers "Wataenda nyumbani kulala mchana.": Tabiri kwa kutumia dalili za kifungu: Wataenda madarasani kuanza masomo.
+- If a child answers "Watapanda juu ya mlingoti wa bendera.": Kifungu hakina dalili ya jambo hilo. Tabiri kwa kutumia yaliyosemwa kwenye kifungu.
 
 ### kiswahili3.uzalendo.funzo
 
@@ -628,29 +628,29 @@ Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `d`, form word, rung 3.
 
 > Jumatatu Shuleni: Kila Jumatatu, wanafunzi wa Shule ya Amani hukusanyika uwanjani. Wanaimba wimbo wa taifa huku bendera ikipandishwa. Wote husimama wima kwa heshima. Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. Mwalimu Mkuu huwasalimu wanafunzi na kuwapa habari za wiki. Kengele inapolia, wanafunzi hupanga mistari.
 **Q:** Ni funzo gani tunapata kutoka kifungu hiki?
-Options: Wanafunzi waliimba na bendera ikapandishwa juu. | Bendera yetu ina rangi nne tofauti kabisa. | Kengele ya shule hulia kila siku asubuhi. | **Tunapaswa kuipenda na kuiheshimu nchi yetu.**
-- If a child answers "Wanafunzi waliimba na bendera ikapandishwa juu.": Funzo ni: Tunapaswa kuipenda na kuiheshimu nchi yetu.
+Options: Bendera yetu ina rangi nne tofauti kabisa. | Kengele ya shule hulia kila siku asubuhi. | **Tunapaswa kuipenda na kuiheshimu nchi yetu.** | Wanafunzi waliimba na bendera ikapandishwa juu.
 - If a child answers "Bendera yetu ina rangi nne tofauti kabisa.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
+- If a child answers "Kengele ya shule hulia kila siku asubuhi.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
 
 ### kiswahili3.uzalendo.jibu
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Jumatatu Shuleni: Kila Jumatatu, wanafunzi wa Shule ya Amani hukusanyika uwanjani. Wanaimba wimbo wa taifa huku bendera ikipandishwa. Wote husimama wima kwa heshima. Bendera yetu ina rangi nne: nyeusi, nyekundu, kijani na nyeupe. Mwalimu Mkuu huwasalimu wanafunzi na kuwapa habari za wiki. Kengele inapolia, wanafunzi hupanga mistari.
-**Q:** Wanafunzi husimamaje wimbo wa taifa unapoimbwa?
-Answer: **wima**
-- If a child answers "Mimi huimba nikiwa nimeketi nyumbani.": Jibu liko kwenye kifungu: Husimama wima kwa heshima.
-- If a child answers "chini": Jibu liko kwenye kifungu: Husimama wima kwa heshima.
+**Q:** Wanafunzi hukusanyika uwanjani siku gani?
+Answer: **Jumatatu**
+- If a child answers "Jumapili": Jibu liko kwenye kifungu: Kila Jumatatu.
+- If a child answers "Ijumaa": Jibu liko kwenye kifungu: Kila Jumatatu.
 
 ### kiswahili3.kuzaliwa.maana
 
 Skill `KUSOMA.T3_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `a`, form word, rung 1.
 
 > Siku ya Kuzaliwa ya Baraka: Mwezi wa Desemba, Baraka alisherehekea siku yake ya kuzaliwa. Alitimiza miaka minane. Mama alimwokea keki yenye mishumaa minane. Marafiki zake walikuja nyumbani wakamwimbia wimbo wa furaha. Baraka aliwashukuru na akawagawia keki. Wote walicheza pamoja hadi jioni.
-**Q:** Soma tena sentensi yenye neno "mishumaa". Neno hilo lina maana gani?
-Options: mipira midogo ya kuchezea nje | **vijiti vinavyowashwa juu ya keki** | maua yanayopandwa bustanini | vikombe vya kunywea chai ya moto
-- If a child answers "mipira midogo ya kuchezea nje": Soma tena: keki yenye mishumaa minane. Mishumaa huwashwa juu ya keki.
-- If a child answers "maua yanayopandwa bustanini": Soma tena: keki yenye mishumaa minane. Mishumaa huwashwa juu ya keki.
+**Q:** Soma tena sentensi yenye neno "alitimiza". Neno hilo lina maana gani?
+Options: alitembea | alipoteza | **alifikisha** | aliuza
+- If a child answers "alitembea": Soma tena: alitimiza miaka minane, yaani alifikisha miaka minane.
+- If a child answers "alipoteza": Soma tena: alitimiza miaka minane, yaani alifikisha miaka minane.
 
 ### kiswahili3.kuzaliwa.ujumbe
 
@@ -658,89 +658,89 @@ Skill `KUSOMA.T3_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Siku ya Kuzaliwa ya Baraka: Mwezi wa Desemba, Baraka alisherehekea siku yake ya kuzaliwa. Alitimiza miaka minane. Mama alimwokea keki yenye mishumaa minane. Marafiki zake walikuja nyumbani wakamwimbia wimbo wa furaha. Baraka aliwashukuru na akawagawia keki. Wote walicheza pamoja hadi jioni.
 **Q:** Ujumbe wa kifungu ni upi?
-Options: Marafiki walicheza pamoja hadi jioni. | Baraka alizaliwa mwezi wa Desemba. | **Siku ya kuzaliwa ni siku ya furaha.** | Mama alioka keki yenye mishumaa minane.
+Options: **Siku ya kuzaliwa ni siku ya furaha.** | Marafiki walicheza pamoja hadi jioni. | Mama alioka keki yenye mishumaa minane. | Baraka alizaliwa mwezi wa Desemba.
 - If a child answers "Marafiki walicheza pamoja hadi jioni.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
-- If a child answers "Baraka alizaliwa mwezi wa Desemba.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+- If a child answers "Mama alioka keki yenye mishumaa minane.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
 
 ### kiswahili3.kuzaliwa.tabiri
 
 Skill `KUSOMA.T3_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `c`, form word, rung 2.
 
 > Siku ya Kuzaliwa ya Baraka: Mwezi wa Desemba, Baraka alisherehekea siku yake ya kuzaliwa. Alitimiza miaka minane. Mama alimwokea keki yenye mishumaa minane. Marafiki zake walikuja nyumbani wakamwimbia wimbo wa furaha. Baraka aliwashukuru na akawagawia keki. Wote walicheza pamoja hadi jioni.
-**Q:** Marafiki wakiondoka jioni, Baraka atawaambia nini?
-Options: Nirudishieni keki yangu. | **Asanteni kwa kuja.** | Msirudi tena. | Sikuwajua.
-- If a child answers "Nirudishieni keki yangu.": Kifungu kinasema Baraka aliwashukuru marafiki zake. Atawaaga kwa shukrani.
-- If a child answers "Msirudi tena.": Kifungu kinasema Baraka aliwashukuru marafiki zake. Atawaaga kwa shukrani.
+**Q:** Desemba ijayo Baraka atatimiza miaka mingapi?
+Options: miaka saba | **miaka tisa** | miaka kumi | miaka minane tena
+- If a child answers "miaka saba": Mwaka huu ametimiza miaka minane. Mwaka ujao anaongeza mwaka mmoja.
+- If a child answers "miaka kumi": Mwaka huu ametimiza miaka minane. Mwaka ujao anaongeza mwaka mmoja.
 
 ### kiswahili3.kuzaliwa.funzo
 
 Skill `KUSOMA.T3_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `d`, form word, rung 3.
 
 > Siku ya Kuzaliwa ya Baraka: Mwezi wa Desemba, Baraka alisherehekea siku yake ya kuzaliwa. Alitimiza miaka minane. Mama alimwokea keki yenye mishumaa minane. Marafiki zake walikuja nyumbani wakamwimbia wimbo wa furaha. Baraka aliwashukuru na akawagawia keki. Wote walicheza pamoja hadi jioni.
-**Q:** Tunajifunza nini kutokana na kifungu?
-Options: Mama alioka keki tamu kwa ajili ya Baraka. | Tusiwape wenzetu chakula chetu hata kidogo. | Wote walicheza pamoja nyumbani hadi jioni. | **Tunapaswa kuwagawia wenzetu tulicho nacho.**
+**Q:** Funzo la kifungu ni lipi?
+Options: Wote walicheza pamoja nyumbani hadi jioni. | Mama alioka keki tamu kwa ajili ya Baraka. | Tusiwape wenzetu chakula chetu hata kidogo. | **Tunapaswa kuwagawia wenzetu tulicho nacho.**
+- If a child answers "Wote walicheza pamoja nyumbani hadi jioni.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
 - If a child answers "Mama alioka keki tamu kwa ajili ya Baraka.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
-- If a child answers "Tusiwape wenzetu chakula chetu hata kidogo.": Kifungu kinasema Baraka aliwagawia marafiki keki. Hilo ndilo jambo jema la kuiga.
 
 ### kiswahili3.kuzaliwa.jibu
 
 Skill `KUSOMA.T3_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Siku ya Kuzaliwa ya Baraka: Mwezi wa Desemba, Baraka alisherehekea siku yake ya kuzaliwa. Alitimiza miaka minane. Mama alimwokea keki yenye mishumaa minane. Marafiki zake walikuja nyumbani wakamwimbia wimbo wa furaha. Baraka aliwashukuru na akawagawia keki. Wote walicheza pamoja hadi jioni.
-**Q:** Baraka alizaliwa mwezi gani?
-Answer: **Desemba**
-- If a child answers "Machi": Jibu liko kwenye kifungu: Desemba
-- If a child answers "Januari": Jibu liko kwenye kifungu: Mwezi wa Desemba.
+**Q:** Baraka alitimiza miaka mingapi?
+Answer: **minane**
+- If a child answers "tisa": Jibu liko kwenye kifungu: Alitimiza miaka minane.
+- If a child answers "saba": Jibu liko kwenye kifungu: Alitimiza miaka minane.
 
 ### kiswahili3.usalama.maana
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `a`, form word, rung 1.
 
 > Waya wa Umeme: Hawa aliona waya wa umeme umeanguka karibu na njia. Alikumbuka maneno ya mwalimu: usiguse waya wa umeme. Hawa hakuugusa. Alimwita baba mara moja. Baba aliwaambia watoto wengine wasikaribie. Kisha akachukua simu yake.
-**Q:** Soma tena sentensi yenye neno "mara moja". Neno hilo lina maana gani?
-Options: mara mbili | siku moja baadaye | **bila kuchelewa** | polepole sana
+**Q:** Katika kifungu, neno "mara moja" lina maana gani?
+Options: **bila kuchelewa** | polepole sana | mara mbili | siku moja baadaye
+- If a child answers "polepole sana": Soma tena: alimwita baba mara moja, yaani bila kungoja.
 - If a child answers "mara mbili": Soma tena: alimwita baba mara moja, yaani bila kungoja.
-- If a child answers "siku moja baadaye": Soma tena: alimwita baba mara moja, yaani bila kungoja.
 
 ### kiswahili3.usalama.ujumbe
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Waya wa Umeme: Hawa aliona waya wa umeme umeanguka karibu na njia. Alikumbuka maneno ya mwalimu: usiguse waya wa umeme. Hawa hakuugusa. Alimwita baba mara moja. Baba aliwaambia watoto wengine wasikaribie. Kisha akachukua simu yake.
-**Q:** Ni sentensi ipi inaeleza ujumbe wa kifungu?
-Options: **Tusiguse waya wa umeme; tuwaite watu wazima.** | Mwalimu alikuwa amewafundisha watoto shuleni. | Hawa alikuwa akitembea njiani peke yake. | Baba alichukua simu yake baada ya kuja.
-- If a child answers "Mwalimu alikuwa amewafundisha watoto shuleni.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
-- If a child answers "Hawa alikuwa akitembea njiani peke yake.": Hilo ni tukio moja. Ujumbe ni: Tusiguse waya wa umeme; tuwaite watu wazima.
+**Q:** Ujumbe wa kifungu ni upi?
+Options: Baba alichukua simu yake baada ya kuja. | Waya wa umeme ulianguka karibu na njia. | **Tusiguse waya wa umeme; tuwaite watu wazima.** | Mwalimu alikuwa amewafundisha watoto shuleni.
+- If a child answers "Baba alichukua simu yake baada ya kuja.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+- If a child answers "Waya wa umeme ulianguka karibu na njia.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
 
 ### kiswahili3.usalama.tabiri
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `c`, form word, rung 2.
 
 > Waya wa Umeme: Hawa aliona waya wa umeme umeanguka karibu na njia. Alikumbuka maneno ya mwalimu: usiguse waya wa umeme. Hawa hakuugusa. Alimwita baba mara moja. Baba aliwaambia watoto wengine wasikaribie. Kisha akachukua simu yake.
-**Q:** Baba amechukua simu yake. Atafanya nini?
-Options: Atashika waya kwa mkono na kuurudisha juu. | Atapiga muziki kwa sauti kubwa nyumbani. | Atawaita watoto wote waje kuucheza waya. | **Atawapigia wataalamu wa umeme waje kuurekebisha.**
-- If a child answers "Atashika waya kwa mkono na kuurudisha juu.": Tabiri kwa kutumia dalili za picha na za kifungu: Atawapigia wataalamu wa umeme waje kuurekebisha.
-- If a child answers "Atapiga muziki kwa sauti kubwa nyumbani.": Kifungu hakina dalili ya jambo hilo. Tabiri kwa kutumia yaliyosemwa kwenye kifungu.
+**Q:** Kesho Hawa akiona waya mwingine umeanguka, atafanya nini?
+Options: Atawaita wenzake waje kuucheza. | Atauokota na kuupeleka nyumbani. | Ataukanyaga ili aone kama ni hatari. | **Hataugusa na atamwita mtu mzima.**
+- If a child answers "Atawaita wenzake waje kuucheza.": Hawa anakumbuka maneno ya mwalimu. Atafanya kama alivyofanya leo.
+- If a child answers "Atauokota na kuupeleka nyumbani.": Hawa anakumbuka maneno ya mwalimu. Atafanya kama alivyofanya leo.
 
 ### kiswahili3.usalama.funzo
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `d`, form word, rung 3.
 
 > Waya wa Umeme: Hawa aliona waya wa umeme umeanguka karibu na njia. Alikumbuka maneno ya mwalimu: usiguse waya wa umeme. Hawa hakuugusa. Alimwita baba mara moja. Baba aliwaambia watoto wengine wasikaribie. Kisha akachukua simu yake.
-**Q:** Tunajifunza nini kutokana na kifungu?
-Options: Hawa alimwita baba yake mara moja bila kungoja. | Watoto wengine walikuwa wakicheza karibu na njia. | **Tukumbuke na tufuate maneno mazuri ya walimu wetu.** | Tusisikilize maneno ya walimu wala ya wazazi wetu.
+**Q:** Ni funzo gani tunapata kutoka kifungu hiki?
+Options: Tusisikilize maneno ya walimu wala ya wazazi wetu. | Hawa alimwita baba yake mara moja bila kungoja. | **Tukumbuke na tufuate maneno mazuri ya walimu wetu.** | Watoto wengine walikuwa wakicheza karibu na njia.
+- If a child answers "Tusisikilize maneno ya walimu wala ya wazazi wetu.": Hawa alikumbuka maneno ya mwalimu na yakamsaidia. Hilo ndilo la kuiga.
 - If a child answers "Hawa alimwita baba yake mara moja bila kungoja.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
-- If a child answers "Watoto wengine walikuwa wakicheza karibu na njia.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
 
 ### kiswahili3.usalama.jibu
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Waya wa Umeme: Hawa aliona waya wa umeme umeanguka karibu na njia. Alikumbuka maneno ya mwalimu: usiguse waya wa umeme. Hawa hakuugusa. Alimwita baba mara moja. Baba aliwaambia watoto wengine wasikaribie. Kisha akachukua simu yake.
-**Q:** Hawa alimwita nani?
-Answer: **baba**
-- If a child answers "Mimi ningempigia mama simu.": Jibu liko kwenye kifungu: Baba
-- If a child answers "mama": Jibu liko kwenye kifungu: Alimwita baba mara moja.
+**Q:** Waya ulianguka wapi?
+Answer: **karibu na njia**
+- If a child answers "shuleni": Jibu liko kwenye kifungu: waya umeanguka karibu na njia.
+- If a child answers "sokoni": Jibu liko kwenye kifungu: waya umeanguka karibu na njia.
 
 ### kiswahili3.dukani.maana
 
@@ -748,8 +748,8 @@ Skill `KUSOMA.T7_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `a`, form word, rung 1.
 
 > Otieno Dukani: Mama alimpa Otieno shilingi mia moja. Alimtuma dukani anunue mkate na maziwa. Otieno alinunua mkate wa shilingi sitini na maziwa ya shilingi thelathini. Muuzaji alimrudishia chenji. Otieno aliihesabu chenji kabla ya kuondoka. Kisha akarudi nyumbani haraka.
 **Q:** Katika kifungu, neno "muuzaji" lina maana gani?
-Options: mpishi wa mkate | mtu anayenunua bidhaa | mtoto wa mama | **mtu anayeuza bidhaa dukani**
-- If a child answers "mpishi wa mkate": Muuzaji ni anayeuza. Anayenunua ni mnunuzi, kama Otieno.
+Options: mtoto wa mama | **mtu anayeuza bidhaa dukani** | mtu anayenunua bidhaa | mpishi wa mkate
+- If a child answers "mtoto wa mama": Muuzaji ni anayeuza. Anayenunua ni mnunuzi, kama Otieno.
 - If a child answers "mtu anayenunua bidhaa": Muuzaji ni anayeuza. Anayenunua ni mnunuzi, kama Otieno.
 
 ### kiswahili3.dukani.ujumbe
@@ -757,59 +757,59 @@ Options: mpishi wa mkate | mtu anayenunua bidhaa | mtoto wa mama | **mtu anayeuz
 Skill `KUSOMA.T7_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Otieno Dukani: Mama alimpa Otieno shilingi mia moja. Alimtuma dukani anunue mkate na maziwa. Otieno alinunua mkate wa shilingi sitini na maziwa ya shilingi thelathini. Muuzaji alimrudishia chenji. Otieno aliihesabu chenji kabla ya kuondoka. Kisha akarudi nyumbani haraka.
-**Q:** Ni sentensi ipi inaeleza ujumbe wa kifungu?
-Options: Maziwa yalikuwa ya shilingi thelathini tu. | Otieno alirudi nyumbani haraka baada ya kununua. | Otieno alinunua mkate wa shilingi sitini dukani. | **Tunapaswa kuhesabu pesa vizuri tunaponunua bidhaa.**
-- If a child answers "Maziwa yalikuwa ya shilingi thelathini tu.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+**Q:** Kifungu kinahusu nini hasa?
+Options: Otieno alirudi nyumbani haraka baada ya kununua. | Otieno alinunua mkate wa shilingi sitini dukani. | **Tunapaswa kuhesabu pesa vizuri tunaponunua bidhaa.** | Maziwa yalikuwa ya shilingi thelathini tu.
 - If a child answers "Otieno alirudi nyumbani haraka baada ya kununua.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+- If a child answers "Otieno alinunua mkate wa shilingi sitini dukani.": Hilo ni tukio moja. Ujumbe ni: Tunapaswa kuhesabu pesa vizuri tunaponunua bidhaa.
 
 ### kiswahili3.dukani.tabiri
 
 Skill `KUSOMA.T7_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `c`, form word, rung 2.
 
 > Otieno Dukani: Mama alimpa Otieno shilingi mia moja. Alimtuma dukani anunue mkate na maziwa. Otieno alinunua mkate wa shilingi sitini na maziwa ya shilingi thelathini. Muuzaji alimrudishia chenji. Otieno aliihesabu chenji kabla ya kuondoka. Kisha akarudi nyumbani haraka.
-**Q:** Tabiri: Otieno atampa mama nini akirudi nyumbani?
-Options: mkate, maziwa na chenji ya shilingi hamsini | mkate peke yake bila maziwa wala chenji | pipi alizonunua kwa pesa zote za mama | **mkate, maziwa na chenji ya shilingi kumi**
-- If a child answers "mkate, maziwa na chenji ya shilingi hamsini": Otieno alinunua mkate na maziwa, akarudishiwa chenji. Mia moja kutoa tisini ni kumi.
-- If a child answers "mkate peke yake bila maziwa wala chenji": Otieno alinunua mkate na maziwa, akarudishiwa chenji. Mia moja kutoa tisini ni kumi.
+**Q:** Tabiri: Mama akipewa bidhaa na chenji yote, atamwambia Otieno nini?
+Options: Sitaki maziwa haya. | Nenda ukalale nje. | **Asante, mwanangu.** | Umepoteza pesa zangu.
+- If a child answers "Sitaki maziwa haya.": Otieno alifanya kazi vizuri na akarudi haraka. Mama atafurahi.
+- If a child answers "Nenda ukalale nje.": Otieno alifanya kazi vizuri na akarudi haraka. Mama atafurahi.
 
 ### kiswahili3.dukani.funzo
 
 Skill `KUSOMA.T7_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `d`, form word, rung 3.
 
 > Otieno Dukani: Mama alimpa Otieno shilingi mia moja. Alimtuma dukani anunue mkate na maziwa. Otieno alinunua mkate wa shilingi sitini na maziwa ya shilingi thelathini. Muuzaji alimrudishia chenji. Otieno aliihesabu chenji kabla ya kuondoka. Kisha akarudi nyumbani haraka.
-**Q:** Funzo la kifungu ni lipi?
-Options: Muuzaji alimrudishia Otieno chenji yake yote. | Otieno alienda dukani kununua mkate na maziwa. | **Tuwe waaminifu na tumrudishie mzazi chenji.** | Mkate wa dukani ulikuwa shilingi sitini.
-- If a child answers "Muuzaji alimrudishia Otieno chenji yake yote.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
-- If a child answers "Otieno alienda dukani kununua mkate na maziwa.": Funzo ni: Tuwe waaminifu na tumrudishie mzazi chenji.
+**Q:** Tunajifunza nini kutokana na kifungu?
+Options: Tusihesabu pesa tunazopewa na wauzaji. | **Tuhesabu chenji kabla ya kuondoka dukani.** | Otieno alirudi nyumbani kwa haraka sana. | Mama alimpa Otieno shilingi mia moja.
+- If a child answers "Tusihesabu pesa tunazopewa na wauzaji.": Otieno aliihesabu chenji kabla ya kuondoka. Hilo ndilo jambo la kuiga.
+- If a child answers "Otieno alirudi nyumbani kwa haraka sana.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
 
 ### kiswahili3.dukani.jibu
 
 Skill `KUSOMA.T7_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Otieno Dukani: Mama alimpa Otieno shilingi mia moja. Alimtuma dukani anunue mkate na maziwa. Otieno alinunua mkate wa shilingi sitini na maziwa ya shilingi thelathini. Muuzaji alimrudishia chenji. Otieno aliihesabu chenji kabla ya kuondoka. Kisha akarudi nyumbani haraka.
-**Q:** Mkate ulikuwa shilingi ngapi?
-Answer: **sitini**
-- If a child answers "thelathini": Jibu liko kwenye kifungu: mkate wa shilingi sitini.
-- If a child answers "mia moja": Jibu liko kwenye kifungu: mkate wa shilingi sitini.
+**Q:** Otieno alipewa shilingi ngapi?
+Answer: **mia moja**
+- If a child answers "Mimi hupewa shilingi hamsini.": Jibu liko kwenye kifungu: shilingi mia moja
+- If a child answers "sitini": Jibu liko kwenye kifungu: Mama alimpa shilingi mia moja.
 
 ### kiswahili3.sokoni.maana
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `a`, form word, rung 1.
 
 > Matunda ya Bi. Neema: Bi. Neema huuza matunda sokoni. Ana maembe, machungwa na mananasi. Kila asubuhi huosha matunda yake na kuyapanga vizuri. Wateja wengi hununua matunda yake kwa sababu ni safi na matamu. Bi. Neema huwapa wateja chenji sahihi. Leo mawingu meusi yametanda juu ya soko.
-**Q:** Soma tena sentensi yenye neno "huosha". Neno hilo lina maana gani?
-Options: huuza | **husafisha kwa maji** | hula | hupika
-- If a child answers "huuza": Soma tena: huosha matunda yake, yaani huyasafisha kwa maji.
-- If a child answers "hula": Soma tena: huosha matunda yake, yaani huyasafisha kwa maji.
+**Q:** Katika kifungu, neno "kuyapanga" lina maana gani?
+Options: kuyatupa | kuyapika | kuyaficha | **kuyaweka kwa mpangilio**
+- If a child answers "kuyatupa": Soma tena: kuyapanga vizuri, yaani kuyaweka kwa mpangilio.
+- If a child answers "kuyapika": Soma tena: kuyapanga vizuri, yaani kuyaweka kwa mpangilio.
 
 ### kiswahili3.sokoni.ujumbe
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Matunda ya Bi. Neema: Bi. Neema huuza matunda sokoni. Ana maembe, machungwa na mananasi. Kila asubuhi huosha matunda yake na kuyapanga vizuri. Wateja wengi hununua matunda yake kwa sababu ni safi na matamu. Bi. Neema huwapa wateja chenji sahihi. Leo mawingu meusi yametanda juu ya soko.
-**Q:** Kifungu kinahusu nini hasa?
-Options: **Tukiuza bidhaa safi tunapata wateja wengi.** | Mawingu meusi yametanda juu ya soko leo. | Bi. Neema huosha matunda kila asubuhi. | Bi. Neema ana maembe, machungwa na mananasi.
-- If a child answers "Mawingu meusi yametanda juu ya soko leo.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
+**Q:** Ni sentensi ipi inaeleza ujumbe wa kifungu?
+Options: Bi. Neema ana maembe, machungwa na mananasi. | **Tukiuza bidhaa safi tunapata wateja wengi.** | Bi. Neema huosha matunda kila asubuhi. | Mawingu meusi yametanda juu ya soko leo.
+- If a child answers "Bi. Neema ana maembe, machungwa na mananasi.": Hilo ni tukio moja. Ujumbe ni: Tukiuza bidhaa safi tunapata wateja wengi.
 - If a child answers "Bi. Neema huosha matunda kila asubuhi.": Hilo ni tukio moja tu la kifungu. Ujumbe ni jambo kuu la kifungu kizima.
 
 ### kiswahili3.sokoni.tabiri
@@ -817,55 +817,55 @@ Options: **Tukiuza bidhaa safi tunapata wateja wengi.** | Mawingu meusi yametand
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `c`, form word, rung 2.
 
 > Matunda ya Bi. Neema: Bi. Neema huuza matunda sokoni. Ana maembe, machungwa na mananasi. Kila asubuhi huosha matunda yake na kuyapanga vizuri. Wateja wengi hununua matunda yake kwa sababu ni safi na matamu. Bi. Neema huwapa wateja chenji sahihi. Leo mawingu meusi yametanda juu ya soko.
-**Q:** Tabiri: Mawingu meusi yametanda juu ya soko. Nini kitatokea?
-Options: **Mvua itanyesha na wauzaji watafunika bidhaa zao.** | Jua kali litawaka na kukausha matunda yote. | Soko litafungwa kwa mwaka mzima bila sababu. | Bi. Neema atatupa matunda yake yote mtoni.
-- If a child answers "Jua kali litawaka na kukausha matunda yote.": Tabiri kwa kutumia dalili za picha na za kifungu: Mvua itanyesha na wauzaji watafunika bidhaa zao.
-- If a child answers "Soko litafungwa kwa mwaka mzima bila sababu.": Mawingu meusi ni dalili ya mvua.
+**Q:** Tabiri: Kesho asubuhi Bi. Neema atafanya nini kabla ya kuuza?
+Options: Ataenda kuogelea baharini na wateja. | Atalala nyumbani hadi saa sita mchana. | **Ataosha matunda na kuyapanga vizuri.** | Atauza matunda machafu bila kuyaosha.
+- If a child answers "Ataenda kuogelea baharini na wateja.": Kifungu kinasema anafanya hivyo kila asubuhi.
+- If a child answers "Atalala nyumbani hadi saa sita mchana.": Kifungu kinasema anafanya hivyo kila asubuhi.
 
 ### kiswahili3.sokoni.funzo
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `d`, form word, rung 3.
 
 > Matunda ya Bi. Neema: Bi. Neema huuza matunda sokoni. Ana maembe, machungwa na mananasi. Kila asubuhi huosha matunda yake na kuyapanga vizuri. Wateja wengi hununua matunda yake kwa sababu ni safi na matamu. Bi. Neema huwapa wateja chenji sahihi. Leo mawingu meusi yametanda juu ya soko.
-**Q:** Kifungu kinatufunza nini?
-Options: Bi. Neema huuza matunda yake sokoni kila siku. | Mawingu meusi yametanda juu ya soko lote leo. | **Tunapaswa kuwa safi na waaminifu katika kazi zetu.** | Bi. Neema ana maembe, machungwa na mananasi mengi.
-- If a child answers "Bi. Neema huuza matunda yake sokoni kila siku.": Funzo ni: Tunapaswa kuwa safi na waaminifu katika kazi zetu.
-- If a child answers "Mawingu meusi yametanda juu ya soko lote leo.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
+**Q:** Tunajifunza nini kutokana na kifungu?
+Options: Matunda ya Bi. Neema ni matamu. | Tuwape wateja chenji kidogo. | Soko lina wateja wengi asubuhi. | **Tuwape wateja chenji sahihi.**
+- If a child answers "Matunda ya Bi. Neema ni matamu.": Hilo ni tukio la kifungu, si funzo. Funzo ni jambo jema tunalojifunza kwa maisha yetu.
+- If a child answers "Tuwape wateja chenji kidogo.": Bi. Neema huwapa wateja chenji sahihi. Hilo ndilo jambo la kuiga.
 
 ### kiswahili3.sokoni.jibu
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.UFAHAMU`, outcome `b`, form word, rung 2.
 
 > Matunda ya Bi. Neema: Bi. Neema huuza matunda sokoni. Ana maembe, machungwa na mananasi. Kila asubuhi huosha matunda yake na kuyapanga vizuri. Wateja wengi hununua matunda yake kwa sababu ni safi na matamu. Bi. Neema huwapa wateja chenji sahihi. Leo mawingu meusi yametanda juu ya soko.
-**Q:** Mawingu meusi yametanda wapi?
-Answer: **juu ya soko**
-- If a child answers "juu ya shule": Jibu liko kwenye kifungu: yametanda juu ya soko.
-- If a child answers "nyumbani": Jibu liko kwenye kifungu: yametanda juu ya soko.
+**Q:** Bi. Neema huuza nini?
+Answer: **matunda**
+- If a child answers "Mama yangu huuza sukumawiki.": Jibu liko kwenye kifungu: matunda
+- If a child answers "nguo": Jibu liko kwenye kifungu: Bi. Neema huuza matunda.
 
 ### kiswahili3.pambizo.swali.choose
 
 Skill `KUANDI.T4_NAFASI_YA_PAMBIZO_KA.PAMBIZO_AYA`, outcome `a`, form direct, rung 1.
 
-**Q:** Neno "mkulima" halitoshi mwishoni mwa mstari. Ni mgawanyo upi sahihi?
-Options: mkul-ima | mkulim-a | mk-ulima | **mku-lima**
-- If a child answers "mkul-ima": Gawa neno kati ya silabi na uweke kistari.
-- If a child answers "mkulim-a": Gawa neno kati ya silabi na uweke kistari.
+**Q:** Pambizo ni nini?
+Options: **nafasi iliyoachwa ukingoni mwa ukurasa** | mstari wa juu kabisa wa kila ukurasa | nafasi kati ya neno moja na jingine | sehemu ya kwanza ya kuandikia kila mstari
+- If a child answers "mstari wa juu kabisa wa kila ukurasa": Usiandike ndani ya pambizo.
+- If a child answers "nafasi kati ya neno moja na jingine": Usiandike ndani ya pambizo.
 
 ### kiswahili3.pambizo.kauli.choose
 
 Skill `KUANDI.T4_NAFASI_YA_PAMBIZO_KA.PAMBIZO_AYA`, outcome `a`, form direct, rung 1.
 
 **Q:** Sentensi ipi haina kosa?
-Options: Kila sentensi huanza katika mstari wake mpya. | **Sentensi za wazo moja hukaa pamoja katika aya moja.** | Mawazo yote huandikwa pamoja bila aya.
-- If a child answers "Kila sentensi huanza katika mstari wake mpya.": Sentensi za wazo moja hukaa pamoja katika aya moja.
-- If a child answers "Mawazo yote huandikwa pamoja bila aya.": Wazo jipya, aya mpya.
+Options: **Ninaanza aya mpya ninapoanza wazo jipya.** | Ninaanza aya mpya kila baada ya sentensi moja. | Ninaandika insha nzima katika aya moja ndefu.
+- If a child answers "Ninaanza aya mpya kila baada ya sentensi moja.": Sentensi za wazo moja hukaa pamoja katika aya moja.
+- If a child answers "Ninaandika insha nzima katika aya moja ndefu.": Wazo jipya, aya mpya.
 
 ### kiswahili3.pambizo.kauli.spot
 
 Skill `KUANDI.T4_NAFASI_YA_PAMBIZO_KA.PAMBIZO_AYA`, outcome `b`, form spot, rung 3.
 
-**Q:** Musa aliandika sentensi nne kuhusu pambizo na aya. Moja ina kosa. Ni ipi?
-Steps: Sentensi za wazo moja hukaa pamoja katika aya moja. / Ninaanza aya mpya ninapoanza wazo jipya. / Kila aya mpya huanza katika mstari mpya. / **Ninaandika ndani ya pambizo ili nipate nafasi.**
+**Q:** Karimi aliandika sentensi nne kuhusu pambizo na aya. Moja ina kosa. Ni ipi?
+Steps: Ninaanza aya mpya ninapoanza wazo jipya. / Ninagawa neno refu kati ya silabi: mku-lima. / Kila aya mpya huanza katika mstari mpya. / **Ninaandika kuanzia ukingoni kabisa mwa ukurasa.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -873,17 +873,17 @@ Steps: Sentensi za wazo moja hukaa pamoja katika aya moja. / Ninaanza aya mpya n
 
 Skill `KUANDI.T5_MATUMIZI_YA_KIULIZI.ALAMA`, outcome `c`, form direct, rung 1.
 
-**Q:** Weka alama sahihi: "Mama aliniuliza ninaenda wapi"
-Options: Mama aliniuliza ninaenda wapi??? | **Mama aliniuliza ninaenda wapi.** | Mama aliniuliza ninaenda wapi? | mama aliniuliza ninaenda wapi.
-- If a child answers "Mama aliniuliza ninaenda wapi???": Swali moja, kiulizi kimoja.
-- If a child answers "Mama aliniuliza ninaenda wapi?": Sentensi hii inaeleza kwamba swali liliulizwa; huishia kwa kikomo.
+**Q:** Weka alama sahihi: "Je, umekula chakula"
+Options: Je, umekula chakula??? | je, umekula chakula? | Je, umekula chakula. | **Je, umekula chakula?**
+- If a child answers "Je, umekula chakula???": Swali moja, kiulizi kimoja.
+- If a child answers "je, umekula chakula?": Baada ya kikomo, herufi kubwa.
 
 ### kiswahili3.kiulizi.spot
 
 Skill `KUANDI.T5_MATUMIZI_YA_KIULIZI.ALAMA`, outcome `a`, form spot, rung 3.
 
-**Q:** Onyango aliandika sentensi nne zenye alama. Moja ina kosa. Ni ipi?
-Steps: Mama aliniuliza ninaenda wapi. / Mimi ninaenda sokoni. / **unaenda wapi?** / Kitabu changu kiko wapi?
+**Q:** Fatuma aliandika sentensi nne zenye alama. Moja ina kosa. Ni ipi?
+Steps: Kitabu changu kiko wapi? / Unaenda wapi? / **Jina lako ni nani.** / Mama aliniuliza ninaenda wapi.
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -891,19 +891,19 @@ Steps: Mama aliniuliza ninaenda wapi. / Mimi ninaenda sokoni. / **unaenda wapi?*
 
 Skill `KUANDI.T5_MATUMIZI_YA_KIULIZI.ALAMA`, outcome `b`, form direct, rung 1.
 
-**Q:** Alama ya kiulizi (?) huwekwa wapi?
-Options: mwishoni mwa kila sentensi | mwanzoni mwa swali | **mwishoni mwa swali** | katikati ya kila neno
-- If a child answers "mwishoni mwa kila sentensi": Sentensi ya kueleza huishia kwa kikomo (.).
-- If a child answers "mwanzoni mwa swali": Swali huishia kwa kiulizi (?).
+**Q:** Swali moja linahitaji viulizi vingapi mwishoni?
+Options: vitatu | viwili | hakuna | **kimoja**
+- If a child answers "vitatu": Swali moja, kiulizi kimoja.
+- If a child answers "viwili": Swali moja, kiulizi kimoja.
 
 ### kiswahili3.imla.choose
 
 Skill `KUANDI.T6_IMLA.IMLA`, outcome `a`, form direct, rung 1.
 
-**Q:** "Tulicheza ___ wakati wa sherehe." Neno lipi linajaza pengo hili?
-Options: goma | ng'oma | ngooma | **ngoma**
-- If a child answers "goma": "ndoo" lina sauti ya pua mwanzoni.
-- If a child answers "ng'oma": Ng'ombe huandikwa na kibainishi: ng'.
+**Q:** "Babu anachunga ___ wawili." Chagua neno lililoandikwa sahihi.
+Options: mpuzi | **mbuzi** | buzi | mbuuzi
+- If a child answers "mpuzi": Andika neno kama linavyotamkwa kwa Kiswahili sanifu, si kwa sauti ya lugha ya nyumbani.
+- If a child answers "buzi": Neno hili lina sauti ya pua (m au n) mwanzoni; usiiache.
 
 ### kiswahili3.imla.gap
 
@@ -911,51 +911,51 @@ Skill `KUANDI.T6_IMLA.IMLA`, outcome `a`, form direct, rung 2.
 
 **Q:** Jaza pengo kwa kuandika neno moja: "Tunaingia darasani ___ mbili asubuhi."
 Answer: **saa**
-- If a child answers "sa": "saa" lina irabu mbili zinazofuatana.
-- If a child answers "saaa": "saa" lina irabu mbili zinazofuatana.
+- If a child answers "sa": Sikiliza irabu tena: usiongeze wala usipunguze irabu katika neno.
+- If a child answers "saaa": Sikiliza irabu tena: usiongeze wala usipunguze irabu katika neno.
 
 ### kiswahili3.imla.spot
 
 Skill `KUANDI.T6_IMLA.IMLA`, outcome `b`, form spot, rung 3.
 
-**Q:** Mwangi aliandika sentensi nne za imla. Moja ina kosa. Ni ipi?
-Steps: Tulicheza ngoma wakati wa sherehe. / **Tunaingia darasani sa mbili asubuhi.** / Babu ana ng'ombe watatu shambani. / Mama anachota maji kwa ndoo.
+**Q:** Nekesa aliandika sentensi nne za imla. Moja ina kosa. Ni ipi?
+Steps: Mama anachota maji kwa ndoo. / Babu ana ng'ombe watatu shambani. / **Darasa letu lina wanafunzi telatini.** / Tunaingia darasani saa mbili asubuhi.
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili3.imla.tahajia.choose
 
 Skill `KUANDI.T6_IMLA.IMLA`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni sentensi ipi imeandikwa sahihi?
-Options: Nilichelewa kwasababu ya mvua. | Nilichelewa kwa sababuya mvua. | Nili chelewa kwa sababu ya mvua. | **Nilichelewa kwa sababu ya mvua.**
-- If a child answers "Nilichelewa kwasababu ya mvua.": "Kwa sababu" ni maneno mawili.
-- If a child answers "Nilichelewa kwa sababuya mvua.": "Kwa sababu" ni maneno mawili.
+**Q:** Ni tahajia ipi sahihi ya namba 30?
+Options: selasini | **thelathini** | telatini | thelasini
+- If a child answers "selasini": Andika neno kama linavyotamkwa kwa Kiswahili sanifu, si kwa sauti ya lugha ya nyumbani.
+- If a child answers "telatini": Andika neno kama linavyotamkwa kwa Kiswahili sanifu, si kwa sauti ya lugha ya nyumbani.
 
 ### kiswahili3.tahajia.choose
 
 Skill `KUANDI.T8_TAHAJIA.TAHAJIA`, outcome `a`, form direct, rung 1.
 
-**Q:** Chagua neno lililoandikwa sahihi: "Kuku ametaga ___ matatu."
-Options: **mayai** | maai | ma yai | mayayi
-- If a child answers "maai": "paa" lina irabu mbili zinazofuatana.
-- If a child answers "ma yai": "Kwa sababu" ni maneno mawili.
+**Q:** Chagua neno lililoandikwa sahihi: "Nguo yangu ina ___ nyeupe."
+Options: langi | rangii | **rangi** | ragi
+- If a child answers "langi": Andika neno kama linavyotamkwa kwa Kiswahili sanifu, si kwa sauti ya lugha ya nyumbani.
+- If a child answers "rangii": Sikiliza irabu tena: usiongeze wala usipunguze irabu katika neno.
 
 ### kiswahili3.tahajia.gap
 
 Skill `KUANDI.T8_TAHAJIA.TAHAJIA`, outcome `a`, form direct, rung 2.
 
-**Q:** Jaza pengo kwa kuandika neno moja: "Tulikunywa maziwa ya ___ wa babu."
+**Q:** Andika neno linalokosekana kwa tahajia sahihi: "Tulikunywa maziwa ya ___ wa babu."
 Answer: **ng'ombe**
-- If a child answers "ngombe": Ng'ombe huandikwa na kibainishi: ng'.
-- If a child answers "n'gombe": Ng'ombe huandikwa na kibainishi: ng'.
+- If a child answers "ngombe": Kibainishi huwekwa pale tu sauti ng' inaposikika, kama ng'ombe; ngoma haina kibainishi.
+- If a child answers "n'gombe": Kibainishi huwekwa pale tu sauti ng' inaposikika, kama ng'ombe; ngoma haina kibainishi.
 
 ### kiswahili3.tahajia.spot
 
 Skill `KUANDI.T8_TAHAJIA.TAHAJIA`, outcome `b`, form spot, rung 3.
 
-**Q:** Kipchoge aliandika sentensi nne katika insha yake. Moja ina kosa. Ni ipi?
-Steps: **Tulikunywa maziwa ya ngombe wa babu.** / Kuku ametaga mayai matatu. / Mama alinunua mboga sokoni. / Nguo yangu ina rangi nyeupe.
+**Q:** Omondi aliandika sentensi nne katika insha yake. Moja ina kosa. Ni ipi?
+Steps: **Mama alinunua mbooga sokoni.** / Mama alipika wali na maharagwe. / Ndege huruka kwa mbawa zake. / Nguo yangu ina rangi nyeupe.
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -964,72 +964,72 @@ Steps: **Tulikunywa maziwa ya ngombe wa babu.** / Kuku ametaga mayai matatu. / M
 Skill `KUANDI.T8_TAHAJIA.TAHAJIA`, outcome `a`, form direct, rung 1.
 
 **Q:** Chagua sentensi sahihi.
-Options: Paa la nyumba yetu ni jekuntu. | Pa la nyumba yetu ni jekundu. | Paa la nyumba yetu ni jekunndu. | **Paa la nyumba yetu ni jekundu.**
-- If a child answers "Paa la nyumba yetu ni jekuntu.": Andika "rangi" kama linavyotamkwa kwa Kiswahili sanifu.
-- If a child answers "Pa la nyumba yetu ni jekundu.": "paa" lina irabu mbili zinazofuatana.
+Options: Babu ana n'gombe watatu. | Babu ana gombe watatu. | **Babu ana ng'ombe watatu.** | Babu ana ngombe watatu.
+- If a child answers "Babu ana n'gombe watatu.": Kibainishi huwekwa pale tu sauti ng' inaposikika, kama ng'ombe; ngoma haina kibainishi.
+- If a child answers "Babu ana gombe watatu.": Neno hili lina sauti ya pua (m au n) mwanzoni; usiiache.
 
 ### kiswahili3.kisa.mambo.choose
 
 Skill `KUANDI.T7_UANDISHI_WA_INSHA.INSHA`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni kipi kimeandikwa sahihi?
-Options: Jana nilienda dukani. Nitanunua sukari. | Jana nilienda dukani. Ninanunua sukari. | Jana ninaenda dukani. Nilinunua sukari. | **Jana nilienda dukani. Nilinunua sukari.**
-- If a child answers "Jana nilienda dukani. Nitanunua sukari.": Tumia wakati mmoja katika insha nzima.
-- If a child answers "Jana nilienda dukani. Ninanunua sukari.": Tumia wakati mmoja katika insha nzima.
+**Q:** Ni kipi kimeandikwa vizuri?
+Options: **Tuliamka asubuhi. Tulioga, kisha tukaenda dukani.** | Tuliamka na halafu tukaoga na halafu tukaenda dukani. | Tuliamka asubuhi na halafu na halafu tukaenda dukani.
+- If a child answers "Tuliamka na halafu tukaoga na halafu tukaenda dukani.": Tumia kikomo na maneno kama kisha, baadaye.
+- If a child answers "Tuliamka asubuhi na halafu na halafu tukaenda dukani.": Tumia kikomo na maneno kama kisha, baadaye.
 
 ### kiswahili3.kisa.panga
 
 Skill `KUANDI.T7_UANDISHI_WA_INSHA.INSHA`, outcome `a`, form steps, rung 2.
 
-**Q:** Sentensi hizi nne zimechanganywa. Ni mpangilio upi sahihi? A. Dukani nilinunua sukari na mkate. B. Jumamosi asubuhi, mama alinituma dukani. C. Nilichukua pesa na kikapu. D. Kisha nilirudi nyumbani na chenji.
-Options: **B, C, A, D** | B, A, C, D | D, B, C, A | D, A, C, B
-- If a child answers "B, A, C, D": Kisa kina mwanzo, kati na mwisho.
-- If a child answers "D, B, C, A": Kisa kina mwanzo, kati na mwisho.
+**Q:** Sentensi hizi nne zimechanganywa. Ni mpangilio upi sahihi? A. Baada ya wiki mbili, mimea ilichipuka. B. Mwishowe, alivuna sukumawiki. C. Wanjiru alipanda mbegu shambani. D. Alizimwagilia maji kila siku.
+Options: B, C, D, A | B, A, D, C | C, A, D, B | **C, D, A, B**
+- If a child answers "B, C, D, A": Kisa kina mwanzo, kati na mwisho.
+- If a child answers "B, A, D, C": Kisa kina mwanzo, kati na mwisho.
 
 ### kiswahili3.masimulizi.mambo.choose
 
 Skill `KUANDI.T9_INSHA_YA_MASIMULIZI.INSHA`, outcome `a`, form direct, rung 1.
 
 **Q:** Ni kipi kimeandikwa sahihi?
-Options: **Tulifika sokoni mapema. Mama alinunua ndizi.** | Tulifika sokoni mapema. Mama atanunua ndizi. | Tunafika sokoni mapema. Mama alinunua ndizi. | Tulifika sokoni mapema. Mama ananunua ndizi.
+Options: Tulifika sokoni mapema. Mama ananunua ndizi. | Tulifika sokoni mapema. Mama atanunua ndizi. | Tunafika sokoni mapema. Mama alinunua ndizi. | **Tulifika sokoni mapema. Mama alinunua ndizi.**
+- If a child answers "Tulifika sokoni mapema. Mama ananunua ndizi.": Tumia wakati mmoja katika insha nzima.
 - If a child answers "Tulifika sokoni mapema. Mama atanunua ndizi.": Tumia wakati mmoja katika insha nzima.
-- If a child answers "Tunafika sokoni mapema. Mama alinunua ndizi.": Tumia wakati mmoja katika insha nzima.
 
 ### kiswahili3.masimulizi.panga
 
 Skill `KUANDI.T9_INSHA_YA_MASIMULIZI.INSHA`, outcome `a`, form steps, rung 2.
 
-**Q:** Sentensi hizi nne zimechanganywa. Ni mpangilio upi sahihi? A. Bibi aliuza mayai yake yote. B. Asubuhi nilimsaidia bibi kubeba kikapu. C. Kisha alininunulia chungwa kama zawadi. D. Tulitembea hadi sokoni.
-Options: **B, D, A, C** | C, B, D, A | B, A, D, C | C, A, D, B
-- If a child answers "C, B, D, A": Kisa kina mwanzo, kati na mwisho.
+**Q:** Sentensi hizi nne zimechanganywa. Ni mpangilio upi sahihi? A. Kisha tulinunua samaki wawili. B. Jumamosi, mama alinipeleka sokoni. C. Tulirudi nyumbani kabla ya mchana. D. Tulinunua nyanya na vitunguu.
+Options: B, A, D, C | C, B, D, A | **B, D, A, C** | C, A, D, B
 - If a child answers "B, A, D, C": Kisa kina mwanzo, kati na mwisho.
+- If a child answers "C, B, D, A": Kisa kina mwanzo, kati na mwisho.
 
 ### kiswahili3.maelezo.mambo.choose
 
 Skill `KUANDI.T10_INSHA_YA_MAELEZO.INSHA`, outcome `a`, form direct, rung 1.
 
-**Q:** Sahihisha: "Simu ina screen na battery."
-Options: Simu ina skrini na battery. | Simu ina screen na battery nzuri. | Simu ina screen na betri. | **Simu ina skrini na betri.**
-- If a child answers "Simu ina skrini na battery.": Kwa Kiswahili: Simu ina skrini na betri.
-- If a child answers "Simu ina screen na battery nzuri.": Kwa Kiswahili: Simu ina skrini na betri.
+**Q:** Kichwa kipi kinafaa insha ya maelezo kuhusu teknolojia?
+Options: Insha | Siku Nilipoenda Sokoni | **Simu** | Maelezo
+- If a child answers "Insha": Kichwa kinasema insha inahusu nini: Simu.
+- If a child answers "Siku Nilipoenda Sokoni": Kichwa kinasema insha inahusu nini: Simu.
 
 ### kiswahili3.maelezo.sentensi.choose
 
 Skill `KUANDI.T10_INSHA_YA_MAELEZO.INSHA`, outcome `a`, form direct, rung 1.
 
-**Q:** Sentensi ipi haina kosa?
-Options: Simu ilitumia betri inayochajiwa. | Simu hutumia battery inayochajiwa. | **Simu hutumia betri inayochajiwa.**
-- If a child answers "Simu ilitumia betri inayochajiwa.": Tumia wakati mmoja katika insha nzima.
-- If a child answers "Simu hutumia battery inayochajiwa.": Kwa Kiswahili: Simu ina skrini na betri.
+**Q:** Chagua sentensi sahihi.
+Options: Jana nilipiga simu kwa bibi. | **Simu hutumika kupiga na kupokea simu.** | Simu ilitumika kupiga na kupokea simu.
+- If a child answers "Jana nilipiga simu kwa bibi.": Insha ya maelezo inaeleza kitu kilivyo na kazi yake.
+- If a child answers "Simu ilitumika kupiga na kupokea simu.": Tumia wakati mmoja katika insha nzima.
 
 ### kiswahili3.maelezo.sentensi.spot
 
 Skill `KUANDI.T10_INSHA_YA_MAELEZO.INSHA`, outcome `b`, form spot, rung 3.
 
-**Q:** Barasa aliandika sentensi nne za insha ya maelezo kuhusu simu. Moja ina kosa. Ni ipi?
-Steps: **Simu hutumia battery inayochajiwa.** / Simu ina skrini na vitufe. / Tunatunza simu ili isianguke na kuvunjika. / Simu hutusaidia kutuma ujumbe kwa marafiki.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Baraka aliandika sentensi nne za insha ya maelezo kuhusu simu. Moja ina kosa. Ni ipi?
+Steps: Simu hutumia betri inayochajiwa. / Tunatunza simu ili isianguke na kuvunjika. / Simu hutumika kupiga na kupokea simu. / **Simu ilitusaidia kutuma ujumbe kwa marafiki.**
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ## How to sign a family off
 

@@ -200,32 +200,32 @@ const VIN_GAP = [
 
 export const FAMILIES = [
   ...one('nafsi.neno', C_NAF, NAF, { stem: 'Chagua neno linalofaa:', oc: 'a', tag: 'nafsi', hints: H('Mtu anaongea na mtu mmoja au na watu wengi?', 'Mmoja ni wewe; wengi ni nyinyi.') }),
-  ...trio('nafsi.kitenzi', C_NAF, NAF_VERB, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachofaa:', oc: ['b', 'b', 'b'], topic: 'za wewe na nyinyi', hints: H('Angalia neno la kwanza: wewe au nyinyi?', 'Wewe huenda na u-; nyinyi huenda na m-.') }),
+  ...trio('nafsi.kitenzi', C_NAF, NAF_VERB, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['b', 'b', 'b'], topic: 'za wewe na nyinyi', hints: H('Angalia neno la kwanza: wewe au nyinyi?', 'Wewe huenda na u-; nyinyi huenda na m-.') }),
 
   ...one('vifungu.badili', C_UW2, UW2, { oc: 'b', tag: 'badili', rung: 2, hints: H('Badilisha nomino na neno linaloifuata.', 'Kila ngeli ina wingi wake.') }),
   ...one('vifungu.tambua', C_UW2, UW2_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Angalia mwanzo wa nomino: ki- au vi-?') }),
-  ...trio('vifungu.milki', C_UW2, UW2_MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za vitu vyetu', hints: H('Ni kimoja au ni vingi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
+  ...trio('vifungu.milki', C_UW2, UW2_MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za vitu vyetu', hints: H('Ni kimoja au ni vingi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
 
-  ...trio('huyo', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za huyo na hao', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nami au karibu nawe?') }),
+  ...trio('huyo', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za huyo na hao', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nami au karibu nawe?') }),
 
   ...one('usafiri.badili', C_UW4, UW4, { oc: 'c', tag: 'badili', rung: 2, hints: H('Badilisha nomino na neno linaloifuata.', 'Baadhi ya nomino hazibadiliki katika wingi.') }),
   ...one('usafiri.tambua', C_UW4, UW4_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Ma- mwanzoni mara nyingi huonyesha wingi.') }),
 
-  ...trio('ako', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za -ako na -enu', hints: H('Unaongea na mtu mmoja au na watu wengi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
+  ...trio('ako', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -ako na -enu', hints: H('Unaongea na mtu mmoja au na watu wengi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
   ...one('ako.sentensi', C_MIL, MIL_S, { stem: 'Chagua sentensi sahihi.', oc: 'b', tag: 'sentensi', hints: H('Nomino huja kwanza.', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
 
-  ...trio('sifa', C_SIF, SIF, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za sifa', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa sifa hufuata mwanzo wa nomino.') }),
+  ...trio('sifa', C_SIF, SIF, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za sifa', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa sifa hufuata mwanzo wa nomino.') }),
   ...one('sifa.jozi', C_SIF, SIF_JOZI, { oc: 'a', tag: 'jozi', hints: H('Soma sentensi nzima kwanza.', 'Fikiria ukubwa, urefu au ladha ya kitu.') }),
   ...one('sifa.sentensi', C_SIF, SIF_S, { stem: 'Chagua sentensi sahihi.', oc: 'a', tag: 'sentensi', hints: H('Nomino huja kwanza, kisha sifa.', 'Sifa hufuata ngeli ya nomino.') }),
 
-  ...trio('kanusha', C_KAN, KAN, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za ukanusho', hints: H('Ukanusho wa wewe huanza na hu-; wa nyinyi huanza na ham-.', 'Hakuna -na-, na mwisho ni -i.') }),
+  ...trio('kanusha', C_KAN, KAN, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za ukanusho', hints: H('Ukanusho wa wewe huanza na hu-; wa nyinyi huanza na ham-.', 'Hakuna -na-, na mwisho ni -i.') }),
   ...one('kanusha.sentensi', C_KAN, KAN_S, { oc: 'a', tag: 'sentensi', rung: 2, hints: H('Ukanusho wa wewe huanza na hu-; wa nyinyi huanza na ham-.', 'Usiweke "si" mbele ya kitenzi.') }),
 
-  ...trio('huu', C_ONY8, ONY8, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'a_2', 'a_2'], topic: 'za huu na hii', hints: H('Ni kimoja au ni vingi?', 'Kiko karibu au mbali?') }),
+  ...trio('huu', C_ONY8, ONY8, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'a_2', 'a_2'], topic: 'za huu na hii', hints: H('Ni kimoja au ni vingi?', 'Kiko karibu au mbali?') }),
 
-  ...trio('vielezi', C_VIE, VIE, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], thinOk: true, topic: 'za vitendo', hints: H('Neno hili linaeleza jinsi kitendo kinavyofanyika.', 'Soma sentensi nzima: kitendo kilifanywaje?') }),
+  ...trio('vielezi', C_VIE, VIE, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], thinOk: true, topic: 'za vitendo', hints: H('Neno hili linaeleza jinsi kitendo kinavyofanyika.', 'Soma sentensi nzima: kitendo kilifanywaje?') }),
   ...one('vielezi.sentensi', C_VIE, VIE_S, { stem: 'Chagua sentensi sahihi.', oc: 'b', tag: 'sentensi', hints: H('Kitu kizuri: chakula kizuri. Kitendo kizuri: anapika vizuri.', 'Angalia kama neno linaeleza kitu au kitendo.') }),
 
   ...one('kinyume.neno', C_VIN, VIN, { oc: 'a', tag: 'neno', hints: H('Kinyume ni kitendo kinachopingana nacho.', 'Kukataa kitendo si kinyume chake.') }),
-  ...trio('kinyume', C_VIN, VIN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za vinyume', hints: H('Tafuta kitendo kinachopingana na cha kwanza.', 'Usirudie kitendo kile kile.') }),
+  ...trio('kinyume', C_VIN, VIN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za vinyume', hints: H('Tafuta kitendo kinachopingana na cha kwanza.', 'Usirudie kitendo kile kile.') }),
 ];

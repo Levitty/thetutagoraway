@@ -172,12 +172,13 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
       steps: [`Mpangilio sahihi ni: ${ev.map((t, k) => `${k + 1}. ${t}`).join(' ')}`, `Kwa herufi ni ${right}.`], chk: () => true };
   };
   // The usual families of one passage: vocabulary (a), message (b), prediction (c), lesson (d), a fact typed from the text (b).
+  // A sub-strand whose outcomes are lettered otherwise (Grade 1: prediction b, message c) says so in P.msgOc, P.guessOc, P.factOc.
   const reading = (key, cs, P, hintsFor = {}) => {
     const fams = [];
     const H2 = (k, a, b) => hintsFor[k] || [a, b];
     if (P.word) fams.push(kw({ id: `${key}.maana`, cs, oc: 'a', kind: 'read-word', form: 'word', rung: 1, gen: readChoose(P, 'word', { hints: H2('word', 'Tafuta neno hilo kwenye kifungu na usome sentensi yake yote.', 'Neno linalofanana kwa sura si lazima liwe na maana sawa.') }) }));
-    if (P.msg) fams.push(kw({ id: `${key}.ujumbe`, cs, oc: 'b', kind: 'read-main', form: 'word', rung: 2, gen: readChoose(P, 'msg', { hints: H2('msg', 'Ujumbe unatokana na kifungu kizima.', 'Jambo moja dogo la kifungu si ujumbe wake.') }) }));
-    if (P.guess) fams.push(kw({ id: `${key}.tabiri`, cs, oc: 'c', kind: 'read-guess', form: 'word', rung: 2, gen: readChoose(P, 'guess', { hints: H2('guess', 'Fikiria yaliyotokea kwenye kifungu.', 'Tumia dalili za kifungu, si jambo lolote.') }) }));
+    if (P.msg) fams.push(kw({ id: `${key}.ujumbe`, cs, oc: P.msgOc || 'b', kind: 'read-main', form: 'word', rung: 2, gen: readChoose(P, 'msg', { hints: H2('msg', 'Ujumbe unatokana na kifungu kizima.', 'Jambo moja dogo la kifungu si ujumbe wake.') }) }));
+    if (P.guess) fams.push(kw({ id: `${key}.tabiri`, cs, oc: P.guessOc || 'c', kind: 'read-guess', form: 'word', rung: 2, gen: readChoose(P, 'guess', { hints: H2('guess', 'Fikiria yaliyotokea kwenye kifungu.', 'Tumia dalili za kifungu, si jambo lolote.') }) }));
     if (P.lesson) fams.push(kw({ id: `${key}.funzo`, cs, oc: P.lessonOc || 'd', kind: 'read-lesson', form: 'word', rung: 3, gen: readChoose(P, 'lesson', { hints: H2('lesson', 'Funzo ni jambo jema tunalojifunza kwa maisha yetu.', 'Kusema tena tukio moja si funzo.') }) }));
     if (P.fact) fams.push(kw({ id: `${key}.jibu`, cs, oc: P.factOc || 'b', kind: 'read-type', form: 'word', rung: 2, gen: readType(P, 'fact', { hints: H2('fact', 'Jibu limeandikwa kwenye kifungu.', 'Andika jibu fupi tu.') }) }));
     if (P.factChoose) fams.push(kw({ id: `${key}.nini`, cs, oc: P.factOc || 'b', kind: 'read-fact', form: 'word', rung: 1, gen: readChoose(P, 'fact', { hints: H2('fact', 'Jibu limeandikwa kwenye kifungu.', 'Usijibu kwa mambo yako: tafuta kwenye kifungu.') }) }));

@@ -195,31 +195,31 @@ const VIN_GAP = [
 
 export const FAMILIES = [
   ...one('nafsi.neno', C_NAF, NAF, { stem: 'Chagua neno linalofaa:', oc: 'a', tag: 'nafsi', hints: H('Hesabu watu: ni mmoja au ni wengi?', 'Mtu mmoja ni yeye; watu wengi ni wao.') }),
-  ...trio('nafsi.kitenzi', C_NAF, NAF_VERB, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachofaa:', oc: ['b', 'b', 'b'], topic: 'za yeye na wao', hints: H('Angalia neno la kwanza: yeye au wao?', 'Yeye huenda na a-; wao huenda na wa-.') }),
+  ...trio('nafsi.kitenzi', C_NAF, NAF_VERB, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['b', 'b', 'b'], topic: 'za yeye na wao', hints: H('Angalia neno la kwanza: yeye au wao?', 'Yeye huenda na a-; wao huenda na wa-.') }),
 
   ...duo('wingi2.badili', C_UW2, UW2, { stem: 'Chagua jibu sahihi.', oc: ['b', 'b'], tag: 'badili', rung: 2, topic: 'za wingi', hints: H('Badilisha nomino, kisha badilisha na kitenzi.', 'Kila ngeli ina wingi wake: kiatu - viatu, mti - miti.') }),
   ...one('wingi2.tambua', C_UW2, UW2_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Angalia mwanzo wa nomino: ki- au vi-? m- au mi-?') }),
 
-  ...trio('yule', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za huyu, yule na wale', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nawe au yuko mbali?') }),
+  ...trio('yule', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za huyu, yule na wale', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nawe au yuko mbali?') }),
 
-  ...trio('wingi4.kitenzi', C_UW4, UW4, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachofaa:', oc: ['a', 'b', 'b'], topic: 'kuhusu kazi za watu', hints: H('Nomino ni ya umoja au ya wingi?', 'Watu wengi huenda na wa- mwanzoni mwa kitenzi.') }),
+  ...trio('wingi4.kitenzi', C_UW4, UW4, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['a', 'b', 'b'], topic: 'kuhusu kazi za watu', hints: H('Nomino ni ya umoja au ya wingi?', 'Watu wengi huenda na wa- mwanzoni mwa kitenzi.') }),
   ...one('wingi4.badili', C_UW4, UW4_BADILI, { oc: 'b', tag: 'badili', rung: 2, hints: H('Badilisha kila neno linalohusika, si nomino peke yake.', 'Maneno kama jino - meno hayafuati kawaida.') }),
 
-  ...trio('ake', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za -ake na -ao', hints: H('Mwenye kitu ni mmoja au ni wengi?', 'Kimilikishi hufuata ngeli ya kitu chenyewe.') }),
+  ...trio('ake', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -ake na -ao', hints: H('Mwenye kitu ni mmoja au ni wengi?', 'Kimilikishi hufuata ngeli ya kitu chenyewe.') }),
   ...one('ake.sentensi', C_MIL, MIL_S, { stem: 'Chagua sentensi sahihi.', oc: 'b', tag: 'sentensi', hints: H('Nomino huja kwanza.', 'Kimilikishi hufuata ngeli ya nomino.') }),
 
-  ...trio('rangi', C_RAN, RAN, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za rangi', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa rangi hufuata mwanzo wa nomino.') }),
+  ...trio('rangi', C_RAN, RAN, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za rangi', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa rangi hufuata mwanzo wa nomino.') }),
   ...one('rangi.sentensi', C_RAN, RAN_S, { stem: 'Chagua sentensi sahihi.', oc: 'a', tag: 'sentensi', hints: H('Nomino huja kwanza, kisha rangi.', 'Rangi hufuata ngeli ya nomino.') }),
 
-  ...trio('kanusha', C_KAN, KAN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za ukanushaji', hints: H('Ukanushaji wa yeye huanza na ha-; wa wao huanza na hawa-.', 'Katika ukanushaji huu hakuna -na-, na mwisho ni -i.') }),
+  ...trio('kanusha', C_KAN, KAN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za ukanushaji', hints: H('Ukanushaji wa yeye huanza na ha-; wa wao huanza na hawa-.', 'Katika ukanushaji huu hakuna -na-, na mwisho ni -i.') }),
   ...one('kanusha.sentensi', C_KAN, KAN_S, { oc: 'a', tag: 'sentensi', rung: 2, hints: H('Ukanushaji wa yeye huanza na ha-; wa wao huanza na hawa-.', 'Usiweke "si" mbele ya kitenzi.') }),
 
-  ...trio('hili', C_ONY8, ONY8, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['a', 'b', 'b'], topic: 'za hili na haya', hints: H('Ni kimoja au ni vingi?', 'Neno la kuonyesha hufuata ngeli ya nomino.') }),
+  ...trio('hili', C_ONY8, ONY8, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za hili na haya', hints: H('Ni kimoja au ni vingi?', 'Neno la kuonyesha hufuata ngeli ya nomino.') }),
   ...one('hili.wingi', C_ONY8, ONY8_W, { oc: 'b', tag: 'wingi', rung: 2, hints: H('Badilisha nomino na neno la kuonyesha pia.', 'Baadhi ya nomino hubadilika kwa njia yake: jicho - macho.') }),
 
-  ...trio('mahali', C_HUS, HUS, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za mahali', hints: H('Fikiria kitu kilipo hasa.', 'Soma sentensi nzima tena ukiweka kila neno pengoni.') }),
+  ...trio('mahali', C_HUS, HUS, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za mahali', hints: H('Fikiria kitu kilipo hasa.', 'Soma sentensi nzima tena ukiweka kila neno pengoni.') }),
   ...one('mahali.sentensi', C_HUS, HUS_S, { stem: 'Chagua sentensi sahihi.', oc: 'a', tag: 'sentensi', hints: H('Baada ya juu, ndani na mbele huja "ya".', 'Ukisema "ndani ya", usiongeze -ni kwenye nomino.') }),
 
   ...one('kinyume.neno', C_VIN, VIN, { oc: 'a', tag: 'neno', hints: H('Kinyume ni kitendo kinachopingana nacho.', 'Kukataa kitendo si kinyume chake.') }),
-  ...trio('kinyume', C_VIN, VIN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalofaa:', oc: ['b', 'b', 'b'], topic: 'za vinyume', hints: H('Tafuta kitendo kinachopingana na cha kwanza.', 'Usirudie kitendo kile kile.') }),
+  ...trio('kinyume', C_VIN, VIN_GAP, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za vinyume', hints: H('Tafuta kitendo kinachopingana na cha kwanza.', 'Usirudie kitendo kile kile.') }),
 ];
