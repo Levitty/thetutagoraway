@@ -1812,8 +1812,7 @@ export const SKILLS = {
    "M3_BL_FIRST_LETTER",
    "M3_CH_SH",
    "M3_CL_TWO_BEATS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T1_PRONUNCIATION_AND_VO.PRONOUNCE_START_BLENDS": {
   "name": "Say words that begin with two or three consonants together",
@@ -1872,8 +1871,7 @@ export const SKILLS = {
    "M3_TW_SAME_GROUP",
    "M3_TW_SOUND_ALIKE",
    "M3_TW_PICTURE_NEAR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T1_FLUENCY.READ_ACCURATELY": {
   "name": "Read a Grade 3 text aloud accurately and at the right speed",
@@ -1929,8 +1927,7 @@ export const SKILLS = {
    "M3_PR_NO_CLUE",
    "M3_PR_PAST_EVENT",
    "M3_PR_FEAR_WRONG"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T1_COMPREHENSION.CHARACTERS_SETTING": {
   "name": "Name the characters and the setting of a story",
@@ -1946,8 +1943,7 @@ export const SKILLS = {
    "M3_CS_SETTING_PERSON",
    "M3_CS_NO_TIME",
    "M3_CS_MAIN_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T1_COMPREHENSION.WORD_FROM_CONTEXT": {
   "name": "Work out the meaning of a new word from the words and pictures around it",
@@ -1970,8 +1966,7 @@ export const SKILLS = {
    "M3_WC_USUAL_MEANING",
    "M3_WC_GIVES_UP",
    "M3_WC_PICTURE_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T1_COMPREHENSION.DIRECT_QUESTIONS": {
   "name": "Answer questions whose answers are stated in the text",
@@ -1999,8 +1994,7 @@ export const SKILLS = {
    "M3_DQ_WRONG_WORD",
    "M3_DQ_WORD_MATCH",
    "M3_DQ_YES_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T1_SUBJECT_VERB_AGREEME.VERB_TO_BE": {
   "name": "Use am, is, are, was and were to agree with the subject",
@@ -2016,8 +2010,7 @@ export const SKILLS = {
    "M3_BE_WE_WAS",
    "M3_BE_TIME",
    "M3_BE_DROPPED"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T1_HANDWRITING_LETTERS_.TALL_LETTERS": {
   "name": "Know which letters are tall (ascenders) and which hang below the line (descenders)",
@@ -2032,8 +2025,7 @@ export const SKILLS = {
    "M3_TL_TAIL_ON_LINE",
    "M3_TL_P_TALL",
    "M3_TL_CAPS_FOR_TALL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T1_HANDWRITING_LETTERS_.HANDWRITING_LEGIBLE": {
   "name": "Write words clearly and legibly in print",
@@ -2076,8 +2068,7 @@ export const SKILLS = {
    "M3_DR_DROP_R",
    "M3_GL_CL_VOICE",
    "M3_FR_F_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T2_PRONUNCIATION_AND_VO.FOLLOW_INSTRUCTIONS": {
   "name": "Listen to and carry out a three-step spoken instruction",
@@ -2150,8 +2141,7 @@ export const SKILLS = {
    "M3_IQ_FEELING_GUESS",
    "M3_IQ_TOO_FAR",
    "M3_IQ_COPY_LINE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T2_FORMS_OF_THE_VERB_TO.VERB_TO_DO": {
   "name": "Use do, does and did to agree with the subject",
@@ -2169,8 +2159,7 @@ export const SKILLS = {
    "M3_DO_DID_ED",
    "M3_DO_DOES_PAST",
    "M3_DO_I_DOES"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T2_HANDWRITING.WORD_SPACING": {
   "name": "Leave a finger space between words and none inside a word",
@@ -2188,8 +2177,7 @@ export const SKILLS = {
    "M3_WS_INSIDE_WORD",
    "M3_WS_HUGE",
    "M3_WS_COUNT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T3_PRONUNCIATION_AND_VO.BLENDS_CR_PL_ST_SN": {
   "name": "Hear and pick out words with cr, pl, st and sn",
@@ -2207,8 +2195,7 @@ export const SKILLS = {
    "M3_CR_CL_SWAP",
    "M3_SN_SM",
    "M3_ST_TWO_BEATS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T3_COMPREHENSION.MAIN_IDEA": {
   "name": "Say what a text is mainly about and why it was written",
@@ -2227,8 +2214,7 @@ export const SKILLS = {
    "M3_MI_TOO_WIDE",
    "M3_MI_FIRST_LINE",
    "M3_MI_PURPOSE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T3_COMPREHENSION.SUMMARISE": {
   "name": "Summarise a short text in two or three sentences",
@@ -2248,8 +2234,7 @@ export const SKILLS = {
    "M3_SU_ONE_DETAIL",
    "M3_SU_OPINION",
    "M3_SU_ORDER"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T3_COMPREHENSION.SEQUENCE_EVENTS": {
   "name": "Put the events of a text in the order they happened",
@@ -2269,8 +2254,7 @@ export const SKILLS = {
    "M3_SE_ENDS_ONLY",
    "M3_SE_AFTER_BEFORE",
    "M3_SE_PICTURE_PLACE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T3_SUBJECT_VERB_AGREEME.VERB_TO_HAVE": {
   "name": "Use have, has and had to agree with the subject",
@@ -2288,8 +2272,7 @@ export const SKILLS = {
    "M3_HV_HAVING",
    "M3_HV_I_HAS",
    "M3_HV_PAST"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T3_HANDWRITING.LETTERS_ON_LINE": {
   "name": "Sit letters on the line and keep to the margin",
@@ -2306,8 +2289,7 @@ export const SKILLS = {
    "M3_LL_SLOPE",
    "M3_LL_TAIL_UP",
    "M3_LL_MARGIN"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T4_PRONUNCIATION_AND_VO.BLENDS_WR_PR_SM_ST": {
   "name": "Hear and pick out words with wr, pr, sm and st",
@@ -2325,8 +2307,7 @@ export const SKILLS = {
    "M3_PR_BR_VOICE",
    "M3_SM_SN",
    "M3_ST_DROP_S"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T4_INDEFINITE_PRONOUNS.INDEFINITE_PRONOUNS": {
   "name": "Use nobody, anybody and somebody in sentences",
@@ -2344,8 +2325,7 @@ export const SKILLS = {
    "M3_IN_PLURAL_VERB",
    "M3_IN_ANY_SOME",
    "M3_IN_ANYBODY_STATEMENT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T4_HANDWRITING.B_D_P_Q": {
   "name": "Write b, d, p and q the right way round",
@@ -2362,8 +2342,7 @@ export const SKILLS = {
    "M3_BD_P_Q",
    "M3_BD_B_P",
    "M3_BD_WAS_SAW"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T5_PRONUNCIATION_AND_VO.BLENDS_SL_SW_SP_THR": {
   "name": "Hear and pick out words with sl, st, sw, sp and thr",
@@ -2381,8 +2360,7 @@ export const SKILLS = {
    "M3_SW_TWO_BEATS",
    "M3_SP_ST_S_ONLY",
    "M3_SL_DROP_L"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T5_COMPREHENSION.RETELL_TEXT": {
   "name": "Tell others about a text read, in his or her own words",
@@ -2419,8 +2397,7 @@ export const SKILLS = {
    "M3_PL_DOUBLE",
    "M3_PL_SHEEPS",
    "M3_PL_SINGULAR_WRONG"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T6_PRONUNCIATION_AND_VO.BLENDS_DR_GR_SHR": {
   "name": "Hear and pick out words with dr, gr and shr",
@@ -2438,8 +2415,7 @@ export const SKILLS = {
    "M3_GR_GL",
    "M3_DR_TR_VOICE",
    "M3_GR_TWO_BEATS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T6_TENSE_FUTURE_TIME_WI.FUTURE_WILL_SHALL": {
   "name": "Talk about the future with will and shall",
@@ -2457,8 +2433,7 @@ export const SKILLS = {
    "M3_FU_WILL_S",
    "M3_FU_WILL_TO",
    "M3_FU_SHALL_HE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T6_SPELLING.SPELL_DR_GR_SHR": {
   "name": "Spell words with dr, gr and shr",
@@ -2475,8 +2450,7 @@ export const SKILLS = {
    "M3_SP_DR_JR",
    "M3_SP_GR_GL",
    "M3_SP_EXTRA_VOWEL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T7_PRONUNCIATION_AND_VO.BLENDS_DW_TW_NK_SQ": {
   "name": "Hear and pick out words with dw, tw, nk and sq",
@@ -2494,8 +2468,7 @@ export const SKILLS = {
    "M3_SQ_SK",
    "M3_TW_TWO_BEATS",
    "M3_DW_DR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T7_CONJUNCTIONS.CONJ_BUT_BECAUSE": {
   "name": "Join ideas with but and because",
@@ -2512,8 +2485,7 @@ export const SKILLS = {
    "M3_CJ_REASON_SWAP",
    "M3_CJ_BECAUSE_ALONE",
    "M3_CJ_BUT_AGREE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T7_SPELLING.SPELL_DW_TW_NK_SQ": {
   "name": "Spell words with dw, tw, nk and squ",
@@ -2531,8 +2503,7 @@ export const SKILLS = {
    "M3_SP_NK_NG",
    "M3_SP_TW_TU",
    "M3_SP_SQ_SKW"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T7_SPELLING.WRITE_THEME_SENTENCES": {
   "name": "Write simple sentences about the theme",
@@ -2568,8 +2539,7 @@ export const SKILLS = {
    "M3_FT_END_VOWEL",
    "M3_CT_RHYME_K",
    "M3_RD_D_T"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T8_PRONUNCIATION_AND_VO.PRONOUNCE_END_BLENDS": {
   "name": "Say words that end in two or three consonants together",
@@ -2628,8 +2598,7 @@ export const SKILLS = {
    "M3_QT_MUCH_COUNT",
    "M3_QT_LOT_NO_OF",
    "M3_QT_FEW_UNCOUNT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T8_SPELLING.SPELL_FT_CT_LT_RD": {
   "name": "Spell words that end in ft, ct, lt and rd",
@@ -2647,8 +2616,7 @@ export const SKILLS = {
    "M3_SP_CT_CK",
    "M3_SP_END_VOWEL",
    "M3_SP_RD_RT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T9_PRONUNCIATION_AND_VO.ENDS_LK_LF_LM_MP": {
   "name": "Hear and pick out words that end in lk, lf, lm and mp",
@@ -2666,8 +2634,7 @@ export const SKILLS = {
    "M3_LF_DROP_F",
    "M3_LM_EXTRA_VOWEL",
    "M3_MP_MB"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.READIN.T9_COMPREHENSION.VISUALISE": {
   "name": "Picture characters, places and events from the words of a text",
@@ -2685,8 +2652,7 @@ export const SKILLS = {
    "M3_VI_OWN_DETAIL",
    "M3_VI_TIME",
    "M3_VI_WHO_DOES"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T9_OPPOSITES.OPPOSITES": {
   "name": "Give and use the opposites of words",
@@ -2704,8 +2670,7 @@ export const SKILLS = {
    "M3_OP_NEAR",
    "M3_OP_SAME",
    "M3_OP_OLD"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T9_PUNCTUATION_THE_COMM.COMMA_LIST": {
   "name": "Use commas to separate items in a list",
@@ -2723,8 +2688,7 @@ export const SKILLS = {
    "M3_CO_AND_EVERY",
    "M3_CO_FULL_STOPS",
    "M3_CO_AFTER_AND"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T10_PRONUNCIATION_AND_VO.ENDS_MB_NT_ND_NCH": {
   "name": "Hear and pick out words that end in mb, nt, nd and nch",
@@ -2743,8 +2707,7 @@ export const SKILLS = {
    "M3_NT_ND_VOICE",
    "M3_NCH_NSH",
    "M3_ND_DROP_D"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T10_PREPOSITIONS.PREPOSITIONS": {
   "name": "Use prepositions to say where things are and where they go",
@@ -2762,8 +2725,7 @@ export const SKILLS = {
    "M3_PP_BETWEEN_ONE",
    "M3_PP_BEHIND_FRONT",
    "M3_PP_ABOVE_ON"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T10_PUNCTUATION.CAPITAL_LETTERS": {
   "name": "Use capital letters for sentence starts, names and I",
@@ -2779,8 +2741,7 @@ export const SKILLS = {
    "M3_CA_SMALL_I",
    "M3_CA_EXTRA",
    "M3_CA_AFTER_STOP"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T10_PUNCTUATION.END_MARKS": {
   "name": "End sentences with a full stop, question mark or exclamation mark",
@@ -2796,8 +2757,7 @@ export const SKILLS = {
    "M3_EM_NONE",
    "M3_EM_EXCLAIM_ALL",
    "M3_EM_LINE_END"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T11_PRONUNCIATION_AND_VO.BLENDS_NKL_PT_NTH_ND": {
   "name": "Hear and pick out words with nkl, pt, nth and nd",
@@ -2816,8 +2776,7 @@ export const SKILLS = {
    "M3_PT_DROP_T",
    "M3_NTH_NT",
    "M3_ND_NG"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T11_ADJECTIVES_COMPARATI.COMPARE_ER_EST": {
   "name": "Compare with -er and -est",
@@ -2836,8 +2795,7 @@ export const SKILLS = {
    "M3_CM_ER_FOR_EST",
    "M3_CM_NO_DOUBLE",
    "M3_CM_Y_TO_I"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T11_GUIDED_WRITING.PICTURE_WORDS": {
   "name": "Name and write the objects in pictures",
@@ -2855,8 +2813,7 @@ export const SKILLS = {
    "M3_PW_NEAR_THING",
    "M3_PW_PLURAL",
    "M3_PW_HOME_WORD"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T12_PRONUNCIATION_AND_VO.BLENDS_GR_PR_EW": {
   "name": "Hear and pick out words with gr, pr and ew",
@@ -2875,8 +2832,7 @@ export const SKILLS = {
    "M3_GR_CR_VOICE",
    "M3_PR_PL",
    "M3_EW_OW"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T12_PRONOUNS_POSSESSIVE_.POSSESSIVE_PRONOUNS": {
   "name": "Use mine, yours, his, hers, ours and theirs",
@@ -2894,8 +2850,7 @@ export const SKILLS = {
    "M3_PO_MINE_NOUN",
    "M3_PO_APOSTROPHE",
    "M3_PO_OBJECT_FORM"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T12_PARAGRAPHS.JUMBLED_MAIN_IDEA": {
   "name": "Find the general idea in jumbled sentences",
@@ -2912,8 +2867,7 @@ export const SKILLS = {
    "M3_JM_DETAIL",
    "M3_JM_ODD_ONE",
    "M3_JM_TOO_WIDE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T12_PARAGRAPHS.ORDER_SENTENCES": {
   "name": "Put jumbled sentences in order to make a paragraph",
@@ -2931,8 +2885,7 @@ export const SKILLS = {
    "M3_OS_END_FIRST",
    "M3_OS_PRONOUN_FIRST",
    "M3_OS_ONE_PER_LINE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T13_PRONUNCIATION_AND_VO.BLENDS_LF_RF_SPL": {
   "name": "Hear and tell apart words with lf, rf and spl",
@@ -2951,8 +2904,7 @@ export const SKILLS = {
    "M3_LF_RF_SWAP",
    "M3_SPL_EXTRA_VOWELS",
    "M3_LF_SILENT_L"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T13_WH_QUESTIONS.WH_WHY_WHOM_HOW": {
   "name": "Ask questions with why, whom and how",
@@ -2972,8 +2924,7 @@ export const SKILLS = {
    "M3_WH_WHOM_SUBJECT",
    "M3_WH_WRONG_WORD",
    "M3_WH_NO_MARK"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T13_GUIDED_WRITING.WRITE_PARAGRAPH": {
   "name": "Write a simple paragraph on the theme",
@@ -3011,8 +2962,7 @@ export const SKILLS = {
    "M3_SPR_SPL",
    "M3_STR_SPR_SWAP",
    "M3_STR_DROP_R"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LANGUA.T14_ADVERBS_OF_MANNER.ADVERBS_MANNER": {
   "name": "Use adverbs of manner to describe how something is done",
@@ -3031,8 +2981,7 @@ export const SKILLS = {
    "M3_AD_GOOD",
    "M3_AD_SPELL",
    "M3_AD_NOUN"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T14_GUIDED_WRITING.WRITING_STEPS": {
   "name": "Know the steps of writing: plan, draft, revise, edit and publish",
@@ -3049,8 +2998,7 @@ export const SKILLS = {
    "M3_PRC_REVISE_EDIT",
    "M3_PRC_ORDER",
    "M3_PRC_DRAFT_FINAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T14_GUIDED_WRITING.SHORT_NARRATIVE": {
   "name": "Write a short story following the steps of writing",
@@ -3088,8 +3036,7 @@ export const SKILLS = {
    "M3_SCR_STR",
    "M3_SCR_EXTRA_VOWELS",
    "M3_QUEUE_RHYME"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.LISTEN.T15_PRONUNCIATION_AND_VO.USE_WORDS_SPEAKING": {
   "name": "Use new words in spoken sentences and short conversations",
@@ -3128,8 +3075,7 @@ export const SKILLS = {
    "M3_DS_PAIN_DISGUST",
    "M3_DS_NO_MARK",
    "M3_DS_HOME_WORD"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T15_GUIDED_WRITING_FACTU.FACT_SENTENCES": {
   "name": "Tell facts from opinions and story sentences",
@@ -3147,8 +3093,7 @@ export const SKILLS = {
    "M3_FA_STORY",
    "M3_FA_NO_I_THINK",
    "M3_FA_FALSE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T15_GUIDED_WRITING_FACTU.ORDER_FACTS": {
   "name": "Order facts about a process logically",
@@ -3166,8 +3111,7 @@ export const SKILLS = {
    "M3_OF_LAST_FIRST",
    "M3_OF_INTEREST",
    "M3_OF_TIME_WORDS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G3.WRITIN.T15_GUIDED_WRITING_FACTU.FACTUAL_PARAGRAPH": {
   "name": "Write a paragraph of facts",
