@@ -87,10 +87,10 @@ export function applyRubrics(cur, NEW, { subPrefix, skillPrefix, attitude }) {
 }
 
 // No families and no subject entry yet: every skill is awaiting one.
-export async function writeAwaitingAll(root, file, cur, { label, generator }) {
+export async function writeAwaitingAll(root, file, cur, { label, generator, entry }) {
   // Once the subject-grade has an entry (its first families, 19 Nov 2026), a skill with a family leaves the list.
   const all = cur.sub_strands.flatMap(s => s.skills.map(k => k.code));
-  const entryFile = join(root, file.replace('/families/', '/subjects/').replace(/_awaiting\.js$/, '.js'));
+  const entryFile = join(root, entry || file.replace('/families/', '/subjects/').replace(/_awaiting\.js$/, '.js'));   // entry: when its name differs (Creative Activities is creativearts_g<N>.js)
   const used = existsSync(entryFile) ? new Set((await import(`${pathToFileURL(entryFile).href}?${Date.now()}`)).default.families.map(f => f.cskill)) : null;
   const list = used ? all.filter(c => !used.has(c)) : all;
   writeFileSync(join(root, file),
