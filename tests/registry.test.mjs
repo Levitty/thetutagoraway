@@ -35,8 +35,8 @@ test('the bank holds the science families (as before) and not the English ones; 
   assert.deepEqual(GRADE_FAMILIES.slice(0, sci.length), sci);   // first in the grade bank, as SCIENCE_G5 was
   assert.equal(FAMILIES.filter(f => f.subject === 'science').length, 84);
   assert.equal(FAMILIES.filter(f => f.subject === 'english').length, 0);
-  assert.deepEqual(familiesOutsideBank().filter(f => f.subject === 'english'), [...entryFor('english', 4).families, ...entryFor('english', 5).families, ...entryFor('english', 6).families, ...entryFor('english', 7).families, ...entryFor('english', 8).families, ...entryFor('english', 9).families]);   // Grade 4, Grade 6 and Grade 7 English joined Grade 5 on 12 Nov 2026
-  assert.deepEqual(ENGLISH_FAMILIES, [...entryFor('english', 4).families, ...entryFor('english', 5).families, ...entryFor('english', 6).families, ...entryFor('english', 7).families, ...entryFor('english', 8).families, ...entryFor('english', 9).families]);
+  assert.deepEqual(familiesOutsideBank().filter(f => f.subject === 'english'), [...entryFor('english', 1).families, ...entryFor('english', 2).families, ...entryFor('english', 3).families, ...entryFor('english', 4).families, ...entryFor('english', 5).families, ...entryFor('english', 6).families, ...entryFor('english', 7).families, ...entryFor('english', 8).families, ...entryFor('english', 9).families]);   // Grade 4, Grade 6 and Grade 7 English joined Grade 5 on 12 Nov 2026; Grades 1-3 on 19 Nov 2026
+  assert.deepEqual(ENGLISH_FAMILIES, [...entryFor('english', 1).families, ...entryFor('english', 2).families, ...entryFor('english', 3).families, ...entryFor('english', 4).families, ...entryFor('english', 5).families, ...entryFor('english', 6).families, ...entryFor('english', 7).families, ...entryFor('english', 8).families, ...entryFor('english', 9).families]);
 });
 
 test('every entry is complete and every family sits in its own entry', async () => {

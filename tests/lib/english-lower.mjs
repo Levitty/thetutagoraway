@@ -44,14 +44,22 @@ export function lowerGradeTests(grade, { skills, outcomes }) {
     for (const m of mis) assert.ok(!/does not understand/i.test(m.error), `${m.code}: vague error`);
   });
 
-  test(`Grade ${grade} English is wired as a subject-grade with no families: every skill is nofamily, nothing can be served`, () => {
+  test(`Grade ${grade} English is wired as a subject-grade: its families are drafts off for children, and a skill with no family is nofamily or awaiting`, () => {
     const entry = entryFor('english', grade);
     assert.ok(entry, 'no registry entry');
-    assert.deepEqual(entry.families, []);
     assert.deepEqual(entry.signed, []);
     assert.equal(Object.keys(entry.map.skills).length, skills);
     assert.equal(Object.keys(entry.map.misFeedback).length, mis.length);
-    for (const [c, k] of Object.entries(entry.map.skills)) assert.ok(k.nofamily, `${c}: not marked nofamily`);
+    // Question families written 19 Nov 2026 (english_g<N>_a/_b/_c.js): every one is a draft; its skill is assessed by questions and loses nofamily.
+    for (const f of entry.families) {
+      assert.equal(f.reviewed, false, `${f.id}: signed`);
+      assert.equal(all.find(k => k.code === f.cskill)?.assessed_by, 'questions', `${f.id}: its skill is not assessed by questions`);
+      assert.ok(!entry.map.skills[f.cskill].nofamily, `${f.cskill}: has a family but is still marked nofamily (run node scripts/build-english-lower.mjs ${grade})`);
+    }
+    const withFamily = new Set(entry.families.map(f => f.cskill));
+    for (const [c, k] of Object.entries(entry.map.skills)) if (!withFamily.has(c)) assert.ok(k.nofamily, `${c}: no family and not marked nofamily`);
+    const waiting = all.filter(k => k.assessed_by === 'questions' && !withFamily.has(k.code)).map(k => k.code);
+    if (entry.families.length) assert.deepEqual([...(entry.awaiting || [])].sort(), waiting.sort(), 'the awaiting list is the question skills with no family');
     const voice = all.filter(k => ['voice', 'teacher', 'composition'].includes(k.assessed_by));
     assert.ok(voice.length >= 5, 'listening, reading-aloud and handwriting skills should be assessed by voice, teacher or composition');
   });

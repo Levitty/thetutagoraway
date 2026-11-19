@@ -1490,8 +1490,7 @@ export const SKILLS = {
    "M1_LH_B_D",
    "M1_LH_C_S",
    "M1_LH_E_I"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T1_PRONUNCIATION_AND_VO.SAY_LETTER_SOUNDS": {
   "name": "Say the letter-sounds clearly",
@@ -1539,8 +1538,7 @@ export const SKILLS = {
    "M1_GR_REPLY_FINE",
    "M1_GR_NIGHT",
    "M1_GR_ELDER_HI"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T1_PRE_READING.READING_POSTURE": {
   "name": "Sit and hold reading materials the right way",
@@ -1556,8 +1554,7 @@ export const SKILLS = {
    "M1_RP_TOO_CLOSE",
    "M1_RP_UPSIDE",
    "M1_RP_DARK"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T1_PRE_READING.DECODE_WORDS": {
   "name": "Blend letter-sounds to read short words",
@@ -1597,8 +1594,7 @@ export const SKILLS = {
    "M1_BE_HE_ARE",
    "M1_BE_DROP",
    "M1_BE_YOU_IS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T1_PRE_WRITING.WRITING_POSTURE": {
   "name": "Sit and hold the pencil and book the right way to write",
@@ -1614,8 +1610,7 @@ export const SKILLS = {
    "M1_WP_FIST",
    "M1_WP_NO_HOLD",
    "M1_WP_FACE_ON_BOOK"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T1_PRE_WRITING.PRE_WRITING_PATTERNS": {
   "name": "Draw writing patterns with control",
@@ -1649,8 +1644,7 @@ export const SKILLS = {
    "M1_IP_I_NAME",
    "M1_IP_M_N",
    "M1_IP_P_B"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T2_PRONUNCIATION_AND_VO.SAY_SENTENCES": {
   "name": "Say short sentences with new words",
@@ -1692,8 +1686,7 @@ export const SKILLS = {
    "M1_CS_B_D",
    "M1_CS_BIG_SMALL",
    "M1_CS_P_Q"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T2_VERBS_TO_DO_PRESENT_.SUBJECT_PRONOUNS_SG": {
   "name": "Use I, he, she and it",
@@ -1709,8 +1702,7 @@ export const SKILLS = {
    "M1_SP_ME_SUBJECT",
    "M1_SP_DOUBLE",
    "M1_SP_IT_PERSON"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T2_VERBS_TO_DO_PRESENT_.DO_DOES": {
   "name": "Use do and does",
@@ -1729,8 +1721,7 @@ export const SKILLS = {
    "M1_DD_I_DOES",
    "M1_DD_DOES_S",
    "M1_DD_NOT_NO_DO"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T3_PRONUNCIATION_AND_VO.LETTERS_Q_Z": {
   "name": "Match the letters q to z to their sounds",
@@ -1747,8 +1738,7 @@ export const SKILLS = {
    "M1_QZ_V_B",
    "M1_QZ_X_START",
    "M1_QZ_R_L"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T3_PRONUNCIATION_AND_VO.FOLLOW_ONE_STEP": {
   "name": "Respond to a one-step instruction",
@@ -1803,8 +1793,7 @@ export const SKILLS = {
    "M1_HH_I_HAS",
    "M1_HH_HAVING",
    "M1_HH_WITH"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T3_VERB_TO_HAVE_PRESENT.OBJECT_PRONOUNS_SG": {
   "name": "Use me, him, her and it after a verb",
@@ -1823,8 +1812,7 @@ export const SKILLS = {
    "M1_OP_HE_HIM",
    "M1_OP_HIM_HER",
    "M1_OP_SHE_HER"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T3_HANDWRITING.FORMED_LETTERS": {
   "name": "Tell a correctly formed letter from a poorly formed one",
@@ -1841,8 +1829,7 @@ export const SKILLS = {
    "M1_FL_B_D",
    "M1_FL_SIZE",
    "M1_FL_OPEN"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T3_HANDWRITING.FORM_LETTERS": {
   "name": "Form small and capital letters correctly, writing left to right",
@@ -1887,8 +1874,7 @@ export const SKILLS = {
    "M1_LW_M_N",
    "M1_LW_CAPITAL",
    "M1_LW_B_D"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T4_PRE_READING.BUILD_WORDS": {
   "name": "Build words from letters",
@@ -1906,8 +1892,7 @@ export const SKILLS = {
    "M1_BW_NO_VOWEL",
    "M1_BW_EXTRA",
    "M1_BW_A_E"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T4_SINGULAR_AND_PLURALS.PLURAL_S_ES": {
   "name": "Make plurals by adding -s or -es",
@@ -1925,8 +1910,7 @@ export const SKILLS = {
    "M1_PL_NUMBER_NO_S",
    "M1_PL_ES_ALL",
    "M1_PL_A_CUPS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T5_PRONUNCIATION_AND_VO.SOUNDS_S_L_I_P": {
   "name": "Hear and pick out words with s, l, i and p",
@@ -1944,8 +1928,7 @@ export const SKILLS = {
    "M1_SL_L_R",
    "M1_SL_PIN_PEN",
    "M1_SL_P_B"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T5_PRONUNCIATION_AND_VO.NONVERBAL": {
   "name": "Use facial expressions, eye contact and gestures in conversation",
@@ -1979,8 +1962,7 @@ export const SKILLS = {
    "M1_ML_I_E",
    "M1_ML_P_B",
    "M1_ML_L_R"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T5_TENSE_PRESENT_SIMPLE.PRESENT_SIMPLE": {
   "name": "Use the present simple for daily activities",
@@ -1999,8 +1981,7 @@ export const SKILLS = {
    "M1_PS_I_S",
    "M1_PS_ING_ROUTINE",
    "M1_PS_ES_SPELL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T6_PRONUNCIATION_AND_VO.SOUNDS_F_N_H_O": {
   "name": "Hear and pick out words with f, n, h and the o sounds",
@@ -2019,8 +2000,7 @@ export const SKILLS = {
    "M1_FH_N_M",
    "M1_FH_POT_PORT",
    "M1_FH_O_NAME"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T6_1_TENSE_PRESENT_CONT.PRESENT_CONTINUOUS": {
   "name": "Use the present continuous for what is happening now",
@@ -2039,8 +2019,7 @@ export const SKILLS = {
    "M1_PC_NO_ING",
    "M1_PC_SPELL",
    "M1_PC_WRONG_BE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T6_SPELLING.SPELL_CVC": {
   "name": "Spell three- to five-letter words",
@@ -2060,8 +2039,7 @@ export const SKILLS = {
    "M1_SV_A_E",
    "M1_SV_END_VOWEL",
    "M1_SV_LETTER_NAME"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T7_PRONUNCIATION_AND_VO.SOUNDS_B_R_U_G": {
   "name": "Hear and pick out words with b, r, u and g",
@@ -2080,8 +2058,7 @@ export const SKILLS = {
    "M1_BG_R_L",
    "M1_BG_U_NAME",
    "M1_BG_G_K"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T7_WORD_READING.SIGHT_WORDS": {
   "name": "Read common words that cannot be sounded out",
@@ -2118,8 +2095,7 @@ export const SKILLS = {
    "M1_PA_SPELL",
    "M1_PA_DID_ED",
    "M1_PA_GOED"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T7_SPELLING.B_D_LETTERS": {
   "name": "Write and choose b, d, p, q, u and n the right way round",
@@ -2137,8 +2113,7 @@ export const SKILLS = {
    "M1_BD_P_Q",
    "M1_BD_U_N",
    "M1_BD_G_Q"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T8_PRONUNCIATION_AND_VO.SOUNDS_K_D_W": {
   "name": "Hear and pick out words with k, d and w",
@@ -2157,8 +2132,7 @@ export const SKILLS = {
    "M1_KD_D_T",
    "M1_KD_W_V",
    "M1_KD_C_K_DIFFERENT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T8_PRONUNCIATION_AND_VO.THEME_WORDS": {
   "name": "Know and use the words of the theme",
@@ -2181,8 +2155,7 @@ export const SKILLS = {
    "M1_TW_HOME_WORD",
    "M1_TW_PICTURE_NEAR",
    "M1_TW_SOUND_ALIKE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T8_FLUENCY.READ_ALOUD": {
   "name": "Read a short Grade 1 text aloud accurately with few hesitations",
@@ -2245,8 +2218,7 @@ export const SKILLS = {
    "M1_DM_NEAR_FAR",
    "M1_DM_THESE_ONE",
    "M1_DM_THEM"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T9_PRONUNCIATION_AND_VO.SOUNDS_K_J_L_S": {
   "name": "Hear and pick out words with k, y, l and s",
@@ -2265,8 +2237,7 @@ export const SKILLS = {
    "M1_KJ_Y_NAME",
    "M1_KJ_L_R",
    "M1_KJ_S_Z"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T9_NOUNS_COMMON_AND_PRO.NOUNS": {
   "name": "Name people, things and places (common and proper nouns)",
@@ -2284,8 +2255,7 @@ export const SKILLS = {
    "M1_NN_COMMON_CAPITAL",
    "M1_NN_ACTION",
    "M1_NN_PEOPLE_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T9_PUNCTUATION_CAPITAL_.CAPITALS_FULL_STOP": {
   "name": "Use a capital letter to start and a full stop to end a sentence",
@@ -2304,8 +2274,7 @@ export const SKILLS = {
    "M1_CF_SMALL_START",
    "M1_CF_LINE_END",
    "M1_CF_CAPS_ALL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T10_PRONUNCIATION_AND_VO.VOWEL_SOUNDS": {
   "name": "Hear and pick out words with the short a and the long vowel sounds",
@@ -2324,8 +2293,7 @@ export const SKILLS = {
    "M1_VS_EE_I",
    "M1_VS_OI_O",
    "M1_VS_AY_E"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T10_SIMPLE_PREPOSITIONS_.PREPOSITIONS": {
   "name": "Use in, on, under, between, behind, in front of, inside and outside",
@@ -2343,8 +2311,7 @@ export const SKILLS = {
    "M1_PP_UNDER_BEHIND",
    "M1_PP_BETWEEN_ONE",
    "M1_PP_IN_INSIDE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T10_PUNCTUATION_CAPITAL_.QUESTION_MARK": {
   "name": "Use a capital letter and a question mark for a question",
@@ -2363,8 +2330,7 @@ export const SKILLS = {
    "M1_QM_STATEMENT",
    "M1_QM_BACKWARD",
    "M1_QM_NO_CAPITAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T11_PRONUNCIATION_AND_VO.SH_CH_TH": {
   "name": "Hear and pick out words with sh, ch and th",
@@ -2383,8 +2349,7 @@ export const SKILLS = {
    "M1_SC_CH_SH",
    "M1_SC_TH_T",
    "M1_SC_THV_D"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T11_COMPREHENSION.PREDICT": {
   "name": "Predict what a story will be about from the title and pictures",
@@ -2403,8 +2368,7 @@ export const SKILLS = {
    "M1_PR_NO_CLUE",
    "M1_PR_ALREADY",
    "M1_PR_AFRAID"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T11_COMPREHENSION.ANSWER_QUESTIONS": {
   "name": "Answer simple direct and indirect questions on a text",
@@ -2425,8 +2389,7 @@ export const SKILLS = {
    "M1_AQ_WRONG_WORD",
    "M1_AQ_YES",
    "M1_AQ_NOT_SAID"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T11_ADJECTIVES_ONE_AND_T.ADJECTIVES": {
   "name": "Use describing words for people, places and things",
@@ -2446,8 +2409,7 @@ export const SKILLS = {
    "M1_AJ_ACTION",
    "M1_AJ_OPPOSITE",
    "M1_AJ_PLURAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T11_GUIDED_WRITING.PICTURE_TALK": {
   "name": "Say what a picture is about",
@@ -2465,8 +2427,7 @@ export const SKILLS = {
    "M1_PT_OWN_STORY",
    "M1_PT_WRONG_ACTION",
    "M1_PT_HOME_WORD"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T11_GUIDED_WRITING.WRITE_SIMPLE_SENTENCES": {
   "name": "Write simple sentences with short words",
@@ -2507,8 +2468,7 @@ export const SKILLS = {
    "M1_EA_SHIP_SHEEP",
    "M1_EA_HAIR_HEAR",
    "M1_EA_TWO_BEATS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T12_POSSESSIVES_MY_OUR_H.POSSESSIVES": {
   "name": "Use my, our, her, his, their and its",
@@ -2527,8 +2487,7 @@ export const SKILLS = {
    "M1_PO_ME",
    "M1_PO_US",
    "M1_PO_THEY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T12_GUIDED_WRITING.FILL_GAPS": {
   "name": "Fill gaps in simple sentences",
@@ -2547,8 +2506,7 @@ export const SKILLS = {
    "M1_FG_WRONG_KIND",
    "M1_FG_FIRST",
    "M1_FG_A_PLURAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T13_PRONUNCIATION_AND_VO.OO_AY": {
   "name": "Hear and pick out words with the short oo and long a sounds",
@@ -2566,8 +2524,7 @@ export const SKILLS = {
    "M1_OA_OO_U",
    "M1_OA_AY_A",
    "M1_OA_AY_E"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.READIN.T13_COMPREHENSION.WORD_FROM_CONTEXT": {
   "name": "Guess the meaning of a new word from the sentence and picture",
@@ -2585,8 +2542,7 @@ export const SKILLS = {
    "M1_WC_GIVE_UP",
    "M1_WC_PICTURE_ONLY",
    "M1_WC_USUAL_MEANING"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T13_YES_NO_QUESTIONS_WIT.YES_NO_QUESTIONS": {
   "name": "Ask and answer yes or no questions with can, may and will",
@@ -2605,8 +2561,7 @@ export const SKILLS = {
    "M1_YN_CAN_ING",
    "M1_YN_ORDER",
    "M1_YN_WRONG_HELPER"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T13_GUIDED_WRITING.WORD_ORDER": {
   "name": "Rearrange words to make a simple sentence",
@@ -2624,8 +2579,7 @@ export const SKILLS = {
    "M1_WO_ADJ_AFTER",
    "M1_WO_CAPITAL",
    "M1_WO_VERB_FIRST"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T14_PRONUNCIATION_AND_VO.J_S_NG": {
   "name": "Hear and pick out words with j, s and ng",
@@ -2645,8 +2599,7 @@ export const SKILLS = {
    "M1_JS_NG_G",
    "M1_JS_NG_N",
    "M1_JS_S_SH"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T14_ADVERBS_OF_PLACE.ADVERBS_PLACE": {
   "name": "Use adverbs of place: here, there, inside, outside, up, down, near, far",
@@ -2665,8 +2618,7 @@ export const SKILLS = {
    "M1_AP_INSIDE_OUTSIDE",
    "M1_AP_UP_DOWN",
    "M1_AP_NEAR_FAR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LISTEN.T15_PRONUNCIATION_AND_VO.L_S_R": {
   "name": "Hear and tell apart words with l, s and r",
@@ -2686,8 +2638,7 @@ export const SKILLS = {
    "M1_LR_R_L",
    "M1_LR_S_SH",
    "M1_LR_END_VOWEL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.LANGUA.T15_INTERJECTIONS_OF_SUR.SURPRISE_WORDS": {
   "name": "Use words that show surprise",
@@ -2706,8 +2657,7 @@ export const SKILLS = {
    "M1_SU_NO_MARK",
    "M1_SU_HOME_WORD",
    "M1_SU_OUCH"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G1.WRITIN.T15_GUIDED_WRITING.DESCRIBING_SENTENCES": {
   "name": "Write short sentences with describing words",
