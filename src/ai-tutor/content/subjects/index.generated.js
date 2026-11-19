@@ -4,6 +4,7 @@ import agriculture_g5 from './agriculture_g5.js';
 import agriculture_g6 from './agriculture_g6.js';
 import agriculture_g7 from './agriculture_g7.js';
 import agriculture_g8 from './agriculture_g8.js';
+import cre_g2 from './cre_g2.js';
 import cre_g3 from './cre_g3.js';
 import cre_g4 from './cre_g4.js';
 import cre_g5 from './cre_g5.js';
@@ -57,6 +58,7 @@ export const ENTRIES = [
   agriculture_g6,
   agriculture_g7,
   agriculture_g8,
+  cre_g2,
   cre_g3,
   cre_g4,
   cre_g5,
