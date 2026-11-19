@@ -148,12 +148,12 @@ export const FAMILIES = [
     ['In "hill", how tall are h and l?', 'taller than i', ['the same as i', 'TL_SAME_HEIGHT'], ['written as capitals', 'TL_CAPS_FOR_TALL'], 'h and l reach up higher than i.'],
     ['Which way is "bread" written right?', 'bread', ['brEad', 'TL_CAPS_FOR_TALL'], ['BRead', 'TL_CAPS_FOR_TALL'], 'We do not use capitals inside a word to make letters tall.'],
   ], text: [
-    ['In the word "jam", which letter hangs below the line?', 'j', ['a', 'TL_TAIL_ON_LINE'], ['m', 'TL_TAIL_ON_LINE'], 'j has a tail below the line.'],
-    ['In the word "bus", which letter is tall?', 'b', ['u', 'TL_SAME_HEIGHT'], ['s', 'TL_SAME_HEIGHT'], 'b reaches up.'],
-    ['In the word "pen", which letter hangs below the line?', 'p', ['e', 'TL_TAIL_ON_LINE'], ['n', 'TL_TAIL_ON_LINE'], 'p has a tail below the line.'],
-    ['In the word "fan", which letter is tall?', 'f', ['a', 'TL_SAME_HEIGHT'], ['n', 'TL_SAME_HEIGHT'], 'f reaches up.'],
-    ['In the word "cup", which letter hangs below the line?', 'p', ['c', 'TL_TAIL_ON_LINE'], ['u', 'TL_TAIL_ON_LINE'], 'p has a tail below the line.'],
-    ['In the word "pod", which letter is tall?', 'd', ['p', 'TL_P_TALL'], ['o', 'TL_SAME_HEIGHT'], 'd reaches up. p hangs down.'],
+    ['Look at the word "jam". How many of its letters hang below the line?', '1', ['0', 'TL_TAIL_ON_LINE'], ['3', 'TL_TAIL_ON_LINE'], 'Only j hangs below the line.'],
+    ['Look at the word "bus". How many of its letters reach up tall?', '1', ['0', 'TL_SAME_HEIGHT'], ['3', 'TL_SAME_HEIGHT'], 'Only b reaches up.'],
+    ['Look at the word "pen". How many of its letters hang below the line?', '1', ['0', 'TL_TAIL_ON_LINE'], ['2', 'TL_TAIL_ON_LINE'], 'Only p hangs below the line.'],
+    ['Look at the word "fan". How many of its letters reach up tall?', '1', ['0', 'TL_SAME_HEIGHT'], ['2', 'TL_SAME_HEIGHT'], 'Only f reaches up.'],
+    ['Look at the word "happy". How many of its letters hang below the line?', '3', ['0', 'TL_TAIL_ON_LINE'], ['1', 'TL_TAIL_ON_LINE'], 'p, p and y hang below the line.'],
+    ['Look at the word "pod". How many of its letters reach up tall?', '1', ['2', 'TL_P_TALL'], ['0', 'TL_SAME_HEIGHT'], 'Only d reaches up. p hangs down.'],
   ] }),
 
   ...S('spacing', 'WORD_SPACING', { h: ['Leave a finger space between words.', 'Leave no space inside a word.'], ask: [

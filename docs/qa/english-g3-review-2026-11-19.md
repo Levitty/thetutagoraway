@@ -368,19 +368,19 @@ Read the question, the right answer and what a child is told after a wrong one. 
 
 Skill `LISTEN.T1_PRONUNCIATION_AND_VO.BLENDS_BL_BR_CL_CH`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts with br, like bread?
-Options: bus | block | **brush**
-- If a child answers "bus": Say it slowly: b-l-ack. Bag has b, then a.
-- If a child answers "block": Watch the tongue: up behind the teeth for l, curled back for r.
+**Q:** How many beats do you clap for "clap"?
+Options: 3 | 2 | **1**
+- If a child answers "3": C and l are glued together: one clap, clap.
+- If a child answers "2": C and l are glued together: one clap, clap.
 
 ### english3.bl-br-cl-ch.text
 
 Skill `LISTEN.T1_PRONUNCIATION_AND_VO.BLENDS_BL_BR_CL_CH`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Our class has a clean floor." How many beats in "class"?
-Options: 2 | 3 | **1**
-- If a child answers "2": C and l are glued together: one clap, clap.
-- If a child answers "3": C and l are glued together: one clap, clap.
+**Q:** Read this sentence, then find the answer in it: "Shiru found a brush under the chair." Which word starts with the sound in chin?
+Options: **chair** | Shiru | brush
+- If a child answers "Shiru": Ch starts with a stop, like a sneeze: t-sh, chin.
+- If a child answers "brush": Ch starts with a stop, like a sneeze: t-sh, chin.
 
 ### english3.theme-words.choose
 
@@ -395,26 +395,26 @@ Options: kid | cough | **calf**
 
 Skill `LISTEN.T1_PRONUNCIATION_AND_VO.THEME_WORDS`, outcome `c`, form direct, rung 2.
 
-**Q:** Which word fits in the gap? "Put the ___ in the bin to keep the school clean."
-Options: letter | broom | **litter**
-- If a child answers "letter": Say the sentence with the word: does it make sense?
-- If a child answers "broom": Point at the thing in her hand, then name it.
+**Q:** Which word fits in the gap? "I ___ coins in a tin to buy a ball."
+Options: **save** | spend | safe
+- If a child answers "spend": Think about what makes this one different: wool comes from sheep.
+- If a child answers "safe": Say the sentence with the word: does it make sense?
 
 ### english3.theme-words.type
 
 Skill `LISTEN.T1_PRONUNCIATION_AND_VO.THEME_WORDS`, outcome `c`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Wash your hands with soap to kill ___."
-Answer: **germs**
-- If a child answers "gems": Say the sentence with the word: does it make sense?
-- If a child answers "water": Point at the thing in her hand, then name it.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Otieno beats the ___ at the festival."
+Answer: **drum**
+- If a child answers "flute": Think about what makes this one different: wool comes from sheep.
+- If a child answers "stick": Point at the thing in her hand, then name it.
 
 ### english3.theme-words.spot
 
 Skill `LISTEN.T1_PRONUNCIATION_AND_VO.THEME_WORDS`, outcome `c`, form spot, rung 3.
 
-**Q:** Wanjiru wrote three sentences about home and school. One of them has a mistake. Which one?
-Steps: **I safe coins in a tin to buy a ball.** / Otieno beats the drum at the festival. / Mama talks to Grandma on the phone.
+**Q:** Wafula wrote three sentences about home and school. One of them has a mistake. Which one?
+Steps: **Mama talks to Grandma on the radio.** / I save coins in a tin to buy a ball. / We greet our elders in the morning.
 - If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
@@ -422,37 +422,37 @@ Steps: **I safe coins in a tin to buy a ball.** / Otieno beats the drum at the f
 
 Skill `LISTEN.T2_PRONUNCIATION_AND_VO.BLENDS_DR_FL_FR_GL`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts with the same sound as "fly"?
-Options: **flag** | fan | frog
-- If a child answers "fan": Fr is two sounds: f-r-og. Fan is f then a.
-- If a child answers "frog": Look at the tongue: up for fly, curled back for fry.
+**Q:** Which word starts with dr, like drum?
+Options: **drip** | dog | dip
+- If a child answers "dog": Stretch it: d-rrr-ip. Did you hear the r?
+- If a child answers "dip": Stretch it: d-rrr-ip. Did you hear the r?
 
 ### english3.dr-fl-fr-gl.text
 
 Skill `LISTEN.T2_PRONUNCIATION_AND_VO.BLENDS_DR_FL_FR_GL`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Faraji fed the fish fresh food." Which word starts with fr?
-Options: **fresh** | fed | fish
-- If a child answers "fed": Fr is two sounds: f-r-og. Fan is f then a.
-- If a child answers "fish": Fr is two sounds: f-r-og. Fan is f then a.
+**Q:** Read this sentence, then find the answer in it: "A fly flew over the fruit." Which word starts with fr?
+Options: fly | flew | **fruit**
+- If a child answers "fly": Look at the tongue: up for fly, curled back for fry.
+- If a child answers "flew": Look at the tongue: up for fly, curled back for fry.
 
 ### english3.cr-pl-st-sn.choose
 
 Skill `LISTEN.T3_PRONUNCIATION_AND_VO.BLENDS_CR_PL_ST_SN`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts with the same sound as "plant"?
-Options: blue | **please** | bless
-- If a child answers "blue": Hold paper in front of your lips: p puffs, b does not.
-- If a child answers "bless": Hold paper in front of your lips: p puffs, b does not.
+**Q:** Which word starts with sn, like snake?
+Options: **snail** | small | smell
+- If a child answers "small": For sn the lips stay open; for sm they close.
+- If a child answers "smell": For sn the lips stay open; for sm they close.
 
 ### english3.cr-pl-st-sn.text
 
 Skill `LISTEN.T3_PRONUNCIATION_AND_VO.BLENDS_CR_PL_ST_SN`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The clown in class wore a crown." Which word starts with cr?
-Options: clown | **crown** | class
-- If a child answers "clown": Curl the tongue back for crown.
-- If a child answers "class": Curl the tongue back for crown.
+**Q:** Read this sentence, then find the answer in it: "A small snail sat on a smooth stone." Which word starts with sn?
+Options: small | **snail** | smooth
+- If a child answers "small": For sn the lips stay open; for sm they close.
+- If a child answers "smooth": For sn the lips stay open; for sm they close.
 
 ### english3.wr-pr-sm-st.choose
 
@@ -467,17 +467,17 @@ Options: brown | **prize** | brush
 
 Skill `LISTEN.T4_PRONUNCIATION_AND_VO.BLENDS_WR_PR_SM_ST`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Tom stood on top of the table." Which word starts with st?
-Options: **stood** | top | Tom
-- If a child answers "top": Listen for the hiss first: sss-top.
-- If a child answers "Tom": Listen for the hiss first: sss-top.
+**Q:** Read this sentence, then find the answer in it: "Brian brought a pretty pot." Which word starts with pr?
+Options: **pretty** | brought | Brian
+- If a child answers "brought": P puffs air: feel it on your hand.
+- If a child answers "Brian": P puffs air: feel it on your hand.
 
 ### english3.sl-sw-sp-thr.choose
 
 Skill `LISTEN.T5_PRONUNCIATION_AND_VO.BLENDS_SL_SW_SP_THR`, outcome `a`, form direct, rung 1.
 
 **Q:** Which word starts with thr, like three?
-Options: tree | **throw** | tray
+Options: **throw** | tree | tray
 - If a child answers "tree": Th has the tongue between the teeth: look at the mouth.
 - If a child answers "tray": Th has the tongue between the teeth: look at the mouth.
 
@@ -485,133 +485,133 @@ Options: tree | **throw** | tray
 
 Skill `LISTEN.T5_PRONUNCIATION_AND_VO.BLENDS_SL_SW_SP_THR`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The children swing in the park." How many beats in "swing"?
-Options: 3 | 2 | **1**
-- If a child answers "3": S and w together: sweep, one clap.
-- If a child answers "2": S and w together: sweep, one clap.
+**Q:** Read this sentence, then find the answer in it: "Salim swam in the sea." Which word starts with sw?
+Options: sea | **swam** | Salim
+- If a child answers "sea": Listen for the second sound: s-p or s-t?
+- If a child answers "Salim": Listen for the second sound: s-p or s-t?
 
 ### english3.dr-gr-shr.choose
 
 Skill `LISTEN.T6_PRONUNCIATION_AND_VO.BLENDS_DR_GR_SHR`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts with dr, like drive?
-Options: train | **drain** | tree
-- If a child answers "train": Hand on the throat: d buzzes. Drain starts with dr. Train starts with tr.
-- If a child answers "tree": Hand on the throat: d buzzes. Drain starts with dr. Train starts with tr.
+**Q:** How many beats do you clap for "grow"?
+Options: 3 | 2 | **1**
+- If a child answers "3": G and r glued: grow, one clap.
+- If a child answers "2": G and r glued: grow, one clap.
 
 ### english3.dr-gr-shr.text
 
 Skill `LISTEN.T6_PRONUNCIATION_AND_VO.BLENDS_DR_GR_SHR`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Trizah dried the tray." Which word starts with dr?
-Options: **dried** | Trizah | tray
-- If a child answers "Trizah": Hand on the throat: d buzzes. Dried starts with dr. Tray starts with tr.
-- If a child answers "tray": Hand on the throat: d buzzes. Dried starts with dr. Tray starts with tr.
+**Q:** Read this sentence, then find the answer in it: "A wet shirt can shrink in the sun." Which word starts with shr?
+Options: **shrink** | shirt | sun
+- If a child answers "shirt": Round lips for sh, then r: sh-r-ink.
+- If a child answers "sun": Round lips for sh, then r: sh-r-ink.
 
 ### english3.dw-tw-nk-sq.choose
 
 Skill `LISTEN.T7_PRONUNCIATION_AND_VO.BLENDS_DW_TW_NK_SQ`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts like "squeeze"?
-Options: skin | school | **square**
-- If a child answers "skin": Sq-u: s, k, then round lips for w.
-- If a child answers "school": Sq-u: s, k, then round lips for w.
+**Q:** Which word starts with dw?
+Options: **dwell** | draw | drop
+- If a child answers "draw": For dw the lips go round; for dr the tongue curls.
+- If a child answers "drop": For dw the lips go round; for dr the tongue curls.
 
 ### english3.dw-tw-nk-sq.text
 
 Skill `LISTEN.T7_PRONUNCIATION_AND_VO.BLENDS_DW_TW_NK_SQ`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The king sang by the sink." Which word ends with nk?
-Options: king | sang | **sink**
-- If a child answers "king": Sink ends with a click of k at the back of the mouth.
-- If a child answers "sang": Sink ends with a click of k at the back of the mouth.
+**Q:** Read this sentence, then find the answer in it: "At school, Scola drew a square." Which word starts with squ?
+Options: Scola | school | **square**
+- If a child answers "Scola": Sq-u: s, k, then round lips for w.
+- If a child answers "school": Sq-u: s, k, then round lips for w.
 
 ### english3.ft-ct-lt-rd.choose
 
 Skill `LISTEN.T8_PRONUNCIATION_AND_VO.ENDS_FT_CT_LT_RD`, outcome `a`, form direct, rung 1.
 
-**Q:** How many beats do you clap for "gift"?
-Options: **1** | 3 | 2
-- If a child answers "3": Gift stops at t: no extra sound.
-- If a child answers "2": Gift stops at t: no extra sound.
+**Q:** Which word ends with lt, like belt?
+Options: bell | **salt** | ball
+- If a child answers "bell": Listen to the very end: bel-t.
+- If a child answers "ball": Listen to the very end: bel-t.
 
 ### english3.ft-ct-lt-rd.text
 
 Skill `LISTEN.T8_PRONUNCIATION_AND_VO.ENDS_FT_CT_LT_RD`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "A bird sat on the cart." Which word ends with rd?
-Options: sat | **bird** | cart
-- If a child answers "sat": Card ends with a buzz; cart ends with a puff.
-- If a child answers "cart": Card ends with a buzz; cart ends with a puff.
+**Q:** Read this sentence, then find the answer in it: "The goat and the cat sat on a board." Which word ends with rd?
+Options: cat | **board** | goat
+- If a child answers "cat": Card ends with a buzz; cart ends with a puff.
+- If a child answers "goat": Card ends with a buzz; cart ends with a puff.
 
 ### english3.lk-lf-lm-mp.choose
 
 Skill `LISTEN.T9_PRONUNCIATION_AND_VO.ENDS_LK_LF_LM_MP`, outcome `a`, form direct, rung 1.
 
-**Q:** In which word do you hear the l?
-Options: walk | **milk** | talk
-- If a child answers "walk": Milk, silk: l heard. Walk, talk, chalk: l silent.
-- If a child answers "talk": Milk, silk: l heard. Walk, talk, chalk: l silent.
+**Q:** Which word ends with lf, like shelf?
+Options: sell | shell | **self**
+- If a child answers "sell": Listen to the end: shel-f. Self ends with l and f. Shell has no f.
+- If a child answers "shell": Listen to the end: shel-f. Self ends with l and f. Shell has no f.
 
 ### english3.lk-lf-lm-mp.text
 
 Skill `LISTEN.T9_PRONUNCIATION_AND_VO.ENDS_LK_LF_LM_MP`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The lamb found a comb by the lamp." Which word ends with mp?
-Options: **lamp** | comb | lamb
-- If a child answers "comb": Lamp ends with a puff: p. Lamp ends with mp.
+**Q:** Read this sentence, then find the answer in it: "The lamb found a comb by the lamp." Which word ends with mp?
+Options: lamb | comb | **lamp**
 - If a child answers "lamb": Lamp ends with a puff: p. Lamp ends with mp.
+- If a child answers "comb": Lamp ends with a puff: p. Lamp ends with mp.
 
 ### english3.mb-nt-nd-nch.choose
 
 Skill `LISTEN.T10_PRONUNCIATION_AND_VO.ENDS_MB_NT_ND_NCH`, outcome `a`, form direct, rung 1.
 
-**Q:** In which word is the b at the end silent?
-Options: tub | **thumb** | crab
-- If a child answers "tub": Thumb, lamb, comb, climb: the b is silent.
-- If a child answers "crab": Thumb, lamb, comb, climb: the b is silent.
+**Q:** Which word ends with nd, like hand?
+Options: ban | pan | **band**
+- If a child answers "ban": Listen for the d: ban-d. Band ends with n and d. Ban has no d.
+- If a child answers "pan": Listen for the d: ban-d. Band ends with n and d. Ban has no d.
 
 ### english3.mb-nt-nd-nch.text
 
 Skill `LISTEN.T10_PRONUNCIATION_AND_VO.ENDS_MB_NT_ND_NCH`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The plant and the pond are green." Which word ends with nt?
-Options: and | **plant** | pond
-- If a child answers "and": Bent ends with a puff, bend with a buzz.
-- If a child answers "pond": Bent ends with a puff, bend with a buzz.
+**Q:** Read this sentence, then find the answer in it: "The tent went on the sand." Which word ends with nd?
+Options: **sand** | tent | went
+- If a child answers "tent": Bent ends with a puff, bend with a buzz.
+- If a child answers "went": Bent ends with a puff, bend with a buzz.
 
 ### english3.nkl-pt-nth-nd.choose
 
 Skill `LISTEN.T11_PRONUNCIATION_AND_VO.BLENDS_NKL_PT_NTH_ND`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word ends with nd, like pond?
-Options: **sand** | sang | song
-- If a child answers "sang": Sand: the tongue tip touches behind the teeth for d.
-- If a child answers "song": Sand: the tongue tip touches behind the teeth for d.
+**Q:** Which word ends with nth, like tenth?
+Options: **month** | tent | mint
+- If a child answers "tent": Tenth ends with the tongue between the teeth.
+- If a child answers "mint": Tenth ends with the tongue between the teeth.
 
 ### english3.nkl-pt-nth-nd.text
 
 Skill `LISTEN.T11_PRONUNCIATION_AND_VO.BLENDS_NKL_PT_NTH_ND`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Mwangi swept the step with a mop." Which word ends with pt?
-Options: step | **swept** | mop
-- If a child answers "step": Kept: p then t. Swept ends with pt.
-- If a child answers "mop": Kept: p then t. Swept ends with pt.
+**Q:** Read this sentence, then find the answer in it: "We sang a song by the pond." Which word ends with nd?
+Options: **pond** | song | sang
+- If a child answers "song": Sand: the tongue tip touches behind the teeth for d.
+- If a child answers "sang": Sand: the tongue tip touches behind the teeth for d.
 
 ### english3.gr-pr-ew.choose
 
 Skill `LISTEN.T12_PRONUNCIATION_AND_VO.BLENDS_GR_PR_EW`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word has the same ending sound as "new"?
-Options: **few** | net | hen
-- If a child answers "net": E and w together say oo or you: new, few, grew.
-- If a child answers "hen": E and w together say oo or you: new, few, grew.
+**Q:** Which word starts with the same sound as "green"?
+Options: **grapes** | cream | crab
+- If a child answers "cream": G buzzes in the throat. Green and grapes start with gr.
+- If a child answers "crab": G buzzes in the throat. Green and grapes start with gr.
 
 ### english3.gr-pr-ew.text
 
 Skill `LISTEN.T12_PRONUNCIATION_AND_VO.BLENDS_GR_PR_EW`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "A few men met at the new shop." Which word has the same ending sound as "new"?
+**Q:** Read this sentence, then find the answer in it: "A few men met at the new shop." Which word has the same ending sound as "new"?
 Options: **few** | men | met
 - If a child answers "men": E and w together say oo or you: new, few, grew.
 - If a child answers "met": E and w together say oo or you: new, few, grew.
@@ -620,55 +620,55 @@ Options: **few** | men | met
 
 Skill `LISTEN.T13_PRONUNCIATION_AND_VO.BLENDS_LF_RF_SPL`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word ends with lf, like self?
-Options: **golf** | scarf | surf
-- If a child answers "scarf": Self: tongue up for l before f.
-- If a child answers "surf": Self: tongue up for l before f.
+**Q:** How many beats do you clap for "splash"?
+Options: 2 | 3 | **1**
+- If a child answers "2": S-p-l glued: splash, one clap.
+- If a child answers "3": S-p-l glued: splash, one clap.
 
 ### english3.lf-rf-spl.text
 
 Skill `LISTEN.T13_PRONUNCIATION_AND_VO.BLENDS_LF_RF_SPL`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "I put my scarf on the shelf myself." Which word ends with rf?
-Options: shelf | myself | **scarf**
-- If a child answers "shelf": Self: tongue up for l before f.
-- If a child answers "myself": Self: tongue up for l before f.
+**Q:** Read this sentence, then find the answer in it: "Half the calf sat on the shelf." In which word do you hear the l?
+Options: **shelf** | calf | Half
+- If a child answers "calf": Shelf, self: l heard. Half, calf: l silent.
+- If a child answers "Half": Shelf, self: l heard. Half, calf: l silent.
 
 ### english3.spr-str.choose
 
 Skill `LISTEN.T14_PRONUNCIATION_AND_VO.BLENDS_SPR_STR`, outcome `a`, form direct, rung 1.
 
-**Q:** How many beats do you clap for "street"?
-Options: 2 | **1** | 3
-- If a child answers "2": Str glued: street, one clap. Street has one beat: s, t and r are said together.
-- If a child answers "3": Str glued: street, one clap. Street has one beat: s, t and r are said together.
+**Q:** Which word starts with the same sound as "stray"?
+Options: spray | stay | **straw**
+- If a child answers "spray": Listen for the middle: s-t-r or s-p-r?
+- If a child answers "stay": Stretch it: st-rrr-ay. Stray and straw start with str.
 
 ### english3.spr-str.text
 
 Skill `LISTEN.T14_PRONUNCIATION_AND_VO.BLENDS_SPR_STR`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "In spring, a strong wind sprays the rain." Which word starts with str?
-Options: sprays | spring | **strong**
-- If a child answers "sprays": Listen for the middle: s-t-r or s-p-r?
-- If a child answers "spring": Listen for the middle: s-t-r or s-p-r?
+**Q:** Read this sentence, then find the answer in it: "Stella splashed and sprayed the plants." Which word starts with spr?
+Options: Stella | **sprayed** | splashed
+- If a child answers "Stella": Listen for the middle: s-t-r or s-p-r?
+- If a child answers "splashed": Curl the tongue: spr-ing. Sprayed starts with spr.
 
 ### english3.scr-qu.choose
 
 Skill `LISTEN.T15_PRONUNCIATION_AND_VO.BLENDS_SCR_QUE`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word starts with scr, like scrub?
-Options: straw | strap | **scrap**
-- If a child answers "straw": Scr has k in the middle: s-k-r.
-- If a child answers "strap": Scr has k in the middle: s-k-r.
+**Q:** Which word rhymes with "queue"?
+Options: **few** | quiet | quick
+- If a child answers "quiet": Queue says kyoo, like the letter name Q.
+- If a child answers "quick": Queue says kyoo, like the letter name Q.
 
 ### english3.scr-qu.text
 
 Skill `LISTEN.T15_PRONUNCIATION_AND_VO.BLENDS_SCR_QUE`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "The queen gave Kevin a key." Which word starts with qu?
-Options: Kevin | key | **queen**
-- If a child answers "Kevin": Qu says k-w: round the lips, queen.
-- If a child answers "key": Qu says k-w: round the lips, queen.
+**Q:** Read this sentence, then find the answer in it: "Quinter and a few friends quickly stood in the queue." Which word rhymes with "queue"?
+Options: Quinter | **few** | quickly
+- If a child answers "Quinter": Queue says kyoo, like the letter name Q.
+- If a child answers "quickly": Queue says kyoo, like the letter name Q.
 
 ### english3.be.choose
 
@@ -684,7 +684,7 @@ Options: **Juma was late yesterday.** | Juma is late yesterday. | Juma late yest
 Skill `LANGUA.T1_SUBJECT_VERB_AGREEME.VERB_TO_BE`, outcome `b`, form direct, rung 2.
 
 **Q:** Which word fits in the gap? "The goats ___ in the shamba now."
-Options: **are** | was | is
+Options: was | **are** | is
 - If a child answers "was": I was, he was; we were, they were, you were.
 - If a child answers "is": More than one: are. Children are, the boys are.
 
@@ -692,7 +692,7 @@ Options: **are** | was | is
 
 Skill `LANGUA.T1_SUBJECT_VERB_AGREEME.VERB_TO_BE`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "The goats ___ in the shamba now."
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "The goats ___ in the shamba now."
 Answer: **are**
 - If a child answers "is": More than one: are. Children are, the boys are.
 - If a child answers "was": I was, he was; we were, they were, you were.
@@ -701,80 +701,80 @@ Answer: **are**
 
 Skill `LANGUA.T1_SUBJECT_VERB_AGREEME.VERB_TO_BE`, outcome `b`, form spot, rung 3.
 
-**Q:** Nekesa wrote three sentences about her family. One of them has a mistake. Which one?
-Steps: **Last week they are at school.** / Last night the baby was hungry. / Yesterday I was sick.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Halima wrote three sentences about her family. One of them has a mistake. Which one?
+Steps: Yesterday we were at the market. / The children are playing outside now. / **The goats is in the shamba now.**
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.do.gap
 
 Skill `LANGUA.T2_FORMS_OF_THE_VERB_TO.VERB_TO_DO`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "Last week she ___ the cleaning."
-Options: does | do | **did**
-- If a child answers "does": Last week: did. Last week is past: did.
-- If a child answers "do": Last week: did. Last week is past: did.
+**Q:** Which word fits in the gap? "Did Akinyi ___ her bed?"
+Options: makes | **make** | made
+- If a child answers "makes": Did already says past: the verb stays plain.
+- If a child answers "made": Did already says past: the verb stays plain.
 
 ### english3.do.type
 
 Skill `LANGUA.T2_FORMS_OF_THE_VERB_TO.VERB_TO_DO`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Did you ___ the dishes?"
-Answer: **wash**
-- If a child answers "washed": Did already says past: the verb stays plain.
-- If a child answers "washing": Did already says past: the verb stays plain.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Did Akinyi ___ her bed?"
+Answer: **make**
+- If a child answers "made": Did already says past: the verb stays plain.
+- If a child answers "makes": Did already says past: the verb stays plain.
 
 ### english3.do.spot
 
 Skill `LANGUA.T2_FORMS_OF_THE_VERB_TO.VERB_TO_DO`, outcome `a`, form spot, rung 3.
 
-**Q:** Barasa wrote three sentences about duties at home. One of them has a mistake. Which one?
-Steps: Did Akinyi make her bed? / **Last week she does the cleaning.** / I do my duties after school.
+**Q:** Kipchoge wrote three sentences about duties at home. One of them has a mistake. Which one?
+Steps: Did Akinyi make her bed? / I do my duties after school. / **Every morning Mama did the cooking.**
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.have.gap
 
 Skill `LANGUA.T3_SUBJECT_VERB_AGREEME.VERB_TO_HAVE`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "Yesterday Baraka ___ a cold."
-Options: **had** | have | has
-- If a child answers "have": Yesterday: had. Yesterday is past: had.
-- If a child answers "has": Yesterday: had. Yesterday is past: had.
+**Q:** Which word fits in the gap? "We ___ a new teacher."
+Options: has | is having | **have**
+- If a child answers "has": I, you, we, they: have. We goes with have.
+- If a child answers "is having": For what you own, say I have. We goes with have.
 
 ### english3.have.type
 
 Skill `LANGUA.T3_SUBJECT_VERB_AGREEME.VERB_TO_HAVE`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "We ___ a new teacher."
-Answer: **have**
-- If a child answers "has": I, you, we, they: have. We goes with have.
-- If a child answers "is having": For what you own, say I have. We goes with have.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "My father ___ a bicycle."
+Answer: **has**
+- If a child answers "have": He, she, it: has. My father is he: has.
+- If a child answers "is having": For what you own, say I have. My father is he: has.
 
 ### english3.have.spot
 
 Skill `LANGUA.T3_SUBJECT_VERB_AGREEME.VERB_TO_HAVE`, outcome `a`, form spot, rung 3.
 
-**Q:** Hassan wrote three sentences about her friends. One of them has a mistake. Which one?
-Steps: **The cat have a long tail.** / Last Sunday we had chapati for lunch. / Yesterday Baraka had a cold.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Muthoni wrote three sentences about her friends. One of them has a mistake. Which one?
+Steps: I have two brothers. / **Akinyi have two sisters.** / We have a new teacher.
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.indefinite.gap
 
 Skill `LANGUA.T4_INDEFINITE_PRONOUNS.INDEFINITE_PRONOUNS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "___ is at the door. Please open it."
-Options: Anybody | **Somebody** | Anyone
-- If a child answers "Anybody": One person we do not know, in a statement: somebody.
-- If a child answers "Anyone": One person we do not know, in a statement: somebody.
+**Q:** Which word fits in the gap? "Nobody ___ the answer."
+Options: does not know | **knows** | know
+- If a child answers "does not know": Nobody already means not anybody: Nobody came.
+- If a child answers "know": Somebody, anybody, nobody: one, so is.
 
 ### english3.indefinite.spot
 
 Skill `LANGUA.T4_INDEFINITE_PRONOUNS.INDEFINITE_PRONOUNS`, outcome `b`, form spot, rung 3.
 
-**Q:** Kiprono wrote three sentences about a visitor. One of them has a mistake. Which one?
-Steps: Nobody came to the meeting. / **Somebody are calling you, Wanjiru.** / Nobody knows the answer.
+**Q:** Fatuma wrote three sentences about a visitor. One of them has a mistake. Which one?
+Steps: Somebody is at the door. Please open it. / **Somebody were knocking at the door.** / We did not meet anybody on the road.
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
@@ -783,7 +783,7 @@ Steps: Nobody came to the meeting. / **Somebody are calling you, Wanjiru.** / No
 Skill `LANGUA.T5_SINGULAR_AND_PLURALS.IRREGULAR_PLURALS`, outcome `a`, form direct, rung 1.
 
 **Q:** Which word fits in the gap? "The farmer has ten ___."
-Options: sheeps | **sheep** | sheepes
+Options: **sheep** | sheeps | sheepes
 - If a child answers "sheeps": Sheep stays sheep: one sheep, ten sheep.
 - If a child answers "sheepes": Sheep stays sheep: one sheep, ten sheep.
 
@@ -791,53 +791,53 @@ Options: sheeps | **sheep** | sheepes
 
 Skill `LANGUA.T5_SINGULAR_AND_PLURALS.IRREGULAR_PLURALS`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Three ___ are digging the road."
-Answer: **men**
-- If a child answers "mans": Some nouns change: child, children.
-- If a child answers "mens": Children is already plural: no -s.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "The farmer has ten ___."
+Answer: **sheep**
+- If a child answers "sheeps": Sheep stays sheep: one sheep, ten sheep.
+- If a child answers "sheepes": Sheep stays sheep: one sheep, ten sheep.
 
 ### english3.plurals.spot
 
 Skill `LANGUA.T5_SINGULAR_AND_PLURALS.IRREGULAR_PLURALS`, outcome `a`, form spot, rung 3.
 
-**Q:** Otieno wrote three sentences about people and animals. One of them has a mistake. Which one?
-Steps: The farmer has ten sheep. / **Brush your tooths every morning.** / The cat caught two mice.
+**Q:** Kioko wrote three sentences about people and animals. One of them has a mistake. Which one?
+Steps: Brush your teeth every morning. / Wash your feet before you sleep. / **I have a pain in one tooths.**
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.future.gap
 
 Skill `LANGUA.T6_TENSE_FUTURE_TIME_WI.FUTURE_WILL_SHALL`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "We will ___ a phone call."
-Options: **make** | makes | to make
-- If a child answers "makes": After will, no -s. After will we use the plain verb: make.
-- If a child answers "to make": Will make, never will to make.
+**Q:** Which word fits in the gap? "Baraka will ___ the radio tonight."
+Options: mended | mends | **mend**
+- If a child answers "mended": After will, the verb is plain.
+- If a child answers "mends": After will, no -s. After will we use the plain verb: mend.
 
 ### english3.future.type
 
 Skill `LANGUA.T6_TENSE_FUTURE_TIME_WI.FUTURE_WILL_SHALL`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "We will ___ a phone call."
-Answer: **make**
-- If a child answers "to make": Will make, never will to make.
-- If a child answers "makes": After will, no -s. After will we use the plain verb: make.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "She will ___ the computer tomorrow."
+Answer: **use**
+- If a child answers "uses": After will, no -s. After will we use the plain verb: use.
+- If a child answers "used": After will, the verb is plain.
 
 ### english3.future.spot
 
 Skill `LANGUA.T6_TENSE_FUTURE_TIME_WI.FUTURE_WILL_SHALL`, outcome `a`, form spot, rung 3.
 
-**Q:** Mwende wrote three sentences about tomorrow. One of them has a mistake. Which one?
-Steps: Baraka will mend the radio tonight. / Tomorrow I will visit my grandmother. / **Next year Amina will goes to Grade 4.**
-- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
+**Q:** Ochieng wrote three sentences about tomorrow. One of them has a mistake. Which one?
+Steps: **Next year Amina will went to Grade 4.** / Baraka will mend the radio tonight. / She will use the computer tomorrow.
+- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.but-because.choose
 
 Skill `LANGUA.T7_CONJUNCTIONS.CONJ_BUT_BECAUSE`, outcome `a`, form direct, rung 1.
 
 **Q:** Join "I was hungry." and "I ate." with because.
-Options: I was hungry because I ate. | I ate. Because I was hungry. | **I ate because I was hungry.**
+Options: **I ate because I was hungry.** | I was hungry because I ate. | I ate. Because I was hungry.
 - If a child answers "I was hungry because I ate.": Because comes before the reason.
 - If a child answers "I ate. Because I was hungry.": Join it to the main idea. Being hungry is the reason, so it comes after because.
 
@@ -846,25 +846,25 @@ Options: I was hungry because I ate. | I ate. Because I was hungry. | **I ate be
 Skill `LANGUA.T7_CONJUNCTIONS.CONJ_BUT_BECAUSE`, outcome `b`, form direct, rung 2.
 
 **Q:** Which word fits in the gap? "I like mangoes ___ I like oranges."
-Options: **and** | but | because
-- If a child answers "but": Ideas that agree: and. The two ideas agree, so we use and.
+Options: **and** | because | but
 - If a child answers "because": Because comes before the reason.
+- If a child answers "but": Ideas that agree: and. The two ideas agree, so we use and.
 
 ### english3.but-because.spot
 
 Skill `LANGUA.T7_CONJUNCTIONS.CONJ_BUT_BECAUSE`, outcome `c`, form spot, rung 3.
 
-**Q:** Amina wrote three sentences about keeping safe. One of them has a mistake. Which one?
-Steps: **We carried umbrellas but it was raining.** / Ali wore a helmet because he wanted to be safe. / The water was cold but Neema drank it.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Wambui wrote three sentences about keeping safe. One of them has a mistake. Which one?
+Steps: The water was cold but Neema drank it. / **The road was busy and we crossed safely.** / I like mangoes and I like oranges.
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.quantifiers.gap
 
 Skill `LANGUA.T8_QUANTIFIERS.QUANTIFIERS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "The cow gives ___ milk."
-Options: a few | many | **a lot of**
+**Q:** Which word fits in the gap? "There is not ___ milk in the jug."
+Options: **much** | a few | many
 - If a child answers "a few": Water cannot be counted: some or a little.
 - If a child answers "many": Can you count it? Milk, no: much or a lot of.
 
@@ -872,17 +872,17 @@ Options: a few | many | **a lot of**
 
 Skill `LANGUA.T8_QUANTIFIERS.QUANTIFIERS`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "The cow gives ___ milk."
-Answer: **a lot of**
-- If a child answers "many": Can you count it? Milk, no: much or a lot of.
-- If a child answers "a few": Water cannot be counted: some or a little.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "There are ___ goats on the farm."
+Answer: **many**
+- If a child answers "much": Goats can be counted: many. We can count goats: many goats.
+- If a child answers "a lot": A lot of: three words. We can count goats: many goats.
 
 ### english3.quantifiers.spot
 
 Skill `LANGUA.T8_QUANTIFIERS.QUANTIFIERS`, outcome `c`, form spot, rung 3.
 
-**Q:** Naliaka wrote three sentences about the farm. One of them has a mistake. Which one?
-Steps: Do not put much salt in the food. / **The cow gives many milk.** / Only a few hens laid eggs today.
+**Q:** Nyaboke wrote three sentences about the farm. One of them has a mistake. Which one?
+Steps: Only a few hens laid eggs today. / **The cow gives a few milk.** / There are many goats on the farm.
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
@@ -890,25 +890,25 @@ Steps: Do not put much salt in the food. / **The cow gives many milk.** / Only a
 
 Skill `LANGUA.T9_OPPOSITES.OPPOSITES`, outcome `a`, form direct, rung 1.
 
-**Q:** What is the opposite of wild?
-Options: **tame** | fierce | unwild
-- If a child answers "fierce": Opposite means the other way: wild animals, tame animals.
-- If a child answers "unwild": Some opposites are a new word: big and small.
+**Q:** What is the opposite of fast?
+Options: **slow** | unfast | quick
+- If a child answers "unfast": Some opposites are a new word: big and small.
+- If a child answers "quick": Opposite means the other way: wild animals, tame animals.
 
 ### english3.opposites.gap
 
 Skill `LANGUA.T9_OPPOSITES.OPPOSITES`, outcome `b`, form direct, rung 2.
 
-**Q:** Choose the opposite for the gap. "A cheetah is fast. A tortoise is ___."
-Options: quick | **slow** | unfast
-- If a child answers "quick": Opposite means the other way: wild animals, tame animals.
-- If a child answers "unfast": Some opposites are a new word: big and small.
+**Q:** Choose the opposite for the gap. "A lion is wild. A dog is ___."
+Options: unwild | fierce | **tame**
+- If a child answers "unwild": Some opposites are a new word: big and small.
+- If a child answers "fierce": Opposite means the other way: wild animals, tame animals.
 
 ### english3.opposites.type
 
 Skill `LANGUA.T9_OPPOSITES.OPPOSITES`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "A lion is wild. A dog is ___."
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "A lion is wild. A dog is ___."
 Answer: **tame**
 - If a child answers "fierce": Opposite means the other way: wild animals, tame animals.
 - If a child answers "unwild": Some opposites are a new word: big and small.
@@ -917,89 +917,89 @@ Answer: **tame**
 
 Skill `LANGUA.T9_OPPOSITES.OPPOSITES`, outcome `b`, form spot, rung 3.
 
-**Q:** Chebet wrote three sentences about wild animals. One of them has a mistake. Which one?
-Steps: My shoes are old. My bag is new. / **A cheetah is fast. A tortoise is unfast.** / A lion is wild. A dog is tame.
-- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
+**Q:** Wafula wrote three sentences about wild animals. One of them has a mistake. Which one?
+Steps: **A cheetah is fast. A tortoise is quick.** / The tea is hot. The water from the tap is cold. / My shoes are old. My bag is new.
+- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.prepositions.gap
 
 Skill `LANGUA.T10_PREPOSITIONS.PREPOSITIONS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "The teacher stands ___ the class to teach."
-Options: **in front of** | behind | between
-- If a child answers "behind": Behind: the tree hides you. The class can see the teacher: in front of.
-- If a child answers "between": Between needs two things, one on each side.
+**Q:** Which word fits in the gap? "The bird flies high ___ the trees."
+Options: in | on | **above**
+- If a child answers "in": On the top of it: on. Inside: in.
+- If a child answers "on": Above does not touch; on touches.
 
 ### english3.prepositions.spot
 
 Skill `LANGUA.T10_PREPOSITIONS.PREPOSITIONS`, outcome `b`, form spot, rung 3.
 
-**Q:** Kamau wrote three sentences about a festival. One of them has a mistake. Which one?
-Steps: **The book is in the table.** / The cat sits beside the chair, next to it. / A boy hides behind the tree, so we cannot see him.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Kiprono wrote three sentences about a festival. One of them has a mistake. Which one?
+Steps: The book is on the table. / **The cat sits between the chair, next to it.** / The teacher stands in front of the class to teach.
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.compare.gap
 
 Skill `LANGUA.T11_ADJECTIVES_COMPARATI.COMPARE_ER_EST`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "Akinyi is the ___ runner in the class. (fast)"
-Options: **fastest** | more fastest | faster
-- If a child answers "more fastest": Taller already means more tall.
-- If a child answers "faster": Two things: -er. The whole group: the -est.
+**Q:** Which word fits in the gap? "Today I am ___ than yesterday. (happy)"
+Options: **happier** | more happier | happyer
+- If a child answers "more happier": Taller already means more tall.
+- If a child answers "happyer": Change y to i: happier, happiest.
 
 ### english3.compare.type
 
 Skill `LANGUA.T11_ADJECTIVES_COMPARATI.COMPARE_ER_EST`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "A giraffe is ___ than a zebra."
-Answer: **taller**
-- If a child answers "more taller": Taller already means more tall.
-- If a child answers "tallest": Two things: -er. The whole group: the -est.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "An elephant is ___ than a lion. (big)"
+Answer: **bigger**
+- If a child answers "biger": Big, bigger, biggest: double the g.
+- If a child answers "more bigger": Taller already means more tall.
 
 ### english3.compare.spot
 
 Skill `LANGUA.T11_ADJECTIVES_COMPARATI.COMPARE_ER_EST`, outcome `c`, form spot, rung 3.
 
-**Q:** Zawadi wrote three sentences about sports day. One of them has a mistake. Which one?
-Steps: Today I am happier than yesterday. (happy) / **Akinyi is the faster runner in the class. (fast)** / This bag is the heaviest of all. (heavy)
+**Q:** Kiprono wrote three sentences about sports day. One of them has a mistake. Which one?
+Steps: An elephant is bigger than a lion. (big) / Akinyi is the fastest runner in the class. (fast) / **Juma is the more tallest boy in our team. (tall)**
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.possessive.gap
 
 Skill `LANGUA.T12_PRONOUNS_POSSESSIVE_.POSSESSIVE_PRONOUNS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "They have a farm. The farm is ___."
-Options: them | **theirs** | their's
-- If a child answers "them": It belongs to me: it is mine. Theirs has no apostrophe.
-- If a child answers "their's": Yours, hers, ours, theirs: no apostrophe.
+**Q:** Which word fits in the gap? "We have a goat. The goat is ___."
+Options: **ours** | us | our's
+- If a child answers "us": It belongs to me: it is mine. Ours has no apostrophe.
+- If a child answers "our's": Yours, hers, ours, theirs: no apostrophe.
 
 ### english3.possessive.type
 
 Skill `LANGUA.T12_PRONOUNS_POSSESSIVE_.POSSESSIVE_PRONOUNS`, outcome `b`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Whose bag is this? It is ___."
-Answer: **mine**
-- If a child answers "me": It belongs to me: it is mine. No noun follows, so we use mine.
-- If a child answers "my": My goes before a noun; mine stands alone: the book is mine.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "We have a goat. The goat is ___."
+Answer: **ours**
+- If a child answers "our's": Yours, hers, ours, theirs: no apostrophe.
+- If a child answers "us": It belongs to me: it is mine. Ours has no apostrophe.
 
 ### english3.possessive.spot
 
 Skill `LANGUA.T12_PRONOUNS_POSSESSIVE_.POSSESSIVE_PRONOUNS`, outcome `a`, form spot, rung 3.
 
-**Q:** Onyango wrote three sentences about her things. One of them has a mistake. Which one?
-Steps: Is this pen yours, Juma? / Otieno has a ball. The ball is his. / **They have a farm. The farm is them.**
-- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
+**Q:** Otieno wrote three sentences about her things. One of them has a mistake. Which one?
+Steps: **They have a farm. The farm is their's.** / We have a goat. The goat is ours. / This is my book. I wrote my name on it.
+- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.wh.choose
 
 Skill `LANGUA.T13_WH_QUESTIONS.WH_WHY_WHOM_HOW`, outcome `a`, form direct, rung 1.
 
 **Q:** Which question to Ali is written right?
-Options: **Why are you late?** | Why you are late? | Why are you late.
+Options: Why you are late? | Why are you late. | **Why are you late?**
 - If a child answers "Why you are late?": After why, swap: are you. A question puts are before you and ends with a question mark.
 - If a child answers "Why are you late.": A question ends with a question mark.
 
@@ -1008,187 +1008,187 @@ Options: **Why are you late?** | Why you are late? | Why are you late.
 Skill `LANGUA.T13_WH_QUESTIONS.WH_WHY_WHOM_HOW`, outcome `b`, form direct, rung 2.
 
 **Q:** Which word fits in the gap? "___ did you call? I called my aunt."
-Options: **Whom** | How | Why
-- If a child answers "How": How asks the way; why asks the reason.
+Options: Why | How | **Whom**
 - If a child answers "Why": How asks the way; why asks the reason.
+- If a child answers "How": How asks the way; why asks the reason.
 
 ### english3.wh.spot
 
 Skill `LANGUA.T13_WH_QUESTIONS.WH_WHY_WHOM_HOW`, outcome `c`, form spot, rung 3.
 
-**Q:** Karimi wrote three sentences about saving money. One of them has a mistake. Which one?
-Steps: **How are you late? The bus broke down.** / Who is crying outside? Baby Neema. / How did you travel to Mombasa? By bus.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Kipchoge wrote three sentences about saving money. One of them has a mistake. Which one?
+Steps: How did you save the money? I kept coins in a tin. / Who came to visit you? My uncle. / **How is crying outside? Baby Neema.**
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.adverbs.choose
 
 Skill `LANGUA.T14_ADVERBS_OF_MANNER.ADVERBS_MANNER`, outcome `a`, form direct, rung 1.
 
 **Q:** Which word tells how? "The kind nurse spoke gently."
-Options: kind | nurse | **gently**
-- If a child answers "kind": The adverb tells how the action was done.
+Options: nurse | kind | **gently**
 - If a child answers "nurse": The adverb tells how the action was done.
+- If a child answers "kind": The adverb tells how the action was done.
 
 ### english3.adverbs.gap
 
 Skill `LANGUA.T14_ADVERBS_OF_MANNER.ADVERBS_MANNER`, outcome `b`, form direct, rung 2.
 
-**Q:** Which word fits in the gap? "The cheetah ran ___."
-Options: quickely | **quickly** | quick
-- If a child answers "quickely": Careful + ly = carefully, two l's.
-- If a child answers "quick": How does she sing? Add -ly: beautifully.
+**Q:** Which word fits in the gap? "Halima dances ___."
+Options: **well** | good | nice
+- If a child answers "good": Good describes a thing; well describes how you do it.
+- If a child answers "nice": How does she sing? Add -ly: beautifully.
 
 ### english3.adverbs.type
 
 Skill `LANGUA.T14_ADVERBS_OF_MANNER.ADVERBS_MANNER`, outcome `c`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Otieno plays the drum very ___."
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Halima dances ___."
 Answer: **well**
 - If a child answers "good": Good describes a thing; well describes how you do it.
-- If a child answers "goodly": Good describes a thing; well describes how you do it.
+- If a child answers "nice": How does she sing? Add -ly: beautifully.
 
 ### english3.adverbs.spot
 
 Skill `LANGUA.T14_ADVERBS_OF_MANNER.ADVERBS_MANNER`, outcome `a`, form spot, rung 3.
 
-**Q:** Mugambi wrote three sentences about talents. One of them has a mistake. Which one?
-Steps: **Halima dances nice.** / Wanjiku sings beautifully. / Carry the eggs carefully.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Musa wrote three sentences about talents. One of them has a mistake. Which one?
+Steps: Halima dances well. / **Wanjiku sings beautifuly.** / The old man walked slowly.
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.displeasure.choose
 
 Skill `LANGUA.T15_INTERJECTIONS_OF_DIS.DISPLEASURE_WORDS`, outcome `a`, form direct, rung 1.
 
-**Q:** There is litter all over the field. What do you say?
-Options: "Ouch!" | **"Ugh!"** | "Yay!"
-- If a child answers ""Ouch!"": Ouch is for pain; yuck is for something nasty.
-- If a child answers ""Yay!"": Hurray is for joy; Oh no is for bad news.
+**Q:** The rain spoilt our clean clothes. What did Mama say?
+Options: **"Oh no!"** | "Wow!" | "Hurray!"
+- If a child answers ""Wow!"": Hurray is for joy; Oh no is for bad news.
+- If a child answers ""Hurray!"": Hurray is for joy; Oh no is for bad news.
 
 ### english3.displeasure.gap
 
 Skill `LANGUA.T15_INTERJECTIONS_OF_DIS.DISPLEASURE_WORDS`, outcome `b`, form direct, rung 2.
 
-**Q:** Which word fits in the gap? ""___ The bread has gone bad," said Juma."
-Options: Ouch! | **Yuck!** | Hurray!
+**Q:** Which word fits in the gap? ""___ Someone threw litter in the river," said the teacher."
+Options: **Ugh!** | Ouch! | Yay!
 - If a child answers "Ouch!": Ouch is for pain; yuck is for something nasty.
-- If a child answers "Hurray!": Hurray is for joy; Oh no is for bad news.
+- If a child answers "Yay!": Hurray is for joy; Oh no is for bad news.
 
 ### english3.displeasure.spot
 
 Skill `LANGUA.T15_INTERJECTIONS_OF_DIS.DISPLEASURE_WORDS`, outcome `a`, form spot, rung 3.
 
-**Q:** Njeri wrote three sentences about the environment. One of them has a mistake. Which one?
-Steps: "Ugh! Someone threw litter in the river," said the teacher. / "Ugh! This toilet smells bad," said Neema. / **"Hurray! I lost my savings," cried Ali.**
-- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
+**Q:** Karimi wrote three sentences about the environment. One of them has a mistake. Which one?
+Steps: **"Hurray! The bread has gone bad," said Juma.** / "Ugh! This toilet smells bad," said Neema. / "Oh no! I lost my savings," cried Ali.
+- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.predict.choose
 
 Skill `READIN.T1_COMPREHENSION.PREDICT`, outcome `a`, form direct, rung 1.
 
-**Q:** The story is called "Baraka Saves Money". What might it be about?
-Options: a girl who loses her shoe | **a boy who keeps coins to buy something** | a boy who goes to sleep
-- If a child answers "a girl who loses her shoe": Find a word in the title or picture that helps you.
-- If a child answers "a boy who goes to sleep": Find a word in the title or picture that helps you.
+**Q:** The story is called "The Big Race". What might it be about?
+Options: a wedding | a big house | **children running a race**
+- If a child answers "a wedding": Find a word in the title or picture that helps you.
+- If a child answers "a big house": Find a word in the title or picture that helps you.
 
 ### english3.predict.text
 
 Skill `READIN.T1_COMPREHENSION.PREDICT`, outcome `b`, form word, rung 2.
 
-**Q:** Read: "Wanjiru put the pot of water on the fire." What will happen next?
-Options: **The water will get hot.** | The water will turn to ice. | Wanjiru put the pot on the fire.
-- If a child answers "The water will turn to ice.": Find a word in the title or picture that helps you.
+**Q:** Read this sentence, then find the answer in it: "Wanjiru put the pot of water on the fire." What will happen next?
+Options: Wanjiru put the pot on the fire. | **The water will get hot.** | The water will turn to ice.
 - If a child answers "Wanjiru put the pot on the fire.": Next means after what we have read.
+- If a child answers "The water will turn to ice.": Find a word in the title or picture that helps you.
 
 ### english3.characters.choose
 
 Skill `READIN.T1_COMPREHENSION.CHARACTERS_SETTING`, outcome `b`, form direct, rung 1.
 
-**Q:** In a story, who can be a character?
-Options: **people and animals** | only the main person | only people
-- If a child answers "only the main person": Read again and list every person or animal.
-- If a child answers "only people": Anyone who acts or talks in a story is a character.
+**Q:** In a story, what is the setting?
+Options: who is in it | only where it happens | **where and when it happens**
+- If a child answers "who is in it": Setting is where and when. The setting is the place and the time.
+- If a child answers "only where it happens": Setting has two parts: where and when.
 
 ### english3.characters.text
 
 Skill `READIN.T1_COMPREHENSION.CHARACTERS_SETTING`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Dog and Cat shared a bone under the table." Who are the characters?
-Options: **Dog and Cat** | Dog only | There are none. They are animals.
-- If a child answers "Dog only": Read again and list every person or animal.
-- If a child answers "There are none. They are animals.": Anyone who acts or talks in a story is a character.
+**Q:** Read this sentence, then find the answer in it: "On a cold night, Baraka sat by the fire at home." When and where is the story?
+Options: Baraka | at home | **at home on a cold night**
+- If a child answers "Baraka": Setting is where and when. The setting has a place and a time: at home, on a cold night.
+- If a child answers "at home": Setting has two parts: where and when.
 
 ### english3.word-context.choose
 
 Skill `READIN.T1_COMPREHENSION.WORD_FROM_CONTEXT`, outcome `c`, form direct, rung 1.
 
-**Q:** The picture shows a smiling boy. The text says: "The boy was terrified of the dog and ran away." Terrified means ...
-Options: tired | **very afraid** | happy
-- If a child answers "tired": Read the sentence again: what fits?
-- If a child answers "happy": The words tell you more than the picture.
+**Q:** "The pupils sat quietly and listened to the teacher." Here pupils means ...
+Options: puppies | **children in school** | the black part of the eye
+- If a child answers "puppies": Read the sentence again: what fits?
+- If a child answers "the black part of the eye": Some words have two meanings: which one fits here?
 
 ### english3.word-context.text
 
 Skill `READIN.T1_COMPREHENSION.WORD_FROM_CONTEXT`, outcome `c`, form word, rung 2.
 
-**Q:** Read: "The girl was furious when the dog tore her book. She shouted." Furious means ...
-Options: happy | furry | **very angry**
-- If a child answers "happy": The words tell you more than the picture.
-- If a child answers "furry": Read the sentence again: what fits?
+**Q:** Read this sentence, then find the answer in it: "The farmer put the hay in the barn." What is a barn?
+Options: a burn on the skin | **a building on a farm** | I cannot know.
+- If a child answers "a burn on the skin": Read the sentence again: what fits?
+- If a child answers "I cannot know.": Look for clues: after rain, walked slowly.
 
 ### english3.direct-q.choose
 
 Skill `READIN.T1_COMPREHENSION.DIRECT_QUESTIONS`, outcome `d`, form direct, rung 1.
 
-**Q:** Read: "Halima missed school because she was sick." Which part tells you why Halima missed school?
-Options: Halima missed school | Yes | **because she was sick**
-- If a child answers "Halima missed school": Find the sentence about the cow.
-- If a child answers "Yes": Why wants a reason: because ...
+**Q:** Read: "Baraka has a red bicycle. He rides it to school." Which sentence tells you the colour of the bicycle?
+Options: He rides it to school. | Bicycles are black. | **Baraka has a red bicycle.**
+- If a child answers "He rides it to school.": Find the sentence about the cow.
+- If a child answers "Bicycles are black.": Find the answer in the text and point to it.
 
 ### english3.direct-q.text
 
 Skill `READIN.T1_COMPREHENSION.DIRECT_QUESTIONS`, outcome `b`, form word, rung 2.
 
-**Q:** Read: "Mary went to the clinic on Monday." Where did Mary go?
-Options: **to the clinic** | on Monday | to school
-- If a child answers "on Monday": Where wants a place, when wants a time, who wants a person.
-- If a child answers "to school": Find the answer in the text and point to it.
+**Q:** Read this sentence, then find the answer in it: "The goat ate grass. The cow drank water." What did the cow drink?
+Options: The goat ate grass. | milk | **water**
+- If a child answers "The goat ate grass.": Find the sentence about the cow.
+- If a child answers "milk": Find the answer in the text and point to it.
 
 ### english3.indirect-q.choose
 
 Skill `READIN.T2_COMPREHENSION.INDIRECT_QUESTIONS`, outcome `d`, form direct, rung 1.
 
-**Q:** Read: "Amina stamped her feet and shouted." How did she feel?
-Options: It does not say. | happy | **angry**
+**Q:** Read: "The ground was wet and there were puddles." Which clue tells you it rained?
+Options: It does not say. | **the wet ground and puddles** | a river burst
 - If a child answers "It does not say.": The writer shows, not tells: crying shows sad.
-- If a child answers "happy": What does jumping up and down show?
+- If a child answers "a river burst": Use only what the clues show. Wet ground and puddles come after rain.
 
 ### english3.indirect-q.text
 
 Skill `READIN.T2_COMPREHENSION.INDIRECT_QUESTIONS`, outcome `d`, form word, rung 2.
 
-**Q:** Read: "The sky turned dark and the wind blew hard." What will happen soon?
-Options: It does not say. | There will be an earthquake. | **It will rain.**
+**Q:** Read this sentence, then find the answer in it: "Baraka jumped up and down when he won the race." How did he feel?
+Options: It does not say. | tired | **happy**
 - If a child answers "It does not say.": The writer shows, not tells: crying shows sad.
-- If a child answers "There will be an earthquake.": Use only what the clues show. A dark sky and strong wind come before rain.
+- If a child answers "tired": What does jumping up and down show?
 
 ### english3.main-idea.choose
 
 Skill `READIN.T3_COMPREHENSION.MAIN_IDEA`, outcome `a`, form direct, rung 1.
 
-**Q:** A text tells how to wash your hands, step by step. Why was it written?
-Options: **to tell us how to do something** | to tell us about soap | to tell a story
-- If a child answers "to tell us about soap": Which answer covers every part of the text?
+**Q:** A text lists the steps to plant beans. Why was it written?
+Options: **to tell us how to plant beans** | to make us laugh | to tell a story
+- If a child answers "to make us laugh": Does it have characters, facts, or steps?
 - If a child answers "to tell a story": Does it have characters, facts, or steps?
 
 ### english3.main-idea.text
 
 Skill `READIN.T3_COMPREHENSION.MAIN_IDEA`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "On Saturday it was sunny. Mama washed the clothes. We hung them on the line." What is it mainly about?
-Options: It was sunny. | the weather | **washing clothes on Saturday**
+**Q:** Read this sentence, then find the answer in it: "On Saturday it was sunny. Mama washed the clothes. We hung them on the line." What is it mainly about?
+Options: It was sunny. | **washing clothes on Saturday** | the weather
 - If a child answers "It was sunny.": Read it all, then decide. Most of the text is about washing clothes.
 - If a child answers "the weather": Is the whole text about that, or a bit of it?
 
@@ -1196,35 +1196,35 @@ Options: It was sunny. | the weather | **washing clothes on Saturday**
 
 Skill `READIN.T3_COMPREHENSION.SUMMARISE`, outcome `b`, form direct, rung 1.
 
-**Q:** A story is about a girl who lost her goat and found it in the forest. Which sentence belongs in the summary?
-Options: **She found her lost goat.** | I felt sorry for the goat. | The goat had a white spot.
-- If a child answers "I felt sorry for the goat.": A summary says what happened, not what you think.
-- If a child answers "The goat had a white spot.": Who, what happened, how did it end?
+**Q:** A story: a hen found grain, planted it and baked bread. Which summary keeps the order?
+Options: The hen planted it, found grain and baked bread. | **The hen found grain, planted it and baked bread.** | The hen baked bread, then planted and found grain.
+- If a child answers "The hen planted it, found grain and baked bread.": Beginning, middle, end. First she found the grain, then planted it, then baked.
+- If a child answers "The hen baked bread, then planted and found grain.": Beginning, middle, end. First she found the grain, then planted it, then baked.
 
 ### english3.summarise.text
 
 Skill `READIN.T3_COMPREHENSION.SUMMARISE`, outcome `d`, form word, rung 2.
 
-**Q:** Read: "Neema baked a cake. She shared it with her friends. They all said thank you." Which is the best summary?
-Options: Her friends all said thank you. | **Neema baked a cake and shared it.** | Cake is the best food in the world.
-- If a child answers "Her friends all said thank you.": Who, what happened, how did it end?
-- If a child answers "Cake is the best food in the world.": A summary says what happened, not what you think.
+**Q:** Read this sentence, then find the answer in it: "Juma woke up late. He ran to school. The gate was shut. The teacher let him in." Which is the best summary?
+Options: Juma woke up late. He ran to school. The gate was shut. The teacher let him in. | **Juma was late, but the teacher let him in.** | The gate was shut.
+- If a child answers "Juma woke up late. He ran to school. The gate was shut. The teacher let him in.": Keep only what you need to understand the story.
+- If a child answers "The gate was shut.": Who, what happened, how did it end?
 
 ### english3.sequence.choose
 
 Skill `READIN.T3_COMPREHENSION.SEQUENCE_EVENTS`, outcome `c`, form direct, rung 1.
 
-**Q:** Four picture cards lie on the desk. How do we put them in order?
-Options: as they lie on the desk | the prettiest one first | **by what happens first in the story**
-- If a child answers "as they lie on the desk": Ask: what must happen first? Picture cards go in the order the story happens.
-- If a child answers "the prettiest one first": Ask: what must happen first? Picture cards go in the order the story happens.
+**Q:** Which order is right for planting a seed?
+Options: cover it, put in the seed, dig a hole | dig a hole, cover it, put in the seed | **dig a hole, put in the seed, cover it**
+- If a child answers "cover it, put in the seed, dig a hole": After means later. The seed goes in before we cover it.
+- If a child answers "dig a hole, cover it, put in the seed": Find each event in the text and number it.
 
 ### english3.sequence.text
 
 Skill `READIN.T3_COMPREHENSION.SEQUENCE_EVENTS`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "First, Wanjiru washed. Then she dressed. Finally, she ate." What did she do last?
-Options: **She ate.** | She dressed. | She washed.
+**Q:** Read this sentence, then find the answer in it: "First, Wanjiru washed. Then she dressed. Finally, she ate." What did she do last?
+Options: She dressed. | **She ate.** | She washed.
 - If a child answers "She dressed.": Find each event in the text and number it.
 - If a child answers "She washed.": After means later. Finally tells the last thing.
 
@@ -1232,16 +1232,16 @@ Options: **She ate.** | She dressed. | She washed.
 
 Skill `READIN.T9_COMPREHENSION.VISUALISE`, outcome `c`, form direct, rung 1.
 
-**Q:** "Two black goats ate grass on a rainy day." What is the weather?
-Options: **rainy** | sunny | windy
-- If a child answers "sunny": Moon means night. The text says a rainy day.
-- If a child answers "windy": Picture only what the words say.
+**Q:** "The big boy carried the small girl." Who carried whom?
+Options: the boy carried a bag | the girl carried the boy | **the boy carried the girl**
+- If a child answers "the boy carried a bag": Picture only what the words say.
+- If a child answers "the girl carried the boy": Who is doing the chasing? Picture that.
 
 ### english3.visualise.text
 
 Skill `READIN.T9_COMPREHENSION.VISUALISE`, outcome `b`, form word, rung 2.
 
-**Q:** Read: "A tall, thin man wore a red hat." Which picture fits?
+**Q:** Read this sentence, then find the answer in it: "A tall, thin man wore a red hat." Which picture fits?
 Options: a short, fat man in a red hat | **a tall, thin man in a red hat** | a tall man in a blue hat
 - If a child answers "a short, fat man in a red hat": Check every describing word: tall, thin, red hat.
 - If a child answers "a tall man in a blue hat": Check every describing word: tall, thin, red hat.
@@ -1250,53 +1250,53 @@ Options: a short, fat man in a red hat | **a tall, thin man in a red hat** | a t
 
 Skill `WRITIN.T1_HANDWRITING_LETTERS_.TALL_LETTERS`, outcome `a`, form direct, rung 1.
 
-**Q:** In "hill", how tall are h and l?
-Options: written as capitals | **taller than i** | the same as i
-- If a child answers "written as capitals": Small b is already tall; capitals are only for names and starts.
-- If a child answers "the same as i": Tall letters touch the top line: b, d, f, h, k, l, t.
+**Q:** Which letter is tall: b, p or a?
+Options: **b** | a | p
+- If a child answers "a": Tall letters touch the top line: b, d, f, h, k, l, t.
+- If a child answers "p": B reaches up; p hangs down. b reaches up. p hangs below the line.
 
 ### english3.tall-letters.text
 
 Skill `WRITIN.T1_HANDWRITING_LETTERS_.TALL_LETTERS`, outcome `a`, form word, rung 2.
 
-**Q:** In the word "pod", which letter is tall?
-Options: **d** | p | o
-- If a child answers "p": B reaches up; p hangs down. d reaches up. p hangs down.
-- If a child answers "o": Tall letters touch the top line: b, d, f, h, k, l, t.
+**Q:** Look at the word "pod". How many of its letters reach up tall?
+Options: 2 | 0 | **1**
+- If a child answers "2": B reaches up; p hangs down. Only d reaches up. p hangs down.
+- If a child answers "0": Tall letters touch the top line: b, d, f, h, k, l, t.
 
 ### english3.spacing.choose
 
 Skill `WRITIN.T2_HANDWRITING.WORD_SPACING`, outcome `a`, form direct, rung 1.
 
-**Q:** How many words are in "Mama cooks food."?
-Options: **3** | 13 | 4
-- If a child answers "13": Count the gaps, then add one. Mama, cooks, food: three words.
-- If a child answers "4": Count the gaps, then add one. Mama, cooks, food: three words.
+**Q:** How many words are in "We wash our hands."?
+Options: 5 | **4** | 3
+- If a child answers "5": Count the gaps, then add one. We, wash, our, hands: four words.
+- If a child answers "3": Count the gaps, then add one. We, wash, our, hands: four words.
 
 ### english3.spacing.text
 
 Skill `WRITIN.T2_HANDWRITING.WORD_SPACING`, outcome `a`, form word, rung 2.
 
-**Q:** Read what Juma wrote: "Ilove my school." Where is a space missing?
-Options: **between I and love** | inside school | no space is missing
-- If a child answers "inside school": A word is one block: no gap inside.
-- If a child answers "no space is missing": Put a finger after each word. I and love are two words, so they need a space.
+**Q:** Read what Kamau wrote: "Ilike mangoes." How many words did he mean to write?
+Options: **3** | 4 | 2
+- If a child answers "4": Count the gaps, then add one. I, like, mangoes: three words.
+- If a child answers "2": Count the gaps, then add one. I, like, mangoes: three words.
 
 ### english3.on-line.choose
 
 Skill `WRITIN.T3_HANDWRITING.LETTERS_ON_LINE`, outcome `a`, form direct, rung 1.
 
-**Q:** How should a line of writing go across the page?
-Options: climbing up to the right | **straight along the line** | falling down to the right
-- If a child answers "climbing up to the right": Check the line after every word.
-- If a child answers "falling down to the right": Check the line after every word.
+**Q:** Where does the tail of g go?
+Options: above the line | on the line | **below the line**
+- If a child answers "above the line": Tails go down, under the floor.
+- If a child answers "on the line": Tails go down, under the floor.
 
 ### english3.on-line.text
 
 Skill `WRITIN.T3_HANDWRITING.LETTERS_ON_LINE`, outcome `a`, form word, rung 2.
 
 **Q:** The teacher looks at Wanjiru's book. She started writing in the margin. What should she do?
-Options: start at the very edge of the page | **start just after the margin** | start in the middle
+Options: start at the very edge of the page | start in the middle | **start just after the margin**
 - If a child answers "start at the very edge of the page": Start next to the red line. The margin stays empty.
 - If a child answers "start in the middle": Start next to the red line. The margin stays empty.
 
@@ -1304,16 +1304,16 @@ Options: start at the very edge of the page | **start just after the margin** | 
 
 Skill `WRITIN.T4_HANDWRITING.B_D_P_Q`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "Put the pen in your ___."
-Options: dag | **bag** | pag
-- If a child answers "dag": Make a bed with your fists: b at the start, d at the end.
-- If a child answers "pag": B reaches up; p hangs down. Bag starts with b.
+**Q:** Which word fits in the gap? "I sleep in my ___."
+Options: beb | **bed** | ded
+- If a child answers "beb": Make a bed with your fists: b at the start, d at the end.
+- If a child answers "ded": Make a bed with your fists: b at the start, d at the end.
 
 ### english3.bdpq.type
 
 Skill `WRITIN.T4_HANDWRITING.B_D_P_Q`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Put the pen in your ___."
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Put the pen in your ___."
 Answer: **bag**
 - If a child answers "dag": Make a bed with your fists: b at the start, d at the end.
 - If a child answers "pag": B reaches up; p hangs down. Bag starts with b.
@@ -1322,10 +1322,10 @@ Answer: **bag**
 
 Skill `WRITIN.T4_HANDWRITING.B_D_P_Q`, outcome `a`, form spot, rung 3.
 
-**Q:** Wanjiru wrote three sentences about home. One of them has a mistake. Which one?
-Steps: **Yesterday it asw raining.** / The queen is the wife of the king. / A pig says oink.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
-- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Zawadi wrote three sentences about home. One of them has a mistake. Which one?
+Steps: The dog barked at the cat. / The ducks swim in the pond. / **Put the pen in your dag.**
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
+- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
 ### english3.spell-dr-gr-shr.gap
 
@@ -1340,18 +1340,18 @@ Options: **grapes** | garapes | glapes
 
 Skill `WRITIN.T6_SPELLING.SPELL_DR_GR_SHR`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "The cows eat green ___."
-Answer: **grass**
-- If a child answers "glass": Grass: g-r. Grass starts with gr.
-- If a child answers "garass": G and r sit together: gr. Grass starts with gr.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Please ___ your water."
+Answer: **drink**
+- If a child answers "jrink": It sounds like j, but we write d-r.
+- If a child answers "dirink": G and r sit together: gr. Drink starts with dr.
 
 ### english3.spell-dr-gr-shr.spot
 
 Skill `WRITIN.T6_SPELLING.SPELL_DR_GR_SHR`, outcome `a`, form spot, rung 3.
 
-**Q:** Musa wrote three sentences about the garden. One of them has a mistake. Which one?
-Steps: **Water runs into the jrain.** / Papa can drive a car. / We pick ripe grapes from the vine.
-- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
+**Q:** Onyango wrote three sentences about the garden. One of them has a mistake. Which one?
+Steps: Maize plants grow tall. / **Papa can durive a car.** / The cows eat green grass.
+- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.spell-dw-tw-nk-sq.gap
@@ -1359,7 +1359,7 @@ Steps: **Water runs into the jrain.** / Papa can drive a car. / We pick ripe gra
 Skill `WRITIN.T7_SPELLING.SPELL_DW_TW_NK_SQ`, outcome `a`, form direct, rung 1.
 
 **Q:** Which word fits in the gap? "A ___ ran up the tree."
-Options: **squirrel** | skwirrel | sqirrel
+Options: skwirrel | sqirrel | **squirrel**
 - If a child answers "skwirrel": The sound skw is spelt squ. Squirrel has q and u: squ.
 - If a child answers "sqirrel": Q never goes without u: squ. Squirrel has q and u: squ.
 
@@ -1367,7 +1367,7 @@ Options: **squirrel** | skwirrel | sqirrel
 
 Skill `WRITIN.T7_SPELLING.SPELL_DW_TW_NK_SQ`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Wash the cups in the ___."
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "Wash the cups in the ___."
 Answer: **sink**
 - If a child answers "sing": Bank ends with k. Sink ends with nk.
 - If a child answers "sinng": Bank ends with k. Sink ends with nk.
@@ -1376,125 +1376,125 @@ Answer: **sink**
 
 Skill `WRITIN.T7_SPELLING.SPELL_DW_TW_NK_SQ`, outcome `a`, form spot, rung 3.
 
-**Q:** Omondi wrote three sentences about safety. One of them has a mistake. Which one?
-Steps: A squirrel ran up the tree. / **Wash the cups in the sing.** / We keep money in a bank.
-- If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
+**Q:** Njeri wrote three sentences about safety. One of them has a mistake. Which one?
+Steps: **A skware has four equal sides.** / Wash the cups in the sink. / The clock struck twelve.
+- If a child answers "Step 2": Step 2 follows on correctly from the step before it. The mistake happens earlier.
 - If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.spell-ft-ct-lt-rd.gap
 
 Skill `WRITIN.T8_SPELLING.SPELL_FT_CT_LT_RD`, outcome `a`, form direct, rung 1.
 
-**Q:** Which word fits in the gap? "Wanjiku sent a birthday ___."
-Options: cardi | **card** | cart
-- If a child answers "cardi": Belt stops at t. Card ends with rd.
-- If a child answers "cart": Bird ends with d. Card ends with rd.
+**Q:** Which word fits in the gap? "A ___ sang in the tree."
+Options: **bird** | birdi | birt
+- If a child answers "birdi": Belt stops at t. Bird ends with rd.
+- If a child answers "birt": Bird ends with d. Bird ends with rd.
 
 ### english3.spell-ft-ct-lt-rd.type
 
 Skill `WRITIN.T8_SPELLING.SPELL_FT_CT_LT_RD`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "An ant is an ___."
-Answer: **insect**
-- If a child answers "inseck": Insect ends with c then t. Insect ends with ct.
-- If a child answers "insec": Gift ends with f and t. Insect ends with ct.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "My pillow is ___."
+Answer: **soft**
+- If a child answers "sof": Gift ends with f and t. Soft ends with ft.
+- If a child answers "softi": Belt stops at t. Soft ends with ft.
 
 ### english3.spell-ft-ct-lt-rd.spot
 
 Skill `WRITIN.T8_SPELLING.SPELL_FT_CT_LT_RD`, outcome `a`, form spot, rung 3.
 
-**Q:** Hassan wrote three sentences about animals. One of them has a mistake. Which one?
-Steps: Wanjiku sent a birthday card. / Put salt in the soup. / **Papa wears a belti.**
+**Q:** Akinyi wrote three sentences about animals. One of them has a mistake. Which one?
+Steps: The ground is very hard. / **An ant is an insec.** / Grandma gave me a gift.
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
-- If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
+- If a child answers "Step 3": Step 3 follows on correctly from the step before it. The mistake happens earlier.
 
 ### english3.commas.choose
 
 Skill `WRITIN.T9_PUNCTUATION_THE_COMM.COMMA_LIST`, outcome `a`, form direct, rung 1.
 
-**Q:** Which list about the shop is punctuated right?
-Options: I bought rice, beans and, sugar. | I bought rice and beans and sugar. | **I bought rice, beans and sugar.**
-- If a child answers "I bought rice, beans and, sugar.": No comma right after and. One comma, then and before the last thing.
-- If a child answers "I bought rice and beans and sugar.": Commas in place of and, except the last.
+**Q:** Which list about the festival is written right?
+Options: We had drums and flags and balloons and sweets. | We had drums flags balloons and sweets. | **We had drums, flags, balloons and sweets.**
+- If a child answers "We had drums and flags and balloons and sweets.": Commas in place of and, except the last.
+- If a child answers "We had drums flags balloons and sweets.": A comma between each item, and before the last.
 
 ### english3.commas.text
 
 Skill `WRITIN.T9_PUNCTUATION_THE_COMM.COMMA_LIST`, outcome `b`, form word, rung 2.
 
-**Q:** How many commas does this list need? "We ate rice beans peas and maize."
-Options: **2** | 0 | 3
+**Q:** How many commas does this list need? "I saw a lion a zebra and a giraffe."
+Options: **1** | 0 | 2
 - If a child answers "0": A comma between each item, and before the last.
-- If a child answers "3": No comma right after and. Rice, beans, peas and maize: two commas.
+- If a child answers "2": No comma right after and. A lion, a zebra and a giraffe: one comma.
 
 ### english3.capitals.choose
 
 Skill `WRITIN.T10_PUNCTUATION.CAPITAL_LETTERS`, outcome `a`, form direct, rung 1.
 
 **Q:** Which two sentences about the party are written right?
-Options: We sang. we danced. | We Sang. We Danced. | **We sang. We danced.**
-- If a child answers "We sang. we danced.": After every full stop, a capital.
+Options: **We sang. We danced.** | We Sang. We Danced. | We sang. we danced.
 - If a child answers "We Sang. We Danced.": Only starts and names. A new sentence after a full stop starts with a capital.
+- If a child answers "We sang. we danced.": After every full stop, a capital.
 
 ### english3.capitals.text
 
 Skill `WRITIN.T10_PUNCTUATION.CAPITAL_LETTERS`, outcome `b`, form word, rung 2.
 
-**Q:** Which word in "My sister and i ate mangoes." needs a capital letter?
-Options: mangoes | **i** | sister
-- If a child answers "mangoes": Only starts and names. I is always a capital.
-- If a child answers "sister": Only starts and names. I is always a capital.
+**Q:** Which word in "Halima lives in nyeri." needs a capital letter?
+Options: in | **nyeri** | lives
+- If a child answers "in": Only starts and names. Nyeri is the name of a place.
+- If a child answers "lives": Only starts and names. Nyeri is the name of a place.
 
 ### english3.end-marks.choose
 
 Skill `WRITIN.T10_PUNCTUATION.END_MARKS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which mark goes at the end? "What a loud drum"
-Options: ? | **!** | .
-- If a child answers "?": Asking? Question mark. It shows a strong feeling: exclamation mark.
+**Q:** Which mark goes at the end? "Help, the pot is burning"
+Options: **!** | . | ?
 - If a child answers ".": Every sentence ends with a mark.
+- If a child answers "?": Asking? Question mark. It shows a strong feeling: exclamation mark.
 
 ### english3.end-marks.text
 
 Skill `WRITIN.T10_PUNCTUATION.END_MARKS`, outcome `b`, form word, rung 2.
 
-**Q:** Which sentence about the fire is written right?
-Options: **Run, the house is on fire!** | Run, the house is on fire | Run, the house is on fire?
-- If a child answers "Run, the house is on fire": Every sentence ends with a mark.
-- If a child answers "Run, the house is on fire?": Asking? Question mark. A strong feeling ends with an exclamation mark.
+**Q:** A sentence goes on to the next line. Where does the full stop go?
+Options: at the end of the first line | at the end of every line | **at the end of the sentence**
+- If a child answers "at the end of the first line": The mark goes where the idea ends.
+- If a child answers "at the end of every line": The mark goes where the idea ends.
 
 ### english3.picture-words.choose
 
 Skill `WRITIN.T11_GUIDED_WRITING.PICTURE_WORDS`, outcome `a`, form direct, rung 1.
 
-**Q:** A picture shows one football. Which name is written right?
-Options: **football** | futbol | footballs
-- If a child answers "futbol": Look at the word, cover, write, check.
-- If a child answers "footballs": One thing: no -s. One football, spelt f-o-o-t-b-a-l-l.
+**Q:** The referee blows it to start a game. What is it called in English?
+Options: filimbi | **whistle** | whistles
+- If a child answers "filimbi": Say it in English: ball. One whistle, and its English name is whistle.
+- If a child answers "whistles": One thing: no -s. One whistle, and its English name is whistle.
 
 ### english3.picture-words.gap
 
 Skill `WRITIN.T11_GUIDED_WRITING.PICTURE_WORDS`, outcome `b`, form direct, rung 2.
 
-**Q:** Which word fits in the gap? "The referee blew the ___."
-Options: **whistle** | filimbi | wisel
-- If a child answers "filimbi": Say it in English: ball. Whistle has a silent t.
-- If a child answers "wisel": Look at the word, cover, write, check.
+**Q:** Which word fits in the gap? "Amina jumps with a skipping ___."
+Options: **rope** | kamba | roap
+- If a child answers "kamba": Say it in English: ball. In English it is a rope.
+- If a child answers "roap": Look at the word, cover, write, check.
 
 ### english3.picture-words.type
 
 Skill `WRITIN.T11_GUIDED_WRITING.PICTURE_WORDS`, outcome `a`, form direct, rung 2.
 
-**Q:** Spell it yourself: type the one word that is missing from this sentence. "Amina jumps with a skipping ___."
-Answer: **rope**
-- If a child answers "roap": Look at the word, cover, write, check.
-- If a child answers "kamba": Say it in English: ball. In English it is a rope.
+**Q:** Spell it yourself. Type the one missing word into the box below, then press check. "A runner wins a gold ___."
+Answer: **medal**
+- If a child answers "metal": Look at the word, cover, write, check.
+- If a child answers "medals": One thing: no -s. A winner gets one medal.
 
 ### english3.picture-words.spot
 
 Skill `WRITIN.T11_GUIDED_WRITING.PICTURE_WORDS`, outcome `b`, form spot, rung 3.
 
-**Q:** Makena wrote three sentences about games. One of them has a mistake. Which one?
-Steps: We kick the ball into the net. / The goalkeeper stands in front of the net. / **Amina jumps with a skipping roap.**
+**Q:** Mwangi wrote three sentences about games. One of them has a mistake. Which one?
+Steps: The goalkeeper stands in front of the net. / Juma hit the ball with a bat. / **A runner wins a gold metal.**
 - If a child answers "Step 1": Step 1 is right. Keep checking the steps after it.
 - If a child answers "Step 2": Step 2 is right. Keep checking the steps after it.
 
@@ -1502,53 +1502,53 @@ Steps: We kick the ball into the net. / The goalkeeper stands in front of the ne
 
 Skill `WRITIN.T12_PARAGRAPHS.JUMBLED_MAIN_IDEA`, outcome `a`, form direct, rung 1.
 
-**Q:** Sentences tell us that a cold makes us sneeze and cough. Which is the best title?
-Options: **What a Cold Does** | Sickness | Sneezing
-- If a child answers "Sickness": Does the title fit all and only these sentences?
-- If a child answers "Sneezing": Which answer covers every sentence?
+**Q:** Sentences tell us to wash hands and boil water. Which is the best title?
+Options: Boiling Water | **Keeping Clean to Stay Healthy** | Water
+- If a child answers "Boiling Water": Which answer covers every sentence?
+- If a child answers "Water": Does the title fit all and only these sentences?
 
 ### english3.jumbled.text
 
 Skill `WRITIN.T12_PARAGRAPHS.JUMBLED_MAIN_IDEA`, outcome `a`, form word, rung 2.
 
-**Q:** Read: "Eat vegetables. Drink clean water. The sky is blue. Wash fruit." Which sentence does not belong?
-Options: Eat vegetables. | Wash fruit. | **The sky is blue.**
-- If a child answers "Eat vegetables.": Does it fit the main idea? The sky is not about healthy food.
-- If a child answers "Wash fruit.": Does it fit the main idea? The sky is not about healthy food.
+**Q:** Read this sentence, then find the answer in it: "Cover food. Wash fruit. My uncle has a car. Boil water." Which sentence does not belong?
+Options: Wash fruit. | **My uncle has a car.** | Boil water.
+- If a child answers "Wash fruit.": Does it fit the main idea? The car is not about keeping food clean.
+- If a child answers "Boil water.": Does it fit the main idea? The car is not about keeping food clean.
 
 ### english3.order-sentences.choose
 
 Skill `WRITIN.T12_PARAGRAPHS.ORDER_SENTENCES`, outcome `b`, form direct, rung 1.
 
 **Q:** Which sentence comes first? "He fed the calf." "Kipchoge woke up early." "At last he went to school."
-Options: At last he went to school. | He fed the calf. | **Kipchoge woke up early.**
-- If a child answers "At last he went to school.": Finally belongs at the end. The name comes before he, and waking comes first.
+Options: He fed the calf. | **Kipchoge woke up early.** | At last he went to school.
 - If a child answers "He fed the calf.": The name comes first; then she.
+- If a child answers "At last he went to school.": Finally belongs at the end. The name comes before he, and waking comes first.
 
 ### english3.order-sentences.text
 
 Skill `WRITIN.T12_PARAGRAPHS.ORDER_SENTENCES`, outcome `b`, form word, rung 2.
 
-**Q:** "Baraka mixed flour and water." What comes next?
-Options: **"Then he cooked the chapati."** | "Finally they ate the chapati." | "He mixed flour."
-- If a child answers ""Finally they ate the chapati."": Finally belongs at the end. After mixing, he cooks.
-- If a child answers ""He mixed flour."": Find the first one by its clue word.
+**Q:** "Halima had a problem: her goat was lost." What comes next?
+Options: **"She looked for it in the bush."** | "Halima had a goat." | "At last the goat came home."
+- If a child answers ""Halima had a goat."": Find the first one by its clue word.
+- If a child answers ""At last the goat came home."": Finally belongs at the end. After the problem, she looks for the goat.
 
 ### english3.writing-steps.choose
 
 Skill `WRITIN.T14_GUIDED_WRITING.WRITING_STEPS`, outcome `a`, form direct, rung 1.
 
-**Q:** Is the first draft ready to hang on the wall?
-Options: Yes. It is finished. | **No. We revise and edit it first.** | Yes, if it is long.
-- If a child answers "Yes. It is finished.": A draft is a first try. A draft is revised and edited before we publish it.
-- If a child answers "Yes, if it is long.": A draft is a first try. A draft is revised and edited before we publish it.
+**Q:** Which order of the writing steps is right?
+Options: **plan, draft, revise, edit, publish** | draft, plan, revise, edit, publish | plan, draft, publish, revise, edit
+- If a child answers "draft, plan, revise, edit, publish": Think, write, improve, fix, share.
+- If a child answers "plan, draft, publish, revise, edit": Think, write, improve, fix, share.
 
 ### english3.writing-steps.text
 
 Skill `WRITIN.T14_GUIDED_WRITING.WRITING_STEPS`, outcome `a`, form word, rung 2.
 
 **Q:** Neema has revised her ideas. Which step comes next?
-Options: revising again | drafting | **editing**
+Options: **editing** | revising again | drafting
 - If a child answers "revising again": Revise the ideas; edit the spelling and marks.
 - If a child answers "drafting": Think, write, improve, fix, share.
 
@@ -1566,7 +1566,7 @@ Options: **Plants need water to grow.** | Rain is lovely. | Plants grow without 
 Skill `WRITIN.T15_GUIDED_WRITING_FACTU.FACT_SENTENCES`, outcome `a`, form word, rung 2.
 
 **Q:** Is "One day the river spoke to Juma." a fact or a story sentence?
-Options: **a story sentence** | an opinion | a fact
+Options: an opinion | **a story sentence** | a fact
 - If a child answers "an opinion": Can everyone check it? Then it is a fact.
 - If a child answers "a fact": Facts are true in real life. Rivers do not speak. One day starts a story.
 
@@ -1574,19 +1574,19 @@ Options: **a story sentence** | an opinion | a fact
 
 Skill `WRITIN.T15_GUIDED_WRITING_FACTU.ORDER_FACTS`, outcome `b`, form direct, rung 1.
 
-**Q:** Steps to wash hands: wet them, ..., rinse them, dry them. Which step is missing?
-Options: **rub them with soap** | dry them again | nothing is missing
-- If a child answers "dry them again": Can you cover the roots before the seedling is in?
-- If a child answers "nothing is missing": Can you cover the roots before the seedling is in?
+**Q:** Which order is right for picking up litter?
+Options: **put on gloves, collect litter, throw it in the bin** | collect litter, put on gloves, throw it in the bin | throw it in the bin, collect litter, put on gloves
+- If a child answers "collect litter, put on gloves, throw it in the bin": Ask what has to be done first.
+- If a child answers "throw it in the bin, collect litter, put on gloves": Ask what has to be done first.
 
 ### english3.order-facts.text
 
 Skill `WRITIN.T15_GUIDED_WRITING_FACTU.ORDER_FACTS`, outcome `b`, form word, rung 2.
 
-**Q:** What comes just before "plant the seed"?
-Options: pick the beans | water the plant | **dig a hole**
-- If a child answers "pick the beans": What must happen before anything else?
-- If a child answers "water the plant": What must happen before anything else?
+**Q:** What comes just before "water the seedling"?
+Options: pick the fruit | dig a hole | **cover the roots**
+- If a child answers "pick the fruit": What must happen before anything else?
+- If a child answers "dig a hole": Can you cover the roots before the seedling is in?
 
 ## How to sign a family off
 

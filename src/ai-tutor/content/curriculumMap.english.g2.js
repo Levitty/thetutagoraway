@@ -1887,8 +1887,7 @@ export const SKILLS = {
    "M2_BL_TWO_BEATS",
    "M2_SP_FIRST_LETTER",
    "M2_CK_VOICED"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T1_PRONUNCIATION_AND_VO.THEME_WORDS": {
   "name": "Know and choose the new words of the theme",
@@ -1915,8 +1914,7 @@ export const SKILLS = {
    "M2_TW_HOME_WORD",
    "M2_TW_SOUND_ALIKE",
    "M2_TW_PERSON_THING"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T1_PRONUNCIATION_AND_VO.FOLLOW_TWO_STEP": {
   "name": "Listen to and carry out a two-step spoken instruction",
@@ -1994,8 +1992,7 @@ export const SKILLS = {
    "M2_PR_NO_CLUE",
    "M2_PR_ALREADY",
    "M2_PR_AFRAID"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T1_COMPREHENSION.WORD_FROM_CONTEXT": {
   "name": "Work out the meaning of a new word from the sentence and picture",
@@ -2024,8 +2021,7 @@ export const SKILLS = {
    "M2_WC_GIVE_UP",
    "M2_WC_PICTURE_ONLY",
    "M2_WC_USUAL_MEANING"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T1_COMPREHENSION.DIRECT_QUESTIONS": {
   "name": "Answer questions whose answers are stated in the text",
@@ -2055,8 +2051,7 @@ export const SKILLS = {
    "M2_DQ_WRONG_WORD",
    "M2_DQ_WORD_MATCH",
    "M2_DQ_YES_NO"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T1_VERB_TO_BE_PAST_TENS.WAS_WERE": {
   "name": "Use was and were for the past",
@@ -2074,8 +2069,7 @@ export const SKILLS = {
    "M2_WW_I_WERE",
    "M2_WW_IS_PAST",
    "M2_WW_CHILDREN_WAS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T1_VERB_TO_BE_PAST_TENS.OBJECT_PRONOUNS": {
   "name": "Use us, you and them after a verb or a preposition",
@@ -2095,8 +2089,7 @@ export const SKILLS = {
    "M2_OP_THEY_FOR_THEM",
    "M2_OP_US_SUBJECT",
    "M2_OP_PREP_THEY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T1_HANDWRITING.DESCENDERS": {
   "name": "Know the letters whose tails hang below the line",
@@ -2112,8 +2105,7 @@ export const SKILLS = {
    "M2_DE_TALL",
    "M2_DE_J_I",
    "M2_DE_CAPITAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T1_HANDWRITING.HANDWRITING_NEAT": {
   "name": "Form letters, ascenders and descenders neatly in long words",
@@ -2155,8 +2147,7 @@ export const SKILLS = {
    "M2_SH_S",
    "M2_OA_SHORT_O",
    "M2_CL_CR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T2_PRONUNCIATION_AND_VO.SAY_CONSONANT_SOUNDS": {
   "name": "Say words with consonant blends and the th, sh and ch sounds clearly",
@@ -2237,8 +2228,7 @@ export const SKILLS = {
    "M2_IQ_GUESS",
    "M2_IQ_TOO_FAR",
    "M2_IQ_COPY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T2_COMPREHENSION.TEXT_TO_LIFE": {
   "name": "Connect a text to his or her own life",
@@ -2257,8 +2247,7 @@ export const SKILLS = {
    "M2_TL_CHANGES_TEXT",
    "M2_TL_SAME_ONLY",
    "M2_TL_ONE_WORD"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T2_VERB_TO_DO_PRESENT_A.SUBJECT_PRONOUNS": {
   "name": "Use we, you and they as the subject",
@@ -2273,8 +2262,7 @@ export const SKILLS = {
    "M2_SP_HE_SHE",
    "M2_SP_THEM_SUBJECT",
    "M2_SP_US_SUBJECT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T2_VERB_TO_DO_PRESENT_A.VERB_DO": {
   "name": "Use do, does and did",
@@ -2292,8 +2280,7 @@ export const SKILLS = {
    "M2_DO_DID_ED",
    "M2_DO_DOES_PAST",
    "M2_DO_THEY_DOES"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T2_HANDWRITING.ASCENDERS": {
   "name": "Know the tall letters that reach up",
@@ -2309,8 +2296,7 @@ export const SKILLS = {
    "M2_AS_WHICH",
    "M2_AS_CAPITAL",
    "M2_AS_T_LIKE_L"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T3_PRONUNCIATION_AND_VO.S_L_FL_AY": {
   "name": "Hear and pick out words with s, l, fl and the long a sound",
@@ -2326,8 +2312,7 @@ export const SKILLS = {
    "M2_FL_FR",
    "M2_L_R",
    "M2_S_SH"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T3_PRONUNCIATION_AND_VO.USE_WORDS_SENTENCES": {
   "name": "Use new words in short spoken sentences",
@@ -2364,8 +2349,7 @@ export const SKILLS = {
    "M2_HV_HAVING",
    "M2_HV_PAST",
    "M2_HV_WE_HAS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T4_PRONUNCIATION_AND_VO.NG_EE_ST_GL": {
   "name": "Hear and pick out words with ng, the long e sound, st and gl",
@@ -2383,8 +2367,7 @@ export const SKILLS = {
    "M2_EE_SHORT_I",
    "M2_ST_TWO_BEATS",
    "M2_GL_GR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T4_PRONUNCIATION_AND_VO.SAY_VOWEL_SOUNDS": {
   "name": "Say short and long vowel sounds so the right word is heard",
@@ -2430,8 +2413,7 @@ export const SKILLS = {
    "M2_PA_PRESENT",
    "M2_PA_SPELL",
    "M2_PA_DID_PAST"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T4_HANDWRITING.HANDWRITING_ASPECTS": {
   "name": "Know what makes handwriting good: shape, spacing, lines and capitals",
@@ -2449,8 +2431,7 @@ export const SKILLS = {
    "M2_HA_FLOAT",
    "M2_HA_CAPS",
    "M2_HA_DARK"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T4_HANDWRITING.GL_Y_WORDS": {
   "name": "Make theme words with gl and y",
@@ -2467,8 +2448,7 @@ export const SKILLS = {
    "M2_GY_GR_FOR_GL",
    "M2_GY_EXTRA_VOWEL",
    "M2_GY_JULY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T5_PRONUNCIATION_AND_VO.NT_SL_AR_ND_NK": {
   "name": "Hear and pick out words with nt, sl, ar, nd and nk",
@@ -2486,8 +2466,7 @@ export const SKILLS = {
    "M2_NT_ND",
    "M2_NK_NG",
    "M2_SL_S"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T5_NOUNS_PLURALS_OF_IRR.IRREGULAR_PLURALS": {
   "name": "Use the plurals of irregular nouns",
@@ -2505,8 +2484,7 @@ export const SKILLS = {
    "M2_PL_FEETS",
    "M2_PL_SHEEPS",
    "M2_PL_ONE_TEETH"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T5_SPELLING.SPELL_GRADE_WORDS": {
   "name": "Spell Grade 2 words correctly",
@@ -2523,8 +2501,7 @@ export const SKILLS = {
    "M2_SG_DROP_LETTER",
    "M2_SG_SWAP",
    "M2_SG_DOUBLE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T6_PRONUNCIATION_AND_VO.EAR_TH_WH_TW": {
   "name": "Hear and pick out words with ear, the two th sounds, wh and tw",
@@ -2540,8 +2517,7 @@ export const SKILLS = {
    "M2_THV_D",
    "M2_WH_H",
    "M2_EAR_TWO_BEATS"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T6_TENSE_PAST_CONTINUOU.PAST_CONTINUOUS": {
   "name": "Use the past continuous tense",
@@ -2559,8 +2535,7 @@ export const SKILLS = {
    "M2_PC_NO_BE",
    "M2_PC_THEY_WAS",
    "M2_PC_ING_SPELL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T6_SPELLING.SPELL_TH_WH_TW_EAR": {
   "name": "Spell words with th, wh, tw and ear",
@@ -2578,8 +2553,7 @@ export const SKILLS = {
    "M2_SWT_WH_W",
    "M2_SWT_TW_TU",
    "M2_SWT_EAR_IA"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T7_PRONUNCIATION_AND_VO.ND_NK_AY_OA_IE": {
   "name": "Hear and pick out words with nd, nk and the long a, o and i sounds",
@@ -2598,8 +2572,7 @@ export const SKILLS = {
    "M2_OE_SHORT_O",
    "M2_ND_DROP",
    "M2_AY_SHORT_A"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T7_COMPREHENSION.CHARACTERS_EVENTS": {
   "name": "Name and describe the characters and events in a text",
@@ -2619,8 +2592,7 @@ export const SKILLS = {
    "M2_CE_MAIN_ONLY",
    "M2_CE_LOOKS_ONLY",
    "M2_CE_EVENT_PERSON"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T7_CONJUNCTIONS.CONJ_OR": {
   "name": "Use or to give a choice",
@@ -2638,8 +2610,7 @@ export const SKILLS = {
    "M2_OR_YES",
    "M2_OR_BOTH",
    "M2_OR_POSITION"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T7_SPELLING.SPELL_NK_ND_AR": {
   "name": "Spell words with nk, nd and ar",
@@ -2657,8 +2628,7 @@ export const SKILLS = {
    "M2_SNA_ND_N",
    "M2_SNA_AR_A",
    "M2_SNA_AR_AA"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T8_PRONUNCIATION_AND_VO.BR_SCHWA_EE_AY_OA": {
   "name": "Hear and pick out words with br, the weak vowel and the long e, a and o sounds",
@@ -2677,8 +2647,7 @@ export const SKILLS = {
    "M2_BR_BL",
    "M2_EE_EA_DIFFERENT",
    "M2_OA_OW_DIFFERENT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T8_CARDINAL_AND_ORDINAL.CARDINAL_ORDINAL": {
   "name": "Tell and use counting numbers and order numbers",
@@ -2696,8 +2665,7 @@ export const SKILLS = {
    "M2_CO_FIVETH",
    "M2_CO_POSITION_TWO",
    "M2_CO_ORDINAL_COUNT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T8_CARDINAL_AND_ORDINAL.THESE_THOSE": {
   "name": "Use these and those for things near and far",
@@ -2714,8 +2682,7 @@ export const SKILLS = {
    "M2_TT_NEAR_FAR",
    "M2_TT_SINGULAR_NOUN",
    "M2_TT_THEM"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T8_SPELLING.SPELL_VOWEL_TEAMS": {
   "name": "Spell words with br and the long e, a and o sounds",
@@ -2733,8 +2700,7 @@ export const SKILLS = {
    "M2_SVT_BR_BL",
    "M2_SVT_ER_A",
    "M2_SVT_OA_O"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T9_PRONUNCIATION_AND_VO.CR_ER_Y_AR": {
   "name": "Hear and pick out words with cr, er, the long a and i sounds, y as ee and ar",
@@ -2753,8 +2719,7 @@ export const SKILLS = {
    "M2_Y_LONG_I",
    "M2_Y_CONSONANT",
    "M2_CR_CL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T9_COMPREHENSION.SETTING": {
   "name": "Say where and when a story happens",
@@ -2772,8 +2737,7 @@ export const SKILLS = {
    "M2_SE_NO_TIME",
    "M2_SE_OWN_PLACE",
    "M2_SE_PICTURE_WRONG"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T9_COMPREHENSION.MAIN_IDEA": {
   "name": "Say what a text is mainly about",
@@ -2791,8 +2755,7 @@ export const SKILLS = {
    "M2_MI_TOO_WIDE",
    "M2_MI_FIRST",
    "M2_MI_STORY_ONLY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T9_COMPREHENSION.RETELL_IN_ORDER": {
   "name": "Retell the events of a text in order in his or her own words",
@@ -2827,8 +2790,7 @@ export const SKILLS = {
    "M2_GP_BOY_COW",
    "M2_GP_SAME_WORD",
    "M2_GP_UNCLE_AUNT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T9_PUNCTUATION_THE_COMM.COMMA_LIST": {
   "name": "Use commas in a list",
@@ -2844,8 +2806,7 @@ export const SKILLS = {
    "M2_LC_AND_EVERY",
    "M2_LC_FULL_STOP",
    "M2_LC_AFTER_AND"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T10_PRONUNCIATION_AND_VO.EAR_ER_DR_OI_IE": {
   "name": "Hear and pick out words with ear, er, dr, oi and the long i sound",
@@ -2864,8 +2825,7 @@ export const SKILLS = {
    "M2_DR_J",
    "M2_ER_E",
    "M2_EAR_AIR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T10_COMPREHENSION.MENTAL_PICTURE": {
   "name": "Picture characters, places and events from the words",
@@ -2882,8 +2842,7 @@ export const SKILLS = {
    "M2_MP_OWN",
    "M2_MP_WHO",
    "M2_MP_NUMBER"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T10_PREPOSITIONS.PREPOSITIONS": {
   "name": "Use beside, above, over, below, across, to and at",
@@ -2901,8 +2860,7 @@ export const SKILLS = {
    "M2_PP_BELOW_BEHIND",
    "M2_PP_ACROSS_ALONG",
    "M2_PP_TO_AT"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T10_PUNCTUATION_THE_EXCL.EXCLAMATION_MARK": {
   "name": "Recognise and use the exclamation mark",
@@ -2918,8 +2876,7 @@ export const SKILLS = {
    "M2_XM_NONE",
    "M2_XM_MIDDLE",
    "M2_XM_QUESTION"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.FR_OW_OR_SCHWA": {
   "name": "Hear and pick out words with fr, ow, or and the weak vowel",
@@ -2938,8 +2895,7 @@ export const SKILLS = {
    "M2_OR_SHORT_O",
    "M2_FR_FL",
    "M2_ER_END_FULL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.READIN.T11_FLUENCY.PHRASE_READING": {
   "name": "Read in phrases instead of word by word",
@@ -2975,8 +2931,7 @@ export const SKILLS = {
    "M2_CM_ER_FOR_EST",
    "M2_CM_BIGER",
    "M2_CM_NO_THAN"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T11_GUIDED_WRITING.WRITE_SENTENCES": {
   "name": "Write simple sentences with theme words",
@@ -3011,8 +2966,7 @@ export const SKILLS = {
    "M2_GR_KR",
    "M2_PR_PL",
    "M2_OY_IE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T12_POSSESSIVE_PRONOUNS.POSSESSIVE_PRONOUNS": {
   "name": "Use mine, yours, ours, hers and his",
@@ -3030,8 +2984,7 @@ export const SKILLS = {
    "M2_PO_MINE_NOUN",
    "M2_PO_APOSTROPHE",
    "M2_PO_US"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T12_GUIDED_WRITING.PICTURE_NAMES": {
   "name": "Name the objects in pictures",
@@ -3048,8 +3001,7 @@ export const SKILLS = {
    "M2_PN_NEAR",
    "M2_PN_SOUND",
    "M2_PN_PLURAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T12_GUIDED_WRITING.PICTURE_SENTENCES": {
   "name": "Write sentences from picture prompts",
@@ -3087,8 +3039,7 @@ export const SKILLS = {
    "M2_SM_SN",
    "M2_U_YOU",
    "M2_OU_OA"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T13_WH_QUESTIONS.WH_QUESTIONS": {
   "name": "Ask questions with what, where, when and who",
@@ -3106,8 +3057,7 @@ export const SKILLS = {
    "M2_WH_WHO_WHAT",
    "M2_WH_ORDER",
    "M2_WH_NO_MARK"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T13_GUIDED_WRITING.WORD_ORDER": {
   "name": "Put jumbled words in order to make a sentence",
@@ -3125,8 +3075,7 @@ export const SKILLS = {
    "M2_WO_ADJ_AFTER",
    "M2_WO_VERB_FIRST",
    "M2_WO_CAPITAL"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LISTEN.T14_PRONUNCIATION_AND_VO.K_SN_SP_U": {
   "name": "Hear and pick out words with the k sound, sn, sp and u",
@@ -3144,8 +3093,7 @@ export const SKILLS = {
    "M2_SN_SM",
    "M2_SP_S",
    "M2_U_A"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T14_ADVERBS_OF_TIME.ADVERBS_TIME": {
   "name": "Use adverbs of time: soon, late, now, today, tomorrow, early",
@@ -3163,8 +3111,7 @@ export const SKILLS = {
    "M2_AT_SOON_NOW",
    "M2_AT_EARLY_LATE",
    "M2_AT_TODAY_TENSE"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T14_GUIDED_WRITING.RECOUNT_EVENTS": {
   "name": "Write a short sequence of three or four events from a story",
@@ -3203,8 +3150,7 @@ export const SKILLS = {
    "M2_SCR_STR",
    "M2_SW_TWO_BEATS",
    "M2_STR_SPR"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T15_IMPERATIVES_COMMANDS.COMMANDS": {
   "name": "Recognise, follow and give simple commands",
@@ -3223,8 +3169,7 @@ export const SKILLS = {
    "M2_IM_ING",
    "M2_IM_NO_PLEASE",
    "M2_IM_S"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.LANGUA.T15_IMPERATIVES_COMMANDS.EXCITEMENT_WORDS": {
   "name": "Use interjections of excitement and joy",
@@ -3241,8 +3186,7 @@ export const SKILLS = {
    "M2_EX_NO_MARK",
    "M2_EX_HOME_WORD",
    "M2_EX_EVERY"
-  ],
-  "nofamily": "questions"
+  ]
  },
  "ENGL.G2.WRITIN.T15_GUIDED_WRITING.PUNCTUATE_SENTENCES": {
   "name": "Write well-punctuated sentences",
@@ -3260,8 +3204,7 @@ export const SKILLS = {
    "M2_PU_SMALL_I",
    "M2_PU_QUESTION_STOP",
    "M2_PU_AFTER_STOP"
-  ],
-  "nofamily": "questions"
+  ]
  }
 };
 export const MIS_FEEDBACK = {
