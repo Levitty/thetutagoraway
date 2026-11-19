@@ -84,6 +84,7 @@ export default {
   'kiswahili_g5_d.js': 'kiswahili_g5_signed.js',
   'kiswahili_g5_e.js': 'kiswahili_g5_signed.js',
   'kiswahili_g5_f.js': 'kiswahili_g5_signed.js',
+  'kiswahili_g5_g.js': 'kiswahili_g5_signed.js',
   'kiswahili_g6_a.js': 'kiswahili_g6_signed.js',
   'kiswahili_g6_b.js': 'kiswahili_g6_signed.js',
   'kiswahili_g6_c.js': 'kiswahili_g6_signed.js',
