@@ -5,7 +5,7 @@
 // Build with: node scripts/build-environmental-grade.mjs <n>.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { scienceDepthTests } from './scienceDepth.mjs';
 import { EA_NOT_TESTED } from '../../scripts/data/environmental-depth/common.mjs';
 
@@ -13,19 +13,27 @@ const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8')
 
 export async function environmentalDepthTests({ grade, outcomes, totals, minDown = 0.5 }) {
   const { AWAITING } = await import(`../../src/ai-tutor/content/families/environmentalactivities_g${grade}_awaiting.js`);
-  scienceDepthTests({ dir: 'environmental_activities', subject: 'environmentalactivities', grade, outcomes, noFamilies: AWAITING, minDown, notTested: EA_NOT_TESTED, families: false });
+  const used = await familySkills('environmentalactivities', grade);   // null until the grade has a subject entry (first families 19 Nov 2026)
+  scienceDepthTests({ dir: 'environmental_activities', subject: 'environmentalactivities', grade, outcomes, noFamilies: AWAITING, minDown, notTested: EA_NOT_TESTED, families: !!used });
   lowerGradeTests({ label: `environmentalactivities Grade ${grade}`, file: `curriculum/environmental_activities/g${grade}.json`,
-    sql: `supabase/migrations/20261127_environmental_activities_g${grade}_skills_misconceptions.sql`, attitude: EA_NOT_TESTED, totals, awaiting: AWAITING, readinessPrefix: 'ENVI.PP2.READINESS.' });
+    sql: `supabase/migrations/20261127_environmental_activities_g${grade}_skills_misconceptions.sql`, attitude: EA_NOT_TESTED, totals, awaiting: AWAITING, used, readinessPrefix: 'ENVI.PP2.READINESS.' });
+}
+
+// The skills a subject-grade's families name, or null when it has no subject entry yet.
+export async function familySkills(subject, grade) {
+  const url = new URL(`../../src/ai-tutor/content/subjects/${subject}_g${grade}.js`, import.meta.url);
+  if (!existsSync(url)) return null;
+  return new Set((await import(url)).default.families.map(f => f.cskill));
 }
 
 // Shared by CRE Grades 1-3 (tests/helpers/creDepth.mjs) and Environmental Activities Grades 1-3.
-export function lowerGradeTests({ label, file, sql: sqlFile, attitude, totals, awaiting, readinessPrefix }) {
+export function lowerGradeTests({ label, file, sql: sqlFile, attitude, totals, awaiting, used = null, readinessPrefix }) {
   const source = JSON.parse(read(file));
   const skills = source.sub_strands.flatMap(s => s.skills);
 
-  test(`${label}: the depth pass totals, and every skill awaits a family (none exist yet)`, () => {
+  test(`${label}: the depth pass totals, and every skill with no family is in the awaiting list`, () => {
     assert.deepEqual([source.totals.skills, source.totals.prerequisites, source.totals.misconceptions], totals);
-    assert.deepEqual(awaiting, skills.map(k => k.code));
+    assert.deepEqual(awaiting, skills.map(k => k.code).filter(c => !used?.has(c)));
   });
 
   test(`${label}: no two misconceptions share a cause`, () => {

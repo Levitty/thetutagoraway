@@ -35,7 +35,7 @@ const load = (g) => { const f = join(ROOT, `curriculum/cre/g${g}.json`); return 
 const MIS_PREFIX = { 1: 'M_C1_', 2: 'M_C2_', 3: 'M_C3_', 4: 'M_C4_', 5: 'M_C5_', 6: 'M_C6_', 7: 'M_CR7_', 8: 'M_CR8_' }[GRADE];
 
 async function writeAwaiting() {
-  if (LOWER) { const n = writeAwaitingAll(ROOT, `src/ai-tutor/content/families/cre_g${GRADE}_awaiting.js`, load(GRADE), { label: `Grade ${GRADE} CRE`, generator: `scripts/build-cre-grade.mjs ${GRADE}` }); console.log(`cre g${GRADE}: ${n} skills with no family yet`); return; }
+  if (LOWER) { const n = await writeAwaitingAll(ROOT, `src/ai-tutor/content/families/cre_g${GRADE}_awaiting.js`, load(GRADE), { label: `Grade ${GRADE} CRE`, generator: `scripts/build-cre-grade.mjs ${GRADE}` }); console.log(`cre g${GRADE}: ${n} skills with no family yet`); return; }
   const entry = (await import(`../src/ai-tutor/content/subjects/cre_g${GRADE}.js?${Date.now()}`)).default;
   const used = new Set(entry.families.map(f => f.cskill));
   const list = Object.keys(entry.map.skills).filter(c => !used.has(c));

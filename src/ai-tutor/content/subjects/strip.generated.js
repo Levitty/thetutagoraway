@@ -64,6 +64,8 @@ export default {
   'english_g9_a.js': 'english_g9_signed.js',
   'english_g9_b.js': 'english_g9_signed.js',
   'english_g9_reading.js': 'english_g9_signed.js',
+  'environmentalactivities_g3_a.js': 'environmentalactivities_g3_signed.js',
+  'environmentalactivities_g3_b.js': 'environmentalactivities_g3_signed.js',
   'integratedscience_g7_a.js': 'integratedscience_g7_signed.js',
   'integratedscience_g7_b.js': 'integratedscience_g7_signed.js',
   'integratedscience_g7_c.js': 'integratedscience_g7_signed.js',
