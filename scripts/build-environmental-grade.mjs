@@ -54,7 +54,7 @@ writeFileSync(join(ROOT, `curriculum/environmental_activities/g${GRADE}.json`), 
 console.log(`environmental activities g${GRADE}: ${newSkills} skills, ${cur.totals.prerequisites} prerequisites (${sw.switched} lower-grade outcomes now name skills, ${sw.kept} kept as outcomes), ${added.mis} misconceptions, ${nRubric} practical outcomes to the teacher's rubric, ${Object.keys(files).length} teaching pack files`);
 
 run(['scripts/build-subject-map.mjs', 'environmentalactivities', String(GRADE), '--dir', 'environmental_activities', '--title', 'Environmental Activities']);
-const n = writeAwaitingAll(ROOT, `src/ai-tutor/content/families/environmentalactivities_g${GRADE}_awaiting.js`, cur, { label: `Grade ${GRADE} Environmental Activities`, generator: `scripts/build-environmental-grade.mjs ${GRADE}` });
+const n = await writeAwaitingAll(ROOT, `src/ai-tutor/content/families/environmentalactivities_g${GRADE}_awaiting.js`, cur, { label: `Grade ${GRADE} Environmental Activities`, generator: `scripts/build-environmental-grade.mjs ${GRADE}` });
 console.log(`environmental activities g${GRADE}: ${n} skills with no family yet`);
 
 const MIG = `20261127_environmental_activities_g${GRADE}_skills_misconceptions.sql`;

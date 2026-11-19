@@ -8,7 +8,7 @@
 // ============================================================================
 import { readFileSync, writeFileSync } from 'node:fs';
 
-export const writeNonQ = async ({ subject, grade, title, curriculumFile, entryFile, classify, needs, notes = [], prefix }) => {
+export const writeNonQ = async ({ subject, grade, title, curriculumFile, entryFile, classify, needs, notes = [], prefix, date = '2026-11-13' }) => {
   const cur = JSON.parse(readFileSync(new URL(`../../${curriculumFile}`, import.meta.url), 'utf8'));
   const entry = (await import(`../../${entryFile}`)).default;
   const withFamily = new Set(entry.families.map(f => f.outcome));
@@ -21,8 +21,8 @@ export const writeNonQ = async ({ subject, grade, title, curriculumFile, entryFi
     rows.push({ code: o.code, k, has, text: o.text, line: `| ${o.code.slice(prefix.length)} | ${k} | ${has ? (k === 'Q' ? 'yes' : 'yes (knowledge half)') : (k === 'Q' ? 'NO' : 'no')} | ${cell(o.text)} | ${k === 'Q' ? 'Question families.' : needs[k]} |` });
   }
   const total = rows.length, withFam = rows.filter(r => r.has).length, qNo = rows.filter(r => r.k === 'Q' && !r.has);
-  const date = '2026-11-13';
-  const md = `# ${title}: outcomes a question cannot fully test (13 Nov 2026)
+  const day = `${Number(date.slice(8))} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
+  const md = `# ${title}: outcomes a question cannot fully test (${day})
 
 Built from \`${curriculumFile}\` and the registry entry. Outcome text is KICD's, word for word. **Q** means a question can test it, **W** writing (composition marking), **O** speaking or an oral check (a teacher listening), **P** a practical task, product or portfolio, **A** an attitude (teacher observation).
 

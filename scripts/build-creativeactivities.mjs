@@ -9,12 +9,14 @@
 // the PP1-PP2 Creative Activities design; they are not rows of curriculum_skills.
 //   node scripts/build-creativeactivities.mjs 3      (then it rebuilds the in-app map: build-subject-map.mjs creativeactivities 3)
 // Idempotent. Official outcomes and sub-strand text are never touched. Skills 'proposed', misconceptions 'draft'.
-// No question families exist, so there is no subject entry (src/ai-tutor/content/subjects/) for Grades 1-3.
+// First question families 19 Nov 2026 (entry src/ai-tutor/content/subjects/creativearts_g<N>.js: one subject with Creative Arts, prefix CREA): only for skills whose knowledge
+// a tapped answer can honestly check; the skills with no family are listed in families/creativeactivities_g<N>_awaiting.js.
 // ============================================================================
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { applyRubric } from './data/creativearts-depth/lib.mjs';
 import { applyDepth } from './science-depth.mjs';
+import { writeAwaitingAll } from './lib/lower-grade.mjs';
 
 const GRADE = Number(process.argv[2]);
 if (![1, 2, 3].includes(GRADE)) { console.error('usage: node scripts/build-creativeactivities.mjs 1|2|3'); process.exit(1); }
@@ -40,3 +42,5 @@ g.status = `outcomes from KICD's text, word for word; skills, prerequisites and 
 writeFileSync(path, JSON.stringify(g, null, 1) + '\n');
 console.log(`creative activities g${GRADE}: ${g.totals.skills} skills, ${g.totals.prerequisites} prerequisites, ${g.totals.misconceptions} misconceptions; depth pass ${depth.subs} of ${depth.of} sub-strands (${depth.pack} teaching pack entries, ${nRubric} practical outcomes to the teacher's rubric)`);
 execFileSync(process.execPath, [new URL('build-subject-map.mjs', import.meta.url).pathname, 'creativeactivities', String(GRADE), '--dir', 'creative_activities', '--title', 'Creative Activities'], { stdio: 'inherit' });
+const nAwait = await writeAwaitingAll(new URL('..', import.meta.url).pathname, `src/ai-tutor/content/families/creativeactivities_g${GRADE}_awaiting.js`, g, { label: `Grade ${GRADE} Creative Activities`, generator: `scripts/build-creativeactivities.mjs ${GRADE}`, entry: `src/ai-tutor/content/subjects/creativearts_g${GRADE}.js` });
+console.log(`creative activities g${GRADE}: ${nAwait} skills with no family yet`);

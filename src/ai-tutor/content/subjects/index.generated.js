@@ -5,11 +5,15 @@ import agriculture_g6 from './agriculture_g6.js';
 import agriculture_g7 from './agriculture_g7.js';
 import agriculture_g8 from './agriculture_g8.js';
 import agriculture_g9 from './agriculture_g9.js';
+import cre_g1 from './cre_g1.js';
+import cre_g2 from './cre_g2.js';
+import cre_g3 from './cre_g3.js';
 import cre_g4 from './cre_g4.js';
 import cre_g5 from './cre_g5.js';
 import cre_g6 from './cre_g6.js';
 import cre_g7 from './cre_g7.js';
 import cre_g8 from './cre_g8.js';
+import creativearts_g3 from './creativearts_g3.js';
 import creativearts_g4 from './creativearts_g4.js';
 import creativearts_g5 from './creativearts_g5.js';
 import creativearts_g6 from './creativearts_g6.js';
@@ -25,6 +29,9 @@ import english_g6 from './english_g6.js';
 import english_g7 from './english_g7.js';
 import english_g8 from './english_g8.js';
 import english_g9 from './english_g9.js';
+import environmentalactivities_g1 from './environmentalactivities_g1.js';
+import environmentalactivities_g2 from './environmentalactivities_g2.js';
+import environmentalactivities_g3 from './environmentalactivities_g3.js';
 import integratedscience_g7 from './integratedscience_g7.js';
 import integratedscience_g8 from './integratedscience_g8.js';
 import integratedscience_g9 from './integratedscience_g9.js';
@@ -56,11 +63,15 @@ export const ENTRIES = [
   agriculture_g7,
   agriculture_g8,
   agriculture_g9,
+  cre_g1,
+  cre_g2,
+  cre_g3,
   cre_g4,
   cre_g5,
   cre_g6,
   cre_g7,
   cre_g8,
+  creativearts_g3,
   creativearts_g4,
   creativearts_g5,
   creativearts_g6,
@@ -76,6 +87,9 @@ export const ENTRIES = [
   english_g7,
   english_g8,
   english_g9,
+  environmentalactivities_g1,
+  environmentalactivities_g2,
+  environmentalactivities_g3,
   integratedscience_g7,
   integratedscience_g8,
   integratedscience_g9,
