@@ -81,13 +81,12 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   // choose: tap one of up to four options.
   // A whole-sentence item (text '') is asked with one of several stems, so the same stem is not read every time.
   const SENT_STEMS = ['Chagua sentensi sahihi.', 'Ni sentensi ipi imeandikwa vizuri?', 'Sentensi ipi haina kosa?', 'Gusa sentensi iliyo sahihi.'];
-  const GAP_ASK = 'Neno lipi linajaza pengo hili?';
   const choose = (pool, { stem = 'Chagua neno sahihi.', hints, n = 3, instruction }) => (cskill) => {
     const it = pick(items(cskill, pool));
     const options = mc(it.right, shuffle(it.wrongs).slice(0, n).map(([w, code, why]) => [w, why, code]));
     if (!options) return null;
     const q = it.text === '' ? (stem === 'Chagua sentensi sahihi.' ? pick(SENT_STEMS) : stem)
-      : blankOf(it.text) ? pick([`${stem} "${it.text}"`, `"${it.text}" ${GAP_ASK}`]) : it.text;
+      : blankOf(it.text) ? pick([`${stem} "${it.text}"`, `"${it.text}" ${stem.replace(/:$/, '.')}`]) : it.text;
     return { question: q, options, instruction: instruction || 'Chagua jibu sahihi.', hints, steps: [it.because, jibu(it.right)] };
   };
   // gap: type the missing word. Only items with a gap.
