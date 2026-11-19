@@ -115,8 +115,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LISTEN.T1_PRONUNCIATION_AND_VO.SAY_LETTER_SOUNDS",
@@ -205,8 +204,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -499,8 +497,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.READIN.T1_PRE_READING.DECODE_WORDS",
@@ -776,8 +773,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -943,8 +939,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.WRITIN.T1_PRE_WRITING.PRE_WRITING_PATTERNS",
@@ -1216,8 +1211,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LISTEN.T2_PRONUNCIATION_AND_VO.SAY_SENTENCES",
@@ -1497,8 +1491,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -1663,8 +1656,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LANGUA.T2_VERBS_TO_DO_PRESENT_.DO_DOES",
@@ -1702,8 +1694,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -1996,8 +1987,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LISTEN.T3_PRONUNCIATION_AND_VO.FOLLOW_ONE_STEP",
@@ -2427,8 +2417,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LANGUA.T3_VERB_TO_HAVE_PRESENT.OBJECT_PRONOUNS_SG",
@@ -2466,8 +2455,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -2699,8 +2687,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.WRITIN.T3_HANDWRITING.FORM_LETTERS",
@@ -3043,8 +3030,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.READIN.T4_PRE_READING.BUILD_WORDS",
@@ -3081,8 +3067,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -3308,8 +3293,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -3544,8 +3528,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LISTEN.T5_PRONUNCIATION_AND_VO.NONVERBAL",
@@ -3806,8 +3789,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -3966,8 +3948,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -4196,8 +4177,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -4415,8 +4395,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -4581,8 +4560,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -4752,8 +4730,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -5079,8 +5056,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -5248,8 +5224,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -5417,8 +5392,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.LISTEN.T8_PRONUNCIATION_AND_VO.THEME_WORDS",
@@ -5461,8 +5435,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -5972,8 +5945,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -6202,8 +6174,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -6430,8 +6401,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -6602,8 +6572,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -6773,8 +6742,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -7000,8 +6968,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -7164,8 +7131,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -7340,8 +7306,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -7571,8 +7536,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.READIN.T11_COMPREHENSION.ANSWER_QUESTIONS",
@@ -7613,8 +7577,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -7841,8 +7804,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -8009,8 +7971,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     },
     {
      "code": "ENGL.G1.WRITIN.T11_GUIDED_WRITING.WRITE_SIMPLE_SENTENCES",
@@ -8293,8 +8254,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -8580,8 +8540,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -8744,8 +8703,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -8915,8 +8873,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -9086,8 +9043,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -9246,8 +9202,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -9405,8 +9360,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -9576,8 +9530,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -9858,8 +9811,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -10084,8 +10036,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
@@ -10374,8 +10325,7 @@
      ],
      "leads_to": [],
      "status": "proposed",
-     "assessed_by": "questions",
-     "no_family": true
+     "assessed_by": "questions"
     }
    ],
    "misconceptions": [
