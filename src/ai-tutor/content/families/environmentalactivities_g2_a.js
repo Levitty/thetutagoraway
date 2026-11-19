@@ -108,7 +108,7 @@ export const FAMILIES = [
   F('flag.story', `${FL}FLAG_COLOURS`, 'word', 2, 'reading the flag', ['Say the colours from the top.', 'Think of people, peace, freedom and land.'], [
     C('Sifa draws the flag with green at the top. What is wrong?', 'Black goes at the top', 'The order from the top is black, white, red, white, green.', fl('Nothing, green is first', 'ORDER'), fl('Red goes at the top', 'ORDER')),
     C('Kevin says the red stripe means danger. What does it really mean?', 'Blood shed for freedom', 'On the flag, red is for the struggle for independence.', fl('He is right, danger', 'RED_DANGER'), fl('It means stop', 'RED_DANGER')),
-    C('Faith says green on the flag is only for trees. What does it mean?', 'Land and natural resources', 'Green stands for all our land and resources.', fl('Only trees', 'GREEN_TREES'), fl('Only grass', 'GREEN_TREES')),
+    C('Faith colours the bottom stripe and says it is for trees only. What is it for?', 'Land and natural resources', 'Green stands for all our land and resources.', fl('Only trees', 'GREEN_TREES'), fl('Only grass', 'GREEN_TREES')),
     C('Musa colours the white stripes grey. His teacher says they matter. Why?', 'White means peace', 'The white stripes stand for peace.', fl('They are just gaps', 'WHITE_NONE'), fl('White means danger', 'RED_DANGER')),
     C('Zuhura points at the black stripe at assembly. What does it stand for?', 'The people of Kenya', 'Black is for the people of Kenya.', fl('The night', 'WHITE_NONE'), fl('The land', 'GREEN_TREES')),
   ]),

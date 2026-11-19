@@ -58,7 +58,7 @@ export const FAMILIES = [
   ], 'a'),
   F('light.story', `${LI}LIGHT_SOURCES`, 'word', 2, 'using and saving light', ['Think: does it make light or only shine back light?', 'Use daylight when you can.'], [
     C('In the day, Kioko switches on the bulb with the window open. What should he do?', 'Switch it off and use daylight', 'Using daylight saves light energy.', li('Leave it on to be bright', 'DAY_ON'), li('Close the window too', 'DAY_ON')),
-    C('Wanjiru says her mirror is a source of light. Is she right?', 'No, it only reflects light', 'A mirror shines only when light falls on it.', li('Yes, it shines', 'MIRROR'), li('Yes, like the moon makes light', 'MOON')),
+    C('Wanjiru\'s mirror shines in the sunshine. She thinks it makes light. Is she right?', 'No, it only reflects light', 'A mirror shines only when light falls on it.', li('Yes, it shines', 'MIRROR'), li('Yes, like the moon makes light', 'MOON')),
     C('There is a power blackout at night. What can Mama use for light?', 'A lantern or torch', 'Lanterns and torches are sources of light.', li('Nothing, only the sun gives light', 'SUN_ONLY'), li('A mirror', 'MIRROR')),
     C('Otieno sees the moon shining. Where does its light come from?', 'The sun', 'The moon reflects the light of the sun.', li('The moon itself', 'MOON'), li('The stars only', 'SUN_ONLY')),
     C('The family gets a solar lamp. Why is it good?', 'It saves light energy', 'Solar lamps use sunlight stored in the day.', li('It keeps lights on all day', 'DAY_ON'), li('Only the sun gives light', 'SUN_ONLY')),
@@ -106,7 +106,7 @@ export const FAMILIES = [
   ], 'a'),
   F('animalfood.story', `${AN}ANIMAL_FOODS`, 'word', 2, 'matching food to animal', ['Name the animal that gives the food.', 'Butter, ghee and honey come from animals too.'], [
     C('Abdi drinks camel milk at home. Kamau says only cows give milk. Who is right?', 'Abdi, camels give milk too', 'Cows, goats and camels give milk.', af('Kamau', 'MILK_COW'), af('Neither, milk is from shops', 'MILK_COW')),
-    C('Zawadi spreads butter on bread. Where does butter come from?', 'Milk from cows', 'Butter is made from milk.', af('A plant', 'BUTTER_PLANT'), af('Wheat', 'BUTTER_PLANT')),
+    C('Zawadi spreads butter on her bread at breakfast. Butter is made from...', 'Milk from cows', 'Butter is made from milk.', af('A plant', 'BUTTER_PLANT'), af('Wheat', 'BUTTER_PLANT')),
     C('Mzee Kiptoo keeps beehives. What food do they give him?', 'Honey', 'Bees make honey in the hives.', af('Nothing, honey is from flowers', 'HONEY_PLANT'), af('Eggs', 'EGGS_DUCK')),
     C('Atieno\'s ducks lay eggs. Can her family eat them?', 'Yes, duck eggs are food', 'Ducks lay eggs we can eat.', af('No, only hen eggs', 'EGGS_DUCK'), af('No, ducks give milk', 'MILK_COW')),
     C('Mama buys omena at the market. Which animal is omena?', 'A small fish', 'Omena are small fish from the lake.', af('A plant', 'BUTTER_PLANT'), af('A bird\'s egg', 'EGGS_DUCK')),

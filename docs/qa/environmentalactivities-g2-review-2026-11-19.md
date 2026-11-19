@@ -103,46 +103,46 @@ Read the question, the right answer and what a child is told after a wrong one. 
 
 Skill `SOCIAL.OUR_HOME.HOME_ITEMS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which is a common item at home?
-Options: **The table** | Dad's favourite chair is his own | A comb
-- If a child answers "Dad's favourite chair is his own": Everyone at home uses the table. An item everyone at home uses is a common item.
-- If a child answers "A comb": Everyone at home uses the table. A bathing towel touches your body, so it is personal.
+**Q:** Can a toothbrush be shared if it is rinsed?
+Options: **No, never share it** | Yes, with a sister | Yes, after rinsing
+- If a child answers "Yes, with a sister": A toothbrush carries germs from one mouth to another. A toothbrush is a personal item. We do not share it, even with family.
+- If a child answers "Yes, after rinsing": A toothbrush carries germs from one mouth to another. A toothbrush is a personal item. We do not share it, even with family.
 
 ### environmentalactivities2.home.clean
 
 Skill `SOCIAL.OUR_HOME.HOME_ITEMS`, outcome `b`, form word, rung 2.
 
-**Q:** Juma's brother asks to use his toothbrush. What should Juma say?
-Options: Yes, if you rinse it | **No, use your own** | Yes, we are brothers
-- If a child answers "Yes, if you rinse it": Toothbrushes are never shared. A toothbrush is a personal item. We do not share it, even with family.
-- If a child answers "Yes, we are brothers": Toothbrushes are never shared. A toothbrush is a personal item. We do not share it, even with family.
+**Q:** Kibet's towel hangs on the line with the others. Can his cousin use it?
+Options: Yes, it hangs outside | **No, a towel is personal** | Yes, towels are common
+- If a child answers "Yes, it hangs outside": Each person uses their own towel. A bathing towel touches your body, so it is personal.
+- If a child answers "Yes, towels are common": Each person uses their own towel. A bathing towel touches your body, so it is personal.
 
 ### environmentalactivities2.needs.sort
 
 Skill `SOCIAL.FAMILY_NEEDS_AND_WANTS.NEEDS_WANTS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which is a need?
-Options: A toy car | **Food** | Sweets
-- If a child answers "A toy car": We cannot live without food. A need is something we cannot live well without. Sweets are a want.
-- If a child answers "Sweets": We cannot live without food. A need is something we cannot live well without. Sweets are a want.
+**Q:** Is school a need or a want?
+Options: **A need** | A want, some do not go | A want, it costs money
+- If a child answers "A want, some do not go": Every child needs to learn. Going to school is a need for every child.
+- If a child answers "A want, it costs money": Every child needs to learn. A need is about living well, not about price. Food is a need.
 
 ### environmentalactivities2.needs.story
 
 Skill `SOCIAL.FAMILY_NEEDS_AND_WANTS.NEEDS_WANTS`, outcome `d`, form word, rung 2.
 
-**Q:** Mum must choose: school shoes or a cake. Which first?
-Options: The cake, it is cheaper | **School shoes** | The cake
-- If a child answers "The cake, it is cheaper": Clothing for school is a need. A need is about living well, not about price. Food is a need.
-- If a child answers "The cake": Clothing for school is a need. When money is little, we buy needs first. Wants can wait.
+**Q:** Grandpa buys cheap maize flour. Is it a want because it is cheap?
+Options: Yes, cheap things are wants | **No, food is a need** | Yes, he likes ugali
+- If a child answers "Yes, cheap things are wants": Cheap or costly, food is a need. A need is about living well, not about price. Food is a need.
+- If a child answers "Yes, he likes ugali": Cheap or costly, food is a need. A need is something we cannot live well without. Sweets are a want.
 
 ### environmentalactivities2.places.where
 
 Skill `SOCIAL.FAMILY_NEEDS_AND_WANTS.NEED_PLACES`, outcome `b`, form direct, rung 1.
 
-**Q:** Where do children go to learn?
-Options: **School** | Only home | A shop
-- If a child answers "Only home": Learning is a need met at school. One place can meet many needs. A market sells food, clothes and more.
-- If a child answers "A shop": Learning is a need met at school. A sick child goes to a clinic or hospital to see a nurse or doctor.
+**Q:** Where can a family get water?
+Options: Only a shop | Only a tap | **A well, river or tap**
+- If a child answers "Only a shop": Water comes from many places. A sick child goes to a clinic or hospital to see a nurse or doctor.
+- If a child answers "Only a tap": Water comes from many places. Families get water from taps, wells, boreholes, rivers and tanks.
 
 ### environmentalactivities2.places.story
 
@@ -157,178 +157,178 @@ Options: No need is met there | Buying food | **Worship**
 
 Skill `SOCIAL.OUR_SCHOOL.SCHOOL_CLEAN`, outcome `a`, form direct, rung 1.
 
-**Q:** What should you do before sweeping a dusty floor?
-Options: Nothing, dust is fine | **Sprinkle a little water** | Sweep it dry and fast
-- If a child answers "Nothing, dust is fine": Water stops the dust from rising. Sprinkle a little water before sweeping so the dust does not rise.
-- If a child answers "Sweep it dry and fast": Water stops the dust from rising. Sprinkle a little water before sweeping so the dust does not rise.
+**Q:** Who should keep the school clean?
+Options: **Everyone at school** | Only the teachers | Only the workers
+- If a child answers "Only the teachers": Keeping school clean is a shared duty. Keeping our school clean is everyone's job, pupils too.
+- If a child answers "Only the workers": Keeping school clean is a shared duty. Keeping our school clean is everyone's job, pupils too.
 
 ### environmentalactivities2.school.cleanstory
 
 Skill `SOCIAL.OUR_SCHOOL.SCHOOL_CLEAN`, outcome `a`, form word, rung 2.
 
-**Q:** Rose says cleaning the toilets is only the cleaner's job. What do you say?
-Options: Only teachers clean | She is right | **We all keep school clean**
-- If a child answers "Only teachers clean": Everyone helps keep the school clean. Keeping our school clean is everyone's job, pupils too.
-- If a child answers "She is right": Everyone helps keep the school clean. Keeping our school clean is everyone's job, pupils too.
+**Q:** After lunch there are peels on the field. What should Grade 2 do?
+Options: Leave them for the workers | **Pick them and put them in the bin** | Leave them, they are small
+- If a child answers "Leave them for the workers": Children can help keep the field clean. Keeping our school clean is everyone's job, pupils too.
+- If a child answers "Leave them, they are small": Children can help keep the field clean. Every piece of litter goes in the bin, even a small one.
 
 ### environmentalactivities2.accidents.common
 
 Skill `SOCIAL.OUR_SCHOOL.SCHOOL_ACCIDENTS`, outcome `b`, form direct, rung 1.
 
-**Q:** A child falls and hurts her knee. What should she do?
-Options: Hide it to avoid trouble | Say nothing | **Tell a teacher**
-- If a child answers "Hide it to avoid trouble": A hurt child should get help at once. If you get hurt, tell a teacher straight away. They will help you.
-- If a child answers "Say nothing": A hurt child should get help at once. If you get hurt, tell a teacher straight away. They will help you.
+**Q:** You see broken glass in class. What should you do?
+Options: **Tell the teacher** | Kick it away | Pick it up yourself
+- If a child answers "Kick it away": An adult should pick up broken glass. Do not pick broken glass. Warn others and tell a teacher.
+- If a child answers "Pick it up yourself": An adult should pick up broken glass. Do not pick broken glass. Warn others and tell a teacher.
 
 ### environmentalactivities2.accidents.story
 
 Skill `SOCIAL.OUR_SCHOOL.SCHOOL_ACCIDENTS`, outcome `b`, form word, rung 2.
 
-**Q:** Wafula runs in the corridor and says he is careful. Is it safe?
-Options: Yes, if nobody is there | Yes, he is careful | **No, he should walk**
-- If a child answers "Yes, if nobody is there": Running in corridors leads to falls. Walk in corridors. Running can make you knock into someone.
-- If a child answers "Yes, he is careful": Running in corridors leads to falls. Walk in corridors. Running can make you knock into someone.
+**Q:** Neema says accidents are just bad luck. What do you say?
+Options: **We can stop many accidents** | Nobody can stop them | She is right
+- If a child answers "Nobody can stop them": Being careful prevents most accidents. Many accidents can be prevented. Walk, keep floors clear and report dangers.
+- If a child answers "She is right": Being careful prevents most accidents. Many accidents can be prevented. Walk, keep floors clear and report dangers.
 
 ### environmentalactivities2.flag.colours
 
 Skill `SOCIAL.OUR_NATIONAL_FLAG.FLAG_COLOURS`, outcome `a`, form direct, rung 1.
 
-**Q:** What do the white stripes stand for?
-Options: Nothing, they are spaces | **Peace** | Danger
-- If a child answers "Nothing, they are spaces": White stands for peace. The white stripes stand for peace.
-- If a child answers "Danger": White stands for peace. Red on our flag remembers the blood shed to make Kenya free.
+**Q:** What does green on the Kenya flag stand for?
+Options: **The land and its resources** | Only grass | Only trees
+- If a child answers "Only grass": Green stands for the land and natural resources. Green stands for our land and all its natural resources.
+- If a child answers "Only trees": Green stands for the land and natural resources. Green stands for our land and all its natural resources.
 
 ### environmentalactivities2.flag.story
 
 Skill `SOCIAL.OUR_NATIONAL_FLAG.FLAG_COLOURS`, outcome `a`, form word, rung 2.
 
-**Q:** Zuhura points at the black stripe at assembly. What does it stand for?
-Options: The land | **The people of Kenya** | The night
-- If a child answers "The land": Black is for the people of Kenya. Green stands for our land and all its natural resources.
-- If a child answers "The night": Black is for the people of Kenya. The white stripes stand for peace.
+**Q:** Sifa draws the flag with green at the top. What is wrong?
+Options: Red goes at the top | Nothing, green is first | **Black goes at the top**
+- If a child answers "Red goes at the top": The order from the top is black, white, red, white, green. From the top the flag is black, white, red, white, green.
+- If a child answers "Nothing, green is first": The order from the top is black, white, red, white, green. From the top the flag is black, white, red, white, green.
 
 ### environmentalactivities2.flag.etiquette
 
 Skill `SOCIAL.OUR_NATIONAL_FLAG.FLAG_ETIQUETTE`, outcome `c`, form direct, rung 1.
 
-**Q:** When is the national anthem sung?
-Options: Only at home | At any time, like a play song | **At assemblies and national days**
-- If a child answers "Only at home": The anthem is sung on special occasions. The national anthem is sung on special occasions, like assemblies and national holidays.
-- If a child answers "At any time, like a play song": The anthem is sung on special occasions. The national anthem is sung on special occasions, like assemblies and national holidays.
+**Q:** On which day is the anthem sung?
+Options: Any day at play time | **Jamhuri Day** | Only on birthdays
+- If a child answers "Any day at play time": The anthem is sung on national holidays such as Jamhuri Day. The national anthem is sung on special occasions, like assemblies and national holidays.
+- If a child answers "Only on birthdays": The anthem is sung on national holidays such as Jamhuri Day. The national anthem is sung on special occasions, like assemblies and national holidays.
 
 ### environmentalactivities2.flag.etistory
 
 Skill `SOCIAL.OUR_NATIONAL_FLAG.FLAG_ETIQUETTE`, outcome `b`, form word, rung 2.
 
 **Q:** Wekesa wears his cap at assembly when the anthem starts. What should he do?
-Options: Turn it backwards | Keep it on | **Take it off**
-- If a child answers "Turn it backwards": Caps are removed during the anthem. Take off your hat or cap during the national anthem.
+Options: **Take it off** | Keep it on | Turn it backwards
 - If a child answers "Keep it on": Caps are removed during the anthem. Take off your hat or cap during the national anthem.
+- If a child answers "Turn it backwards": Caps are removed during the anthem. Take off your hat or cap during the national anthem.
 
 ### environmentalactivities2.rights.which
 
 Skill `SOCIAL.OUR_RIGHTS_AND_RESPONSIB.RIGHTS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which is a right of a child?
-Options: **Going to school** | Sweeping the house | Doing homework
-- If a child answers "Sweeping the house": Every child has a right to education. Doing homework is a responsibility. Going to school is a right.
-- If a child answers "Doing homework": Every child has a right to education. Doing homework is a responsibility. Going to school is a right.
+**Q:** Which is a responsibility of a child?
+Options: Being given food | **Doing homework** | Having a name
+- If a child answers "Being given food": Homework is something a child should do. Doing homework is a responsibility. Going to school is a right.
+- If a child answers "Having a name": Homework is something a child should do. Doing homework is a responsibility. Going to school is a right.
 
 ### environmentalactivities2.rights.story
 
 Skill `SOCIAL.OUR_RIGHTS_AND_RESPONSIB.RIGHTS`, outcome `a`, form word, rung 2.
 
-**Q:** Mwangi's mother asks him to help with dishes. He says he has only rights. What is true?
-Options: He has only rights | **He has responsibilities too** | Dishes are his right
-- If a child answers "He has only rights": Children help at home as a responsibility. Children have responsibilities too, like obeying parents and caring for their things.
-- If a child answers "Dishes are his right": Children help at home as a responsibility. Doing homework is a responsibility. Going to school is a right.
+**Q:** Musa says sweeping his class is his right. What is it?
+Options: A right | Neither | **A responsibility**
+- If a child answers "A right": Sweeping is a duty a child does. Doing homework is a responsibility. Going to school is a right.
+- If a child answers "Neither": Sweeping is a duty a child does. Children have responsibilities too, like obeying parents and caring for their things.
 
 ### environmentalactivities2.market.way
 
 Skill `SOCIAL.OUR_MARKET.MARKET_WAY`, outcome `a`, form direct, rung 1.
 
-**Q:** Which direction helps a visitor most?
-Options: **"Turn left at the big tree"** | "Look for a red car" | "Go to the big tree"
-- If a child answers ""Look for a red car"": Good directions say which way to turn. Use features that stay in place, like a bridge or a hill, to find your way.
-- If a child answers ""Go to the big tree"": Good directions say which way to turn. Good directions name the feature and which way to turn.
+**Q:** Which of these is a physical feature?
+Options: A boda boda | Only buildings count | **A hill**
+- If a child answers "A boda boda": Hills, rivers and valleys are physical features. Use features that stay in place, like a bridge or a hill, to find your way.
+- If a child answers "Only buildings count": Hills, rivers and valleys are physical features. Hills, rivers and valleys are physical features too.
 
 ### environmentalactivities2.market.directions
 
 Skill `SOCIAL.OUR_MARKET.MARKET_WAY`, outcome `b`, form word, rung 2.
 
-**Q:** Wairimu says, "Go past the goats." Why is this a poor direction?
-Options: It is a good direction | **Goats move away** | Goats are not buildings
-- If a child answers "It is a good direction": Use features that stay in place. Use features that stay in place, like a bridge or a hill, to find your way.
-- If a child answers "Goats are not buildings": Use features that stay in place. Hills, rivers and valleys are physical features too.
+**Q:** Neema says, "Cross the bridge, then turn right at the church." Is this clear?
+Options: No, turns do not matter | No, churches do not count | **Yes, it gives order and turns**
+- If a child answers "No, turns do not matter": Good directions give the order and the turn. Good directions name the feature and which way to turn.
+- If a child answers "No, churches do not count": Good directions give the order and the turn. Hills, rivers and valleys are physical features too.
 
 ### environmentalactivities2.market.activities
 
 Skill `SOCIAL.OUR_MARKET.MARKET_ACTIVITIES`, outcome `c`, form direct, rung 1.
 
-**Q:** How do goods get to the market?
-Options: They appear there | They grow in the market | **People carry them by handcart or lorry**
-- If a child answers "They appear there": People transport goods to the market. People carry goods to the market by cart, boda boda or lorry.
-- If a child answers "They grow in the market": People transport goods to the market. People carry goods to the market by cart, boda boda or lorry.
+**Q:** A seller lays out her mangoes for buyers to see. What is she doing?
+Options: Buying mangoes | **Displaying goods** | Nothing, mangoes appear
+- If a child answers "Buying mangoes": Sellers display goods so buyers can see them. Many things happen in a market: selling, carrying goods, weighing and cleaning.
+- If a child answers "Nothing, mangoes appear": Sellers display goods so buyers can see them. People carry goods to the market by cart, boda boda or lorry.
 
 ### environmentalactivities2.market.story
 
 Skill `SOCIAL.OUR_MARKET.MARKET_ACTIVITIES`, outcome `c`, form word, rung 2.
 
-**Q:** Mama Akinyi says, "Fifty shillings?" and the seller says, "Sixty." What are they doing?
-Options: Only buying | **Bargaining** | The price is fixed
-- If a child answers "Only buying": Agreeing on a price is bargaining. Many things happen in a market: selling, carrying goods, weighing and cleaning.
-- If a child answers "The price is fixed": Agreeing on a price is bargaining. In many markets the buyer and seller talk to agree a price. This is bargaining.
+**Q:** Juma says people only buy things at the market. What else happens?
+Options: Nothing else | **Selling and weighing goods** | Goods just appear
+- If a child answers "Nothing else": Many activities happen in a market. Many things happen in a market: selling, carrying goods, weighing and cleaning.
+- If a child answers "Goods just appear": Many activities happen in a market. People carry goods to the market by cart, boda boda or lorry.
 
 ### environmentalactivities2.weather.times
 
 Skill `NATURA.WEATHER.WEATHER_TIMES`, outcome `a`, form direct, rung 1.
 
-**Q:** The morning is sunny. Will it be sunny all day?
-Options: **Not always, it can change** | Yes, always | Yes, the sun stays
-- If a child answers "Yes, always": Weather can change during the day. Weather can change during the day. Look again in the afternoon.
-- If a child answers "Yes, the sun stays": Weather can change during the day. Weather can change during the day. Look again in the afternoon.
+**Q:** Does every cloud bring rain?
+Options: Yes, white ones too | **No** | Yes, every cloud
+- If a child answers "Yes, white ones too": Only some clouds bring rain. Dark clouds often do. Dark, heavy clouds often bring rain. Light white clouds usually do not.
+- If a child answers "Yes, every cloud": Only some clouds bring rain. Dark clouds often do. Dark, heavy clouds often bring rain. Light white clouds usually do not.
 
 ### environmentalactivities2.weather.predict
 
 Skill `NATURA.WEATHER.WEATHER_TIMES`, outcome `c`, form word, rung 2.
 
-**Q:** Ochieng draws curved lines on the weather chart. What did he see?
-Options: **A windy day** | A rainy day | Nothing happened
-- If a child answers "A rainy day": Curved lines are the wind symbol. Curved lines blowing sideways mean windy. Drops falling down mean rain.
-- If a child answers "Nothing happened": Curved lines are the wind symbol. Curved lines blowing sideways mean windy. Drops falling down mean rain.
+**Q:** It is a sunny morning. Kerubo leaves her sweater at home for the evening walk. What may happen?
+Options: Evenings are hottest | **The evening may be cool** | It stays sunny all day
+- If a child answers "Evenings are hottest": Evenings are often cool even after a sunny day. It is usually hottest in the afternoon. Mornings are cooler.
+- If a child answers "It stays sunny all day": Evenings are often cool even after a sunny day. Weather can change during the day. Look again in the afternoon.
 
 ### environmentalactivities2.soil.kinds
 
 Skill `NATURA.SOIL.SOIL_KINDS`, outcome `b`, form direct, rung 1.
 
-**Q:** Which soil has the biggest particles?
-Options: **Sand** | They are all the same | Clay
-- If a child answers "They are all the same": Sand grains are big. Clay particles are tiny. The three types of soil are sand, clay and loam.
-- If a child answers "Clay": Sand grains are big. Clay particles are tiny. Sand has the biggest particles. Clay particles are too tiny to see.
+**Q:** Which soil falls apart and makes no ribbon?
+Options: **Sand** | Clay | Loam makes none either
+- If a child answers "Clay": Sand does not stick together. Clay makes the longest ribbon. Sand falls apart.
+- If a child answers "Loam makes none either": Sand does not stick together. The three types of soil are sand, clay and loam.
 
 ### environmentalactivities2.soil.test
 
 Skill `NATURA.SOIL.SOIL_KINDS`, outcome `a`, form word, rung 2.
 
-**Q:** Baraka says clay has big particles because it makes big lumps. Is he right?
-Options: Yes, big lumps mean big particles | **No, clay particles are tiny** | Yes, like sand
-- If a child answers "Yes, big lumps mean big particles": Clay has tiny particles that stick together. Sand has the biggest particles. Clay particles are too tiny to see.
-- If a child answers "Yes, like sand": Clay has tiny particles that stick together. Sand has the biggest particles. Clay particles are too tiny to see.
+**Q:** Kiprotich says, "This is red soil, so I know its type." What is missing?
+Options: Only two types exist | Nothing, colour is enough | **How it feels**
+- If a child answers "Only two types exist": Feel the soil to find its type. The three types of soil are sand, clay and loam.
+- If a child answers "Nothing, colour is enough": Feel the soil to find its type. Feel the soil and roll it. Colour alone does not tell the type.
 
 ### environmentalactivities2.light.sources
 
 Skill `NATURA.LIGHT.LIGHT_SOURCES`, outcome `a`, form direct, rung 1.
 
-**Q:** Does the moon make its own light?
-Options: Yes, at night | **No, it reflects the sun** | Yes, like the sun
-- If a child answers "Yes, at night": The moon shines with light from the sun. The moon does not make its own light. It reflects light from the sun.
-- If a child answers "Yes, like the sun": The moon shines with light from the sun. The moon does not make its own light. It reflects light from the sun.
+**Q:** Which is a natural source of light?
+Options: Only the sun | A mirror | **The stars**
+- If a child answers "Only the sun": Stars make their own light. There are many sources of light: the sun, bulbs, torches, candles and fire.
+- If a child answers "A mirror": Stars make their own light. A mirror only reflects light. It is not a source.
 
 ### environmentalactivities2.light.story
 
 Skill `NATURA.LIGHT.LIGHT_SOURCES`, outcome `c`, form word, rung 2.
 
-**Q:** Wanjiru says her mirror is a source of light. Is she right?
+**Q:** Wanjiru's mirror shines in the sunshine. She thinks it makes light. Is she right?
 Options: Yes, it shines | Yes, like the moon makes light | **No, it only reflects light**
 - If a child answers "Yes, it shines": A mirror shines only when light falls on it. A mirror only reflects light. It is not a source.
 - If a child answers "Yes, like the moon makes light": A mirror shines only when light falls on it. The moon does not make its own light. It reflects light from the sun.
@@ -337,55 +337,55 @@ Options: Yes, it shines | Yes, like the moon makes light | **No, it only reflect
 
 Skill `RESOUR.WATER.WATER_STORAGE`, outcome `a`, form direct, rung 1.
 
-**Q:** Can animals drink any dirty water?
-Options: Yes, any water | **No, they need clean water too** | Yes, they are strong
-- If a child answers "Yes, any water": Dirty water makes animals ill too. Animals need clean water too. Dirty water can make them sick.
-- If a child answers "Yes, they are strong": Dirty water makes animals ill too. Animals need clean water too. Dirty water can make them sick.
+**Q:** Does a jerrycan need washing?
+Options: No, never | **Yes, often** | No, only water goes in
+- If a child answers "No, never": Dirt and germs build up inside containers. Water containers need washing often to keep the water safe.
+- If a child answers "No, only water goes in": Dirt and germs build up inside containers. Water containers need washing often to keep the water safe.
 
 ### environmentalactivities2.water.storestory
 
 Skill `RESOUR.WATER.WATER_STORAGE`, outcome `c`, form word, rung 2.
 
-**Q:** After drinking stored dirty water, Amina has a stomach ache. Why?
-Options: **Germs in the water** | Water cannot make you ill | She drank too fast
-- If a child answers "Water cannot make you ill": Dirty water carries germs that cause illness. Dirty water can make us very sick. Keep water covered and clean.
-- If a child answers "She drank too fast": Dirty water carries germs that cause illness. Dirty water can make us very sick. Keep water covered and clean.
+**Q:** The school tank has no lid. What should the school do?
+Options: **Cover the tank** | Nothing, rain cleans it | Leave it open
+- If a child answers "Nothing, rain cleans it": A cover keeps stored water safe. Dirty water can make us very sick. Keep water covered and clean.
+- If a child answers "Leave it open": A cover keeps stored water safe. Covered containers keep water safe from dust and insects.
 
 ### environmentalactivities2.plants.care
 
 Skill `RESOUR.PLANTS.PLANT_CARE`, outcome `a`, form direct, rung 1.
 
-**Q:** Where should we pour water on a plant?
-Options: **At the roots** | On the flowers | On the leaves
-- If a child answers "On the flowers": Roots take in water from the soil. Pour water on the soil near the roots. The roots take in water.
-- If a child answers "On the leaves": Roots take in water from the soil. Pour water on the soil near the roots. The roots take in water.
+**Q:** Does animal dung help plants?
+Options: **Yes, it is manure** | No, it kills plants | No, it is dirty
+- If a child answers "No, it kills plants": Dung adds food to the soil. Cow dung is manure. It feeds plants and helps them grow.
+- If a child answers "No, it is dirty": Dung adds food to the soil. Cow dung is manure. It feeds plants and helps them grow.
 
 ### environmentalactivities2.plants.story
 
 Skill `RESOUR.PLANTS.PLANT_CARE`, outcome `a`, form word, rung 2.
 
 **Q:** Grandma covers the soil with dry leaves. Peter wants to sweep them away. Should he?
-Options: Yes, they are rubbish | **No, they keep the soil wet** | Yes, plants like bare soil
-- If a child answers "Yes, they are rubbish": Dry leaves are mulch. Dry grass around plants is mulch. It keeps the soil wet.
+Options: Yes, plants like bare soil | Yes, they are rubbish | **No, they keep the soil wet**
 - If a child answers "Yes, plants like bare soil": Dry leaves are mulch. Dry grass around plants is mulch. It keeps the soil wet.
+- If a child answers "Yes, they are rubbish": Dry leaves are mulch. Dry grass around plants is mulch. It keeps the soil wet.
 
 ### environmentalactivities2.animalfood.which
 
 Skill `RESOUR.ANIMALS.ANIMAL_FOODS`, outcome `a`, form direct, rung 1.
 
-**Q:** Which animal gives honey?
-Options: Trees | **Bees** | Flowers
-- If a child answers "Trees": Bees make honey. Bees make honey. Honey is a food from an animal.
-- If a child answers "Flowers": Bees make honey. Bees make honey. Honey is a food from an animal.
+**Q:** Where does ghee come from?
+Options: **Milk from animals** | A plant, like oil | Maize
+- If a child answers "A plant, like oil": Ghee and butter are made from milk. Butter and ghee are made from milk, so they come from animals.
+- If a child answers "Maize": Ghee and butter are made from milk. Butter and ghee are made from milk, so they come from animals.
 
 ### environmentalactivities2.animalfood.story
 
 Skill `RESOUR.ANIMALS.ANIMAL_FOODS`, outcome `b`, form word, rung 2.
 
-**Q:** Zawadi spreads butter on bread. Where does butter come from?
-Options: **Milk from cows** | Wheat | A plant
-- If a child answers "Wheat": Butter is made from milk. Butter and ghee are made from milk, so they come from animals.
-- If a child answers "A plant": Butter is made from milk. Butter and ghee are made from milk, so they come from animals.
+**Q:** Mama buys omena at the market. Which animal is omena?
+Options: A bird's egg | **A small fish** | A plant
+- If a child answers "A bird's egg": Omena are small fish from the lake. Hens, ducks and other birds lay eggs we can eat.
+- If a child answers "A plant": Omena are small fish from the lake. Butter and ghee are made from milk, so they come from animals.
 
 ## How to sign a family off
 
