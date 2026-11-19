@@ -144,7 +144,7 @@ test('every skill has a family, every non-attitude Q outcome of a skill is cover
   const skillsWith = new Set(FAMILIES.map(f => f.cskill));
   for (const c of Object.keys(SKILLS)) assert.ok(skillsWith.has(c) || entry.awaiting.includes(c), `${c}: no family and not listed as awaiting one`);
   assert.equal(new Set(FAMILIES.map(f => f.id)).size, FAMILIES.length);
-  assert.equal(entry.familyFiles.length, 6);
+  assert.equal(entry.familyFiles.length, 7);   // a to f, and g (19 Nov 2026: the deeper-map skills)
 });
 
 // The Grade 5 Maths standard for this grade (18 Nov 2026): tests/lib/kiswahili-depth.mjs
