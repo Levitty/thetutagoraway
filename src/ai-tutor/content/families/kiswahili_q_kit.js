@@ -196,7 +196,7 @@ export const baruaRasmi = (t) => [
   ['Barua rasmi hufungwaje?', 'Wako mtiifu, sahihi, kisha jina kamili', 'Barua rasmi hufungwa kwa "Wako mtiifu", sahihi na jina kamili la mwandishi.', ['Ni mimi rafiki yako akupendaye, Juma', 'SIGNOFF'], ['Bye, tutaonana hivi karibuni', 'SIGNOFF']],
   ['Anwani ya mpokeaji huandikwa wapi katika barua rasmi?', 'upande wa kushoto, chini ya anwani ya mwandishi', 'Anwani ya mpokeaji hukaa kushoto, chini kidogo ya anwani ya mwandishi.', ['haiandikwi; anwani ya mwandishi inatosha', 'ONEADDR'], ['mwishoni kabisa, baada ya sahihi ya mwandishi', 'ONEADDR']],
   ['Kumbukumbu (KUH:) ya barua rasmi huandikwaje?', 'kwa herufi kubwa, kwa maneno machache, kabla ya ujumbe', 'Kumbukumbu hutaja kiini cha barua kwa ufupi, kabla ya ujumbe.', ['kwa sentensi ndefu inayoeleza kila kitu kwa kina', 'NOREF'], ['haiandikwi kamwe katika barua rasmi', 'NOREF']],
-  [`Ni salamu ipi ya mwanzo inafaa katika barua rasmi kwa ${t.to}?`, 'Bwana/Bibi,', 'Barua rasmi huanza kwa salamu fupi ya heshima.', [`Mambo ${t.to}! Hujambo sana?`, 'CASUAL'], [`Mpendwa rafiki yangu ${t.to},`, 'CASUAL']],
+  [`Ni salamu ipi ya mwanzo inafaa katika barua rasmi kwa ${t.to}?`, `Kwa ${t.to},`, 'Barua rasmi huanza kwa salamu fupi ya heshima, bila maneno ya kirafiki.', [`Mambo ${t.to}! Hujambo sana?`, 'CASUAL'], [`Mpendwa rafiki yangu ${t.to},`, 'CASUAL']],
 ];
 
 // Baruapepe (NOSUBJ, ADDR, TOFIELD, TEXTSPEAK). t: { to, email, subject, longSubject, line: [right, textspeak, textspeak], closing, who }

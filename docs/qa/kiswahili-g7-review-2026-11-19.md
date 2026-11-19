@@ -357,26 +357,26 @@ Read the question, the right answer and what a child is told after a wrong one. 
 
 Skill `SARUFI.T1_AINA_ZA_NOMINO.NOMINO_PEKEE`, outcome `b`, form direct, rung 1.
 
-**Q:** Katika "Otieno anasoma kitabu", ni nomino ipi ni ya pekee?
-Options: anasoma | kitabu | **Otieno** | sentensi
-- If a child answers "anasoma": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya pekee huanza kwa herufi kubwa.
-- If a child answers "kitabu": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya pekee ni jina mahususi la mtu au mahali, kama Kisumu.
+**Q:** Nomino ya pekee huandikwa kwa herufi gani mwanzoni?
+Options: **Herufi kubwa** | Herufi ndogo | Herufi nzito | Herufi yoyote
+- If a child answers "Herufi ndogo": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya pekee ni jina mahususi la mtu au mahali, kama Kisumu.
+- If a child answers "Herufi nzito": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya kawaida ni jina la jumla, kama kijiji.
 
 ### kiswahili7.np.story
 
 Skill `SARUFI.T1_AINA_ZA_NOMINO.NOMINO_PEKEE`, outcome `a`, form word, rung 2.
 
 **Q:** Amina alinunua kitabu sokoni. Ni nomino ipi ya kawaida ya mahali?
-Options: Amina | **sokoni** | alinunua | kitabu
-- If a child answers "Amina": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya pekee ni jina mahususi la mtu au mahali, kama Kisumu.
+Options: kitabu | **sokoni** | alinunua | Amina
+- If a child answers "kitabu": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya pekee huanza kwa herufi kubwa.
 - If a child answers "alinunua": Nomino ya pekee huanza kwa herufi kubwa; ya kawaida ni jina la jumla. Nomino ya kawaida ni jina la jumla, kama kijiji.
 
 ### kiswahili7.np.spot
 
 Skill `SARUFI.T1_AINA_ZA_NOMINO.NOMINO_PEKEE`, outcome `c`, form spot, rung 3.
 
-**Q:** Hatua 1: Wanjiru ni jina la msichana. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Wanjiru ni jina la msichana. / Hatua 2: Ni jina mahususi. / **Hatua 3: Kwa hiyo ni nomino ya kawaida.**
+**Q:** Hatua 1: Nairobi ni jina la mji mahususi. Ni hatua ipi ina kosa kuhusu nomino ya pekee?
+Steps: Hatua 1: Nairobi ni jina la mji mahususi. / Hatua 2: Ni nomino ya pekee. / **Hatua 3: Kwa hiyo naiandika "nairobi" kwa herufi ndogo.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -384,26 +384,26 @@ Steps: Hatua 1: Wanjiru ni jina la msichana. / Hatua 2: Ni jina mahususi. / **Ha
 
 Skill `SARUFI.T2_AINA_ZA_NOMINO.NOMINO_MAKUNDI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni neno lipi hutaja kundi?
-Options: **kundi la ndege** | manyoya | ndege mmoja | wingu
-- If a child answers "manyoya": Nomino ya dhahania haishikiki. Jeshi ni kundi la askari, kwa hiyo ni nomino ya makundi.
-- If a child answers "ndege mmoja": Nomino ya dhahania haishikiki. Nomino ya makundi hutaja kundi la viumbe au vitu, kama kikosi.
+**Q:** Ni nomino ipi ni ya makundi?
+Options: mwanafunzi | **kikosi** | meza | upendo
+- If a child answers "mwanafunzi": Nomino ya dhahania haishikiki. Nomino ya makundi hutaja kundi la viumbe au vitu, kama kikosi.
+- If a child answers "meza": Nomino ya dhahania haishikiki. Nomino ya dhahania haishikiki, kama upendo.
 
 ### kiswahili7.nm.story
 
 Skill `SARUFI.T2_AINA_ZA_NOMINO.NOMINO_MAKUNDI`, outcome `a`, form word, rung 2.
 
-**Q:** Wanajeshi walijitahidi kwa ushujaa. Ni nomino ipi ni ya dhahania?
-Options: kwa | wanajeshi | **ushujaa** | walijitahidi
-- If a child answers "kwa": Nomino ya dhahania haishikiki. Jeshi ni kundi la askari, kwa hiyo ni nomino ya makundi.
-- If a child answers "wanajeshi": Nomino ya dhahania haishikiki. Nomino ya makundi hutaja kundi la viumbe au vitu, kama kikosi.
+**Q:** Kikosi cha polisi kilifika mapema. Ni nomino ipi ni ya makundi?
+Options: polisi | mapema | kilifika | **kikosi**
+- If a child answers "polisi": Nomino ya dhahania haishikiki. Nomino ya makundi hutaja kundi la viumbe au vitu, kama kikosi.
+- If a child answers "mapema": Nomino ya dhahania haishikiki. Nomino ya dhahania haishikiki, kama upendo.
 
 ### kiswahili7.nm.spot
 
 Skill `SARUFI.T2_AINA_ZA_NOMINO.NOMINO_MAKUNDI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Kundi la ndege lina ndege wengi. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Kundi la ndege lina ndege wengi. / Hatua 2: Ni nomino ya kundi. / **Hatua 3: Kwa hiyo kundi hutaja kitu kimoja tu.**
+**Q:** Hatua 1: Upendo ni hisia. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Upendo ni hisia. / Hatua 2: Hauwezi kushikwa. / **Hatua 3: Kwa hiyo ni nomino inayoshikika.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -411,26 +411,26 @@ Steps: Hatua 1: Kundi la ndege lina ndege wengi. / Hatua 2: Ni nomino ya kundi. 
 
 Skill `SARUFI.T3_AINA_ZA_NOMINO.NOMINO_WINGI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni kitenzi-jina kipi?
-Options: huimba | wimbo | mwimbaji | **kuimba**
-- If a child answers "huimba": Nomino za wingi kama maji hazina umoja. Hapa kusoma ni jina la jambo, kwa hiyo ni kitenzi-jina.
-- If a child answers "wimbo": Nomino za wingi kama maji hazina umoja. Maji ni nomino ya wingi; haina umoja.
+**Q:** Ni nomino ipi ya wingi isiyo na umoja?
+Options: kitabu | kiti | **maji** | mti
+- If a child answers "kitabu": Nomino za wingi kama maji hazina umoja. Hapa kusoma ni jina la jambo, kwa hiyo ni kitenzi-jina.
+- If a child answers "kiti": Nomino za wingi kama maji hazina umoja. Kitenzi-jina huanza kwa ku-, kama kuimba.
 
 ### kiswahili7.nw.story
 
 Skill `SARUFI.T3_AINA_ZA_NOMINO.NOMINO_WINGI`, outcome `a`, form word, rung 2.
 
-**Q:** Mama alinunua mafuta. Mafuta ni nomino ya aina gani?
-Options: ya dhahania | ya makundi | pekee | **wingi**
-- If a child answers "ya dhahania": Nomino za wingi kama maji hazina umoja. Hapa kusoma ni jina la jambo, kwa hiyo ni kitenzi-jina.
-- If a child answers "ya makundi": Nomino za wingi kama maji hazina umoja. Maji ni nomino ya wingi; haina umoja.
+**Q:** Kuimba hufurahisha. Ni kitenzi-jina kipi?
+Options: hufurahisha | mwimbaji | wimbo | **kuimba**
+- If a child answers "hufurahisha": Nomino za wingi kama maji hazina umoja. Kitenzi-jina huanza kwa ku-, kama kuimba.
+- If a child answers "mwimbaji": Nomino za wingi kama maji hazina umoja. Maji ni nomino ya wingi; haina umoja.
 
 ### kiswahili7.nw.spot
 
 Skill `SARUFI.T3_AINA_ZA_NOMINO.NOMINO_WINGI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Kuimba huanza kwa ku-. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Kuimba huanza kwa ku-. / Hatua 2: Ni jina la tendo. / **Hatua 3: Kwa hiyo si kitenzi-jina.**
+**Q:** Hatua 1: Kucheza ni kitenzi-jina. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Kucheza ni kitenzi-jina. / Hatua 2: Huanza kwa ku-. / **Hatua 3: Kwa hiyo mchezaji ni kitenzi-jina pia.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -438,26 +438,26 @@ Steps: Hatua 1: Kuimba huanza kwa ku-. / Hatua 2: Ni jina la tendo. / **Hatua 3:
 
 Skill `SARUFI.T4_NYAKATI_NA_HALI.NYAKATI_MSINGI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni kitenzi kipi kiko katika wakati ujao?
-Options: amefika | alifika | anafika | **atafika**
-- If a child answers "amefika": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -li- huonyesha wakati uliopita.
-- If a child answers "alifika": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -na- huonyesha wakati uliopo.
+**Q:** Katika "Mama anapika sasa", wakati ni upi?
+Options: **uliopo** | uliopita | ujao | wa masharti
+- If a child answers "uliopita": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -li- huonyesha wakati uliopita.
+- If a child answers "ujao": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -na- huonyesha wakati uliopo.
 
 ### kiswahili7.ny.story
 
 Skill `SARUFI.T4_NYAKATI_NA_HALI.NYAKATI_MSINGI`, outcome `a`, form word, rung 2.
 
-**Q:** Kamilisha kwa wakati ujao: Wanafunzi ___ kesho. (kuja)
-Options: hawakuja | **watakuja** | wanakuja | walikuja
-- If a child answers "hawakuja": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -ta- huonyesha wakati ujao.
-- If a child answers "wanakuja": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -na- huonyesha wakati uliopo.
+**Q:** Jana nilisoma kitabu. Kitenzi nilisoma kiko katika wakati upi?
+Options: uliopo | **uliopita** | ujao | wa masharti
+- If a child answers "uliopo": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -na- huonyesha wakati uliopo.
+- If a child answers "ujao": Tazama kiambishi cha wakati katika kitenzi. Kiambishi -li- huonyesha wakati uliopita.
 
 ### kiswahili7.ny.spot
 
 Skill `SARUFI.T4_NYAKATI_NA_HALI.NYAKATI_MSINGI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: "Alicheza" lina kiambishi -li-. Ni hatua ipi ina kosa?
-Steps: Hatua 1: "Alicheza" lina kiambishi -li-. / Hatua 2: -li- huonyesha tendo lililotokea. / **Hatua 3: Kwa hiyo "alicheza" ni wakati ujao.**
+**Q:** Hatua 1: Kesho ni wakati ujao. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Kesho ni wakati ujao. / Hatua 2: Tunatumia -ta- kwa kesho. / **Hatua 3: Kwa hiyo tunasema "Kesho alisoma".**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -466,25 +466,25 @@ Steps: Hatua 1: "Alicheza" lina kiambishi -li-. / Hatua 2: -li- huonyesha tendo 
 Skill `SARUFI.T5_NYAKATI_NA_HALI.NYAKATI_KUENDELEA`, outcome `a`, form direct, rung 1.
 
 **Q:** Ni sentensi ipi iko katika ujao hali ya kuendelea?
-Options: Alikuwa akisoma jana | Alisoma jana | **Atakuwa akisoma kesho** | Anasoma sasa
-- If a child answers "Alikuwa akisoma jana": Atakuwa akisoma ni ujao hali ya kuendelea. Ujao hali ya kuendelea hutumia atakuwa akisoma.
+Options: **Atakuwa akisoma kesho** | Alisoma jana | Anasoma sasa | Alikuwa akisoma jana
 - If a child answers "Alisoma jana": Atakuwa akisoma ni ujao hali ya kuendelea. Walikuwa wakicheza ni uliopita hali ya kuendelea.
+- If a child answers "Anasoma sasa": Atakuwa akisoma ni ujao hali ya kuendelea. Alikuwa akipika ni uliopita hali ya kuendelea: tendo lilikuwa likiendelea.
 
 ### kiswahili7.nk.story
 
 Skill `SARUFI.T5_NYAKATI_NA_HALI.NYAKATI_KUENDELEA`, outcome `a`, form word, rung 2.
 
 **Q:** Saa tatu kesho, mimi ___ nikisoma. Chagua kitenzi sahihi.
-Options: nilikuwa | **nitakuwa** | nimekuwa | ninakuwa
-- If a child answers "nilikuwa": Atakuwa akisoma ni ujao hali ya kuendelea. Ujao hali ya kuendelea hutumia atakuwa akisoma.
+Options: ninakuwa | **nitakuwa** | nimekuwa | nilikuwa
+- If a child answers "ninakuwa": Atakuwa akisoma ni ujao hali ya kuendelea. Alikuwa akipika ni uliopita hali ya kuendelea: tendo lilikuwa likiendelea.
 - If a child answers "nimekuwa": Atakuwa akisoma ni ujao hali ya kuendelea. Walikuwa wakicheza ni uliopita hali ya kuendelea.
 
 ### kiswahili7.nk.spot
 
 Skill `SARUFI.T5_NYAKATI_NA_HALI.NYAKATI_KUENDELEA`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Hali ya kuendelea hutumia kisaidizi. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Hali ya kuendelea hutumia kisaidizi. / Hatua 2: Kisaidizi ni alikuwa au atakuwa. / **Hatua 3: Kwa hiyo tunasema "Alisoma akiwa".**
+**Q:** Hatua 1: "Alikuwa akipika" ina -li-. Ni hatua ipi ina kosa?
+Steps: Hatua 1: "Alikuwa akipika" ina -li-. / Hatua 2: Tendo lilikuwa likiendelea. / **Hatua 3: Kwa hiyo alimaliza kupika.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -492,26 +492,26 @@ Steps: Hatua 1: Hali ya kuendelea hutumia kisaidizi. / Hatua 2: Kisaidizi ni ali
 
 Skill `SARUFI.T6_VITENZI.VITENZI_VIKUU`, outcome `a`, form direct, rung 1.
 
-**Q:** Katika "Walikuwa wakicheza", kitenzi kikuu ni kipi?
-Options: walikuwa | Walikuwa | **wakicheza** | hakuna
-- If a child answers "walikuwa": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kikuu hubeba tendo: akisoma.
-- If a child answers "Walikuwa": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kisaidizi hutangulia kikuu: atakuwa.
+**Q:** Katika "Tutakuwa tukiimba", kitenzi kikuu ni kipi?
+Options: tutakuwa tukiimba | tutakuwa | **tukiimba** | hakuna
+- If a child answers "tutakuwa tukiimba": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kisaidizi hutangulia kikuu: atakuwa.
+- If a child answers "tutakuwa": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kikuu hubeba tendo: akisoma.
 
 ### kiswahili7.vv.story
 
 Skill `SARUFI.T6_VITENZI.VITENZI_VIKUU`, outcome `a`, form word, rung 2.
 
-**Q:** Mama alikuwa akipika. Ni neno lipi ni kitenzi kisaidizi?
-Options: hakuna | Mama | **alikuwa** | akipika
+**Q:** Nilikuwa nikilima. Kitenzi kikuu ni kipi?
+Options: hakuna | **nikilima** | nilikuwa | Nilikuwa
 - If a child answers "hakuna": Kisaidizi hutangulia kitenzi kikuu. Sentensi hii ina kisaidizi na kikuu.
-- If a child answers "Mama": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kisaidizi hutangulia kikuu: atakuwa.
+- If a child answers "nilikuwa": Kisaidizi hutangulia kitenzi kikuu. Kitenzi kikuu hubeba tendo: akisoma.
 
 ### kiswahili7.vv.spot
 
 Skill `SARUFI.T6_VITENZI.VITENZI_VIKUU`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Kitenzi kikuu hubeba tendo. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Kitenzi kikuu hubeba tendo. / Hatua 2: "Nikilima" hubeba tendo la kulima. / **Hatua 3: Kwa hiyo "nilikuwa" ndicho kikuu.**
+**Q:** Hatua 1: Visaidizi husaidia vikuu. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Visaidizi husaidia vikuu. / Hatua 2: Hutangulia vikuu. / **Hatua 3: Kwa hiyo hufuata vikuu daima.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -519,26 +519,26 @@ Steps: Hatua 1: Kitenzi kikuu hubeba tendo. / Hatua 2: "Nikilima" hubeba tendo l
 
 Skill `SARUFI.T7_VITENZI_VISHIRIKISHI.VISHIRIKISHI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni kitenzi kishirikishi kipi cha kukanusha?
-Options: ni | yuko | ndiye | **si**
-- If a child answers "ni": Yuko ni kwa mmoja; wako ni kwa wengi. Si ni kishirikishi cha kukanusha; ni cha kuthibitisha.
-- If a child answers "yuko": Yuko ni kwa mmoja; wako ni kwa wengi. Sio ni kishirikishi cha kukanusha.
+**Q:** Kamilisha: Mwalimu ___ darasani.
+Options: kuko | wako | **yuko** | mko
+- If a child answers "kuko": Yuko ni kwa mmoja; wako ni kwa wengi. Wanafunzi ni wengi, kwa hiyo tunasema wako.
+- If a child answers "wako": Yuko ni kwa mmoja; wako ni kwa wengi. Si ni kishirikishi cha kukanusha; ni cha kuthibitisha.
 
 ### kiswahili7.vs.story
 
 Skill `SARUFI.T7_VITENZI_VISHIRIKISHI.VISHIRIKISHI`, outcome `a`, form word, rung 2.
 
-**Q:** Kamilisha: Baba na mama ___ nyumbani.
-Options: **wako** | si | yuko | kuko
-- If a child answers "si": Yuko ni kwa mmoja; wako ni kwa wengi. Wanafunzi ni wengi, kwa hiyo tunasema wako.
-- If a child answers "yuko": Yuko ni kwa mmoja; wako ni kwa wengi. Si ni kishirikishi cha kukanusha; ni cha kuthibitisha.
+**Q:** Kamilisha: Kitabu ___ mezani.
+Options: **kiko** | si | wako | yuko
+- If a child answers "si": Yuko ni kwa mmoja; wako ni kwa wengi. Sio ni kishirikishi cha kukanusha.
+- If a child answers "wako": Yuko ni kwa mmoja; wako ni kwa wengi. Si ni kishirikishi cha kukanusha; ni cha kuthibitisha.
 
 ### kiswahili7.vs.spot
 
 Skill `SARUFI.T7_VITENZI_VISHIRIKISHI.VISHIRIKISHI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: "Huyu sio mwalimu" ina neno sio. Ni hatua ipi ina kosa?
-Steps: Hatua 1: "Huyu sio mwalimu" ina neno sio. / Hatua 2: Sio ni kishirikishi cha kukanusha. / **Hatua 3: Kwa hiyo sentensi inathibitisha.**
+**Q:** Hatua 1: Mwalimu ni mmoja. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Mwalimu ni mmoja. / Hatua 2: Tunasema "yuko". / **Hatua 3: Kwa hiyo tunasema "Mwalimu wako darasani".**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -546,26 +546,26 @@ Steps: Hatua 1: "Huyu sio mwalimu" ina neno sio. / Hatua 2: Sio ni kishirikishi 
 
 Skill `SARUFI.T8_NGELI_NA_UPATANISHO_.NGELI_AWA_UI`, outcome `c`, form direct, rung 1.
 
-**Q:** Wingi wa mti ni upi?
-Options: **miti** | viti | mati | watu
-- If a child answers "viti": A-WA: a-, wa-. U-I: u-, i-. Mtoto ni mtu, kwa hiyo ni wa ngeli ya A-WA.
-- If a child answers "mati": A-WA: a-, wa-. U-I: u-, i-. Mti ni wa ngeli ya U-I; wingi wake ni miti.
+**Q:** Mti ni wa ngeli gani?
+Options: LI-YA | KI-VI | A-WA | **U-I**
+- If a child answers "LI-YA": A-WA: a-, wa-. U-I: u-, i-. A-WA: a-, wa-. U-I: u-, i-.
+- If a child answers "KI-VI": A-WA: a-, wa-. U-I: u-, i-. Mtoto ni mtu, kwa hiyo ni wa ngeli ya A-WA.
 
 ### kiswahili7.ga.story
 
 Skill `SARUFI.T8_NGELI_NA_UPATANISHO_.NGELI_AWA_UI`, outcome `a`, form word, rung 2.
 
-**Q:** Mwalimu ___ anafundisha. Chagua kiambishi sahihi cha upatanisho.
-Options: li | u | ki | **a**
+**Q:** Mlima ___ mrefu. Chagua kiambishi sahihi cha upatanisho.
+Options: li | ki | **u** | a
 - If a child answers "li": A-WA: a-, wa-. U-I: u-, i-. A-WA: a-, wa-. U-I: u-, i-.
-- If a child answers "u": A-WA: a-, wa-. U-I: u-, i-. Mti ni wa ngeli ya U-I; wingi wake ni miti.
+- If a child answers "ki": A-WA: a-, wa-. U-I: u-, i-. Mtoto ni mtu, kwa hiyo ni wa ngeli ya A-WA.
 
 ### kiswahili7.ga.spot
 
 Skill `SARUFI.T8_NGELI_NA_UPATANISHO_.NGELI_AWA_UI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Mlima ni wa ngeli ya U-I. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Mlima ni wa ngeli ya U-I. / Hatua 2: Wingi wake ni milima. / **Hatua 3: Kwa hiyo tunasema "Milima wanapendeza".**
+**Q:** Hatua 1: Mtoto ni mtu. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Mtoto ni mtu. / Hatua 2: Wingi wake ni watoto. / **Hatua 3: Kwa hiyo mtoto ni wa ngeli ya U-I.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -573,26 +573,26 @@ Steps: Hatua 1: Mlima ni wa ngeli ya U-I. / Hatua 2: Wingi wake ni milima. / **H
 
 Skill `SARUFI.T9_NGELI_NA_UPATANISHO_.NGELI_KIVI_LIYA`, outcome `c`, form direct, rung 1.
 
-**Q:** Chagua sentensi sahihi.
-Options: Mawe umeanguka. | Mawe vimeanguka. | Mawe wameanguka. | **Mawe yameanguka.**
-- If a child answers "Mawe umeanguka.": KI-VI: ki-, vi-. LI-YA: li-, ya-. KI-VI: ki-, vi-. LI-YA: li-, ya-.
-- If a child answers "Mawe vimeanguka.": KI-VI: ki-, vi-. LI-YA: li-, ya-. Kitabu ni cha ngeli ya KI-VI; wingi wake ni vitabu.
+**Q:** Wingi wa kiti ni upi?
+Options: miti | watu | **viti** | maiti
+- If a child answers "miti": KI-VI: ki-, vi-. LI-YA: li-, ya-. Kitabu ni cha ngeli ya KI-VI; wingi wake ni vitabu.
+- If a child answers "watu": KI-VI: ki-, vi-. LI-YA: li-, ya-. KI-VI: ki-, vi-. LI-YA: li-, ya-.
 
 ### kiswahili7.gk.story
 
 Skill `SARUFI.T9_NGELI_NA_UPATANISHO_.NGELI_KIVI_LIYA`, outcome `a`, form word, rung 2.
 
-**Q:** Ni neno lipi ni la ngeli ya LI-YA?
-Options: kiti | mtoto | **jicho** | mti
-- If a child answers "kiti": KI-VI: ki-, vi-. LI-YA: li-, ya-. Kitabu ni cha ngeli ya KI-VI; wingi wake ni vitabu.
-- If a child answers "mtoto": KI-VI: ki-, vi-. LI-YA: li-, ya-. Jiwe ni la ngeli ya LI-YA; wingi wake ni mawe.
+**Q:** Kikombe ___ kimevunjika. Chagua kiambishi sahihi.
+Options: u | wa | li | **ki**
+- If a child answers "u": KI-VI: ki-, vi-. LI-YA: li-, ya-. Jiwe ni la ngeli ya LI-YA; wingi wake ni mawe.
+- If a child answers "wa": KI-VI: ki-, vi-. LI-YA: li-, ya-. KI-VI: ki-, vi-. LI-YA: li-, ya-.
 
 ### kiswahili7.gk.spot
 
 Skill `SARUFI.T9_NGELI_NA_UPATANISHO_.NGELI_KIVI_LIYA`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Wingi wa jiwe ni mawe. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Wingi wa jiwe ni mawe. / Hatua 2: Viambishi ni li- na ya-. / **Hatua 3: Kwa hiyo jiwe ni la ngeli ya KI-VI.**
+**Q:** Hatua 1: Wingi wa kitabu ni vitabu. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Wingi wa kitabu ni vitabu. / Hatua 2: Viambishi ni ki- na vi-. / **Hatua 3: Kwa hiyo kitabu ni cha ngeli ya LI-YA.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -600,19 +600,19 @@ Steps: Hatua 1: Wingi wa jiwe ni mawe. / Hatua 2: Viambishi ni li- na ya-. / **H
 
 Skill `SARUFI.T10_VINYUME.VINYUME`, outcome `c`, form direct, rung 1.
 
-**Q:** Kinyume cha mchana ni kipi?
-Options: **usiku** | jioni | alasiri | asubuhi
-- If a child answers "jioni": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mrefu ni mfupi.
-- If a child answers "alasiri": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mchana ni usiku.
+**Q:** Kinyume cha baridi ni kipi?
+Options: kivuli | **joto** | upepo | mvua
+- If a child answers "kivuli": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mchana ni usiku.
+- If a child answers "upepo": Fikiria neno lenye maana tofauti kabisa. Kinyume cha neno ni neno lenye maana kinyume, kama kubwa na dogo.
 
 ### kiswahili7.vn.story
 
 Skill `SARUFI.T10_VINYUME.VINYUME`, outcome `a`, form word, rung 2.
 
-**Q:** Kisu hiki ni kikali, kile ni ___. Chagua kinyume.
-Options: kipya | kirefu | kidogo | **butu**
-- If a child answers "kipya": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mrefu ni mfupi.
-- If a child answers "kirefu": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mchana ni usiku.
+**Q:** Safari ya kwenda ni kinyume cha safari ya ___. Chagua kinyume.
+Options: kuomba | **kurudi** | kuona | kuanza
+- If a child answers "kuomba": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mchana ni usiku.
+- If a child answers "kuona": Fikiria neno lenye maana tofauti kabisa. Kinyume cha mrefu ni mfupi.
 
 ### kiswahili7.vn.spot
 
@@ -627,26 +627,26 @@ Steps: Hatua 1: Kinyume ni neno lenye maana tofauti. / Hatua 2: Mzuri na mbaya h
 
 Skill `SARUFI.T11_MNYAMBULIKO_WA_VITEN.KAULI`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni kitenzi kipi katika kauli ya kutendwa?
-Options: pika | pikia | pikika | **pikwa**
-- If a child answers "pika": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendwa huonyesha anayepokea tendo, kama pikwa.
-- If a child answers "pikia": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendea huonyesha kwa ajili ya nani, kama pikia.
+**Q:** Ni kitenzi kipi katika kauli ya kutenda?
+Options: pikia | pikwa | **pika** | pikiwa
+- If a child answers "pikia": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendwa huonyesha anayepokea tendo, kama pikwa.
+- If a child answers "pikwa": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendea huonyesha kwa ajili ya nani, kama pikia.
 
 ### kiswahili7.ka.story
 
 Skill `SARUFI.T11_MNYAMBULIKO_WA_VITEN.KAULI`, outcome `a`, form word, rung 2.
 
-**Q:** Kamilisha kwa kutendea: Mama ___ watoto chakula. (pika)
-Options: anapikwa | **anawapikia** | anapikiwa | anapika
-- If a child answers "anapikwa": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendwa huonyesha anayepokea tendo, kama pikwa.
-- If a child answers "anapikiwa": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutenda ni umbo la kawaida, kama pika.
+**Q:** Baba alimnunulia mtoto kitabu. Ni kauli ipi?
+Options: kutendwa | **kutendea** | kutendeka | kutenda
+- If a child answers "kutendwa": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutendwa huonyesha anayepokea tendo, kama pikwa.
+- If a child answers "kutendeka": Kutendea ni kwa ajili ya mtu; kutendwa ni anayepokea tendo. Kutenda ni umbo la kawaida, kama pika.
 
 ### kiswahili7.ka.spot
 
 Skill `SARUFI.T11_MNYAMBULIKO_WA_VITEN.KAULI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Chakula kimepikwa kinapokea tendo. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Chakula kimepikwa kinapokea tendo. / Hatua 2: Ni kauli ya kutendwa. / **Hatua 3: Kwa hiyo ni kauli ya kutenda.**
+**Q:** Hatua 1: Kitabu kilinunuliwa. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Kitabu kilinunuliwa. / Hatua 2: Kitabu kimepokea tendo. / **Hatua 3: Kwa hiyo ni kauli ya kutendea.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -654,26 +654,26 @@ Steps: Hatua 1: Chakula kimepikwa kinapokea tendo. / Hatua 2: Ni kauli ya kutend
 
 Skill `SARUFI.T12_AINA_ZA_SENTENSI.SENTENSI`, outcome `c`, form direct, rung 1.
 
-**Q:** Ni sentensi ipi ni sahili?
-Options: Soma au uandike. | **Mtoto mwerevu anasoma.** | Tulicheza na wao walisoma. | Alikuja lakini aliondoka.
-- If a child answers "Soma au uandike.": Tafuta kiunganishi kama na, lakini, au. Sentensi sahili ina wazo moja, hata ikiwa ndefu.
-- If a child answers "Tulicheza na wao walisoma.": Tafuta kiunganishi kama na, lakini, au. Kiunganishi na huunganisha mawazo mawili.
+**Q:** Sentensi sahili ina nini?
+Options: Hakuna wazo | Mawazo mawili | **Wazo moja** | Mawazo matatu
+- If a child answers "Hakuna wazo": Tafuta kiunganishi kama na, lakini, au. Sentensi sahili ina wazo moja, hata ikiwa ndefu.
+- If a child answers "Mawazo mawili": Tafuta kiunganishi kama na, lakini, au. Sentensi ambatano huunganisha mawazo mawili au zaidi.
 
 ### kiswahili7.st.story
 
 Skill `SARUFI.T12_AINA_ZA_SENTENSI.SENTENSI`, outcome `a`, form word, rung 2.
 
-**Q:** Wanafunzi walifika mapema. Sentensi hii ni ya aina gani?
-Options: ya swali | ya amri | **sahili** | ambatano
-- If a child answers "ya swali": Tafuta kiunganishi kama na, lakini, au. Kiunganishi na huunganisha mawazo mawili.
+**Q:** Nitaenda sokoni au nitabaki nyumbani. Sentensi hii ni ya aina gani?
+Options: sahili | ya amri | ya swali | **ambatano**
+- If a child answers "sahili": Tafuta kiunganishi kama na, lakini, au. Sentensi ambatano huunganisha mawazo mawili au zaidi.
 - If a child answers "ya amri": Tafuta kiunganishi kama na, lakini, au. Sentensi sahili ina wazo moja, hata ikiwa ndefu.
 
 ### kiswahili7.st.spot
 
 Skill `SARUFI.T12_AINA_ZA_SENTENSI.SENTENSI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: "Mama anapika na baba analima" ina mawazo mawili. Ni hatua ipi ina kosa?
-Steps: Hatua 1: "Mama anapika na baba analima" ina mawazo mawili. / Hatua 2: Yameunganishwa na na. / **Hatua 3: Kwa hiyo ni sentensi sahili.**
+**Q:** Hatua 1: "Mtoto mwerevu anasoma kitabu kikubwa" ina wazo moja. Ni hatua ipi ina kosa?
+Steps: Hatua 1: "Mtoto mwerevu anasoma kitabu kikubwa" ina wazo moja. / Hatua 2: Ni refu lakini lina kitendo kimoja. / **Hatua 3: Kwa hiyo ni sentensi ambatano.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -681,19 +681,19 @@ Steps: Hatua 1: "Mama anapika na baba analima" ina mawazo mawili. / Hatua 2: Yam
 
 Skill `SARUFI.T13_UKANUSHAJI_KWA_KUZIN.UKANUSHAJI`, outcome `c`, form direct, rung 1.
 
-**Q:** Kanusha: Wanacheza.
-Options: **Hawachezi** | Hawatacheza | Hawakucheza | Hawajacheza
-- If a child answers "Hawatacheza": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopita ni hakusoma.
-- If a child answers "Hawakucheza": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopo ni hasomi.
+**Q:** Kanusha: Anasoma.
+Options: Hatasoma | **Hasomi** | Hajasoma | Hakusoma
+- If a child answers "Hatasoma": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopita ni hakusoma.
+- If a child answers "Hajasoma": Tazama wakati kabla ya kukanusha. Ukanushaji wa ujao ni hatasoma.
 
 ### kiswahili7.uk.story
 
 Skill `SARUFI.T13_UKANUSHAJI_KWA_KUZIN.UKANUSHAJI`, outcome `c`, form word, rung 2.
 
-**Q:** Kesho tutasafiri. Kanusha sentensi hii.
-Options: Kesho hatujasafiri. | Kesho hatukusafiri. | **Kesho hatutasafiri.** | Kesho hatusafiri.
-- If a child answers "Kesho hatujasafiri.": Tazama wakati kabla ya kukanusha. Ukanushaji wa ujao ni hatasoma.
-- If a child answers "Kesho hatukusafiri.": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopo ni hasomi.
+**Q:** Mama alipika. Kanusha sentensi hii.
+Options: Mama hatapika. | Mama hapiki. | Mama hajapika. | **Mama hakupika.**
+- If a child answers "Mama hatapika.": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopita ni hakusoma.
+- If a child answers "Mama hapiki.": Tazama wakati kabla ya kukanusha. Ukanushaji wa uliopo ni hasomi.
 
 ### kiswahili7.uk.spot
 
@@ -708,26 +708,26 @@ Steps: Hatua 1: "Walicheza" ni uliopita. / Hatua 2: Ukanushaji hutumia -ku-. / *
 
 Skill `SARUFI.T14_UKUBWA_WA_NOMINO.UKUBWA`, outcome `c`, form direct, rung 1.
 
-**Q:** Ni neno lipi liko katika hali ya ukubwa?
-Options: kijiko | kijiji | **joka** | kitoto
-- If a child answers "kijiko": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jibwa ni mbwa mkubwa: hali ya ukubwa.
-- If a child answers "kijiji": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jumba ni nyumba kubwa.
+**Q:** Jibwa ni nini?
+Options: mbwa mwekundu | **mbwa mkubwa** | mbwa mwerevu | mbwa mdogo
+- If a child answers "mbwa mwekundu": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Kiambishi cha ukubwa ni ji-, kama jitu.
+- If a child answers "mbwa mwerevu": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jumba ni nyumba kubwa.
 
 ### kiswahili7.ub.story
 
 Skill `SARUFI.T14_UKUBWA_WA_NOMINO.UKUBWA`, outcome `a`, form word, rung 2.
 
-**Q:** Tuliona jitu likitembea barabarani. Jitu ni nini?
-Options: mzee | mtoto | mtu mdogo | **mtu mkubwa**
-- If a child answers "mzee": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jumba ni nyumba kubwa.
-- If a child answers "mtoto": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Kiambishi cha ukubwa ni ji-, kama jitu.
+**Q:** Alinunua jumba kubwa mjini. Jumba ni nini?
+Options: nyumba ndogo | **nyumba kubwa** | nyumba ya zamani | nyumba ya mbao
+- If a child answers "nyumba ndogo": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jibwa ni mbwa mkubwa: hali ya ukubwa.
+- If a child answers "nyumba ya zamani": Jitu ni mtu mkubwa; jibwa ni mbwa mkubwa. Jumba ni nyumba kubwa.
 
 ### kiswahili7.ub.spot
 
 Skill `SARUFI.T14_UKUBWA_WA_NOMINO.UKUBWA`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Jibwa hutumia ji-. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Jibwa hutumia ji-. / Hatua 2: Ji- huonyesha ukubwa. / **Hatua 3: Kwa hiyo jibwa ni mbwa mdogo.**
+**Q:** Hatua 1: Ukubwa huonyesha kitu kikubwa. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Ukubwa huonyesha kitu kikubwa. / Hatua 2: Ukudogo huonyesha kitu kidogo. / **Hatua 3: Kwa hiyo ji- huonyesha udogo.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -735,26 +735,26 @@ Steps: Hatua 1: Jibwa hutumia ji-. / Hatua 2: Ji- huonyesha ukubwa. / **Hatua 3:
 
 Skill `SARUFI.T15_USEMI_HALISI_NA_USEM.USEMI`, outcome `c`, form direct, rung 1.
 
-**Q:** Ni usemi upi ni halisi?
-Options: Mama alitaka kupika. | Mama alisema kwamba atapika. | **Mama alisema, "Nitapika."** | Mama alipika.
-- If a child answers "Mama alitaka kupika.": Katika taarifa, "mimi" huwa "yeye". Usemi wa taarifa hauna alama za usemi.
-- If a child answers "Mama alisema kwamba atapika.": Katika taarifa, "mimi" huwa "yeye". Katika usemi wa taarifa mtu hubadilika: mimi huwa yeye.
+**Q:** Ni usemi upi ni wa taarifa?
+Options: "Nitakuja," Juma alisema. | Juma alisema, "Nitakuja." | Juma: "Nitakuja." | **Juma alisema kwamba atakuja.**
+- If a child answers ""Nitakuja," Juma alisema.": Katika taarifa, "mimi" huwa "yeye". Usemi wa taarifa hauna alama za usemi.
+- If a child answers "Juma alisema, "Nitakuja."": Katika taarifa, "mimi" huwa "yeye". Katika usemi wa taarifa mtu hubadilika: mimi huwa yeye.
 
 ### kiswahili7.us.story
 
 Skill `SARUFI.T15_USEMI_HALISI_NA_USEM.USEMI`, outcome `a`, form word, rung 2.
 
-**Q:** Ni sentensi ipi ni usemi halisi?
-Options: Mwalimu alisema kwamba wasome. | Mwalimu alitaka wasome. | Mwalimu aliwaambia wasome. | **Mwalimu alisema, "Someni."**
-- If a child answers "Mwalimu alisema kwamba wasome.": Katika taarifa, "mimi" huwa "yeye". Katika usemi wa taarifa mtu hubadilika: mimi huwa yeye.
-- If a child answers "Mwalimu alitaka wasome.": Katika taarifa, "mimi" huwa "yeye". Usemi halisi ni maneno kamili ya msemaji katika alama za usemi.
+**Q:** Mama alisema, "Mimi ninapika." Ni usemi wa taarifa upi?
+Options: Mama alisema, "Anapika." | Mama alisema kwamba ninapika. | **Mama alisema kwamba anapika.** | Mama alisema ninapika.
+- If a child answers "Mama alisema, "Anapika."": Katika taarifa, "mimi" huwa "yeye". Usemi wa taarifa hauna alama za usemi.
+- If a child answers "Mama alisema kwamba ninapika.": Katika taarifa, "mimi" huwa "yeye". Katika usemi wa taarifa mtu hubadilika: mimi huwa yeye.
 
 ### kiswahili7.us.spot
 
 Skill `SARUFI.T15_USEMI_HALISI_NA_USEM.USEMI`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Usemi halisi una alama za usemi. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Usemi halisi una alama za usemi. / Hatua 2: Usemi wa taarifa hauna. / **Hatua 3: Kwa hiyo "Juma alisema kwamba atakuja" una alama za usemi.**
+**Q:** Hatua 1: Kwa kubadilisha usemi tunatumia "kwamba". Ni hatua ipi ina kosa?
+Steps: Hatua 1: Kwa kubadilisha usemi tunatumia "kwamba". / Hatua 2: Tunaondoa alama za usemi. / **Hatua 3: Kwa hiyo tunahifadhi alama za usemi.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -762,26 +762,26 @@ Steps: Hatua 1: Usemi halisi una alama za usemi. / Hatua 2: Usemi wa taarifa hau
 
 Skill `KUANDI.T1_VIAKIFISHI.HERUFI_KUBWA`, outcome `a`, form direct, rung 1.
 
-**Q:** Kikomo ni alama gani?
-Options: Koma | Mkato | **Nukta** | Kiulizi
-- If a child answers "Koma": Sentensi ya kawaida huisha kwa kikomo. Sentensi huanza kwa herufi kubwa, na majina ya pekee pia.
-- If a child answers "Mkato": Sentensi ya kawaida huisha kwa kikomo. Herufi kubwa si kwa nomino ya kawaida katikati ya sentensi.
+**Q:** Ni jina lipi la pekee linalohitaji herufi kubwa?
+Options: mama | msichana | mwalimu | **Wanjiru**
+- If a child answers "mama": Sentensi ya kawaida huisha kwa kikomo. Herufi kubwa si kwa nomino ya kawaida katikati ya sentensi.
+- If a child answers "msichana": Sentensi ya kawaida huisha kwa kikomo. Sentensi huanza kwa herufi kubwa, na majina ya pekee pia.
 
 ### kiswahili7.hk.story
 
 Skill `KUANDI.T1_VIAKIFISHI.HERUFI_KUBWA`, outcome `a`, form word, rung 2.
 
-**Q:** Katika "Amina alisafiri hadi Mombasa", ni maneno yapi yanahitaji herufi kubwa?
-Options: **Amina na Mombasa** | Amina pekee | hadi na Mombasa | alisafiri na hadi
-- If a child answers "Amina pekee": Sentensi ya kawaida huisha kwa kikomo. Herufi kubwa si kwa nomino ya kawaida katikati ya sentensi.
-- If a child answers "hadi na Mombasa": Sentensi ya kawaida huisha kwa kikomo. Sentensi ya kawaida huisha kwa kikomo (.).
+**Q:** Kamilisha kwa alama sahihi: Mama anapika chakula ___
+Options: ! | ? | , | **.**
+- If a child answers "!": Sentensi ya kawaida huisha kwa kikomo. Herufi kubwa si kwa nomino ya kawaida katikati ya sentensi.
+- If a child answers "?": Sentensi ya kawaida huisha kwa kikomo. Sentensi huanza kwa herufi kubwa, na majina ya pekee pia.
 
 ### kiswahili7.hk.spot
 
 Skill `KUANDI.T1_VIAKIFISHI.HERUFI_KUBWA`, outcome `b`, form spot, rung 3.
 
-**Q:** Hatua 1: Sentensi ya kawaida inaisha kwa kikomo. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Sentensi ya kawaida inaisha kwa kikomo. / Hatua 2: Kikomo ni nukta. / **Hatua 3: Kwa hiyo naiacha sentensi bila alama yoyote.**
+**Q:** Hatua 1: Nairobi ni jina la pekee. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Nairobi ni jina la pekee. / Hatua 2: Majina ya pekee huanza kwa herufi kubwa. / **Hatua 3: Kwa hiyo naandika "nairobi".**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -790,18 +790,18 @@ Steps: Hatua 1: Sentensi ya kawaida inaisha kwa kikomo. / Hatua 2: Kikomo ni nuk
 Skill `KUANDI.T8_VIAKIFISHI.KIULIZI_KOMA`, outcome `a`, form direct, rung 1.
 
 **Q:** Ni salamu ipi ina koma?
-Options: Mpendwa rafiki yangu | Mpendwa rafiki yangu. | **Mpendwa rafiki yangu,** | Mpendwa rafiki yangu?
+Options: Mpendwa rafiki yangu | Mpendwa rafiki yangu? | Mpendwa rafiki yangu. | **Mpendwa rafiki yangu,**
 - If a child answers "Mpendwa rafiki yangu": Koma hutenganisha vitu katika orodha. Swali huisha kwa kiulizi (?).
-- If a child answers "Mpendwa rafiki yangu.": Koma hutenganisha vitu katika orodha. Koma hutenganisha vitu katika orodha.
+- If a child answers "Mpendwa rafiki yangu?": Koma hutenganisha vitu katika orodha. Salamu ya barua huishia kwa koma.
 
 ### kiswahili7.kk.story
 
 Skill `KUANDI.T8_VIAKIFISHI.KIULIZI_KOMA`, outcome `a`, form word, rung 2.
 
-**Q:** Chagua swali lililoandikwa sawa.
-Options: **Nani amefika?** | Nani amefika, | Nani amefika! | Nani amefika.
-- If a child answers "Nani amefika,": Koma hutenganisha vitu katika orodha. Koma hutenganisha vitu katika orodha.
-- If a child answers "Nani amefika!": Koma hutenganisha vitu katika orodha. Salamu ya barua huishia kwa koma.
+**Q:** Salamu ya barua huisha kwa alama gani?
+Options: kikomo | kiulizi | **koma** | hakuna
+- If a child answers "kikomo": Koma hutenganisha vitu katika orodha. Swali huisha kwa kiulizi (?).
+- If a child answers "kiulizi": Koma hutenganisha vitu katika orodha. Koma hutenganisha vitu katika orodha.
 
 ### kiswahili7.kk.spot
 
@@ -816,26 +816,26 @@ Steps: Hatua 1: Koma ni alama ndogo. / Hatua 2: Hutenganisha vitu. / **Hatua 3: 
 
 Skill `KUANDI.T2_BARUA_YA_KIRAFIKI_YA.BARUA_MWALIKO`, outcome `a`, form direct, rung 1.
 
-**Q:** Barua ya kirafiki huanza kwa nini?
-Options: ujumbe wote | jina la mwandishi | **anwani ya mwandishi na tarehe** | hitimisho
-- If a child answers "ujumbe wote": Mwaliko humwita mtu kwenye tukio. Barua ya kirafiki huanza kwa salamu ya kirafiki.
-- If a child answers "jina la mwandishi": Mwaliko humwita mtu kwenye tukio. Barua huanza kwa anwani na tarehe, huisha kwa hitimisho na jina.
+**Q:** Mwaliko huandikwa kwa nini?
+Options: kutoa taarifa ya kifo | **kumwita mtu kwenye tukio** | kumkaripia mtu | kuomba kazi
+- If a child answers "kutoa taarifa ya kifo": Mwaliko humwita mtu kwenye tukio. Mwaliko humwita mtu kwenye tukio.
+- If a child answers "kumkaripia mtu": Mwaliko humwita mtu kwenye tukio. Barua huanza kwa anwani na tarehe, huisha kwa hitimisho na jina.
 
 ### kiswahili7.bm.story
 
 Skill `KUANDI.T2_BARUA_YA_KIRAFIKI_YA.BARUA_MWALIKO`, outcome `a`, form word, rung 2.
 
-**Q:** Katika barua ya mwaliko, ni kipi hutangulia ujumbe?
-Options: jina la mwandishi | hitimisho | saini | **salamu**
-- If a child answers "jina la mwandishi": Mwaliko humwita mtu kwenye tukio. Barua huanza kwa anwani na tarehe, huisha kwa hitimisho na jina.
-- If a child answers "hitimisho": Mwaliko humwita mtu kwenye tukio. Barua ya kirafiki huanza kwa salamu ya kirafiki.
+**Q:** Amina anataka rafiki aje kwenye sherehe. Ni barua ipi anaandika?
+Options: barua ya malalamiko | barua ya kuomba kazi | **barua ya mwaliko** | barua ya msamaha
+- If a child answers "barua ya malalamiko": Mwaliko humwita mtu kwenye tukio. Barua ya kirafiki huanza kwa salamu ya kirafiki.
+- If a child answers "barua ya kuomba kazi": Mwaliko humwita mtu kwenye tukio. Barua huanza kwa anwani na tarehe, huisha kwa hitimisho na jina.
 
 ### kiswahili7.bm.spot
 
 Skill `KUANDI.T2_BARUA_YA_KIRAFIKI_YA.BARUA_MWALIKO`, outcome `c`, form spot, rung 3.
 
-**Q:** Hatua 1: Mwaliko humwita mtu kwenye tukio. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Mwaliko humwita mtu kwenye tukio. / Hatua 2: Hutaja mahali na wakati. / **Hatua 3: Kwa hiyo mwaliko hutumika kumkaripia mtu.**
+**Q:** Hatua 1: Barua ya kirafiki ina vipengele kadhaa. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Barua ya kirafiki ina vipengele kadhaa. / Hatua 2: Huanza kwa anwani na tarehe. / **Hatua 3: Kwa hiyo huanza kwa jina la mwandishi.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -843,26 +843,26 @@ Steps: Hatua 1: Mwaliko humwita mtu kwenye tukio. / Hatua 2: Hutaja mahali na wa
 
 Skill `KUANDI.T10_BARUA_RASMI_YA_KUOMB.BARUA_MSAMAHA`, outcome `a`, form direct, rung 1.
 
-**Q:** Barua rasmi huwa na nini kabla ya ujumbe?
-Options: mchoro | hakuna kitu | **kichwa cha barua** | jina la mwandishi
-- If a child answers "mchoro": Lugha ya barua rasmi ni ya heshima. Barua rasmi hutumia lugha ya heshima na sanifu.
-- If a child answers "hakuna kitu": Lugha ya barua rasmi ni ya heshima. Barua rasmi ina anwani mbili.
+**Q:** Ni salamu ipi inafaa barua rasmi?
+Options: **Mkuu wa Shule** | Mambo vipi | Mpendwa rafiki | Habari rafiki
+- If a child answers "Mambo vipi": Lugha ya barua rasmi ni ya heshima. Barua rasmi hutumia lugha ya heshima na sanifu.
+- If a child answers "Mpendwa rafiki": Lugha ya barua rasmi ni ya heshima. Barua rasmi ina anwani mbili.
 
 ### kiswahili7.bs.story
 
 Skill `KUANDI.T10_BARUA_RASMI_YA_KUOMB.BARUA_MSAMAHA`, outcome `a`, form word, rung 2.
 
-**Q:** Ni hitimisho lipi linafaa barua rasmi?
-Options: **Wako mwaminifu** | Kwaherini wapendwa | Rafiki yako | Wako tu
-- If a child answers "Kwaherini wapendwa": Lugha ya barua rasmi ni ya heshima. Barua rasmi hutumia lugha ya heshima na sanifu.
-- If a child answers "Rafiki yako": Lugha ya barua rasmi ni ya heshima. Barua rasmi ina anwani mbili.
+**Q:** Katika barua rasmi, kichwa cha barua hutaja nini?
+Options: anwani tu | **jambo la barua** | jina la mkuu | tarehe tu
+- If a child answers "anwani tu": Lugha ya barua rasmi ni ya heshima. Barua rasmi hutumia lugha ya heshima na sanifu.
+- If a child answers "jina la mkuu": Lugha ya barua rasmi ni ya heshima. Barua rasmi ina anwani mbili.
 
 ### kiswahili7.bs.spot
 
 Skill `KUANDI.T10_BARUA_RASMI_YA_KUOMB.BARUA_MSAMAHA`, outcome `c`, form spot, rung 3.
 
-**Q:** Hatua 1: Barua ya msamaha hukiri kosa. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Barua ya msamaha hukiri kosa. / Hatua 2: Huomba msamaha. / **Hatua 3: Kwa hiyo hualika mtu kwenye sherehe.**
+**Q:** Hatua 1: Barua rasmi ina salamu rasmi. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Barua rasmi ina salamu rasmi. / Hatua 2: Ina kichwa cha barua. / **Hatua 3: Kwa hiyo haina kichwa.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -870,26 +870,26 @@ Steps: Hatua 1: Barua ya msamaha hukiri kosa. / Hatua 2: Huomba msamaha. / **Hat
 
 Skill `KUSIKI.T3_TANZU_ZA_FASIHI.FASIHI_TANZU`, outcome `a`, form direct, rung 1.
 
-**Q:** Ni tanzu ipi ya fasihi simulizi?
-Options: barua | riwaya | **methali** | tamthilia
-- If a child answers "barua": Fasihi andishi huandikwa. Methali ni tanzu ya fasihi simulizi.
-- If a child answers "riwaya": Fasihi andishi huandikwa. Fasihi simulizi hupitishwa kwa mdomo.
+**Q:** Fasihi ni nini?
+Options: **sanaa inayotumia lugha** | mchezo wa kuigiza tu | sanaa ya uchoraji | kazi ya ufundi
+- If a child answers "mchezo wa kuigiza tu": Fasihi andishi huandikwa. Methali ni tanzu ya fasihi simulizi.
+- If a child answers "sanaa ya uchoraji": Fasihi andishi huandikwa. Fasihi simulizi hupitishwa kwa mdomo.
 
 ### kiswahili7.fa.story
 
 Skill `KUSIKI.T3_TANZU_ZA_FASIHI.FASIHI_TANZU`, outcome `a`, form word, rung 2.
 
-**Q:** Ni tanzu ipi ya fasihi andishi?
-Options: kitendawili | methali | **tamthilia** | hadithi ya mdomo
-- If a child answers "kitendawili": Fasihi andishi huandikwa. Fasihi andishi huandikwa.
-- If a child answers "methali": Fasihi andishi huandikwa. Fasihi simulizi hupitishwa kwa mdomo.
+**Q:** Mzee anatega kitendawili kwa watoto. Ni tanzu ipi?
+Options: **kitendawili** | barua | tamthilia | riwaya
+- If a child answers "barua": Fasihi andishi huandikwa. Methali ni tanzu ya fasihi simulizi.
+- If a child answers "tamthilia": Fasihi andishi huandikwa. Fasihi andishi huandikwa.
 
 ### kiswahili7.fa.spot
 
 Skill `KUSIKI.T3_TANZU_ZA_FASIHI.FASIHI_TANZU`, outcome `c`, form spot, rung 3.
 
-**Q:** Hatua 1: Fasihi simulizi husimuliwa. Ni hatua ipi ina kosa?
-Steps: Hatua 1: Fasihi simulizi husimuliwa. / Hatua 2: Hupitishwa kwa mdomo. / **Hatua 3: Kwa hiyo huandikwa tu.**
+**Q:** Hatua 1: Methali ni fupi. Ni hatua ipi ina kosa?
+Steps: Hatua 1: Methali ni fupi. / Hatua 2: Hutolewa kwa mdomo. / **Hatua 3: Kwa hiyo ni tanzu ya fasihi andishi.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -906,10 +906,10 @@ Options: maneno ya mwalimu | kila neno la kifungu | maneno ya kigeni | **yako mw
 
 Skill `KUSOMA.T7_UFUPISHO.UFUPISHO`, outcome `a`, form word, rung 2.
 
-**Q:** Ufupisho mzuri hufanya nini?
-Options: huongeza habari mpya | hupoteza maana ya kifungu | huondoa kila wazo | **huhifadhi maana ya kifungu**
-- If a child answers "huongeza habari mpya": Habari kuu ni wazo kuu la aya. Ufupisho huhifadhi maana ya habari.
-- If a child answers "hupoteza maana ya kifungu": Habari kuu ni wazo kuu la aya. Ufupisho ni kutoa habari kuu bila kupoteza maana.
+**Q:** Aya ya pili inaeleza jinsi mkulima anavyolima. Habari kuu ni ipi?
+Options: **jinsi mkulima anavyolima** | bei ya mbegu | rangi ya shamba | jina la mkulima
+- If a child answers "bei ya mbegu": Habari kuu ni wazo kuu la aya. Habari kuu ni wazo kuu la aya nzima.
+- If a child answers "rangi ya shamba": Habari kuu ni wazo kuu la aya. Ufupisho huhifadhi maana ya habari.
 
 ### kiswahili7.uf.spot
 
@@ -924,11 +924,11 @@ Steps: Hatua 1: Ufupisho unahitaji kusoma kifungu. / Hatua 2: Kisha kuchagua hab
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_HABARI`, outcome `a`, form direct, rung 1.
 
-> Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
-**Q:** Amina alikaa wapi darasani?
-Options: mbele ya mwalimu | **karibu na dirisha** | karibu na mlango | nyuma ya darasa
-- If a child answers "mbele ya mwalimu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "karibu na mlango": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+> Faida za Kusoma Gazeti: Gazeti ni chanzo kizuri cha habari. Kwa kusoma gazeti kila siku, mwanafunzi hupata habari za nchi na dunia. Pia hujifunza maneno mapya, kwa sababu waandishi hutumia lugha nzuri. Gazeti husaidia pia kuboresha uandishi. Mwanafunzi anayesoma makala hujifunza jinsi ya kupanga mawazo kwa mpangilio. Zaidi ya hayo, magazeti mengi yana ukurasa wa watoto wenye hadithi na vitendawili. Hata hivyo, gazeti lin
+**Q:** Mada gani ilijadiliwa kwanza kifunguni?
+Options: gazeti linaweza kuwa ghali | gazeti la maktaba | **gazeti ni chanzo cha habari** | ukurasa wa watoto
+- If a child answers "gazeti linaweza kuwa ghali": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "gazeti la maktaba": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.habari.b
 
@@ -936,69 +936,69 @@ Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_HABARI`, outcome `a`, form word, rung 2.
 
 > Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
 **Q:** Tukio gani lilitokea mwisho katika "Bi Wanjiru na Miti Yake"?
-Options: Watu walimwomba awafundishe. | Bi Wanjiru alipanda mti wa kwanza. | Mashamba mengi yalisombwa na maji. | **Kijiji kizima kilipanda miti pamoja.**
+Options: **Kijiji kizima kilipanda miti pamoja.** | Watu walimwomba awafundishe. | Mashamba mengi yalisombwa na maji. | Bi Wanjiru alipanda mti wa kwanza.
 - If a child answers "Watu walimwomba awafundishe.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "Bi Wanjiru alipanda mti wa kwanza.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Mashamba mengi yalisombwa na maji.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.matukio.a
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_MATUKIO`, outcome `b`, form direct, rung 1.
 
-> Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
-**Q:** Amina alihamia mji gani?
-Options: **Mombasa** | Kisumu | Nakuru | Nairobi
-- If a child answers "Kisumu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "Nakuru": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+> Simu Shuleni: Ndiyo au Hapana?: Wazazi wengi wanasema kuwa mwanafunzi anapaswa kubeba simu shuleni. Wanaamini kuwa simu humsaidia mtoto kuwajulisha wazazi iwapo basi limechelewa. Hili ni jambo la usalama. Walimu, kwa upande wao, wanasema kuwa simu huvuruga masomo. Mwanafunzi anaweza kutuma ujumbe badala ya kumsikiliza mwalimu. Zaidi ya hayo, simu inaweza kupotea au kuibwa. Kwa maoni yangu, shule iweke utaratibu wa kati. Wanafunz
+**Q:** Maoni gani yalitajwa kwanza?
+Options: **maoni ya wazazi** | maoni ya mwandishi | wazo la kukabidhi simu langoni | hatari ya simu kuibwa
+- If a child answers "maoni ya mwandishi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "wazo la kukabidhi simu langoni": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.matukio.b
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_MATUKIO`, outcome `b`, form word, rung 2.
 
-> Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Mwandishi anataka wanafunzi watumie nini kutupa taka?
-Options: mto wa karibu | mfuko wa plastiki | **pipa la taka** | shimo la barabarani
-- If a child answers "mto wa karibu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "mfuko wa plastiki": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+> Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
+**Q:** Tukio gani lilitokea kwanza katika "Bi Wanjiru na Miti Yake"?
+Options: Watu walimshukuru Bi Wanjiru. | **Watu walicheka Bi Wanjiru alipopanda miti.** | Mvua kubwa ilipiga kijiji. | Bi Wanjiru alinunua miche mingi sokoni mjini.
+- If a child answers "Watu walimshukuru Bi Wanjiru.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Mvua kubwa ilipiga kijiji.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.utabiri.a
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_UTABIRI`, outcome `c`, form direct, rung 1.
 
-> Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
-**Q:** Kwa nini moyo wa Amina ulipiga kwa kasi asubuhi?
-Options: Alikuwa amechelewa basi. | Alikuwa amepoteza kitabu. | **Hakumjua mtu yeyote shuleni.** | Alikuwa na njaa kali.
-- If a child answers "Alikuwa amechelewa basi.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "Alikuwa amepoteza kitabu.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+> Simu Shuleni: Ndiyo au Hapana?: Wazazi wengi wanasema kuwa mwanafunzi anapaswa kubeba simu shuleni. Wanaamini kuwa simu humsaidia mtoto kuwajulisha wazazi iwapo basi limechelewa. Hili ni jambo la usalama. Walimu, kwa upande wao, wanasema kuwa simu huvuruga masomo. Mwanafunzi anaweza kutuma ujumbe badala ya kumsikiliza mwalimu. Zaidi ya hayo, simu inaweza kupotea au kuibwa. Kwa maoni yangu, shule iweke utaratibu wa kati. Wanafunz
+**Q:** Mwandishi angeendelea kueleza nini?
+Options: jinsi simu zingeuzwa | kwa nini simu zipigwe marufuku milele shuleni | kwa nini simu zipigwe marufuku milele | **jinsi simu zingekusanywa na kurudishwa kwa usalama**
+- If a child answers "jinsi simu zingeuzwa": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "kwa nini simu zipigwe marufuku milele shuleni": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
 
 ### kiswahili7.read.utabiri.b
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_UTABIRI`, outcome `c`, form word, rung 2.
 
-> Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Wanafunzi wengi wakikubali, nini kitatokea?
-Options: Maji yatapotea. | Taka zitaongezeka. | Miti itakatwa. | **Mazingira yatakuwa bora.**
-- If a child answers "Maji yatapotea.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
-- If a child answers "Taka zitaongezeka.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+> Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
+**Q:** Bi Wanjiru ataendelea kufanya nini?
+Options: Atahamia mji mwingine. | Atahamia mji mwingine na kuacha miti yake yote. | Ataacha kupanda miti. | **Ataendelea kupanda miti na kufundisha wengine.**
+- If a child answers "Atahamia mji mwingine.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Atahamia mji mwingine na kuacha miti yake yote.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
 
 ### kiswahili7.read.msamiati.a
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_MSAMIATI`, outcome `d`, form direct, rung 1.
 
 > Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
-**Q:** Neno "mapumziko" katika kifungu lina maana gani?
-Options: wakati wa kufanya mtihani | **wakati wa kupumzika kati ya masomo** | wakati wa kuimba wimbo | wakati wa kufanya mtihani wa mwisho wa muhula
-- If a child answers "wakati wa kufanya mtihani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "wakati wa kuimba wimbo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+**Q:** Kwa nini moyo wa Amina ulipiga kwa kasi asubuhi?
+Options: **Hakumjua mtu yeyote shuleni.** | Alikuwa na njaa kali. | Alikuwa amechelewa basi. | Alikuwa amepoteza kitabu.
+- If a child answers "Alikuwa na njaa kali.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Alikuwa amechelewa basi.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.msamiati.b
 
 Skill `KUSOMA.T1_KUSOMA_KWA_UFAHAMU.RS_MSAMIATI`, outcome `d`, form word, rung 2.
 
-> Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Neno "nawasihi" katika kifungu lina maana gani?
-Options: **ninawaomba kwa upole** | ninawaonya kwa kelele | ninawacheka | ninawaamuru kwa hasira
-- If a child answers "ninawaonya kwa kelele": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
-- If a child answers "ninawacheka": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+> Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
+**Q:** Neno "mizizi" katika kifungu lina maana gani?
+Options: majani ya mti | **sehemu za mti zilizo chini ya udongo** | matunda ya mti | majani ya mti yanayoning'inia juu ya matawi
+- If a child answers "majani ya mti": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "matunda ya mti": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.ufahamu5.a
 
@@ -1006,185 +1006,185 @@ Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.RS_UFAHAMU5`, outcome `a`, form direct, rung
 
 > Simu Shuleni: Ndiyo au Hapana?: Wazazi wengi wanasema kuwa mwanafunzi anapaswa kubeba simu shuleni. Wanaamini kuwa simu humsaidia mtoto kuwajulisha wazazi iwapo basi limechelewa. Hili ni jambo la usalama. Walimu, kwa upande wao, wanasema kuwa simu huvuruga masomo. Mwanafunzi anaweza kutuma ujumbe badala ya kumsikiliza mwalimu. Zaidi ya hayo, simu inaweza kupotea au kuibwa. Kwa maoni yangu, shule iweke utaratibu wa kati. Wanafunz
 **Q:** Wazazi wanasema simu husaidia nini?
-Options: kuuza vitu | kucheza michezo ya kompyuta darasani | **kuwajulisha wazazi basi likichelewa** | kucheza michezo
+Options: kuuza vitu | kucheza michezo | kucheza michezo ya kompyuta darasani | **kuwajulisha wazazi basi likichelewa**
 - If a child answers "kuuza vitu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
-- If a child answers "kucheza michezo ya kompyuta darasani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "kucheza michezo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.ufahamu5.b
 
 Skill `KUSOMA.T5_KUSOMA_KWA_UFAHAMU.RS_UFAHAMU5`, outcome `b`, form word, rung 2.
 
-> Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Ni wazo gani kuu la kuingia kwenye muhtasari katika "Tutunze Mazingira ya Shule"?
-Options: Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka. | Pipa la taka ni jekundu. | Mabomba ni mengi. | **Wanafunzi wanapaswa kutunza mazingira ya shule.**
-- If a child answers "Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "Pipa la taka ni jekundu.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+> Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
+**Q:** Baada ya miaka mingapi mvua kubwa ilipiga kijiji?
+Options: miezi miwili | miaka kumi | **miaka mitano** | mwaka mmoja
+- If a child answers "miezi miwili": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "miaka kumi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.ushawishi.a
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.RS_USHAWISHI`, outcome `a`, form direct, rung 1.
 
-> Faida za Kusoma Gazeti: Gazeti ni chanzo kizuri cha habari. Kwa kusoma gazeti kila siku, mwanafunzi hupata habari za nchi na dunia. Pia hujifunza maneno mapya, kwa sababu waandishi hutumia lugha nzuri. Gazeti husaidia pia kuboresha uandishi. Mwanafunzi anayesoma makala hujifunza jinsi ya kupanga mawazo kwa mpangilio. Zaidi ya hayo, magazeti mengi yana ukurasa wa watoto wenye hadithi na vitendawili. Hata hivyo, gazeti lin
-**Q:** Neno "ghali" katika kifungu lina maana gani?
-Options: lenye maneno mengi | lenye rangi nzuri | **lenye bei kubwa** | lenye bei ndogo
-- If a child answers "lenye maneno mengi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "lenye rangi nzuri": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+> Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
+**Q:** Neno "mapumziko" katika kifungu lina maana gani?
+Options: wakati wa kufanya mtihani wa mwisho wa muhula | **wakati wa kupumzika kati ya masomo** | wakati wa kufanya mtihani | wakati wa kuimba wimbo
+- If a child answers "wakati wa kufanya mtihani wa mwisho wa muhula": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "wakati wa kufanya mtihani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.ushawishi.b
 
 Skill `KUSOMA.T9_KUSOMA_KWA_UFAHAMU.RS_USHAWISHI`, outcome `b`, form word, rung 2.
 
 > Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Mwandishi anataka wanafunzi watumie nini kutupa taka?
-Options: shimo la barabarani | mfuko wa plastiki | **pipa la taka** | mto wa karibu
-- If a child answers "shimo la barabarani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
-- If a child answers "mfuko wa plastiki": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+**Q:** Ni wazo gani kuu la kuingia kwenye muhtasari katika "Tutunze Mazingira ya Shule"?
+Options: Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka. | Pipa la taka ni jekundu. | **Wanafunzi wanapaswa kutunza mazingira ya shule.** | Mabomba ni mengi.
+- If a child answers "Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "Pipa la taka ni jekundu.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.mjadala.a
 
 Skill `KUSOMA.T14_KUSOMA_KWA_UFAHAMU.RS_MJADALA`, outcome `a`, form direct, rung 1.
 
 > Simu Shuleni: Ndiyo au Hapana?: Wazazi wengi wanasema kuwa mwanafunzi anapaswa kubeba simu shuleni. Wanaamini kuwa simu humsaidia mtoto kuwajulisha wazazi iwapo basi limechelewa. Hili ni jambo la usalama. Walimu, kwa upande wao, wanasema kuwa simu huvuruga masomo. Mwanafunzi anaweza kutuma ujumbe badala ya kumsikiliza mwalimu. Zaidi ya hayo, simu inaweza kupotea au kuibwa. Kwa maoni yangu, shule iweke utaratibu wa kati. Wanafunz
-**Q:** Walimu wanasema simu hufanya nini kwenye masomo?
-Options: husaidia masomo | hufupisha masomo | hufundisha maneno | **huvuruga masomo**
-- If a child answers "husaidia masomo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "hufupisha masomo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+**Q:** Wazazi wanasema simu husaidia nini?
+Options: kucheza michezo ya kompyuta darasani | kuuza vitu | kucheza michezo | **kuwajulisha wazazi basi likichelewa**
+- If a child answers "kucheza michezo ya kompyuta darasani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "kuuza vitu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.mjadala.b
 
 Skill `KUSOMA.T14_KUSOMA_KWA_UFAHAMU.RS_MJADALA`, outcome `b`, form word, rung 2.
 
-> Bi Wanjiru na Miti Yake: Bi Wanjiru alipanda mti mmoja kila Jumamosi karibu na kijiji chake. Watu walicheka. "Miti hii itakua lini?" walisema. Bi Wanjiru alitabasamu tu na kuendelea kupanda. Miaka mitano baadaye, mvua kubwa ilipiga kijiji. Mashamba mengi yalisombwa na maji, lakini mashamba karibu na miti ya Bi Wanjiru yalibaki salama. Mizizi ya miti ilishikilia udongo. Sasa watu hao walikuja kumshukuru. Walimwomba awafund
-**Q:** Bi Wanjiru alipanda mti mmoja siku gani?
-Options: kila Jumapili | **kila Jumamosi** | kila Ijumaa | kila Jumatatu
-- If a child answers "kila Jumapili": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "kila Ijumaa": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+> Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
+**Q:** Mwandishi anataka wanafunzi watumie nini kutupa taka?
+Options: mfuko wa plastiki | shimo la barabarani | mto wa karibu | **pipa la taka**
+- If a child answers "mfuko wa plastiki": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "shimo la barabarani": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.ufupisho.a
 
 Skill `KUSOMA.T15_UFUPISHO.RS_UFUPISHO`, outcome `a`, form direct, rung 1.
 
-> Siku ya Kwanza Shuleni: Amina alihamia Mombasa kutoka kijijini. Asubuhi ya Jumatatu, alivaa sare mpya na kutembea hadi shule mpya. Moyo wake ulipiga kwa kasi kwa sababu hakumjua mtu yeyote. Darasani, mwalimu alimwonyesha dawati karibu na dirisha. Msichana mmoja aitwaye Zawadi alimtabasamia na kusema, "Karibu! Mimi ni Zawadi. Tukae pamoja." Amina alihisi hofu yake ikipungua. Wakati wa mapumziko, Zawadi alimwonyesha uwanja
-**Q:** Kifungu kinahusu nini hasa katika "Siku ya Kwanza Shuleni"?
-Options: mwalimu mkuu anayehamia mji mwingine wa mbali | sare za shule za Mombasa | **msichana mpya anayepata rafiki katika shule mpya** | maktaba ya shule
-- If a child answers "mwalimu mkuu anayehamia mji mwingine wa mbali": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "sare za shule za Mombasa": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+> Faida za Kusoma Gazeti: Gazeti ni chanzo kizuri cha habari. Kwa kusoma gazeti kila siku, mwanafunzi hupata habari za nchi na dunia. Pia hujifunza maneno mapya, kwa sababu waandishi hutumia lugha nzuri. Gazeti husaidia pia kuboresha uandishi. Mwanafunzi anayesoma makala hujifunza jinsi ya kupanga mawazo kwa mpangilio. Zaidi ya hayo, magazeti mengi yana ukurasa wa watoto wenye hadithi na vitendawili. Hata hivyo, gazeti lin
+**Q:** Ni wazo gani kuu la kuingia kwenye muhtasari katika "Faida za Kusoma Gazeti"?
+Options: Waandishi ni wengi. | **Kusoma gazeti hutoa habari.** | Gazeti lina vitendawili. | Gazeti ni la maktaba.
+- If a child answers "Waandishi ni wengi.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "Gazeti lina vitendawili.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.ufupisho.b
 
 Skill `KUSOMA.T15_UFUPISHO.RS_UFUPISHO`, outcome `b`, form word, rung 2.
 
 > Tutunze Mazingira ya Shule: Wanafunzi wenzangu, mazingira ya shule yetu ni urithi wetu sote. Tukiyatunza, tutapata hewa safi, kivuli na mahali pazuri pa kusomea. Kwanza, tuache kutupa taka ovyo. Kila mmoja atumie pipa la taka. Pili, tupande maua na miti kando ya madarasa. Tatu, tuzime mabomba ya maji tunapomaliza kuyatumia, kwa sababu maji ni muhimu. Ninawasihi mkubali kuanza leo. Tukishirikiana, shule yetu itakuwa kioo cha 
-**Q:** Kifungu kinahusu nini hasa katika "Tutunze Mazingira ya Shule"?
-Options: kueleza jinsi ya kujenga madarasa mapya ya shule | **kuwashawishi wanafunzi kutunza mazingira ya shule** | ujenzi wa madarasa | bei ya maji
-- If a child answers "kueleza jinsi ya kujenga madarasa mapya ya shule": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "ujenzi wa madarasa": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+**Q:** Ni wazo gani kuu la kuingia kwenye muhtasari katika "Tutunze Mazingira ya Shule"?
+Options: Mabomba ni mengi. | **Wanafunzi wanapaswa kutunza mazingira ya shule.** | Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka. | Pipa la taka ni jekundu.
+- If a child answers "Mabomba ni mengi.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Wanafunzi wanapaswa kujenga madarasa mapya kila mwaka.": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
 
 ### kiswahili7.read.ujumbe.a
 
 Skill `KUSIKI.T7_KUSIKILIZA_KWA_UFAHA.LS_UJUMBE`, outcome `a`, form direct, rung 1.
 
-**Q:** Maneno "kwa awamu" yana maana gani?
-Options: wote kwa mara moja | **kidogo kidogo kwa hatua** | usiku tu | kamwe
-- If a child answers "wote kwa mara moja": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "usiku tu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+**Q:** Soko jipya lingekuwa na nini?
+Options: shule | kituo cha mabasi | **njia pana, paa na maji safi** | kituo cha mabasi na hospitali mpya
+- If a child answers "shule": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "kituo cha mabasi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.ujumbe.b
 
 Skill `KUSIKI.T7_KUSIKILIZA_KWA_UFAHA.LS_UJUMBE`, outcome `b`, form word, rung 2.
 
-**Q:** Mvua itapungua lini, kulingana na idara ya hali ya hewa?
-Options: leo usiku | mwezi ujao | wiki ijayo | **kesho jioni**
-- If a child answers "leo usiku": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "mwezi ujao": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+**Q:** Mto gani umefurika?
+Options: **Mto Athi** | Mto Galana | Mto Nzoia | Mto Tana
+- If a child answers "Mto Galana": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "Mto Nzoia": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.masuala.a
 
 Skill `KUSIKI.T6_KUSIKILIZA_KWA_KUFAS.LS_MASUALA`, outcome `a`, form direct, rung 1.
 
-**Q:** Mjadala unahusu nini hasa?
-Options: bei za mboga na matunda zinazouzwa sokoni kila asubuhi mapema | bei ya mboga sokoni | **kama kuendelea na soko la zamani au kujenga jipya karibu nalo** | ratiba ya mabasi
-- If a child answers "bei za mboga na matunda zinazouzwa sokoni kila asubuhi mapema": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "bei ya mboga sokoni": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+**Q:** Tangazo linahusu nini hasa?
+Options: uwanja mpya wa shule umejengwa kwa pesa nyingi | **siku ya michezo imehamishwa hadi Jumatatu** | uwanja mpya wa shule | zawadi za bure
+- If a child answers "uwanja mpya wa shule umejengwa kwa pesa nyingi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+- If a child answers "uwanja mpya wa shule": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.masuala.b
 
 Skill `KUSIKI.T6_KUSIKILIZA_KWA_KUFAS.LS_MASUALA`, outcome `c`, form word, rung 2.
 
-**Q:** Neno "kufurika" katika habari lina maana gani?
-Options: maji kukauka kabisa wakati wa kiangazi | **maji kujaa na kuvuka kingo** | maji kukauka | maji kuwa baridi
-- If a child answers "maji kukauka kabisa wakati wa kiangazi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "maji kukauka": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+**Q:** Ni kichwa kipi kinafaa zaidi habari?
+Options: **Mto Wafurika Baada ya Mvua** | Watoto Wapata Likizo | Daraja Jipya Juu ya Mto Athi | Daraja Jipya la Athi
+- If a child answers "Watoto Wapata Likizo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "Daraja Jipya Juu ya Mto Athi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
 
 ### kiswahili7.read.hoja.a
 
 Skill `KUSIKI.T12_KUSIKILIZA_KWA_MAKIN.LS_HOJA`, outcome `a`, form direct, rung 1.
 
-**Q:** Nani atatoa zawadi?
-Options: **Mwalimu Mwanaisha** | mwalimu mkuu | dereva wa shule | mzazi mmoja
-- If a child answers "mwalimu mkuu": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
-- If a child answers "dereva wa shule": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
+**Q:** Michezo itaanza saa ngapi?
+Options: saa sita mchana | saa mbili asubuhi | **saa tatu asubuhi** | saa nane mchana
+- If a child answers "saa sita mchana": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "saa mbili asubuhi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.read.hoja.b
 
 Skill `KUSIKI.T12_KUSIKILIZA_KWA_MAKIN.LS_HOJA`, outcome `a`, form word, rung 2.
 
-**Q:** Mto gani umefurika?
-Options: Mto Galana | Mto Nzoia | Mto Tana | **Mto Athi**
-- If a child answers "Mto Galana": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "Mto Nzoia": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+**Q:** Habari inahusu nini hasa?
+Options: safari ya watoto kwenda sokoni | **mvua kubwa iliyosababisha mto kufurika Machakos** | safari ya watoto wanaokwenda sokoni kila siku | ujenzi wa daraja jipya
+- If a child answers "safari ya watoto kwenda sokoni": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "safari ya watoto wanaokwenda sokoni kila siku": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
 
 ### kiswahili7.read.habarisikiza.a
 
 Skill `KUSIKI.T15_KUSIKILIZA_HABARI_NA.LS_HABARI`, outcome `a`, form direct, rung 1.
 
-**Q:** Neno "zawadi" katika tangazo lina maana gani?
-Options: **kitu anachopewa mshindi** | kiatu cha michezo | kitu anachonunua mzazi | chupa ya maji
-- If a child answers "kiatu cha michezo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
-- If a child answers "kitu anachonunua mzazi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+**Q:** Neno "suluhisho" katika mjadala lina maana gani?
+Options: ugomvi mkubwa | **njia ya kutatua tatizo** | aina ya soko | kura ya upande mmoja
+- If a child answers "ugomvi mkubwa": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
+- If a child answers "aina ya soko": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
 
 ### kiswahili7.read.habarisikiza.b
 
 Skill `KUSIKI.T15_KUSIKILIZA_HABARI_NA.LS_HABARI`, outcome `b`, form word, rung 2.
 
-**Q:** Ni kichwa kipi kinafaa zaidi habari?
-Options: Daraja Jipya Juu ya Mto Athi | Watoto Wapata Likizo | Daraja Jipya la Athi | **Mto Wafurika Baada ya Mvua**
-- If a child answers "Daraja Jipya Juu ya Mto Athi": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatikane kwenye matini, si kuongezwa kutoka nje.
-- If a child answers "Watoto Wapata Likizo": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+**Q:** Habari inahusu nini hasa?
+Options: **mvua kubwa iliyosababisha mto kufurika Machakos** | ujenzi wa daraja jipya | safari ya watoto kwenda sokoni | safari ya watoto wanaokwenda sokoni kila siku
+- If a child answers "ujenzi wa daraja jipya": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lipatane na matini, si kinyume chake.
+- If a child answers "safari ya watoto kwenda sokoni": Rudi kwenye matini na utafute sehemu inayojibu swali. Jibu lazima lijibu swali lote, si jambo moja dogo.
 
 ### kiswahili7.mazungumzo.kujibu.choose
 
 Skill `KUSIKI.T1_KUSIKILIZA_NA_KUJIBU.MAZUNGUMZO`, outcome `b`, form direct, rung 2.
 
-**Q:** Ni ishara ipi inaonyesha unasikiliza kwa makini?
-Options: kutazama simu yako muda wote anapozungumza | **kumwangalia mzungumzaji na kutikisa kichwa** | kuangalia chini muda wote
-- If a child answers "kutazama simu yako muda wote anapozungumza": Kumtazama mzungumzaji huonyesha heshima na usikivu. Mwangalie mzungumzaji ili aone unamsikiliza.
-- If a child answers "kuangalia chini muda wote": Kumtazama mzungumzaji huonyesha heshima na usikivu. Mwangalie mzungumzaji ili aone unamsikiliza.
+**Q:** Mada ni usafi wa kibinafsi. Ni mchango upi unafaa?
+Options: Jana nilitazama filamu nzuri sana ya kusisimua. | Timu yetu ilishinda mechi ya mpira wa miguu jana. | **Tunapaswa kunawa mikono kabla ya kula na baada ya choo.**
+- If a child answers "Jana nilitazama filamu nzuri sana ya kusisimua.": Mchango lazima uhusu mada inayojadiliwa. Changia kuhusu mada inayojadiliwa.
+- If a child answers "Timu yetu ilishinda mechi ya mpira wa miguu jana.": Mchango lazima uhusu mada inayojadiliwa. Changia kuhusu mada inayojadiliwa.
 
 ### kiswahili7.mazungumzo.kujibu.spot
 
 Skill `KUSIKI.T1_KUSIKILIZA_NA_KUJIBU.MAZUNGUMZO`, outcome `a`, form spot, rung 3.
 
-**Q:** Mwangi alijibu maswali matatu kuhusu kusikiliza na kujibu mazungumzo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Mada ni usafi wa kibinafsi. Ni mchango upi unafaa? Jibu: Jana nilitazama filamu nzuri sana ya kusisimua.** / Mwalimu anauliza: "Kwa nini tunapiga mswaki kila siku?" Jibu lipi linafaa zaidi? Jibu: Ili kuondoa uchafu na kuzuia meno kuoza. / Unapomjibu mwenzako katika mazungumzo, macho yako yawe wapi? Jibu: kwa mwenzako, kwa heshima
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Wanjiru alijibu maswali matatu kuhusu kusikiliza na kujibu mazungumzo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Unapomjibu mwenzako katika mazungumzo, macho yako yawe wapi? Jibu: kwa mwenzako, kwa heshima / **Mada ni usafi wa kibinafsi. Ni mchango upi unafaa? Jibu: Timu yetu ilishinda mechi ya mpira wa miguu jana.** / Mwenzako anaeleza jinsi anavyofua nguo zake. Ni lipi linaonyesha usikilizaji mzuri? Jibu: kumwacha amalize, kisha kuuliza kuhusu alichosema
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.matamshi.dhth.choose
 
 Skill `KUSIKI.T2_KUSIKILIZA_KWA_KINA.MATAMSHI`, outcome `a`, form direct, rung 2.
 
-**Q:** Katika sentensi "Mjomba atanidhamini nisome sekondari", neno "dhamini" lina maana gani?
-Options: ni sawa na "thamini"; ni neno moja | **kulipia au kusimamia gharama za mtu** | kuona kitu kuwa na thamani kubwa
-- If a child answers "ni sawa na "thamini"; ni neno moja": "thamini" ni neno jingine lenye maana yake: sauti moja hubadilisha maana. Hapana. "dhibiti" ni to control, na "thibiti" ni to prove.
-- If a child answers "kuona kitu kuwa na thamani kubwa": "thamini" ni neno jingine lenye maana yake: sauti moja hubadilisha maana. Sikiliza tena: "dhamini" ina sauti /dh/. "thamini" ni neno lingine lenye maana nyingine.
+**Q:** Ni kipi ni kitanzandimi cha sauti /dh/ na /th/?
+Options: **Thabiti alithamini dhahabu thelathini za Dhahiri.** | Wanafunzi walisafisha darasa lao jana. | Mboga na matunda hujenga miili yetu.
+- If a child answers "Wanafunzi walisafisha darasa lao jana.": Kitanzandimi hurudiarudia sauti /dh/ na /th/ katika maneno yanayofuatana ili kuzoeza ulimi. Kitanzandimi hurudia sauti zinazokaribiana, kama /dh/ na /th/, ili kiwe kigumu kutamka.
+- If a child answers "Mboga na matunda hujenga miili yetu.": Kitanzandimi hurudiarudia sauti /dh/ na /th/ katika maneno yanayofuatana ili kuzoeza ulimi. Kitanzandimi hurudia sauti zinazokaribiana, kama /dh/ na /th/, ili kiwe kigumu kutamka.
 
 ### kiswahili7.matamshi.dhth.spot
 
 Skill `KUSIKI.T2_KUSIKILIZA_KWA_KINA.MATAMSHI`, outcome `a`, form spot, rung 3.
 
-**Q:** Mutua alijibu maswali matatu kuhusu sauti /dh/ na /th/. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Neno "dhamini" limegawanywa kwa silabi. Silabi ya kwanza ni ipi? Jibu: dham** / Bibi alivaa mkufu wa dhahabu shingoni. / Mwalimu alitusomea hadithi ya Sungura na Fisi.
+**Q:** Juma alijibu maswali matatu kuhusu sauti /dh/ na /th/. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Neno "thelathini" limegawanywa kwa silabi. Silabi ya tatu ni ipi? Jibu: thin** / Bibi alivaa mkufu wa dhahabu shingoni. / Mwalimu alitusomea hadithi ya Sungura na Fisi.
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1192,17 +1192,17 @@ Steps: **Neno "dhamini" limegawanywa kwa silabi. Silabi ya kwanza ni ipi? Jibu: 
 
 Skill `KUSIKI.T9_KUSIKILIZA_KWA_KINA.MATAMSHI`, outcome `a`, form direct, rung 2.
 
-**Q:** Neno "ndoa" limegawanywa kwa silabi. Silabi ya kwanza ni ipi?
-Options: n | **ndo** | nd
-- If a child answers "n": Silabi za "ndoa" ni ndo-a: sauti ya pamoja hukaa katika silabi moja. Kila silabi ya Kiswahili huishia kwa irabu: ndo-a.
-- If a child answers "nd": Silabi za "ndoa" ni ndo-a: sauti ya pamoja hukaa katika silabi moja. Kila silabi ya Kiswahili huishia kwa irabu: ndo-a.
+**Q:** Maneno "dama" na "ndama" yana maana moja?
+Options: Ndiyo, tofauti ni ya herufi tu, si ya maana | **Hapana, ni maneno mawili yenye maana tofauti** | Ndiyo, ni neno moja linalotamkwa kwa njia mbili
+- If a child answers "Ndiyo, tofauti ni ya herufi tu, si ya maana": "dama" na "ndama" hutofautiana kwa sauti moja, na maana zao ni tofauti. Hapana. "dama" ni draughts (the board game), na "ndama" ni a calf.
+- If a child answers "Ndiyo, ni neno moja linalotamkwa kwa njia mbili": "dama" na "ndama" hutofautiana kwa sauti moja, na maana zao ni tofauti. Hapana. "dama" ni draughts (the board game), na "ndama" ni a calf.
 
 ### kiswahili7.matamshi.dnd.spot
 
 Skill `KUSIKI.T9_KUSIKILIZA_KWA_KINA.MATAMSHI`, outcome `a`, form spot, rung 3.
 
-**Q:** Wanjiru alijibu maswali matatu kuhusu sauti /d/ na /nd/. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Mpira huu hundunda vizuri sana uwanjani.** / Maji ya mvua yalidondoka kutoka paani usiku kucha. / Juma ana kidonda kwenye goti lake la kushoto.
+**Q:** Mutua alijibu maswali matatu kuhusu sauti /d/ na /nd/. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Neno "kidonda" limegawanywa kwa silabi. Silabi ya tatu ni ipi? Jibu: onda** / Maji ya mvua yalidondoka kutoka paani usiku kucha. / Juma ana kidonda kwenye goti lake la kushoto.
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1210,35 +1210,35 @@ Steps: **Mpira huu hundunda vizuri sana uwanjani.** / Maji ya mvua yalidondoka k
 
 Skill `KUSIKI.T5_MAZUNGUMZO_MAHUSUSI.MAAMKUZI_JAMII`, outcome `b`, form direct, rung 2.
 
-**Q:** Mtu akikusalimu "Asalaam aleikum", unajibu nini?
-Options: Amina | **Waaleikum salaam** | Bwana asifiwe
-- If a child answers "Amina": Salamu ya Kiislamu "Asalaam aleikum" hujibiwa "Waaleikum salaam". "Asalaam aleikum" hujibiwa "Waaleikum salaam".
-- If a child answers "Bwana asifiwe": Salamu ya Kiislamu "Asalaam aleikum" hujibiwa "Waaleikum salaam". "Asalaam aleikum" hujibiwa "Waaleikum salaam".
+**Q:** Unamsalimu mwanafunzi mwenzako wa Gredi ya Saba. Ni salamu ipi inafaa?
+Options: Shikamoo | Shikamoo, mzee wangu | **Hujambo? Habari yako?**
+- If a child answers "Shikamoo": Rika lako husalimiwa "Hujambo"; "Shikamoo" ni kwa mkubwa. Shikamoo ni kwa mkubwa; mwenzako husalimiwa "Hujambo".
+- If a child answers "Shikamoo, mzee wangu": Rika lako husalimiwa "Hujambo"; "Shikamoo" ni kwa mkubwa. Shikamoo ni kwa mkubwa; mwenzako husalimiwa "Hujambo".
 
 ### kiswahili7.maamkuzi.jamii.spot
 
 Skill `KUSIKI.T5_MAZUNGUMZO_MAHUSUSI.MAAMKUZI_JAMII`, outcome `a`, form spot, rung 3.
 
-**Q:** Atieno alijibu maswali matatu kuhusu maamkuzi na maagano. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Unaagana na jirani saa tatu usiku. Unasema nini? Jibu: Siku njema!** / Jirani amefiwa na mama yake. Ni maneno yapi yanafaa? Jibu: Pole kwa msiba; Mungu akupe faraja. / Mtu akikusalimu "Asalaam aleikum", unajibu nini? Jibu: Waaleikum salaam
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Mwangi alijibu maswali matatu kuhusu maamkuzi na maagano. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Mtu akikusalimu "Asalaam aleikum", unajibu nini? Jibu: Waaleikum salaam / **Unaagana na jirani saa tatu usiku. Unasema nini? Jibu: Habari za mchana?** / Mtu akikusalimu "Bwana asifiwe", unajibu nini? Jibu: Amina
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.kupasha.habari.choose
 
 Skill `KUSIKI.T8_KUZUNGUMZA_ILI_KUPAS.KUPASHA_HABARI`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sentensi ipi ni habari tu, bila maoni?
-Options: **Mkutano utaanza saa nne asubuhi.** | Mkutano utakuwa wa kuchosha sana. | Mkutano huo hauna maana yoyote.
-- If a child answers "Mkutano utakuwa wa kuchosha sana.": Habari ni ukweli; "wa kuchosha" ni maoni ya mzungumzaji. Unapopasha habari, toa ukweli bila maoni yako.
-- If a child answers "Mkutano huo hauna maana yoyote.": Habari ni ukweli; "wa kuchosha" ni maoni ya mzungumzaji. Unapopasha habari, toa ukweli bila maoni yako.
+**Q:** Unapasha habari ya chanjo shuleni. Ni ipi kamili?
+Options: Kutakuwa na chanjo hivi karibuni. | **Chanjo itatolewa Jumatatu saa tatu asubuhi katika chumba cha afya.** | Nafikiri chanjo ni jambo zuri sana kwa sisi sote shuleni.
+- If a child answers "Kutakuwa na chanjo hivi karibuni.": Habari kamili hutaja lini na wapi. Habari kamili hujibu nani, nini, lini na wapi.
+- If a child answers "Nafikiri chanjo ni jambo zuri sana kwa sisi sote shuleni.": Habari kamili hutaja lini na wapi. Unapopasha habari, toa ukweli bila maoni yako.
 
 ### kiswahili7.kupasha.habari.spot
 
 Skill `KUSIKI.T8_KUZUNGUMZA_ILI_KUPAS.KUPASHA_HABARI`, outcome `b`, form spot, rung 3.
 
-**Q:** Fatuma alijibu maswali matatu kuhusu kupasha habari. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni sentensi ipi inachanganya habari na maoni? Jibu: Basi litaondoka saa mbili, na safari itakuwa ya kufurahisha mno. / **Unapasha habari ya chanjo shuleni. Ni ipi kamili? Jibu: Kutakuwa na chanjo hivi karibuni.** / Ni sentensi ipi inafaa katika tangazo rasmi kwa wazazi? Jibu: Wazazi wanaombwa kufika shuleni Ijumaa saa nane mchana.
+**Q:** Baraka alijibu maswali matatu kuhusu kupasha habari. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni sentensi ipi inafaa unapopasha habari gwarideni? Jibu: Wenzangu, suala hili ni zito. / **Ni sentensi ipi ni habari tu, bila maoni? Jibu: Mkutano utakuwa wa kuchosha sana.** / Unapopasha habari mbele ya darasa, macho yako yawe wapi? Jibu: kwa wasikilizaji, ukiwatazama wote
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1247,7 +1247,7 @@ Steps: Ni sentensi ipi inachanganya habari na maoni? Jibu: Basi litaondoka saa m
 Skill `KUSIKI.T11_KUZUNGUMZA_KWA_KUAMB.ISHARA`, outcome `a`, form direct, rung 2.
 
 **Q:** Unasema "Ndiyo, nimekubali." Ishara ipi inafaa?
-Options: **kutikisa kichwa juu chini** | kukunja uso kwa hasira | kutikisa kichwa kushoto kulia
+Options: kukunja uso kwa hasira | **kutikisa kichwa juu chini** | kutikisa kichwa kushoto kulia
 - If a child answers "kukunja uso kwa hasira": Ishara ya kukubali ni kutikisa kichwa juu chini. Ishara ziendane na maneno.
 - If a child answers "kutikisa kichwa kushoto kulia": Ishara ya kukubali ni kutikisa kichwa juu chini. Ishara ziendane na maneno.
 
@@ -1255,8 +1255,8 @@ Options: **kutikisa kichwa juu chini** | kukunja uso kwa hasira | kutikisa kichw
 
 Skill `KUSIKI.T11_KUZUNGUMZA_KWA_KUAMB.ISHARA`, outcome `b`, form spot, rung 3.
 
-**Q:** Baraka alijibu maswali matatu kuhusu kuzungumza kwa ishara na vitendo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Unapozungumza na hadhira, macho yako yawe wapi? Jibu: kwa wasikilizaji, ukiwatazama kwa zamu / **Ni lipi bora unapozungumza mbele ya darasa? Jibu: kusogeza mikono kila unapotamka neno** / Ni sentensi ipi inafaa katika mazungumzo rasmi? Jibu: Wenzangu, suala hili ni zito.
+**Q:** Fatuma alijibu maswali matatu kuhusu kuzungumza kwa ishara na vitendo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Unasimulia jambo la huzuni. Uso wako uonyeshe nini? Jibu: huzuni / **Unasema "Samaki yule alikuwa mkubwa hivi!" Ishara ipi inafaa? Jibu: kuonyesha kidole kimoja kidogo kwa mkono** / Ni lipi linaonyesha unawaheshimu wasikilizaji wako? Jibu: kuwatazama na kuzungumza kwa sauti inayosikika
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1264,17 +1264,17 @@ Steps: Unapozungumza na hadhira, macho yako yawe wapi? Jibu: kwa wasikilizaji, u
 
 Skill `KUSIKI.T4_NYIMBO.NYIMBO`, outcome `b`, form direct, rung 2.
 
-**Q:** "Lala mtoto lala, mama yuaja, lala" ni wimbo wa aina gani?
-Options: wimbo wa watoto wa kuchezea | **bembelezi** | wimbo wa kazi
-- If a child answers "wimbo wa watoto wa kuchezea": Bembelezi huimbwa kumbembeleza mtoto alale. "Lala mtoto lala, mama yuaja, lala" ni bembelezi: mtoto atulie na alale kwa amani.
-- If a child answers "wimbo wa kazi": Bembelezi huimbwa kumbembeleza mtoto alale. "Lala mtoto lala, mama yuaja, lala" ni bembelezi: mtoto atulie na alale kwa amani.
+**Q:** Wimbo umechapishwa katika kitabu cha Kiswahili. Je, sasa ni fasihi andishi?
+Options: Ndiyo; wimbo ukiandikwa huacha kuwa simulizi | Ndiyo; kila kilicho kitabuni ni fasihi andishi | **Hapana; ni fasihi simulizi iliyonakiliwa kitabuni**
+- If a child answers "Ndiyo; wimbo ukiandikwa huacha kuwa simulizi": Kunakiliwa kitabuni hakubadilishi utanzu wa wimbo. Nyimbo ni fasihi simulizi: hupokezwa kwa mdomo.
+- If a child answers "Ndiyo; kila kilicho kitabuni ni fasihi andishi": Kunakiliwa kitabuni hakubadilishi utanzu wa wimbo. Nyimbo ni fasihi simulizi: hupokezwa kwa mdomo.
 
 ### kiswahili7.nyimbo.bembelezi.spot
 
 Skill `KUSIKI.T4_NYIMBO.NYIMBO`, outcome `c`, form spot, rung 3.
 
-**Q:** Otieno alijibu maswali matatu kuhusu nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Bembelezi huimbwa lini? Jibu: mama au mlezi anapombembeleza mtoto alale / **"Lala mtoto lala, mama yuaja, lala" ni wimbo wa aina gani? Jibu: wimbo wa kazi** / Ujumbe wa "Lala mtoto lala, mama yuaja, lala" ni upi? Jibu: mtoto atulie na alale kwa amani
+**Q:** Mwangi alijibu maswali matatu kuhusu nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Nyimbo ni utanzu wa fasihi ipi? Jibu: fasihi simulizi / **Wimbo umechapishwa katika kitabu cha Kiswahili. Je, sasa ni fasihi andishi? Jibu: Ndiyo; wimbo ukiandikwa huacha kuwa simulizi** / Bembelezi huimbwa lini? Jibu: mama au mlezi anapombembeleza mtoto alale
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1282,17 +1282,17 @@ Steps: Bembelezi huimbwa lini? Jibu: mama au mlezi anapombembeleza mtoto alale /
 
 Skill `KUSIKI.T10_NYIMBO.NYIMBO`, outcome `b`, form direct, rung 2.
 
-**Q:** Wimbo wa dini huimbwa wapi kwa kawaida?
-Options: **katika ibada au mikutano ya kidini** | uwanjani wakati wa mechi ya mpira | shambani wakati wa kupalilia
-- If a child answers "uwanjani wakati wa mechi ya mpira": Kila wimbo una mahali na wakati wake. Wimbo wa kazi hutumika watu wanapolima au kufanya kazi pamoja.
-- If a child answers "shambani wakati wa kupalilia": Kila wimbo una mahali na wakati wake. Wimbo wa kazi hutumika watu wanapolima au kufanya kazi pamoja.
+**Q:** Nyimbo ni utanzu wa fasihi ipi?
+Options: fasihi andishi | si fasihi; ni muziki tu | **fasihi simulizi**
+- If a child answers "fasihi andishi": Nyimbo hutungwa na kuimbwa kwa mdomo: ni fasihi simulizi. Nyimbo ni fasihi simulizi: hupokezwa kwa mdomo.
+- If a child answers "si fasihi; ni muziki tu": Nyimbo hutungwa na kuimbwa kwa mdomo: ni fasihi simulizi. Nyimbo ni fasihi simulizi: hupokezwa kwa mdomo.
 
 ### kiswahili7.nyimbo.kazi.spot
 
 Skill `KUSIKI.T10_NYIMBO.NYIMBO`, outcome `c`, form spot, rung 3.
 
-**Q:** Wanjiru alijibu maswali matatu kuhusu nyimbo za kazi na za dini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **"Tupige jembe pamoja, shamba letu litastawi" ni wimbo wa aina gani? Jibu: wimbo wa dini** / "Mungu ni mwema, tumshukuru daima" ni wimbo wa aina gani? Jibu: wimbo wa dini / Wimbo wa kazi huimbwa lini? Jibu: watu wanapolima au kufanya kazi pamoja
+**Q:** Kibet alijibu maswali matatu kuhusu nyimbo za kazi na za dini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Wimbo wa kazi huimbwa lini? Jibu: mama anapomlaza mtoto usiku** / Nyimbo ni utanzu wa fasihi ipi? Jibu: fasihi simulizi / Wimbo wa dini huimbwa wapi kwa kawaida? Jibu: katika ibada au mikutano ya kidini
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1300,53 +1300,53 @@ Steps: **"Tupige jembe pamoja, shamba letu litastawi" ni wimbo wa aina gani? Jib
 
 Skill `KUSIKI.T13_WAHUSIKA_KATIKA_NYIM.WAHUSIKA_NYIMBO`, outcome `a`, form direct, rung 2.
 
-**Q:** Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Sungura ni mpatanishi. Ushahidi ni upi?
-Options: kwa sababu ni mdogo kuliko wote | kwa sababu ni mnyama mzuri | **aliwaita Tembo na Kiboko wazungumze, wakapatana**
-- If a child answers "kwa sababu ni mdogo kuliko wote": Sifa huthibitishwa kwa kitendo cha mhusika katika wimbo. Thibitisha sifa kwa kitendo au maneno ya mhusika.
-- If a child answers "kwa sababu ni mnyama mzuri": Sifa huthibitishwa kwa kitendo cha mhusika katika wimbo. Thibitisha sifa kwa kitendo au maneno ya mhusika.
+**Q:** Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Tembo na Kiboko wanawakilisha nini?
+Options: wanyama wakubwa wa mbugani tu | wanyama wanaopenda maji mengi | **watu wanaogombania rasilimali moja**
+- If a child answers "wanyama wakubwa wa mbugani tu": Wanyama husimama badala ya watu wa jamii. Wahusika wanyama huwakilisha tabia za watu.
+- If a child answers "wanyama wanaopenda maji mengi": Wanyama husimama badala ya watu wa jamii. Wahusika wanyama huwakilisha tabia za watu.
 
 ### kiswahili7.nyimbo.wahusika.spot
 
 Skill `KUSIKI.T13_WAHUSIKA_KATIKA_NYIM.WAHUSIKA_NYIMBO`, outcome `b`, form spot, rung 3.
 
-**Q:** Fatuma alijibu maswali matatu kuhusu wahusika katika nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Tembo na Kiboko wanawakilisha nini? Jibu: watu wanaogombania rasilimali moja / **Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Tunajifunza nini kutoka kwa Sungura? Jibu: tuwacheke wanaogombana kama Fisi** / Mwanafunzi anasema: "Fisi ni mhusika mkuu kwa sababu anachekesha." Kosa lake ni lipi? Jibu: Fisi anajitokeza mara moja tu; wimbo unamhusu Sungura
+**Q:** Mutua alijibu maswali matatu kuhusu wahusika katika nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Mwanafunzi anasema: "Fisi ni mhusika mkuu kwa sababu anachekesha." Kosa lake ni lipi? Jibu: Fisi anajitokeza mara moja tu; wimbo unamhusu Sungura / Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Mhusika mkuu ni nani? Jibu: Sungura / **Wimbo: Sungura aliwaita Tembo na Kiboko waliokuwa wakigombana mtoni. Aliwaambia, "Mto ni wetu sote!" Fisi alipita mara moja tu akicheka. Tembo na Kiboko wakapatana. Tembo na Kiboko wanawakilisha nini? Jibu: wanyama wakubwa wa mbugani tu**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili7.nyimbo.lugha.choose
 
 Skill `KUSIKI.T14_LUGHA_KATIKA_NYIMBO.LUGHA_NYIMBO`, outcome `a`, form direct, rung 2.
 
-**Q:** Mwimbaji anapoimba na hadhira kuitikia "Ee!" kila mstari, hiyo ni nini?
-Options: kosa la hadhira inayovuruga wimbo | kelele zisizo na maana yoyote | **ushirikishaji wa hadhira, sehemu ya wimbo**
-- If a child answers "kosa la hadhira inayovuruga wimbo": Kuitikia ni sehemu ya utungo wa fasihi simulizi. Fasihi simulizi huishirikisha hadhira.
-- If a child answers "kelele zisizo na maana yoyote": Kuitikia ni sehemu ya utungo wa fasihi simulizi. Fasihi simulizi huishirikisha hadhira.
+**Q:** "Ngoma ilidunda, dum dum dum" ni kipengele gani cha lugha?
+Options: **tanakali za sauti** | sitiari | kosa la kuandika
+- If a child answers "sitiari": Tanakali za sauti huiga sauti halisi. Ni takriri na methali: husisitiza kuweka akiba kidogo kidogo
+- If a child answers "kosa la kuandika": Tanakali za sauti huiga sauti halisi. Ni takriri na methali: husisitiza kuweka akiba kidogo kidogo
 
 ### kiswahili7.nyimbo.lugha.spot
 
 Skill `KUSIKI.T14_LUGHA_KATIKA_NYIMBO.LUGHA_NYIMBO`, outcome `b`, form spot, rung 3.
 
-**Q:** Mwangi alijibu maswali matatu kuhusu lugha katika nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: "Senti senti hujaza kibubu" ina maana gani? Jibu: tukiweka akiba kidogo kidogo, tunapata kingi / **Kiitikio kinachorudiwa baada ya kila ubeti wa wimbo kina kazi gani? Jibu: ni wakati wa hadhira kunyamaza na kusikiliza** / Takriri katika wimbo "Lima, lima, lima shamba" ina umuhimu gani? Jibu: inasisitiza bidii ya kazi na kuleta mdundo
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Kibet alijibu maswali matatu kuhusu lugha katika nyimbo. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Takriri katika wimbo "Lima, lima, lima shamba" ina umuhimu gani? Jibu: haina kazi yoyote katika wimbo** / "Ngoma ilidunda, dum dum dum" ni kipengele gani cha lugha? Jibu: tanakali za sauti / "Moyo wangu ni ndege anayeruka" katika wimbo ina maana gani? Jibu: mwimbaji ana furaha kubwa
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.matini.lishe.choose
 
 Skill `KUSOMA.T2_KUSOMA_KWA_MAPANA.MATINI_YA_KUCHAGUA`, outcome `a`, form direct, rung 2.
 
-**Q:** Ukisoma ukurasa wa kwanza wa "Sahani Yenye Rangi Nyingi" na hujui maneno mengi sana, ufanye nini?
-Options: endelea kusoma kitabu hicho hata kama huelewi chochote | acha kusoma vitabu vyote kabisa | **chagua matini nyingine iliyo ya kiwango chako**
-- If a child answers "endelea kusoma kitabu hicho hata kama huelewi chochote": Matini ya kiwango chako hukuwezesha kuelewa na kufurahia kusoma. Matini ifaayo ni ile unayoweza kuisoma na kuielewa ukiwa peke yako.
-- If a child answers "acha kusoma vitabu vyote kabisa": Matini ya kiwango chako hukuwezesha kuelewa na kufurahia kusoma. Matini ifaayo ni ile unayoweza kuisoma na kuielewa ukiwa peke yako.
+**Q:** Ni ipi ni ujumbe wa matini kuhusu lishe bora?
+Options: Juma alikula maembe matatu baada ya chakula cha mchana. | **Tukila vyakula vya makundi yote, miili yetu huwa na nguvu.** | Soko la wakulima lina matunda mengi.
+- If a child answers "Juma alikula maembe matatu baada ya chakula cha mchana.": Ujumbe ni funzo la matini nzima, si jambo moja dogo lililotajwa. Ujumbe unahusu matini yote; jambo moja dogo ni maelezo tu.
+- If a child answers "Soko la wakulima lina matunda mengi.": Ujumbe ni funzo la matini nzima, si jambo moja dogo lililotajwa. Ujumbe unahusu matini yote; jambo moja dogo ni maelezo tu.
 
 ### kiswahili7.matini.lishe.spot
 
 Skill `KUSOMA.T2_KUSOMA_KWA_MAPANA.MATINI_YA_KUCHAGUA`, outcome `b`, form spot, rung 3.
 
-**Q:** Nekesa alijibu maswali matatu kuhusu kuchagua na kusoma matini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni ipi ni ujumbe wa matini kuhusu lishe bora? Jibu: Tukila vyakula vya makundi yote, miili yetu huwa na nguvu. / Matini yenye wahusika, matukio na ploti, iliyochapishwa kama kitabu kidogo, ni ya aina gani? Jibu: novela / **Ukisoma ukurasa wa kwanza wa "Sahani Yenye Rangi Nyingi" na hujui maneno mengi sana, ufanye nini? Jibu: acha kusoma vitabu vyote kabisa**
+**Q:** Baraka alijibu maswali matatu kuhusu kuchagua na kusoma matini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Katika matini: "Vyakula vyenye protini hujenga mwili." Neno "protini" lina maana gani hapa? Jibu: virutubisho vya kujenga mwili / Katika matini: "Ukosefu wa lishe bora husababisha utapiamlo." Neno "utapiamlo" lina maana gani? Jibu: ugonjwa wa kukosa lishe bora / **Matini yenye wahusika, matukio na ploti, iliyochapishwa kama kitabu kidogo, ni ya aina gani? Jibu: habari ya gazeti**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -1354,71 +1354,71 @@ Steps: Ni ipi ni ujumbe wa matini kuhusu lishe bora? Jibu: Tukila vyakula vya ma
 
 Skill `KUSOMA.T11_KUSOMA_KWA_MAPANA.MATINI_YA_KUCHAGUA`, outcome `a`, form direct, rung 2.
 
-**Q:** Katika matini: "Juma aliwajibika kutunza mifugo." Neno "aliwajibika" lina maana gani?
-Options: **alipewa jukumu akalitimiza** | aliugua ghafla usiku | alijibu swali la mwalimu
-- If a child answers "aliugua ghafla usiku": Maana ya neno jipya hutokana na sentensi iliyomo, si jinsi neno linavyofanana na jingine. Soma sentensi nzima: "jukumu" hapa ni kazi ambayo mtu anapaswa kuifanya.
-- If a child answers "alijibu swali la mwalimu": Maana ya neno jipya hutokana na sentensi iliyomo, si jinsi neno linavyofanana na jingine. Soma sentensi nzima: "jukumu" hapa ni kazi ambayo mtu anapaswa kuifanya.
+**Q:** Ni ipi ni ujumbe wa matini kuhusu majukumu ya watoto?
+Options: Familia yao ina ng'ombe watatu. | Otieno alifagia uwanja kabla ya kwenda shule. | **Watoto wakitimiza majukumu yao, familia huishi kwa amani.**
+- If a child answers "Familia yao ina ng'ombe watatu.": Ujumbe ni funzo la matini nzima, si jambo moja dogo lililotajwa. Ujumbe unahusu matini yote; jambo moja dogo ni maelezo tu.
+- If a child answers "Otieno alifagia uwanja kabla ya kwenda shule.": Ujumbe ni funzo la matini nzima, si jambo moja dogo lililotajwa. Ujumbe unahusu matini yote; jambo moja dogo ni maelezo tu.
 
 ### kiswahili7.matini.majukumu.spot
 
 Skill `KUSOMA.T11_KUSOMA_KWA_MAPANA.MATINI_YA_KUCHAGUA`, outcome `b`, form spot, rung 3.
 
-**Q:** Halima alijibu maswali matatu kuhusu kuchagua na kusoma matini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Matini yenye beti, mishororo, vina na mizani ni ya aina gani? Jibu: makala** / Katika matini: "Juma aliwajibika kutunza mifugo." Neno "aliwajibika" lina maana gani? Jibu: alipewa jukumu akalitimiza / Unataka kusoma kuhusu majukumu ya watoto. Utachaguaje kitabu? Jibu: kwa kusoma anwani, maelezo ya nyuma na ukurasa wa kwanza
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Fatuma alijibu maswali matatu kuhusu kuchagua na kusoma matini. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Matini yenye beti, mishororo, vina na mizani ni ya aina gani? Jibu: shairi / **Matini yenye kichwa kama "Wanafunzi Wapanda Miti Elfu Moja" na habari za siku hiyo ni ya aina gani? Jibu: shairi** / Katika matini: "Kila mtoto ana wajibu wa kuwaheshimu wazazi." Neno "wajibu" lina maana gani? Jibu: jukumu analopaswa kutimiza
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.sauti.maliasili.choose
 
 Skill `KUSOMA.T4_KUSOMA_KWA_UFASAHA.KUSOMA_KWA_SAUTI`, outcome `a`, form direct, rung 2.
 
-**Q:** Unasoma: "Ole wetu, msitu wote umekatwa!" Unasimama kidogo wapi?
-Options: hakuna mahali; unasoma sentensi yote moja kwa moja | baada ya kila neno | **kwenye koma baada ya "Ole wetu" na kwenye alama ya hisi**
-- If a child answers "hakuna mahali; unasoma sentensi yote moja kwa moja": Msomaji husimama kidogo kwenye koma na kwenye kikomo au alama ya hisi. Simama kidogo kwenye koma, na zaidi kwenye kikomo.
-- If a child answers "baada ya kila neno": Msomaji husimama kidogo kwenye koma na kwenye kikomo au alama ya hisi. Usomaji wa ufasaha husoma kundi la maneno kwa pamoja, kama tunavyozungumza.
+**Q:** Ni usomaji upi ni wa ufasaha: "Misitu, mito na madini ni maliasili ya nchi yetu."?
+Options: Mi-si-tu mi-to na ma-di-ni ni ma-li-a-si-li ya nchi ye-tu. | **Misitu, mito na madini ni maliasili ya nchi yetu.** | Misitu ... mito ... na ... madini ... ni ... maliasili ... ya ... nchi ... yetu.
+- If a child answers "Mi-si-tu mi-to na ma-di-ni ni ma-li-a-si-li ya nchi ye-tu.": Usomaji wa ufasaha husoma maneno kwa pamoja, kwa kasi ya kuzungumza. Usomaji wa ufasaha husoma kundi la maneno kwa pamoja, kama tunavyozungumza.
+- If a child answers "Misitu ... mito ... na ... madini ... ni ... maliasili ... ya ... nchi ... yetu.": Usomaji wa ufasaha husoma maneno kwa pamoja, kwa kasi ya kuzungumza. Usomaji wa ufasaha husoma kundi la maneno kwa pamoja, kama tunavyozungumza.
 
 ### kiswahili7.sauti.maliasili.spot
 
 Skill `KUSOMA.T4_KUSOMA_KWA_UFASAHA.KUSOMA_KWA_SAUTI`, outcome `a`, form spot, rung 3.
 
-**Q:** Kibet alijibu maswali matatu kuhusu kusoma kwa sauti. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Sentensi "Je, tutailindaje misitu yetu?" inasomwa vipi? Jibu: kwa haraka bila kusimama popote** / Neno "maliasili" linatamkwa vipi? Jibu: ma-li-a-si-li, kwa sauti /l/ / Mwanafunzi anasoma "madini" kama "matini" na "mito" kama "mido". Kosa lake ni lipi? Jibu: anachanganya sauti /d/ na /t/
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Baraka alijibu maswali matatu kuhusu kusoma kwa sauti. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Sentensi "Hongera! Kijiji chetu kimepanda miti elfu moja!" inasomwa vipi? Jibu: kwa sauti yenye furaha na mshangao / Ni usomaji upi ni wa ufasaha: "Misitu, mito na madini ni maliasili ya nchi yetu."? Jibu: Misitu, mito na madini ni maliasili ya nchi yetu. / **Neno "maliasili" linatamkwa vipi? Jibu: ma-li-a-zi-li, kwa sauti /z/**
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili7.sauti.usafi.choose
 
 Skill `KUSOMA.T12_KUSOMA_KWA_UFASAHA.KUSOMA_KWA_SAUTI`, outcome `a`, form direct, rung 2.
 
-**Q:** Sentensi "Je, umenawa mikono kabla ya kula?" inasomwa vipi?
-Options: kwa haraka bila kusimama popote | **sauti hupanda mwishoni kwa sababu ni swali** | kwa sauti ileile ya sentensi ya kawaida
-- If a child answers "kwa haraka bila kusimama popote": Swali husomwa kwa sauti inayopanda mwishoni. Kasi ifaayo ni ile ya kuzungumza: si haraka mno, si polepole mno.
-- If a child answers "kwa sauti ileile ya sentensi ya kawaida": Swali husomwa kwa sauti inayopanda mwishoni. Kiulizi (?) hupandisha sauti mwishoni; alama ya hisi (!) huonyesha hisia.
+**Q:** Neno "magonjwa" linatamkwa vipi?
+Options: **ma-go-njwa, kwa sauti /g/** | ma-ko-njwa, kwa sauti /k/ | ma-ngo-njwa, kwa sauti /ng/
+- If a child answers "ma-ko-njwa, kwa sauti /k/": Kila sauti hutamkwa wazi kama ilivyoandikwa. Tamka "dalili" kama lilivyoandikwa; "darili" ni neno jingine au si neno.
+- If a child answers "ma-ngo-njwa, kwa sauti /ng/": Kila sauti hutamkwa wazi kama ilivyoandikwa. Tamka "dalili" kama lilivyoandikwa; "darili" ni neno jingine au si neno.
 
 ### kiswahili7.sauti.usafi.spot
 
 Skill `KUSOMA.T12_KUSOMA_KWA_UFASAHA.KUSOMA_KWA_SAUTI`, outcome `a`, form spot, rung 3.
 
-**Q:** Atieno alijibu maswali matatu kuhusu kusoma kwa sauti. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Sentensi "Hongera! Darasa letu limeshinda tuzo ya usafi!" inasomwa vipi? Jibu: kwa sauti tulivu ya kawaida bila hisia** / Ni usomaji upi ni wa ufasaha: "Kunawa mikono kwa sabuni huzuia kuenea kwa magonjwa."? Jibu: Kunawa mikono kwa sabuni huzuia kuenea kwa magonjwa. / Ni kasi ipi ifaayo ya kusoma kifungu darasani? Jibu: kasi ya kuzungumza, ili kila neno lisikike
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Fatuma alijibu maswali matatu kuhusu kusoma kwa sauti. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Mwanafunzi anasoma "sabuni" kama "sapuni" na "huzuia" kama "husuia". Kosa lake ni lipi? Jibu: anabadilisha sauti za herufi anaposoma / **Neno "magonjwa" linatamkwa vipi? Jibu: ma-ko-njwa, kwa sauti /k/** / Sentensi "Hongera! Darasa letu limeshinda tuzo ya usafi!" inasomwa vipi? Jibu: kwa sauti yenye furaha na mshangao
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.novela.utanzu.choose
 
 Skill `KUSOMA.T3_KUSOMA_KWA_KINA.NOVELA_UTANZU`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sifa ipi ni ya novela?
-Options: huandikwa kwa mazungumzo ya wahusika ili iigizwe jukwaani | **ni hadithi ndefu ya kubuni yenye wahusika na matukio mengi** | huwa na beti, mishororo, vina na mizani
-- If a child answers "huandikwa kwa mazungumzo ya wahusika ili iigizwe jukwaani": Novela ni hadithi ya kubuni ndefu kiasi, kati ya hadithi fupi na riwaya. Novela ni hadithi ndefu ya kubuni yenye wahusika na matukio mengi.
-- If a child answers "huwa na beti, mishororo, vina na mizani": Novela ni hadithi ya kubuni ndefu kiasi, kati ya hadithi fupi na riwaya. Novela ni hadithi ndefu ya kubuni yenye wahusika na matukio mengi.
+**Q:** Mwalimu alisoma novela kwa sauti darasani. Je, sasa ni fasihi simulizi?
+Options: **Hapana; bado ni fasihi andishi kwa sababu ilitungwa kwa maandishi** | Ndiyo; kusomwa kwa sauti darasani hufanya iwe simulizi | Ndiyo; kila kinachosikika kwa sauti ni fasihi simulizi
+- If a child answers "Ndiyo; kusomwa kwa sauti darasani hufanya iwe simulizi": Kusomwa kwa sauti hakubadilishi utanzu wa kazi iliyoandikwa. Novela ni fasihi andishi: imeandikwa na mwandishi anayejulikana.
+- If a child answers "Ndiyo; kila kinachosikika kwa sauti ni fasihi simulizi": Kusomwa kwa sauti hakubadilishi utanzu wa kazi iliyoandikwa. Novela ni fasihi andishi: imeandikwa na mwandishi anayejulikana.
 
 ### kiswahili7.novela.utanzu.spot
 
 Skill `KUSOMA.T3_KUSOMA_KWA_KINA.NOVELA_UTANZU`, outcome `b`, form spot, rung 3.
 
-**Q:** Halima alijibu maswali matatu kuhusu maana na sifa za novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni nani mwandishi wa novela? Jibu: mtunzi ambaye jina lake limeandikwa jaladani / Katika novela moja, msimulizi Neema anasema "mimi" tangu mwanzo. Je, Neema ndiye mwandishi? Jibu: Hapana; Neema ni mhusika na msimulizi, si mtunzi / **Eleza maana ya novela. Jibu: ni kitabu chochote kirefu chenye kurasa nyingi**
+**Q:** Baraka alijibu maswali matatu kuhusu maana na sifa za novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Mwalimu alisoma novela kwa sauti darasani. Je, sasa ni fasihi simulizi? Jibu: Hapana; bado ni fasihi andishi kwa sababu ilitungwa kwa maandishi / Ni sifa ipi ni ya novela? Jibu: ni hadithi ndefu ya kubuni yenye wahusika na matukio mengi / **Katika novela moja, msimulizi Neema anasema "mimi" tangu mwanzo. Je, Neema ndiye mwandishi? Jibu: Ndiyo; mhusika mkuu ndiye mwandishi daima**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -1426,18 +1426,18 @@ Steps: Ni nani mwandishi wa novela? Jibu: mtunzi ambaye jina lake limeandikwa ja
 
 Skill `KUSOMA.T6_KUSOMA_KWA_KINA.NOVELA_MAUDHUI`, outcome `a`, form direct, rung 2.
 
-**Q:** Novela fupi "Kisima cha Matumaini": Bwana Tajiri anauza maji ya kisima cha kijiji; Neema anafichua wizi huo kwa chifu, na kijiji kinapata maji tena. Ni ipi ni maudhui ya novela hii?
-Options: Kisima cha Matumaini | **ufisadi na uhaba wa maji** | Neema anaenda kwa chifu
-- If a child answers "Kisima cha Matumaini": Maudhui ni masuala makuu ambayo kazi inazungumzia. Anwani hutaja kazi; maudhui ni masuala yanayoshughulikiwa ndani yake.
-- If a child answers "Neema anaenda kwa chifu": Maudhui ni masuala makuu ambayo kazi inazungumzia. Tukio huonyesha maudhui; si maudhui lenyewe.
+**Q:** Novela fupi "Kisima cha Matumaini": Bwana Tajiri anauza maji ya kisima cha kijiji; Neema anafichua wizi huo kwa chifu, na kijiji kinapata maji tena. Ni kipi ni tukio tu, si maudhui?
+Options: **Neema anafichua wizi kwa chifu** | ufisadi | uhaba wa maji
+- If a child answers "ufisadi": Tukio ni jambo moja lililotokea; maudhui ni masuala mapana. Tukio huonyesha maudhui; si maudhui lenyewe.
+- If a child answers "uhaba wa maji": Tukio ni jambo moja lililotokea; maudhui ni masuala mapana. Tukio huonyesha maudhui; si maudhui lenyewe.
 
 ### kiswahili7.novela.maudhui.spot
 
 Skill `KUSOMA.T6_KUSOMA_KWA_KINA.NOVELA_MAUDHUI`, outcome `b`, form spot, rung 3.
 
-**Q:** Baraka alijibu maswali matatu kuhusu maudhui na dhamira katika novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Novela fupi "Kisima cha Matumaini": Bwana Tajiri anauza maji ya kisima cha kijiji; Neema anafichua wizi huo kwa chifu, na kijiji kinapata maji tena. Mwandishi analenga nini? Jibu: kuonya jamii dhidi ya ufisadi na kuhimiza ujasiri / **Novela fupi "Kisima cha Matumaini": Bwana Tajiri anauza maji ya kisima cha kijiji; Neema anafichua wizi huo kwa chifu, na kijiji kinapata maji tena. "Kuonya jamii dhidi ya ufisadi na kuhimiza ujasiri" ni maudhui au dhamira? Jibu: maudhui** / Maudhui ya kazi ya fasihi ni nini? Jibu: masuala makuu ambayo kazi inazungumzia
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Mwangi alijibu maswali matatu kuhusu maudhui na dhamira katika novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Maudhui ya kazi ya fasihi ni nini? Jibu: lengo la mwandishi la kutufundisha jambo** / Dhamira ya mwandishi ni nini? Jibu: lengo la mwandishi: anachotaka kutufunza / Novela fupi "Kisima cha Matumaini": Bwana Tajiri anauza maji ya kisima cha kijiji; Neema anafichua wizi huo kwa chifu, na kijiji kinapata maji tena. Ni kipi ni tukio tu, si maudhui? Jibu: Neema anafichua wizi kwa chifu
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.novela.mandhari.choose
@@ -1453,26 +1453,26 @@ Options: **kisima kinakauka wakati wa kiangazi** | Neema anaripoti kwa chifu wa 
 
 Skill `KUSOMA.T8_KUSOMA_KWA_KINA.NOVELA_MANDHARI`, outcome `b`, form spot, rung 3.
 
-**Q:** Atieno alijibu maswali matatu kuhusu mandhari na ploti ya novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Novela inatokea mjini Mombasa wakati wa mvua za masika, mafuriko yakiharibu nyumba. Mandhari haya yana umuhimu gani? Jibu: ni mahali tu hadithi ilipotokea, basi** / Novela fupi: wakati wa kiangazi kirefu katika kijiji cha Mwangaza, kisima kinakauka; Bwana Tajiri anauza maji kwa bei ghali; Neema anaripoti kwa chifu; kisima kinarudishwa kwa umma. Mandhari ya novela hii ni yapi? Jibu: kijiji cha Mwangaza wakati wa kiangazi kirefu / Ploti ya novela ni nini? Jibu: mfuatano wa matukio tangu mwanzo hadi mwisho
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Wanjiru alijibu maswali matatu kuhusu mandhari na ploti ya novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Mandhari katika novela ni nini? Jibu: mahali, wakati na hali ambamo matukio yanatokea / **Novela fupi: wakati wa kiangazi kirefu katika kijiji cha Mwangaza, kisima kinakauka; Bwana Tajiri anauza maji kwa bei ghali; Neema anaripoti kwa chifu; kisima kinarudishwa kwa umma. Mandhari ya kiangazi yana umuhimu gani? Jibu: hayana umuhimu wowote katika hadithi hii** / Novela inatokea mjini Mombasa wakati wa mvua za masika, mafuriko yakiharibu nyumba. Mandhari haya yana umuhimu gani? Jibu: yanaeleza kwa nini wahusika wanapoteza makazi
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.novela.wahusika.choose
 
 Skill `KUSOMA.T10_KUSOMA_KWA_KINA.NOVELA_WAHUSIKA`, outcome `a`, form direct, rung 2.
 
-**Q:** Katika novela, inasemekana Bi. Rehema ni mkarimu. Ni ushahidi upi bora kutoka hadithini?
-Options: ni mkarimu kwa sababu ni mama mzuri | **aliwagawia jirani chakula chake wakati wa njaa** | ni mkarimu kwa sababu ni mrefu na mnene
-- If a child answers "ni mkarimu kwa sababu ni mama mzuri": Ushahidi ni kitendo cha mhusika ndani ya hadithi. Kila sifa ithibitishwe kwa kitendo cha mhusika katika kazi.
-- If a child answers "ni mkarimu kwa sababu ni mrefu na mnene": Ushahidi ni kitendo cha mhusika ndani ya hadithi. Sifa za kitabia ni kama ukarimu, uchoyo, ujasiri; si urefu.
+**Q:** Novela fupi: Neema, msichana wa miaka kumi na tatu, anagundua kwamba Bwana Tajiri anauza maji ya kisima cha umma. Rafiki yake Baraka humsindikiza mara nyingi. Neema anaenda peke yake kwa chifu kuripoti. Mwanafunzi anasema: "Baraka ni mhusika mkuu kwa sababu anatajwa mara nyingi." Kosa lake ni lipi?
+Options: hakuna kosa; anayetajwa sana ndiye mkuu | **hadithi inamhusu Neema zaidi; Baraka ni msaidizi** | kosa ni kwamba Baraka ni mhusika mbaya
+- If a child answers "hakuna kosa; anayetajwa sana ndiye mkuu": Mhusika mkuu ndiye kiini cha hadithi. Mhusika mkuu ni yule ambaye kazi inamhusu tangu mwanzo hadi mwisho.
+- If a child answers "kosa ni kwamba Baraka ni mhusika mbaya": Mhusika mkuu ndiye kiini cha hadithi. Kila sifa ithibitishwe kwa kitendo cha mhusika katika kazi.
 
 ### kiswahili7.novela.wahusika.spot
 
 Skill `KUSOMA.T10_KUSOMA_KWA_KINA.NOVELA_WAHUSIKA`, outcome `b`, form spot, rung 3.
 
-**Q:** Kibet alijibu maswali matatu kuhusu wahusika wa novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Taja sifa ya kitabia ya mhusika anayesema ukweli hata akitishwa. Jibu: mrembo mwenye macho makubwa** / Ni kipi ni sifa ya kitabia, si ya umbo? Jibu: mkarimu / Novela fupi: Neema, msichana wa miaka kumi na tatu, anagundua kwamba Bwana Tajiri anauza maji ya kisima cha umma. Rafiki yake Baraka humsindikiza mara nyingi. Neema anaenda peke yake kwa chifu kuripoti. Mwanafunzi anasema: "Baraka ni mhusika mkuu kwa sababu anatajwa mara nyingi." Kosa lake ni lipi? Jibu: hadithi inamhusu Neema zaidi; Baraka ni msaidizi
+**Q:** Wanjiru alijibu maswali matatu kuhusu wahusika wa novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Novela fupi: Neema, msichana wa miaka kumi na tatu, anagundua kwamba Bwana Tajiri anauza maji ya kisima cha umma. Rafiki yake Baraka humsindikiza mara nyingi. Neema anaenda peke yake kwa chifu kuripoti. Mhusika mkuu ni nani? Jibu: Baraka** / Novela fupi: Neema, msichana wa miaka kumi na tatu, anagundua kwamba Bwana Tajiri anauza maji ya kisima cha umma. Rafiki yake Baraka humsindikiza mara nyingi. Neema anaenda peke yake kwa chifu kuripoti. Neema ni jasiri. Ni ushahidi upi unaothibitisha? Jibu: alienda peke yake kwa chifu kuripoti wizi wa maji / Taja sifa ya kitabia ya mhusika anayesema ukweli hata akitishwa. Jibu: mkweli na jasiri
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1480,53 +1480,53 @@ Steps: **Taja sifa ya kitabia ya mhusika anayesema ukweli hata akitishwa. Jibu: 
 
 Skill `KUSOMA.T13_KUSOMA_KWA_KINA.NOVELA_MBINU`, outcome `a`, form direct, rung 2.
 
-**Q:** "Bwana Tajiri ni fisi" ina maana gani?
-Options: Bwana Tajiri amegeuka mnyama fisi | **ana tamaa na ulafi kama fisi** | Bwana Tajiri anafuga fisi nyumbani
-- If a child answers "Bwana Tajiri amegeuka mnyama fisi": Sitiari haisomwi kama ilivyo. Lugha ya picha haina maana ya moja kwa moja.
-- If a child answers "Bwana Tajiri anafuga fisi nyumbani": Sitiari haisomwi kama ilivyo. Lugha ya picha haina maana ya moja kwa moja.
+**Q:** Takriri katika "Maji! Maji! Maji!" ina umuhimu gani?
+Options: inaonyesha kosa la kuandika neno mara tatu | ni takriri tu, basi | **inasisitiza kiu na shida kubwa ya maji**
+- If a child answers "inaonyesha kosa la kuandika neno mara tatu": Eleza kazi ya mbinu katika hadithi. Takriri ni kurudia neno au kifungu ili kusisitiza.
+- If a child answers "ni takriri tu, basi": Eleza kazi ya mbinu katika hadithi. Eleza kazi ya mbinu: inajenga picha, inasisitiza, inaonyesha hisia.
 
 ### kiswahili7.novela.mbinu.spot
 
 Skill `KUSOMA.T13_KUSOMA_KWA_KINA.NOVELA_MBINU`, outcome `b`, form spot, rung 3.
 
-**Q:** Mwangi alijibu maswali matatu kuhusu mbinu za lugha katika novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **"Bwana Tajiri ni fisi" ina maana gani? Jibu: Bwana Tajiri amegeuka mnyama fisi** / "Nitarudi, nitarudi, nitarudi!" ni mbinu gani? Jibu: takriri: kurudia neno ili kusisitiza / "Je, maji ni mali ya mtu mmoja?" Neema aliuliza mkutanoni bila kutaka jibu. Hii ni mbinu gani? Jibu: swali la balagha
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Kamau alijibu maswali matatu kuhusu mbinu za lugha katika novela. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: "Bwana Tajiri ni fisi" ni mbinu gani? Jibu: sitiari / **"Moyo wa Neema ulikuwa jiwe siku ile." Kauli hii ina maana gani? Jibu: moyo wake uligeuka jiwe halisi** / "Neema ni jasiri kama simba" ni mbinu gani? Jibu: tashbihi
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.barua.mwaliko.choose
 
 Skill `KUANDI.T2_BARUA_YA_KIRAFIKI_YA.KUANDIKA_MWALIKO`, outcome `d`, form direct, rung 2.
 
-**Q:** Ni salamu ipi inafaa katika barua ya kirafiki kwa Amina?
-Options: Kwa Amina, KUH: MWALIKO WA SHEREHE | **Mpendwa rafiki yangu Amina,** | Mheshimiwa Bwana/Bibi,
-- If a child answers "Kwa Amina, KUH: MWALIKO WA SHEREHE": Barua ya kirafiki huanza kwa salamu ya kirafiki, si ya kiofisi. Barua ya kirafiki hutumia lugha ya kirafiki: Mpendwa rafiki, Wako akupendaye.
-- If a child answers "Mheshimiwa Bwana/Bibi,": Barua ya kirafiki huanza kwa salamu ya kirafiki, si ya kiofisi. Barua ya kirafiki hutumia lugha ya kirafiki: Mpendwa rafiki, Wako akupendaye.
+**Q:** Ni hitimisho lipi linafaa katika barua kwa rafiki yako?
+Options: **Ni mimi rafiki yako, Juma** | Wako mwaminifu, Juma Hamisi (Katibu) | Wako mtiifu, Bw. Juma Hamisi
+- If a child answers "Wako mwaminifu, Juma Hamisi (Katibu)": Barua ya kirafiki hufungwa kwa maneno ya kirafiki na jina la kwanza. Barua ya kirafiki humalizika kwa "Ni mimi rafiki yako," na jina la kwanza.
+- If a child answers "Wako mtiifu, Bw. Juma Hamisi": Barua ya kirafiki hufungwa kwa maneno ya kirafiki na jina la kwanza. Barua ya kirafiki humalizika kwa "Ni mimi rafiki yako," na jina la kwanza.
 
 ### kiswahili7.barua.mwaliko.spot
 
 Skill `KUANDI.T2_BARUA_YA_KIRAFIKI_YA.KUANDIKA_MWALIKO`, outcome `d`, form spot, rung 3.
 
-**Q:** Atieno alijibu maswali matatu kuhusu barua ya kirafiki ya mwaliko. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Ni mpangilio upi sahihi wa barua ya kirafiki? Jibu: salamu, ujumbe, anwani na tarehe, hitimisho** / Ni salamu ipi inafaa katika barua ya kirafiki kwa Amina? Jibu: Mpendwa rafiki yangu Amina, / Baada ya salamu, ni sentensi ipi inafuata katika barua ya kirafiki? Jibu: Hujambo? Natumai u buheri wa afya.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Mwangi alijibu maswali matatu kuhusu barua ya kirafiki ya mwaliko. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Baada ya salamu, ni sentensi ipi inafuata katika barua ya kirafiki? Jibu: Hujambo? Natumai u buheri wa afya. / **Ni mpangilio upi sahihi wa barua ya kirafiki? Jibu: anwani na tarehe, salamu, ujumbe, maulizo ya hali, hitimisho** / Tarehe huandikwa wapi katika barua ya kirafiki? Jibu: chini ya anwani ya mwandishi, upande wa kulia juu
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.barua.msamaha.choose
 
 Skill `KUANDI.T10_BARUA_RASMI_YA_KUOMB.KUANDIKA_MSAMAHA`, outcome `d`, form direct, rung 2.
 
-**Q:** Anwani ya mpokeaji huandikwa wapi katika barua rasmi?
-Options: mwishoni kabisa, baada ya sahihi ya mwandishi | **upande wa kushoto, chini ya anwani ya mwandishi** | haiandikwi; anwani ya mwandishi inatosha
-- If a child answers "mwishoni kabisa, baada ya sahihi ya mwandishi": Anwani ya mpokeaji hukaa kushoto, chini kidogo ya anwani ya mwandishi. Barua rasmi ina anwani mbili: ya mwandishi kulia juu, ya mpokeaji kushoto chini yake.
-- If a child answers "haiandikwi; anwani ya mwandishi inatosha": Anwani ya mpokeaji hukaa kushoto, chini kidogo ya anwani ya mwandishi. Barua rasmi ina anwani mbili: ya mwandishi kulia juu, ya mpokeaji kushoto chini yake.
+**Q:** Barua rasmi ina anwani ngapi?
+Options: moja tu: ya mpokeaji, upande wa kushoto wa ukurasa | moja tu: ya mwandishi, juu upande wa kulia wa ukurasa | **mbili: ya mwandishi (kulia juu) na ya mpokeaji (kushoto)**
+- If a child answers "moja tu: ya mpokeaji, upande wa kushoto wa ukurasa": Barua rasmi ina anwani ya mwandishi juu kulia na ya mpokeaji upande wa kushoto. Barua rasmi ina anwani mbili: ya mwandishi kulia juu, ya mpokeaji kushoto chini yake.
+- If a child answers "moja tu: ya mwandishi, juu upande wa kulia wa ukurasa": Barua rasmi ina anwani ya mwandishi juu kulia na ya mpokeaji upande wa kushoto. Barua rasmi ina anwani mbili: ya mwandishi kulia juu, ya mpokeaji kushoto chini yake.
 
 ### kiswahili7.barua.msamaha.spot
 
 Skill `KUANDI.T10_BARUA_RASMI_YA_KUOMB.KUANDIKA_MSAMAHA`, outcome `d`, form spot, rung 3.
 
-**Q:** Halima alijibu maswali matatu kuhusu barua rasmi ya kuomba msamaha. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Kumbukumbu (KUH:) ya barua rasmi huandikwaje? Jibu: haiandikwi kamwe katika barua rasmi** / Barua rasmi ina anwani ngapi? Jibu: mbili: ya mwandishi (kulia juu) na ya mpokeaji (kushoto) / Katika barua rasmi ya kuomba msamaha kwa Mwalimu Mkuu, ni kumbukumbu (KUH:) ipi inafaa? Jibu: KUH: KUOMBA MSAMAHA KWA KUCHELEWA
+**Q:** Mwangi alijibu maswali matatu kuhusu barua rasmi ya kuomba msamaha. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Barua rasmi hufungwaje? Jibu: Ni mimi rafiki yako akupendaye, Juma** / Anwani ya mpokeaji huandikwa wapi katika barua rasmi? Jibu: upande wa kushoto, chini ya anwani ya mwandishi / Kumbukumbu (KUH:) ya barua rasmi huandikwaje? Jibu: kwa herufi kubwa, kwa maneno machache, kabla ya ujumbe
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1543,8 +1543,8 @@ Options: kama sentensi ndefu yenye kikomo | **kwa herufi kubwa zote, bila kikomo
 
 Skill `KUANDI.T3_INSHA_ZA_KUBUNI.KUBUNI_VIDOKEZO`, outcome `a`, form spot, rung 3.
 
-**Q:** Mwangi alijibu maswali matatu kuhusu insha ya kubuni "Simba Aliyetoroka Mbugani". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni kidokezo kipi hakifai kwa insha "Simba Aliyetoroka Mbugani"? Jibu: bei ya sukari dukani / **Insha ya kubuni inapaswa kuishaje? Jibu: ghafla, baada ya tukio la mwisho** / Anwani "Simba Aliyetoroka Mbugani" inaandikwaje juu ya insha? Jibu: kwa herufi kubwa zote, bila kikomo
+**Q:** Baraka alijibu maswali matatu kuhusu insha ya kubuni "Simba Aliyetoroka Mbugani". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni mpangilio upi wa matukio unafaa katika insha hii? Jibu: simba alitoroka, wanakijiji walitahadharishwa, walinzi walifika, simba alirudishwa mbugani / **Anwani "Simba Aliyetoroka Mbugani" inaandikwaje juu ya insha? Jibu: kwa herufi ndogo, na kikomo mwishoni** / Ni hitimisho lipi bora la insha hii? Jibu: Simba aliporudishwa mbugani, kijiji kizima kilipumua kwa faraja.
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1552,17 +1552,17 @@ Steps: Ni kidokezo kipi hakifai kwa insha "Simba Aliyetoroka Mbugani"? Jibu: bei
 
 Skill `KUANDI.T4_INSHA_ZA_KUBUNI.KUBUNI_LUGHA`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sentensi ipi imeandikwa kwa Kiswahili sanifu?
-Options: Mathe alinipea bucket nikachote maji. | **Mama alinipa ndoo nikachote maji kisimani.** | Mama alinipa ndoo nikafetch maji kisimani.
-- If a child answers "Mathe alinipea bucket nikachote maji.": Insha huandikwa kwa Kiswahili sanifu, bila Kiingereza wala Sheng. Insha huandikwa kwa Kiswahili sanifu, bila maneno ya Kiingereza wala Sheng.
-- If a child answers "Mama alinipa ndoo nikafetch maji kisimani.": Insha huandikwa kwa Kiswahili sanifu, bila Kiingereza wala Sheng. Insha huandikwa kwa Kiswahili sanifu, bila maneno ya Kiingereza wala Sheng.
+**Q:** Ni sentensi ipi inaonyesha mandhari ya wakati na mahali?
+Options: **Jioni ile, ng'ombe walisimama kando ya mto mkavu wakilia kwa kiu.** | Hapo zamani kulikuwa na ng'ombe wengi waliolia kwa sababu fulani. | Ng'ombe walilia.
+- If a child answers "Hapo zamani kulikuwa na ng'ombe wengi waliolia kwa sababu fulani.": Mandhari hutaja lini na wapi, na huonyesha hali. Onyesha mandhari: lini, wapi na hali gani.
+- If a child answers "Ng'ombe walilia.": Mandhari hutaja lini na wapi, na huonyesha hali. Onyesha mandhari: lini, wapi na hali gani.
 
 ### kiswahili7.kubuni.lugha.spot
 
 Skill `KUANDI.T4_INSHA_ZA_KUBUNI.KUBUNI_LUGHA`, outcome `b`, form spot, rung 3.
 
-**Q:** Nekesa alijibu maswali matatu kuhusu lugha ya kiubunifu katika insha "Mto Uliokauka". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni sentensi ipi imeandikwa kwa Kiswahili sanifu? Jibu: Mama alinipa ndoo nikachote maji kisimani. / Ni sentensi ipi ina tashbihi inayojenga picha? Jibu: Ardhi ilipasuka kama ngozi ya mzee. / **Ni sentensi ipi inamjenga mhusika vizuri? Jibu: Kulikuwa na mzee mmoja aliyekuja mtoni siku ile asubuhi na mapema.**
+**Q:** Baraka alijibu maswali matatu kuhusu lugha ya kiubunifu katika insha "Mto Uliokauka". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni sentensi ipi inaonyesha mandhari ya wakati na mahali? Jibu: Jioni ile, ng'ombe walisimama kando ya mto mkavu wakilia kwa kiu. / Ni sentensi ipi inafaa katika insha hii bila Sheng? Jibu: Watoto walibeba mitungi mitupu wakirudi nyumbani. / **Ni sentensi ipi ina tashbihi inayojenga picha? Jibu: Ardhi ilikuwa kavu, kavu, kavu tu.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -1570,53 +1570,53 @@ Steps: Ni sentensi ipi imeandikwa kwa Kiswahili sanifu? Jibu: Mama alinipa ndoo 
 
 Skill `KUANDI.T6_INSHA_ZA_KUBUNI.KUBUNI_PICHA`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni mpangilio upi wa matukio unafaa?
-Options: kengele ililia, wazima moto walifika, moto ulianza maabarani, wanafunzi walitoka kwa mpangilio | wazima moto walifika, wanafunzi walitoka kwa mpangilio, kengele ililia, moto ulianza maabarani | **moto ulianza maabarani, kengele ililia, wanafunzi walitoka kwa mpangilio, wazima moto walifika**
-- If a child answers "kengele ililia, wazima moto walifika, moto ulianza maabarani, wanafunzi walitoka kwa mpangilio": Matukio hufuatana jinsi yalivyotokea. Panga matukio yanavyofuatana, na utumie maneno kama kwanza, kisha na hatimaye.
-- If a child answers "wazima moto walifika, wanafunzi walitoka kwa mpangilio, kengele ililia, moto ulianza maabarani": Matukio hufuatana jinsi yalivyotokea. Panga matukio yanavyofuatana, na utumie maneno kama kwanza, kisha na hatimaye.
+**Q:** Insha inayotokana na picha inapaswa kuwa vipi?
+Options: kisa chochote unachokipenda, hata kisichohusu picha | **kisa kinachoeleza yale yanayoonekana katika picha** | orodha ya vitu vilivyo katika picha bila kisa
+- If a child answers "kisa chochote unachokipenda, hata kisichohusu picha": Picha ndiyo chanzo cha kisa. Anwani na kisa vitokane na picha uliyopewa.
+- If a child answers "orodha ya vitu vilivyo katika picha bila kisa": Picha ndiyo chanzo cha kisa. Tumia vivumishi na maelezo ya rangi, umbo, ukubwa na sauti ili msomaji aone picha.
 
 ### kiswahili7.kubuni.picha.spot
 
 Skill `KUANDI.T6_INSHA_ZA_KUBUNI.KUBUNI_PICHA`, outcome `b`, form spot, rung 3.
 
-**Q:** Halima alijibu maswali matatu kuhusu insha "Moto Katika Maabara ya Shule" kutokana na picha. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni mpangilio upi wa matukio unafaa? Jibu: moto ulianza maabarani, kengele ililia, wanafunzi walitoka kwa mpangilio, wazima moto walifika / Picha inaonyesha wanafunzi wamesimama uwanjani, mbali na maabara inayofuka moshi. Ni sentensi ipi inatoka kwenye picha? Jibu: Tulisimama uwanjani tukitazama moshi ukipanda juu ya maabara. / **Ni sentensi ipi inajenga picha dhahiri ya moto? Jibu: Kulikuwa na moto.**
+**Q:** Baraka alijibu maswali matatu kuhusu insha "Moto Katika Maabara ya Shule" kutokana na picha. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni sentensi ipi inajenga picha dhahiri ya moto? Jibu: Moshi mzito mweusi ulifuka dirishani huku wanafunzi wakikimbia nje. / **Ni mwanzo upi unaonyesha mandhari ya insha "Moto Katika Maabara ya Shule"? Jibu: Kisa hiki kilitokea siku moja.** / Ni mpangilio upi wa matukio unafaa? Jibu: moto ulianza maabarani, kengele ililia, wanafunzi walitoka kwa mpangilio, wazima moto walifika
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.kubuni.aya.choose
 
 Skill `KUANDI.T9_INSHA_ZA_KUBUNI.KUBUNI_AYA`, outcome `a`, form direct, rung 2.
 
-**Q:** Aya nzuri ya insha "Ujumbe Uliobadilisha Maisha Yangu" ina nini?
-Options: mawazo mengi tofauti yaliyochanganywa pamoja | sentensi moja fupi tu | **wazo moja kuu linalokuzwa kwa maelezo na mifano**
-- If a child answers "mawazo mengi tofauti yaliyochanganywa pamoja": Aya hukuza wazo moja kikamilifu. Kila aya ikuze wazo moja kuu.
-- If a child answers "sentensi moja fupi tu": Aya hukuza wazo moja kikamilifu. Kila aya ikuze wazo moja kuu.
+**Q:** Ni lipi ni kosa katika insha moja ya masimulizi?
+Options: kumtaja msimulizi kwa "mimi" katika aya zote | **kuanza "nilikwenda..." kisha "alikwenda..." kwa msimulizi yuleyule** | kutumia nafsi ya kwanza tangu mwanzo hadi mwisho wa insha
+- If a child answers "kumtaja msimulizi kwa "mimi" katika aya zote": Msimulizi mmoja hutumia nafsi moja tangu mwanzo hadi mwisho. Dumisha nafsi na mtazamo mmoja wa msimulizi.
+- If a child answers "kutumia nafsi ya kwanza tangu mwanzo hadi mwisho wa insha": Msimulizi mmoja hutumia nafsi moja tangu mwanzo hadi mwisho. Dumisha nafsi na mtazamo mmoja wa msimulizi.
 
 ### kiswahili7.kubuni.aya.spot
 
 Skill `KUANDI.T9_INSHA_ZA_KUBUNI.KUBUNI_AYA`, outcome `b`, form spot, rung 3.
 
-**Q:** Mutua alijibu maswali matatu kuhusu insha "Ujumbe Uliobadilisha Maisha Yangu". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni sentensi ipi inaonyesha furaha bila kutaja neno "furaha"? Jibu: Nilirukaruka sebuleni na kumkumbatia mama kwa nguvu. / Aya nzuri ya insha "Ujumbe Uliobadilisha Maisha Yangu" ina nini? Jibu: wazo moja kuu linalokuzwa kwa maelezo na mifano / **Msimulizi ameanza kwa "Nilipokea ujumbe...". Ni sentensi ipi inaendeleza kwa mtazamo uleule? Jibu: Alimkimbilia mama jikoni akamwonyesha simu.**
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Kibet alijibu maswali matatu kuhusu insha "Ujumbe Uliobadilisha Maisha Yangu". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Ni sentensi ipi inamgusa msomaji zaidi? Jibu: Nilihisi vibaya sana siku hiyo, vibaya mno kabisa, kwa kweli.** / Aya ya pili inaeleza jinsi mama alivyogundua ujumbe ni utapeli. Ni sentensi ipi haifai katika aya hiyo? Jibu: Timu yetu ya shule ilishinda kombe la mpira mwaka jana. / Msimulizi ameanza kwa "Nilipokea ujumbe...". Ni sentensi ipi inaendeleza kwa mtazamo uleule? Jibu: Nilimkimbilia mama jikoni nikamwonyesha simu.
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.maelezo.msamiati.choose
 
 Skill `KUANDI.T7_INSHA_ZA_KUBUNI.MAELEZO_MSAMIATI`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sentensi ipi ni ya maelezo, si ya masimulizi?
-Options: Jana tulienda kucheza mpira tukarudi jioni. | Asubuhi moja nilichelewa kufika shuleni kwa sababu ya mvua. | **Huduma kwa jamii huimarisha uhusiano kati ya shule na wazazi.**
-- If a child answers "Jana tulienda kucheza mpira tukarudi jioni.": Maelezo hueleza jambo; masimulizi husimulia kisa. Insha ya maelezo hueleza jambo lilivyo au jinsi linavyofanywa, si matukio ya siku moja.
-- If a child answers "Asubuhi moja nilichelewa kufika shuleni kwa sababu ya mvua.": Maelezo hueleza jambo; masimulizi husimulia kisa. Insha ya maelezo hueleza jambo lilivyo au jinsi linavyofanywa, si matukio ya siku moja.
+**Q:** Chagua jibu linalojaza pengo: "Mafundi walitumia ___ kupaka rangi kuta za darasa."
+Options: kitu kile | vitu | **brashi**
+- If a child answers "kitu kile": Taja kifaa kwa jina lake halisi. Tumia neno mahususi badala ya maneno ya jumla.
+- If a child answers "vitu": Taja kifaa kwa jina lake halisi. Tumia neno mahususi badala ya maneno ya jumla.
 
 ### kiswahili7.maelezo.msamiati.spot
 
 Skill `KUANDI.T7_INSHA_ZA_KUBUNI.MAELEZO_MSAMIATI`, outcome `b`, form spot, rung 3.
 
-**Q:** Kibet alijibu maswali matatu kuhusu insha ya maelezo "Siku ya Huduma kwa Jamii Shuleni". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Ni sentensi ipi inafaa katika insha ya maelezo kuhusu siku hiyo? Jibu: Mjomba wangu ana duka kubwa la vifaa vya ujenzi mjini Kisumu.** / Tulitumia majembe kuchimba mashimo ya miche. / Mafundi walitumia brashi kupaka rangi kuta za darasa.
+**Q:** Atieno alijibu maswali matatu kuhusu insha ya maelezo "Siku ya Huduma kwa Jamii Shuleni". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Ni sentensi ipi ni ya maelezo, si ya masimulizi? Jibu: Jana tulienda kucheza mpira tukarudi jioni.** / Ni sentensi ipi ina msamiati ufaao kuhusu "Siku ya Huduma kwa Jamii Shuleni"? Jibu: Tulipanda miche mia moja ya miembe kando ya uzio wa shule. / Ni sentensi ipi inajenga picha dhahiri ya siku hiyo? Jibu: Wazazi walizoa taka kwa toroli na kuzimwaga shimoni.
 - If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
@@ -1624,55 +1624,55 @@ Steps: **Ni sentensi ipi inafaa katika insha ya maelezo kuhusu siku hiyo? Jibu: 
 
 Skill `KUANDI.T11_INSHA_ZA_KUBUNI.MAELEZO_MPANGILIO`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sentensi ipi ina msamiati ufaao kuhusu "Majukumu Yangu Nyumbani"?
-Options: Ninafanya vitu fulani vingi pale nyumbani kwetu kila siku. | Ninafanya kazi nyingi nyumbani. | **Ninamwagilia sukuma wiki bustanini kila jioni.**
-- If a child answers "Ninafanya vitu fulani vingi pale nyumbani kwetu kila siku.": Msamiati kamili huonyesha kazi halisi. Tumia neno mahususi badala ya maneno ya jumla.
-- If a child answers "Ninafanya kazi nyingi nyumbani.": Msamiati kamili huonyesha kazi halisi. Tumia neno mahususi badala ya maneno ya jumla.
+**Q:** Ni viunganishi vipi vinaonyesha mpangilio katika insha ya maelezo?
+Options: lakini, ingawa, hata hivyo | sana, sana sana, mno | **kwanza, kisha, baadaye, mwisho**
+- If a child answers "lakini, ingawa, hata hivyo": Viunganishi vya mpangilio huongoza msomaji hatua kwa hatua. Maelezo ya jinsi ya kufanya jambo hufuata hatua kwa mpangilio.
+- If a child answers "sana, sana sana, mno": Viunganishi vya mpangilio huongoza msomaji hatua kwa hatua. Tumia neno mahususi badala ya maneno ya jumla.
 
 ### kiswahili7.maelezo.mpangilio.spot
 
 Skill `KUANDI.T11_INSHA_ZA_KUBUNI.MAELEZO_MPANGILIO`, outcome `b`, form spot, rung 3.
 
-**Q:** Otieno alijibu maswali matatu kuhusu insha ya maelezo "Majukumu Yangu Nyumbani". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Katika insha "Majukumu Yangu Nyumbani", ni sentensi ipi haifai? Jibu: Rafiki yangu ana baiskeli mpya ya rangi ya bluu. / **Ni mpangilio upi unafaa katika maelezo ya "Majukumu Yangu Nyumbani"? Jibu: kuchota maji, kujiandaa kwenda shule, kutandika kitanda, kufagia uwanja** / Ni sentensi ipi ina msamiati ufaao kuhusu "Majukumu Yangu Nyumbani"? Jibu: Ninamwagilia sukuma wiki bustanini kila jioni.
-- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+**Q:** Atieno alijibu maswali matatu kuhusu insha ya maelezo "Majukumu Yangu Nyumbani". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: **Insha yako yote imeandikwa katika aya moja ndefu. Ufanye nini? Jibu: uiache ilivyo; aya moja inatosha** / Ni mpangilio upi unafaa katika maelezo ya "Majukumu Yangu Nyumbani"? Jibu: kutandika kitanda, kufagia uwanja, kuchota maji, kujiandaa kwenda shule / Insha "Majukumu Yangu Nyumbani" inapaswa kuwa na sehemu zipi? Jibu: utangulizi, kiini chenye aya kadhaa, na hitimisho
+- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.maelezo.sifamtu.choose
 
 Skill `KUANDI.T13_INSHA_ZA_KUBUNI.MAELEZO_SIFA_MTU`, outcome `a`, form direct, rung 2.
 
-**Q:** Katika insha "Mpatanishi wa Kijiji Chetu", ni sentensi ipi haifai?
-Options: **Timu ya kijiji ilishinda mechi ya mpira jana.** | Wanakijiji humwendea Mzee Kiprono wanapogombana. | Mzee Kiprono huanza kila kikao kwa kusikiliza pande zote.
-- If a child answers "Wanakijiji humwendea Mzee Kiprono wanapogombana.": Sentensi isiyohusu mada ya insha huondolewa. Kila sentensi ya insha inapaswa kuhusu anwani.
-- If a child answers "Mzee Kiprono huanza kila kikao kwa kusikiliza pande zote.": Sentensi isiyohusu mada ya insha huondolewa. Kila sentensi ya insha inapaswa kuhusu anwani.
+**Q:** Ni sentensi ipi ni ya insha ya wasifu, si ya masimulizi?
+Options: Siku moja Mzee Kiprono alisafiri hadi Eldoret kwa basi. | Jana tulimtembelea Mzee Kiprono tukala chakula. | **Mzee Kiprono ni mvumilivu na hapendelei upande wowote.**
+- If a child answers "Siku moja Mzee Kiprono alisafiri hadi Eldoret kwa basi.": Wasifu humweleza mtu jinsi alivyo; masimulizi husimulia kilichotokea siku fulani. Insha ya wasifu hueleza jinsi kitu au mtu alivyo, si matukio ya siku moja.
+- If a child answers "Jana tulimtembelea Mzee Kiprono tukala chakula.": Wasifu humweleza mtu jinsi alivyo; masimulizi husimulia kilichotokea siku fulani. Insha ya wasifu hueleza jinsi kitu au mtu alivyo, si matukio ya siku moja.
 
 ### kiswahili7.maelezo.sifamtu.spot
 
 Skill `KUANDI.T13_INSHA_ZA_KUBUNI.MAELEZO_SIFA_MTU`, outcome `b`, form spot, rung 3.
 
-**Q:** Mwangi alijibu maswali matatu kuhusu insha "Mpatanishi wa Kijiji Chetu". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Ni sentensi ipi imeandikwa sahihi kuhusu boma la Mzee Kiprono? Jibu: Boma lake lina miti mrefu na nyumba ndogo.** / Katika insha "Mpatanishi wa Kijiji Chetu", ni sentensi ipi haifai? Jibu: Timu ya kijiji ilishinda mechi ya mpira jana. / Ni sentensi ipi ni ya insha ya wasifu, si ya masimulizi? Jibu: Mzee Kiprono ni mvumilivu na hapendelei upande wowote.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Otieno alijibu maswali matatu kuhusu insha "Mpatanishi wa Kijiji Chetu". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni sentensi ipi imeandikwa sahihi katika insha "Mpatanishi wa Kijiji Chetu"? Jibu: Ana tabia njema na maneno matamu. / **Ni sentensi ipi inafaa katika insha ya wasifu "Mpatanishi wa Kijiji Chetu"? Jibu: Rafiki yangu ana baiskeli mpya ya rangi ya bluu.** / Ni sentensi ipi imeandikwa sahihi kuhusu boma la Mzee Kiprono? Jibu: Boma lake lina miti mirefu na nyumba ndogo.
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ### kiswahili7.maelekezo.unyanyasaji.choose
 
 Skill `KUANDI.T5_INSHA_YA_MAELEKEZO.MAELEKEZO`, outcome `b`, form direct, rung 2.
 
-**Q:** Ni mpangilio upi unafaa katika "Jinsi ya Kuripoti Unyanyasaji"?
-Options: fuatilia hadi usaidiwe, nenda kituo cha polisi kilicho karibu, piga simu 116, mwambie mtu mzima unayemwamini | **mwambie mtu mzima unayemwamini, piga simu 116, nenda kituo cha polisi kilicho karibu, fuatilia hadi usaidiwe** | nenda kituo cha polisi kilicho karibu, fuatilia hadi usaidiwe, mwambie mtu mzima unayemwamini, piga simu 116
-- If a child answers "fuatilia hadi usaidiwe, nenda kituo cha polisi kilicho karibu, piga simu 116, mwambie mtu mzima unayemwamini": Hatua hufuatana jinsi kazi inavyowezekana kufanywa. Fuata mpangilio wa hatua na utumie maneno ya mpangilio.
-- If a child answers "nenda kituo cha polisi kilicho karibu, fuatilia hadi usaidiwe, mwambie mtu mzima unayemwamini, piga simu 116": Hatua hufuatana jinsi kazi inavyowezekana kufanywa. Fuata mpangilio wa hatua na utumie maneno ya mpangilio.
+**Q:** Ni sentensi ipi inafaa katika maelekezo ya "Jinsi ya Kuripoti Unyanyasaji"?
+Options: Nilimwambia mwalimu wangu kilichotokea. | **Mwambie mtu mzima unayemwamini kilichotokea.** | Siku moja nilimwambia mama kila kitu.
+- If a child answers "Nilimwambia mwalimu wangu kilichotokea.": Maelekezo hutumia kauli ya amri (chukua, weka, nenda), si masimulizi ya ulichofanya. Maelekezo hutumia amri au hali ya kuagiza: chukua, weka.
+- If a child answers "Siku moja nilimwambia mama kila kitu.": Maelekezo hutumia kauli ya amri (chukua, weka, nenda), si masimulizi ya ulichofanya. Maelekezo hutumia amri au hali ya kuagiza: chukua, weka.
 
 ### kiswahili7.maelekezo.unyanyasaji.spot
 
 Skill `KUANDI.T5_INSHA_YA_MAELEKEZO.MAELEKEZO`, outcome `a`, form spot, rung 3.
 
-**Q:** Fatuma alijibu maswali matatu kuhusu insha ya maelekezo "Jinsi ya Kuripoti Unyanyasaji". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni maneno yapi huonyesha mpangilio wa hatua katika maelekezo? Jibu: kwanza, kisha, baadaye, mwisho / **Ni vifaa au mahitaji yapi yanatajwa mwanzoni mwa "Jinsi ya Kuripoti Unyanyasaji"? Jibu: hakuna; msomaji ataanza tu** / Maelekezo ya "Jinsi ya Kuripoti Unyanyasaji" yana lengo, mahitaji na hatua kwa mpangilio. Ni nini kinakosekana? Jibu: tahadhari ya usalama
+**Q:** Nekesa alijibu maswali matatu kuhusu insha ya maelekezo "Jinsi ya Kuripoti Unyanyasaji". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni tahadhari ipi inafaa katika maelekezo ya "Jinsi ya Kuripoti Unyanyasaji"? Jibu: Usikae peke yako na mtu anayekudhulumu; kaa mahali salama. / Ni vifaa au mahitaji yapi yanatajwa mwanzoni mwa "Jinsi ya Kuripoti Unyanyasaji"? Jibu: mtu mzima unayemwamini na nambari 116 ya msaada kwa watoto / **Ni sentensi ipi inafaa katika maelekezo ya "Jinsi ya Kuripoti Unyanyasaji"? Jibu: Siku moja nilimwambia mama kila kitu.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili7.maelekezo.akiba.choose
 
@@ -1687,26 +1687,26 @@ Options: Nilichagua benki iliyo karibu na nyumbani kwetu. | Siku moja baba alich
 
 Skill `KUANDI.T14_INSHA_YA_MAELEKEZO.MAELEKEZO`, outcome `a`, form spot, rung 3.
 
-**Q:** Halima alijibu maswali matatu kuhusu insha ya maelekezo "Jinsi ya Kufungua Akaunti ya Akiba". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Ni maneno yapi huonyesha mpangilio wa hatua katika maelekezo? Jibu: lakini, ingawa, hata hivyo** / Maelekezo ya "Jinsi ya Kufungua Akaunti ya Akiba" huanza na nini? Jibu: lengo la maelekezo na vifaa vinavyohitajika / Ni sentensi ipi inafaa katika maelekezo ya "Jinsi ya Kufungua Akaunti ya Akiba"? Jibu: Chagua benki au SACCO iliyo karibu nawe.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
-- If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Nekesa alijibu maswali matatu kuhusu insha ya maelekezo "Jinsi ya Kufungua Akaunti ya Akiba". Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni tahadhari ipi inafaa katika maelekezo ya "Jinsi ya Kufungua Akaunti ya Akiba"? Jibu: Usimpe mtu yeyote nambari yako ya siri. / Ni vifaa au mahitaji yapi yanatajwa mwanzoni mwa "Jinsi ya Kufungua Akaunti ya Akiba"? Jibu: mzazi au mlezi, cheti cha kuzaliwa na pesa ya kwanza / **Ni sentensi ipi inafaa katika maelekezo ya "Jinsi ya Kufungua Akaunti ya Akiba"? Jibu: Siku moja baba alichagua SACCO ya kijiji.**
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
+- If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
 ### kiswahili7.hotuba.chanjo.choose
 
 Skill `KUANDI.T12_HOTUBA_YA_KUPASHA_HA.HOTUBA_KUPASHA`, outcome `a`, form direct, rung 2.
 
 **Q:** Ni sentensi ipi inazungumza na wasikilizaji moja kwa moja kuhusu chanjo dhidi ya surua?
-Options: **Wazazi wapendwa, tuwapeleke watoto wetu wapate chanjo.** | Surua ni ugonjwa mbaya sana sana kwa watoto wote. | Wazazi wanatakiwa kuwapeleka watoto wao kupata chanjo.
-- If a child answers "Surua ni ugonjwa mbaya sana sana kwa watoto wote.": Hotuba hutumia "sisi", "ninyi" na "wenzangu" kuzungumza na hadhira. Hotuba ya kupasha habari hutoa ukweli muhimu.
+Options: Wazazi wanatakiwa kuwapeleka watoto wao kupata chanjo. | **Wazazi wapendwa, tuwapeleke watoto wetu wapate chanjo.** | Surua ni ugonjwa mbaya sana sana kwa watoto wote.
 - If a child answers "Wazazi wanatakiwa kuwapeleka watoto wao kupata chanjo.": Hotuba hutumia "sisi", "ninyi" na "wenzangu" kuzungumza na hadhira. Hotuba huzungumza na hadhira moja kwa moja.
+- If a child answers "Surua ni ugonjwa mbaya sana sana kwa watoto wote.": Hotuba hutumia "sisi", "ninyi" na "wenzangu" kuzungumza na hadhira. Hotuba ya kupasha habari hutoa ukweli muhimu.
 
 ### kiswahili7.hotuba.chanjo.spot
 
 Skill `KUANDI.T12_HOTUBA_YA_KUPASHA_HA.HOTUBA_KUPASHA`, outcome `b`, form spot, rung 3.
 
-**Q:** Mutua alijibu maswali matatu kuhusu hotuba ya kupasha habari. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: Ni kipi kinatofautisha hotuba na insha ya kawaida? Jibu: hotuba huwasalimu na kuwashukuru wasikilizaji walio mbele yako / Hotuba huanza vipi? Jibu: kwa itifaki: Mheshimiwa mgeni rasmi, walimu, wazazi... / **Ni sentensi ipi inazungumza na wasikilizaji moja kwa moja kuhusu chanjo dhidi ya surua? Jibu: Wazazi wanatakiwa kuwapeleka watoto wao kupata chanjo.**
+**Q:** Nekesa alijibu maswali matatu kuhusu hotuba ya kupasha habari. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Ni sentensi ipi inawapa wasikilizaji habari wanayoweza kuitumia kuhusu chanjo dhidi ya surua? Jibu: Chanjo itatolewa katika zahanati ya Ruaka kuanzia Jumatatu ijayo. / Ni itifaki ipi imepangwa vizuri? Jibu: Mheshimiwa mgeni rasmi, Mwalimu Mkuu, walimu, wazazi na wanafunzi wenzangu / **Ni sentensi ipi inafaa katika hotuba kuhusu chanjo dhidi ya surua? Jibu: Mwandishi anaeleza kwamba wanafunzi wapate chanjo.**
 - If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 2": Hatua 2 ni sahihi. Endelea kukagua hatua zinazofuata.
 
@@ -1714,18 +1714,18 @@ Steps: Ni kipi kinatofautisha hotuba na insha ya kawaida? Jibu: hotuba huwasalim
 
 Skill `KUANDI.T15_KUANDIKA_KIDIJITALI.BARUAPEPE_RAFIKI`, outcome `a`, form direct, rung 2.
 
-**Q:** Ni sentensi ipi inafaa katika baruapepe kwa rafiki yako Otieno?
-Options: **Usiweke picha za watu wengine mtandaoni bila ruhusa yao.** | Bro, usiweke pics za watu online. | Usipost picha za wasee mtandaoni bila ruhusa yao, sawa?
-- If a child answers "Bro, usiweke pics za watu online.": Baruapepe huandikwa kwa Kiswahili sanifu, si kwa lugha ya ujumbe mfupi. Baruapepe huandikwa kwa lugha sahihi, na humalizika kwa hitimisho na jina.
-- If a child answers "Usipost picha za wasee mtandaoni bila ruhusa yao, sawa?": Baruapepe huandikwa kwa Kiswahili sanifu, si kwa lugha ya ujumbe mfupi. Baruapepe huandikwa kwa lugha sahihi, na humalizika kwa hitimisho na jina.
+**Q:** Kisanduku cha "Kwa" kinaandikwa nini unapomwandikia Otieno Odhiambo?
+Options: Otieno Odhiambo | **otieno.odhiambo@mfano.co.ke** | Mpendwa Otieno Odhiambo, rafiki yangu
+- If a child answers "Otieno Odhiambo": Katika "Kwa" huandikwa anwani ya baruapepe ya mpokeaji, si jina lake. Kisanduku cha "Kwa" huandikwa anwani ya baruapepe ya mpokeaji, yenye @.
+- If a child answers "Mpendwa Otieno Odhiambo, rafiki yangu": Katika "Kwa" huandikwa anwani ya baruapepe ya mpokeaji, si jina lake. Kisanduku cha "Kwa" huandikwa anwani ya baruapepe ya mpokeaji, yenye @.
 
 ### kiswahili7.baruapepe.rafiki.spot
 
 Skill `KUANDI.T15_KUANDIKA_KIDIJITALI.BARUAPEPE_RAFIKI`, outcome `b`, form spot, rung 3.
 
-**Q:** Kibet alijibu maswali matatu kuhusu baruapepe kwa rafiki. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
-Steps: **Kisanduku cha "Kwa" kinaandikwa nini unapomwandikia Otieno Odhiambo? Jibu: Mpendwa Otieno Odhiambo, rafiki yangu** / Ni kichwa kipi kinafaa kwa baruapepe kuhusu maadili mtandaoni? Jibu: Ushauri Kuhusu Maadili Mtandaoni / Ni hitimisho lipi linafaa katika baruapepe kwa rafiki yako Otieno? Jibu: Wako rafiki, Kibet.
-- If a child answers "Hatua 2": Hatua 2 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
+**Q:** Baraka alijibu maswali matatu kuhusu baruapepe kwa rafiki. Jibu moja si sahihi. Ni hatua ipi yenye kosa?
+Steps: Kisanduku cha "Kwa" kinaandikwa nini unapomwandikia Otieno Odhiambo? Jibu: otieno.odhiambo@mfano.co.ke / **Baruapepe kwa rafiki yako Otieno huanza vipi? Jibu: kwa S.L.P. 120, Nakuru, na tarehe juu kulia** / Ni sentensi ipi inafaa katika baruapepe kwa rafiki yako Otieno? Jibu: Usiweke picha za watu wengine mtandaoni bila ruhusa yao.
+- If a child answers "Hatua 1": Hatua 1 ni sahihi. Endelea kukagua hatua zinazofuata.
 - If a child answers "Hatua 3": Hatua 3 inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.
 
 ## How to sign a family off
