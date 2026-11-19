@@ -9,69 +9,10 @@
 // ============================================================================
 import * as L from './kiswahili_g5_lib.js';
 import { SKILLS } from '../curriculumMap.kiswahili.g5.js';
-import { kwPair, partsCase } from './kiswahili_q_kit.js';
+import { kwPair, wasifu, maelezo, masimulizi, sauti, kidijitali, matini } from './kiswahili_q_kit.js';
 
 const X = kwPair(L, SKILLS, 5);
 const H = (a, b) => [a, b];
-
-// ---- insha cases shared by the three themes of each kind (each theme gives its own sentences)
-const wasifu = (t) => [
-  [`Ni sentensi ipi inafaa katika insha ya wasifu "${t.title}"?`, t.good[0], 'Insha ya wasifu humweleza mtu jinsi alivyo: sura yake, tabia yake na kazi yake.',
-    ['Siku moja tulienda sokoni tukapotea njiani kabisa.', 'STORY'], ['Rafiki yangu ana baiskeli mpya ya rangi ya bluu.', 'OFFTOPIC'], [t.empty, 'DETAIL']],
-  [t.pictureQ, t.good[1], 'Picha dhahiri hutokana na maelezo kamili: rangi, nguo, vitendo na vifaa.', [t.emptyShort, 'DETAIL'], [t.storyLine, 'STORY']],
-  [`Ni sentensi ipi imeandikwa sahihi katika insha "${t.title}"?`, t.agree[0], t.agreeWhy, [t.agree[1], 'AGREE'], [t.agree[2], 'AGREE']],
-  [t.agree2Q, t.agree2[0], t.agree2Why, [t.agree2[1], 'AGREE'], [t.agree2[2], 'AGREE']],
-  [`Katika insha "${t.title}", ni sentensi ipi haifai?`, t.off, 'Sentensi isiyohusu mada ya insha huondolewa.', [t.on[0], 'OFFTOPIC'], [t.on[1], 'OFFTOPIC']],
-  partsCase(t.title),
-  ['Ni sentensi ipi ni ya insha ya wasifu, si ya masimulizi?', t.good[2], 'Wasifu humweleza mtu jinsi alivyo; masimulizi husimulia kilichotokea siku fulani.', [t.stories[0], 'STORY'], [t.stories[1], 'STORY']],
-];
-const maelezo = (t) => [
-  [`Ni sentensi ipi inafaa katika insha ya maelezo "${t.title}"?`, t.good[0], 'Insha ya maelezo hueleza jambo au jinsi ya kulifanya, hatua kwa hatua.',
-    ['Siku moja tulienda sokoni tukapotea njiani kabisa.', 'STORY'], ['Rafiki yangu ana baiskeli mpya ya rangi ya bluu.', 'OFFTOPIC'], [t.empty, 'DETAIL']],
-  [`Ni sentensi ipi inajenga picha dhahiri katika insha "${t.title}"?`, t.good[1], 'Maelezo kamili (nini, wapi, lini, vipi) hujenga picha akilini mwa msomaji.',
-    ['Tunafanya mambo mazuri sana kila siku.', 'DETAIL'], [t.emptyShort, 'DETAIL'], [t.storyLine, 'STORY'], [t.empty, 'DETAIL']],
-  [`Ni mpangilio upi wa hatua unafaa katika insha "${t.title}"?`, t.steps[0], 'Hatua hufuatana jinsi zinavyofanywa: ya kwanza kwanza, ya mwisho mwishoni.', [t.steps[1], 'STEPS'], [t.steps[2], 'STEPS']],
-  [`Katika insha "${t.title}", ni sentensi ipi haifai?`, t.off, 'Sentensi isiyohusu mada ya insha huondolewa.', [t.on[0], 'OFFTOPIC'], [t.on[1], 'OFFTOPIC']],
-  partsCase(t.title),
-  ['Ni sentensi ipi ni ya insha ya maelezo, si ya masimulizi?', t.good[2], 'Maelezo hueleza jinsi jambo hufanywa; masimulizi husimulia kilichotokea siku fulani.', [t.stories[0], 'STORY'], [t.stories[1], 'STORY']],
-];
-const masimulizi = (t) => [
-  [`Ni sentensi ipi ni mwanzo mzuri wa insha ya masimulizi "${t.title}"?`, t.open, 'Masimulizi huanza kwa tukio lililotokea, si kwa maelezo ya jumla au ukweli wa kitabu.', [t.facts[0], 'FACTS'], [t.facts[1], 'FACTS']],
-  ['Ni sentensi ipi inafaa katika masimulizi ya jambo lililotokea zamani?', t.past[0], 'Jambo lililokwisha kutokea husimuliwa kwa wakati uliopita (-li-).', [t.past[1], 'TENSE'], [t.past[2], 'TENSE']],
-  [`Ni mpangilio upi wa matukio unafaa katika insha "${t.title}"?`, t.order[0], 'Matukio husimuliwa jinsi yalivyotokea: mwanzo, kati na mwisho.', [t.order[1], 'ORDER'], [t.order[2], 'ORDER']],
-  [`Ni hitimisho lipi bora la insha "${t.title}"?`, t.end, 'Hitimisho hufunga insha kwa funzo au hisia, si kwa neno moja.', ['Mwisho.', 'END'], ...t.endWrongs],
-  ['Ni sentensi ipi inaendeleza masimulizi haya vizuri?', t.next[0], 'Masimulizi husonga mbele kwa viunganishi kama "kisha", kwa wakati uliopita.', ...t.nextWrongs],
-  ['Insha ya masimulizi inapaswa kuishaje?', 'kwa aya ya hitimisho yenye funzo au hisia', 'Hitimisho ni aya inayofunga insha, si neno moja.', ['kwa neno "Mwisho." peke yake', 'END'], ['ghafla, baada ya tukio la mwisho', 'END']],
-  ...t.extra,
-];
-const sauti = (t) => [
-  [`Ni usomaji upi ni wa ufasaha: "${t.line}"?`, t.line, 'Usomaji wa ufasaha husoma maneno kwa pamoja, kwa kasi ya kuzungumza.', [t.byWord, 'WORDBYWORD'], [t.bySyll, 'WORDBYWORD']],
-  ['Ni kasi ipi ifaayo ya kusoma kifungu darasani?', 'kasi ya kuzungumza, ili kila neno lisikike', 'Kasi ya kuzungumza humwezesha msikilizaji kusikia na kuelewa kila neno.', ['haraka iwezekanavyo, ili umalize kwanza', 'RACE'], ['polepole sana, neno moja baada ya jingine', 'WORDBYWORD']],
-  [`Sentensi "${t.question}" inasomwa vipi?`, 'sauti hupanda mwishoni kwa sababu ni swali', 'Swali husomwa kwa sauti inayopanda mwishoni.', ['kwa sauti ileile ya sentensi ya kawaida', 'FLAT'], ['kwa haraka bila kusimama popote', 'RACE']],
-  [`Unasoma: "${t.exclaim}" Unasimama kidogo wapi?`, `kwenye koma baada ya "${t.exclaimWord}" na kwenye alama ya hisi`, 'Msomaji husimama kidogo kwenye koma na kwenye kikomo au alama ya hisi.', ['hakuna mahali; unasoma sentensi yote moja kwa moja', 'NOPAUSE'], ['baada ya kila neno', 'WORDBYWORD']],
-  [`Neno "${t.word}" linatamkwa vipi?`, t.say[0], 'Kila sauti hutamkwa wazi kama ilivyoandikwa.', [t.say[1], 'SOUND'], [t.say[2], 'SOUND']],
-  [t.errQ, t.errA, 'Msomaji bora hutamka kila sauti wazi bila kubadilisha herufi.', ['anasoma kwa kasi mno kuliko kasi ya kuzungumza', 'RACE'], ['hasimami kwenye koma', 'NOPAUSE']],
-  [`Sentensi "${t.joy}" inasomwa vipi?`, 'kwa sauti yenye furaha na mshangao', 'Alama ya hisi huonyesha hisia: msomaji huionyesha kwa sauti yake.', ['kwa sauti tulivu ya kawaida bila hisia', 'FLAT'], ['kwa haraka bila kusimama baada ya alama ya hisi', 'NOPAUSE']],
-];
-const kidijitali = (t) => [
-  [`Kifungu "${t.file}" kimehifadhiwa ndani ya folda "Kiswahili". Utakifunguaje?`, `fungua folda "Kiswahili", kisha bonyeza mara mbili faili "${t.file}"`, 'Faili iliyo ndani ya folda huonekana tu baada ya kufungua folda hiyo.',
-    [`tafuta "${t.file}" kwenye skrini ya mwanzo bila kufungua folda`, 'FOLDER'], ['bonyeza folda "Kiswahili" mara moja tu kisha usubiri', 'FOLDER']],
-  [`Unatafuta habari kuhusu ${t.about}. Utaandika nini kwenye kisanduku cha kutafutia?`, t.keys, 'Maneno machache muhimu, yaliyoandikwa sawa, huleta majibu bora.', [`naomba unipe habari zote kuhusu ${t.about} tafadhali`, 'SEARCH'], [t.badKeys, 'SEARCH']],
-  [`Ukiwa unasoma, ujumbe unatokea: "${t.popup}" Ufanye nini?`, 'usibonyeze; funga ujumbe na umwambie mwalimu', 'Ujumbe wa zawadi na matangazo yanaweza kuwa hatari: usiyabonyeze.', ['bonyeza haraka ili upokee zawadi kabla haijaisha', 'POPUP'], ['bonyeza kisha uandike jina lako', 'POPUP']],
-  ['Tovuti inauliza jina lako kamili, shule yako na nambari ya simu ya mzazi kabla ya kusoma. Ufanye nini?', 'usijaze; tumia tovuti salama aliyokupa mwalimu', 'Maelezo binafsi hayatolewi kwa tovuti usiyoijua.', ['jaza ili uweze kusoma kifungu', 'SITE'], ['jaza jina na shule tu, bila nambari ya simu', 'SITE']],
-  ['Ni hatua ipi huja kwanza unapotafuta kifungu mtandaoni?', 'washa tarakilishi na ufungue kivinjari', 'Huwezi kutafuta wala kusoma kabla ya kuwasha tarakilishi na kufungua kivinjari.', ['andika maneno ya kutafutia kwenye kisanduku', 'ORDER'], ['soma kifungu ulichokipata', 'ORDER']],
-  ['Ni mpangilio upi sahihi wa kufungua kifungu kilichohifadhiwa?', 'washa tarakilishi, fungua folda, bonyeza faili mara mbili, soma', 'Hatua hufuatana: washa, fungua folda, fungua faili, kisha soma.', ['soma, fungua folda, washa tarakilishi, bonyeza faili mara mbili', 'ORDER'], ['bonyeza faili mara mbili, washa tarakilishi, soma, fungua folda', 'ORDER']],
-  [`Ni tovuti ipi salama ya kusoma kifungu kuhusu ${t.about}?`, 'tovuti ya maktaba aliyoipendekeza mwalimu', 'Tovuti salama ni zile alizopendekeza mwalimu au mzazi.', ['tovuti ya kwanza inayotokea, hata ikiwa na matangazo mengi', 'SITE'], ['tovuti inayotaka nambari ya simu kabla ya kusoma', 'SITE']],
-];
-const matini = (t) => [
-  [`Unataka kusoma kuhusu ${t.about}. Utachaguaje kitabu?`, 'kwa kusoma anwani, maelezo ya nyuma na ukurasa wa kwanza', 'Anwani, maelezo ya nyuma na ukurasa wa kwanza huonyesha kitabu kinahusu nini na kiwango chake.',
-    ['kwa picha nzuri na rangi za kuvutia za jalada peke yake', 'COVER'], ['kwa kuchagua kitabu kinene kuliko vyote rafuni', 'COVER']],
-  [`Ukisoma ukurasa wa kwanza wa "${t.title}" na hujui maneno mengi sana, ufanye nini?`, 'chagua matini nyingine iliyo ya kiwango chako', 'Matini ya kiwango chako hukuwezesha kuelewa na kufurahia kusoma.', ['endelea kusoma kitabu hicho hata kama huelewi chochote', 'LEVEL'], ['acha kusoma vitabu vyote kabisa', 'LEVEL']],
-  [`Ujumbe wa matini "${t.title}" ni upi?`, t.msg, 'Ujumbe ni funzo la matini nzima kwa sentensi moja, si anwani wala jambo dogo.', [t.title, 'TITLEMSG'], [t.detail[0], 'DETAIL'], [t.detail[1], 'DETAIL']],
-  [`Ni ipi ni ujumbe wa matini kuhusu ${t.about}?`, t.msg2, 'Ujumbe ni funzo la matini nzima, si jambo moja dogo lililotajwa.', [t.detail[1], 'DETAIL'], [t.detail[2], 'DETAIL']],
-  ...t.kinds.map(([q, r, a, b]) => [q, r, 'Kila aina ya matini ina sifa zake: shairi lina beti, hadithi ina wahusika, gazeti lina habari za siku.', [a, 'KIND'], [b, 'KIND']]),
-  ...t.words.map(([q, r, a, b]) => [q, r, 'Maana ya neno jipya hutokana na sentensi iliyomo, si jinsi neno linavyofanana na jingine.', [a, 'WORD'], [b, 'WORD']]),
-];
 
 const WASIFU_T1 = { title: 'Mpishi Hodari wa Kijiji Chetu',
   good: ['Mama Neema ni mfupi, mnene kiasi, na ana tabasamu pana.', 'Huvaa aproni nyeupe na kukoroga mchuzi kwa mwiko mrefu.', 'Mama Neema ni mpole na huwasaidia watoto wa jirani.'],
