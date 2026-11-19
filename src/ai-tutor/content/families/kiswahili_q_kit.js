@@ -132,7 +132,7 @@ export const masimulizi = (t) => [
   [`Ni mpangilio upi wa matukio unafaa katika insha "${t.title}"?`, t.order[0], 'Matukio husimuliwa jinsi yalivyotokea: mwanzo, kati na mwisho.', [t.order[1], 'ORDER'], [t.order[2], 'ORDER']],
   [`Ni hitimisho lipi bora la insha "${t.title}"?`, t.end, 'Hitimisho hufunga insha kwa funzo au hisia, si kwa neno moja.', ['Mwisho.', 'END'], ...t.endWrongs],
   ['Ni sentensi ipi inaendeleza masimulizi haya vizuri?', t.next[0], 'Masimulizi husonga mbele kwa viunganishi kama "kisha", kwa wakati uliopita.', ...t.nextWrongs],
-  ['Insha ya masimulizi inapaswa kuishaje?', 'kwa aya ya hitimisho yenye funzo au hisia', 'Hitimisho ni aya inayofunga insha, si neno moja.', ['kwa neno "Mwisho." peke yake', 'END'], ['ghafla, baada ya tukio la mwisho', 'END']],
+  ['Insha ya masimulizi inapaswa kuishaje?', 'kwa aya ya hitimisho yenye funzo au hisia', 'Hitimisho ni aya inayofunga insha, si neno moja.', ['kwa neno "Mwisho." peke yake', 'END'], ['ghafla, baada ya tukio la mwisho, bila aya ya kufunga', 'END']],
   ...(t.extra || []),
 ];
 export const sauti = (t) => [
