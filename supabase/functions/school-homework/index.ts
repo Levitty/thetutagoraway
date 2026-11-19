@@ -4528,6 +4528,7 @@ var SUBJECT_PREFIXES = {
   AGRI: "agriculture",
   CRES: "cre",
   CREA: "creativearts",
+  ENVI: "environmentalactivities",
   INTE: "integratedscience",
   PRET: "pretechnical",
   SOCI: "socialstudies"
