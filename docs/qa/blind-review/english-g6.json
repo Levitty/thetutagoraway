@@ -1,0 +1,81 @@
+{
+ "subject": "english",
+ "grade": 6,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every item, script and plan read in families/english_g6_a.js and english_g6_listening.js and answered before reading its key; each wrong option tested as possible good English; no paid calls)",
+ "scope": "The 13 Grade 6 families added after the 13 Nov blind review: the 10 of the 19 Nov questions wave (english_g6_a.js: planning a composition, visuals, words about work, describing words, non-verbal cues) and the 3 listening families of 14 Nov (english_g6_listening.js). The other 143 Grade 6 English families had their blind review on 13 Nov (docs/qa/review-english-g6-2026-11-13.md).",
+ "notes": [
+  "No keyed answer was wrong. The listening families need audio (needsAudio) and are not yet shown anywhere in the app; a Kenyan English teacher should hear the scripts read aloud before they go on."
+ ],
+ "families": [
+  {
+   "id": "english6.listen.main",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.listen.title",
+   "verdict": "fix",
+   "reason": "The script's own title rides with the talk (\"Wanjiru and the Heavy Rain\", \"Making a Pencil Holder\"), and in the rain story the keyed title is that same title word for word; if the reader or screen gives the title first, the answer is given away.",
+   "fix": "Do not read or show listening.title before a title question; and change the rain script's title to \"Saturday by the River\" so it is not the key."
+  },
+  {
+   "id": "english6.listen.detail",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.plan.idea",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.plan.order",
+   "verdict": "fix",
+   "reason": "One wrong order swaps the two Body lines, and in the Lake Nakuru plan (flamingos, then rhinos) nothing says which came first, so that \"wrong\" order is just as good a plan.",
+   "fix": "Build the swapped option only from the Introduction/Body or Body/Conclusion pair (i = 0 or 2, never 1), so the two Body lines are never the only change."
+  },
+  {
+   "id": "english6.visual.predict",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.visual.judge",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.work.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.work.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.describe.choose",
+   "verdict": "fix",
+   "reason": "\"The library was very colourful\" is good English, so the wrong option \"colourful\" is defensible; and the market item's reason names \"ripe\", which is not in the keyed answer.",
+   "fix": "Library item: \"Which word completes 'The library was very ___. Nobody made a sound.'\" (key quiet; wrongs quietly, colourful, nice). Market reason: \"Busy, noisy and smelling of mangoes tell how the market looks, sounds and smells.\""
+  },
+  {
+   "id": "english6.describe.spot",
+   "verdict": "fix",
+   "reason": "Same pool as english6.describe.choose: \"The library was very colourful\" can be shown as the mistake though it is correct English.",
+   "fix": "As english6.describe.choose: add \"Nobody made a sound.\" after the library sentence."
+  },
+  {
+   "id": "english6.cues.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english6.cues.judge",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
