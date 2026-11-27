@@ -28,7 +28,7 @@ export const PASSAGES = [
         ['Why does the writer suggest handing in phones at the gate?', 'It keeps phones safe.', 'It makes the school gate busy.', 'It punishes all learners.', 'It makes parents angry.'],
       ],
       predict: [
-        ['What would the writer probably argue next?', 'how the school could collect', 'why phones should be banned for ever', 'how to make phones cheaper', 'why teachers should leave the school'],
+        ['What would the writer probably argue next?', 'how the school could collect and keep the phones safely each day', 'why phones should be banned for ever', 'how to make phones cheaper', 'why teachers should leave the school'],
         ['How will many parents probably respond to the middle path?', 'They may agree.', 'They will refuse all rules.', 'They will leave the town.', 'They will buy more phones.'],
       ],
       main: [
@@ -36,8 +36,8 @@ export const PASSAGES = [
         ['Which title best fits the passage?', 'A Middle Path for Phones at School', 'The Price of a Phone in Town', 'Teachers Leave the School for Ever', 'A Lost Bus on the Road'],
       ],
       summary: [
-        ['Which is the best summary of the passage?', 'Parents want phones for safety.', 'Parents and teachers agree that phones should be banned.', 'The writer says phones should be sold at school.', 'The writer says learners should stay home.'],
-        ['Which sentence is a key idea for a summary?', 'The writer suggests.', 'A lost phone can cause tears.', 'The bus can be late.', 'Parents live in town.'],
+        ['Which is the best summary of the passage?', 'Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.', 'Parents and teachers agree that phones should be banned.', 'The writer says phones should be sold at school.', 'The writer says learners should stay home.'],
+        ['Which sentence is a key idea for a summary?', 'The writer suggests that learners hand in their phones at the gate.', 'A lost phone can cause tears.', 'The bus can be late.', 'Parents live in town.'],
       ],
       life: [
         ['How can you connect this passage to real life?', 'Many schools must balance safety with learning.', 'Phones are never used at home or at school.', 'All schools have been closed by the council.', 'Teachers do not use phones to speak to parents.'],
@@ -59,7 +59,7 @@ export const PASSAGES = [
       ],
       ctx: [
         ['In the passage, what does the word "hesitated" mean?', 'paused because she was not sure', 'ran away quickly', 'shouted loudly', 'sang a song to herself in a loud voice'],
-        ['In the passage, what does the word "badge" mean?', 'a small sign showing', 'a kind of bag', 'a piece of bread', 'a ticket for a bus'],
+        ['In the passage, what does the word "badge" mean?', 'a small sign worn to show that someone belongs to a group', 'a kind of bag', 'a piece of bread', 'a ticket for a bus'],
       ],
       fact: [
         ['Where was Wangari trying to go?', 'Eldoret', 'Nairobi', 'Mombasa', 'Kisumu'],
@@ -78,7 +78,7 @@ export const PASSAGES = [
         ['Which title best fits the passage?', 'A Kind Stranger at the Bus Stage', 'The Bus That Never Came Home', 'A Hotel in Eldoret Town', 'The Church Choir Sings'],
       ],
       summary: [
-        ['Which is the best summary of the passage?', 'Wangari missed the last bus.', 'Wangari stayed at the stage all night.', 'The old woman took Wangari to a hotel.', 'Wangari refused help and walked to Eldoret.'],
+        ['Which is the best summary of the passage?', 'Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.', 'Wangari stayed at the stage all night.', 'The old woman took Wangari to a hotel.', 'Wangari refused help and walked to Eldoret.'],
         ['Which sentence is a key idea for a summary?', 'An old woman offered Wangari shelter and a ride to the first bus.', 'Wangari carried a heavy bag.', 'It was getting dark.', 'Wangari bought a ticket from the old woman and travelled to Eldoret by night.'],
       ],
       life: [
@@ -87,7 +87,7 @@ export const PASSAGES = [
       ],
       image: [
         ['What picture do the words "fought back tears" give you?', 'a girl trying not to cry', 'a girl laughing', 'a girl running a race', 'a girl asleep'],
-        ['Which line helps you picture the old woman\'s kindness?', '"You are late.', 'Wangari had run all the way.', 'It was getting dark.', 'She had no money for a hotel.'],
+        ['Which line helps you picture the old woman\'s kindness?', '"You are late, my child," she said gently.', 'Wangari had run all the way.', 'It was getting dark.', 'She had no money for a hotel.'],
       ],
     },
   },
@@ -116,12 +116,12 @@ export const PASSAGES = [
         ['What will probably happen to neighbours who need to pay for seed?', 'They will keep using her service instead of walking to town.', 'They will stop farming for ever.', 'They will refuse to pay for seed.', 'They will ask her to stop all services and sell only soap.'],
       ],
       main: [
-        ['What is the main idea of the passage?', 'Mama Njoki uses a phone.', 'Shops sell sugar and soap.', 'Farmers need seed.', 'Nairobi is a big city.'],
+        ['What is the main idea of the passage?', 'Mama Njoki\'s shop has grown because she uses a phone for money services and records.', 'Shops sell sugar and soap.', 'Farmers need seed.', 'Nairobi is a big city.'],
         ['Which title best fits the passage?', 'A Village Shop Grows with the Phone', 'Sugar and Tea Leaves for Sale', 'A Son in Nairobi Sends Money', 'A Shopkeeper Who Moves to Nairobi'],
       ],
       summary: [
         ['Which is the best summary of the passage?', 'Mama Njoki now helps neighbours send money by phone and keeps records on it, so her shop has grown and she has an assistant.', 'Mama Njoki still sells only sugar.', 'Mama Njoki moved her shop to Nairobi.', 'Mama Njoki sells sugar, tea leaves and soap to neighbours who pay in cash, and she closes her shop early every evening.'],
-        ['Which sentence is a key idea for a summary?', 'She helps neighbours send.', 'She sells soap.', 'The shop is near Nyeri.', 'Her assistant is young.'],
+        ['Which sentence is a key idea for a summary?', 'She helps neighbours send and receive money by phone.', 'She sells soap.', 'The shop is near Nyeri.', 'Her assistant is young.'],
       ],
       life: [
         ['How can you connect this passage to real life?', 'Many small businesses use phones for payments and records.', 'No business uses a phone for payments.', 'Shops never change what they sell.', 'Most small shops in villages have closed and moved to the big towns.'],
@@ -143,7 +143,7 @@ export const PASSAGES = [
       ],
       ctx: [
         ['In the passage, what does the word "announced" mean?', 'told everyone publicly', 'hid from everyone', 'forgot about', 'argued with'],
-        ['In the passage, what does the word "borehole" mean?', 'a deep hole drilled', 'a small shop', 'a type of school desk', 'a book about water'],
+        ['In the passage, what does the word "borehole" mean?', 'a deep hole drilled in the ground to reach water', 'a small shop', 'a type of school desk', 'a book about water'],
       ],
       fact: [
         ['What was the topic of Baraka\'s speech?', 'the need for clean water in the school', 'the price of books', 'a football match', 'the need for a new football field at the school'],
@@ -158,11 +158,11 @@ export const PASSAGES = [
         ['How will his friends probably treat him now?', 'with greater respect', 'with anger', 'with silence for ever', 'with no interest'],
       ],
       main: [
-        ['What is the main idea of the passage?', 'A shy boy prepares well.', 'A school has a borehole.', 'A teacher likes debates.', 'Boys are quiet in Form Two.'],
+        ['What is the main idea of the passage?', 'A shy boy prepares well, speaks in a debate and finds his voice.', 'A school has a borehole.', 'A teacher likes debates.', 'Boys are quiet in Form Two.'],
         ['Which title best fits the passage?', 'Baraka Finds His Voice', 'The Borehole Committee', 'A Quiet Monday', 'The Teacher\'s Question'],
       ],
       summary: [
-        ['Which is the best summary of the passage?', 'Quiet Baraka volunteers for a debate.', 'Baraka refuses to join the debate.', 'Baraka loses the debate and cries.', 'The teacher gives the speech.'],
+        ['Which is the best summary of the passage?', 'Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall\'s applause.', 'Baraka refuses to join the debate.', 'Baraka loses the debate and cries.', 'The teacher gives the speech.'],
         ['Which sentence is a key idea for a summary?', 'Baraka prepared well.', 'His knees shook.', 'He looked at his desk.', 'The hall was quiet for a moment.'],
       ],
       life: [
@@ -211,7 +211,7 @@ export const PASSAGES = [
     q: {
       persona: [
         ['Who is speaking in the poem?', 'the river', 'a child', 'an old woman', 'a farmer'],
-        ['Who are the other participants in the poem?', 'the cattle, the children', 'the buses and the workers', 'the teachers and the doctors', 'the soldiers and the kings'],
+        ['Who are the other participants in the poem?', 'the cattle, the children and the old women', 'the buses and the workers', 'the teachers and the doctors', 'the soldiers and the kings'],
       ],
       repeat: [
         ['Which line is repeated at the start of every stanza?', 'I am the river, old and slow,', 'I remember the paths where the cattle go.', 'I carry the rain to the fields below.', 'Take care of me, and I shall flow.'],
@@ -278,7 +278,7 @@ export const PASSAGES = [
         ['Which event happens last in the scene?', 'They all laugh as the lights go down.', 'Kioko suggests the bag.', 'Njeri looks in her bag twice.', 'They all go to bed as the moon rises.'],
       ],
       theme: [
-        ['Which theme does the scene show?', 'a small mistake', 'a dangerous journey', 'a school exam', 'a business problem'],
+        ['Which theme does the scene show?', 'a small mistake forgiven with love and laughter', 'a dangerous journey', 'a school exam', 'a business problem'],
         ['What does Mum\'s warm answer show?', 'a forgiving, loving family', 'an angry family', 'a family in trouble', 'a family that cannot laugh'],
       ],
       lesson: [
@@ -303,7 +303,7 @@ export const LISTENS = [
     script: 'Good afternoon, everyone. Today I shall argue that every learner should read for at least twenty minutes each day. First, reading builds vocabulary. A learner who meets new words in stories will use them in speech and in writing. Second, reading improves concentration. When you follow a long story, your mind learns to stay with one idea. Third, reading is cheap. A library card costs very little, and a good book can be shared with friends. Some people say they have no time. However, twenty minutes is shorter than most tea breaks. For these reasons, I urge you to open a book tonight. Thank you.',
     q: {
       main: [
-        ['What is the main idea of the talk?', 'Every learner should read.', 'Libraries should be closed.', 'Books are expensive.', 'Tea breaks are too long.'],
+        ['What is the main idea of the talk?', 'Every learner should read for at least twenty minutes a day.', 'Libraries should be closed.', 'Books are expensive.', 'Tea breaks are too long.'],
         ['Which title best fits the talk?', 'Read for Twenty Minutes a Day', 'The Price of Books', 'A Library Card', 'Read Every Day for Four Hours at Night'],
       ],
       detail: [
@@ -355,12 +355,12 @@ export const LISTENS = [
     script: 'Good evening. Tonight we discuss whether to keep the old market or to build a new one. Those who want to keep it say that it is close to the bus stage, and that traders have worked there for many years. However, others say that the old market is crowded and has no clean toilets. The new site would have wide paths, a roof and clean water. Some traders fear that they would lose their customers on the new site. The chairman suggests a compromise: build the new market near the old one, and let traders move in stages. We shall vote at the end of the month.',
     q: {
       main: [
-        ['What is the main idea of the talk?', 'People are discussing whether.', 'The market sells clean water.', 'The bus stage is closing.', 'Traders have no customers.'],
+        ['What is the main idea of the talk?', 'People are discussing whether to keep the old market or build a new one.', 'The market sells clean water.', 'The bus stage is closing.', 'Traders have no customers.'],
         ['Which title best fits the talk?', 'The Old Market or a New One?', 'Clean Water for the Bus', 'The Chairman\'s Holiday', 'A New Hospital for the Whole Town'],
       ],
       detail: [
         ['When will the vote be held?', 'at the end of the month', 'tomorrow', 'next year', 'tonight'],
-        ['What does the new site have?', 'wide paths, a roof', 'a bus stage', 'a school', 'a hospital'],
+        ['What does the new site have?', 'wide paths, a roof and clean water', 'a bus stage', 'a school', 'a hospital'],
       ],
       infer: [
         ['Why do some traders fear moving?', 'They worry they might lose customers.', 'They want less work.', 'They dislike roofs.', 'They worry that the roof might fall down soon.'],
@@ -372,7 +372,7 @@ export const LISTENS = [
       ],
       effect: [
         ['Why do some people want to keep the old market?', 'It is close to the bus stage and traders have worked there for years.', 'It has clean toilets.', 'It is very new.', 'It has wide paths, a roof and clean water for all traders.'],
-        ['Why do others want a new market?', 'The old one is crowded.', 'It is too small a price.', 'It is on a hill.', 'It is too quiet.'],
+        ['Why do others want a new market?', 'The old one is crowded.', 'It sells too few goods.', 'It is on a hill.', 'It is too quiet.'],
       ],
     },
   },

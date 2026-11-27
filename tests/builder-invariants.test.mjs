@@ -406,3 +406,18 @@ test('Kiswahili Grade 8 and 9 persuasion, debate and instructions families draw 
     }
   }
 });
+
+// 15. English Grade 9 reading keys are whole answers (blind review 28 Nov 2026: "The writer suggests.", "a deep hole
+//     drilled", "People are discussing whether." keyed as right, often the shortest option).
+test('no English Grade 9 reading key stops mid-phrase, and the key is not the shortest option in most rows', async () => {
+  const { PASSAGES, LISTENS } = await import('../src/ai-tutor/content/families/english_g9_passages.js');
+  const rows = [...PASSAGES, ...LISTENS].flatMap(p => Object.values(p.q).flat());
+  const END = /\b(the|a|an|of|and|or|but|with|for|from|in|on|at|by|whether|that|suggests|uses|send|showing|drilled|collect)\.?"?$/i;
+  const OK = new Set(['gave a job to', 'stop the flow of']);   // word meanings that stand in for a verb (employed, block)
+  assert.deepEqual(rows.filter(r => END.test(r[1]) && !OK.has(r[1])).map(r => r[1]), []);
+  assert.deepEqual(rows.filter(r => /^"[^"]*\.$/.test(r[1])).map(r => r[1]), [], 'a quotation that is not closed');
+  const shortest = rows.filter(r => r[1].length < Math.min(...r.slice(2).filter(x => typeof x === 'string').map(x => x.length))).length;
+  assert.ok(shortest / rows.length < 0.25, `${shortest} of ${rows.length} keys are the shortest option`);
+  const summaries = rows.filter(r => /best summary/.test(r[0]));
+  assert.ok(summaries.every(r => r[1].split(/\s+/).length >= 8), 'a "best summary" key that is one short detail');
+});
