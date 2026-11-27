@@ -8,7 +8,7 @@
   "The worst problem is the wrong-answer feedback, not the keys. The kit (english_lower_kit.js) shows the library line from curriculum/english/g1.json, and most lines carry the example of the one item they were written for, without quote marks, so the builder-fixes fit check (feedback_fit.js, quoted words only) does not catch them. A child who taps 'outside' on a dry day reads 'Rain: stay inside.'; 'Them are my eyes' gets 'Those cows.'; every home-language option gets 'In English: chief.'; a wrong 'go' gets 'Yesterday: add -ed. Go becomes went.'. 41 of the 104 families show at least one such line. The fix is one rewrite per library code (a line with no example word), listed under each family; then they can be kept.",
   "The three Spell-it typed families with no cue in the sentence (spell-cvc, b-d-letters, fill-gaps) accepted only the author's word for open gaps ('The ___ is big.', 'I have a red ___.'). Fixed by builder-fixes: a typed gap with no cue now shows the word's letters, jumbled.",
   "The in-text lead 'Read this sentence, then find the answer in it:' is put before every 'Read:' item, but in predict, feelings and word-meaning items the answer is not in the sentence. Use 'Read this sentence:' there.",
-  "Keys are sound: two gaps admit a second right word (theme-words 'I eat my food with my sister', place-words 'climbed down the tree'), one name carries the tested vowel (Neema), and statement punctuation items treat '!' as wrong where 'I can swim!' is good English. Nothing breaks the Whitestar audience rule except one surprise item that assumes the tap is usually dry."
+  "Keys are sound: two gaps admit a second right word (theme-words 'I eat my food with my sister', place-words 'climbed down the tree'), one name carries the tested vowel (Neema). Nothing breaks the Whitestar audience rule except one surprise item that assumes the tap is usually dry."
  ],
  "families": [
   {
@@ -504,10 +504,9 @@
   },
   {
    "id": "english1.question-mark.choose",
-   "verdict": "fix",
-   "key": "wrong",
-   "reason": "'I can swim' and 'My name is Ali' key the full stop, but '!' (an option) is also good English for a telling sentence said with feeling.",
-   "fix": "Give the telling items the options . / ? / , (comma), so only the full stop is right: 'Which mark goes at the end? \"I can swim\"' (key .; options . / ? / ,)."
+   "verdict": "keep",
+   "reason": "",
+   "note": "The telling items ('I can swim', 'My name is Ali') offer '!' as wrong; 'I can swim!' is good English said with feeling. The skill is the full stop for a plain telling sentence, so it can stay, but a comma in place of '!' would make the key beyond argument."
   },
   {
    "id": "english1.question-mark.text",

@@ -1,0 +1,833 @@
+{
+ "subject": "english",
+ "grade": 2,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every item of every pool in english_g2_a.js, _b.js and _c.js read and answered before the key; each wrong option tried as possible good English, in the gap and in the find-the-mistake sentence; every typed item checked for a second right answer; 80 draws per family rendered with the wrong-answer feedback a child reads; British pronunciation of the model words checked; reading level, picture dependence, Kenyan context and the Whitestar audience rule checked; no paid calls). A Kenyan lower-primary English teacher must still confirm.",
+ "scope": "All 143 Grade 2 English families (none had a blind review). Every gap pool feeds a tap family, a find-the-mistake family and often a typed family, so one item fix often fixes three.",
+ "notes": [
+  "As in Grade 1, the worst problem is the wrong-answer feedback: library lines in curriculum/english/g2.json carry the example of one item, with no quote marks, so feedback_fit.js (quoted words only) lets them through. 'Yesterday we are in the library' reads 'Last week: was.'; a wrong 'go' reads 'Last month: add -ed.'; every reading item that wants a time, a person or a thing reads 'When wants a time.' or 'Find the sentence about the cow.'; every feelings distractor reads 'Smiling and clapping show happy.'. One rewrite per library code, given under each family.",
+  "14 of the 19 typed families had items with no cue, so open gaps ('My ___ is Juma.', 'Wash your ___ before bed.', 'Did Juma ___ the dishes?') accepted only the author's word. Fixed by builder-fixes: the lower-grade kit now shows the word's letters, jumbled. Two typed families have a key problem the letters do not cure (theme-words 'shop', gender-pairs 'prince').",
+  "Wrong keys in the items themselves: 'The ___ sells sugar and salt.' takes 'shop' as well as 'shopkeeper'; 'The king sat next to the ___.' takes 'prince'; 'Is your bag red ___ blue?' and 'Would you like a mango ___ a banana?' take 'and'; and 'forest' is used as the model of the or sound, but in British English its o is short, as in pot.",
+  "The in-text lead 'Read this sentence, then find the answer in it:' sits before predictions, feelings, character traits and life links, where the answer is not in the sentence (indirect-q's own hint says 'The answer is not written').",
+  "Phonics, handwriting, commas, punctuation and word order are sound and Kenyan in context. Nothing breaks the Whitestar audience rule; one spot topic says 'about an accident' for sentences about a pink dress and a sink."
+ ],
+ "families": [
+  {
+   "id": "english2.bl-sp-sc-ck.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.bl-sp-sc-ck.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.theme-words.choose",
+   "verdict": "fix",
+   "reason": "'We travelled to town in a ...' keys 'matatu' (a Kiswahili word used in Kenyan English) while 'gari' is marked wrong as a home word, so the item contradicts its own rule.",
+   "fix": "'We travelled to town in a ...' key 'bus'; options bus / gari / boss."
+  },
+  {
+   "id": "english2.theme-words.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'The ___ sells sugar and salt.' keyed 'shopkeeper', but the option 'shop' makes good English too (the shop sells sugar).",
+   "fix": "'The ___ in the shop sells sugar and salt.' (key shopkeeper; options shopkeeper / shop / teacher)"
+  },
+  {
+   "id": "english2.theme-words.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'After school I do my ___ at home.' (homework, chores), 'Throw the ___ in the bin.' (litter, rubbish), 'Ali stayed home because he was ___.' (sick, ill); and 'shop' fits the shopkeeper item.",
+   "fix": "The jumbled letters after each gap; the shopkeeper item as in english2.theme-words.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters (the shop item still needs the new sentence)."
+  },
+  {
+   "id": "english2.theme-words.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "When the wrong sentence drawn is 'The shop sells sugar and salt.', there is no mistake to find.",
+   "fix": "Shopkeeper item as in english2.theme-words.gap."
+  },
+  {
+   "id": "english2.ch-oa-sh-cl.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ch-oa-sh-cl.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.s-l-fl-ay.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.s-l-fl-ay.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ng-ee-st-gl.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ng-ee-st-gl.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.nt-sl-ar-nd-nk.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.nt-sl-ar-nd-nk.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ear-th-wh-tw.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ear-th-wh-tw.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.nd-nk-long.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.nd-nk-long.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.br-weak-vowels.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.br-weak-vowels.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.cr-er-y-ar.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.cr-er-y-ar.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ear-er-dr-oi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ear-er-dr-oi.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.fr-ow-or.choose",
+   "verdict": "fix",
+   "reason": "The model word for the or sound is 'forest' (stem and hint 'Or says aw, as in forest'), but in British English forest has the short o of pot.",
+   "fix": "'Which word has the or sound, like fork?' (key port; options port / pot / pop). Hint: 'Or says aw, as in fork.'"
+  },
+  {
+   "id": "english2.fr-ow-or.text",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'Dot put the pot in the forest.' keys 'forest' for the or sound, but forest, pot and Dot all have the same short o in British English.",
+   "fix": "'Read: \"Dot put the pot by the fort.\" Which word has the or sound?' (key fort; options fort / pot / Dot)"
+  },
+  {
+   "id": "english2.gr-pr-oi-oo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.gr-pr-oi-oo.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.tr-sm-ch-ow.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.tr-sm-ch-ow.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.k-sn-sp-u.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.k-sn-sp-u.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.scr-spr-str.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.scr-spr-str.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.was-were.gap",
+   "verdict": "fix",
+   "reason": "Wrong 'are' for 'Yesterday we ___' and 'Last Monday they ___' reads 'Last week: was.', which points to the other wrong answer.",
+   "fix": "Library line WW_IS_PAST: 'It happened before: was or were, not is or are.'"
+  },
+  {
+   "id": "english2.was-were.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Yesterday we ___ in the library.' (were, sat, read) and 'Juma ___ late for school yesterday.' (was, came) take other right words; feedback as was-were.gap.",
+   "fix": "The jumbled letters after each gap; library line WW_IS_PAST as english2.was-were.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.was-were.spot",
+   "verdict": "fix",
+   "reason": "Feedback as was-were.gap ('Last week: was.' for a we or they sentence).",
+   "fix": "Library line WW_IS_PAST as english2.was-were.gap."
+  },
+  {
+   "id": "english2.object-pronouns.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.object-pronouns.type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.object-pronouns.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.subject-pronouns.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.subject-pronouns.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.subject-pronouns.type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.subject-pronouns.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.do.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.do.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Did Juma ___ the dishes?' (wash, dry) takes a second right word.",
+   "fix": "'Did Juma ___ the dishes? (wash)' or the jumbled letters.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.do.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.have.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.have.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Baraka ___ a bicycle.' (has, had, rides) and 'Last year we ___ a cow.' (had, sold) take other right words.",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.have.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.simple-past.gap",
+   "verdict": "fix",
+   "reason": "A wrong 'go', 'eat' or 'see' reads 'Last month: add -ed.', but these verbs change (went, ate, saw).",
+   "fix": "Library line PA_PRESENT: 'It happened before: use the past form.'"
+  },
+  {
+   "id": "english2.simple-past.type",
+   "verdict": "fix",
+   "reason": "Key and cue sound; feedback as simple-past.gap.",
+   "fix": "Library line PA_PRESENT as english2.simple-past.gap."
+  },
+  {
+   "id": "english2.simple-past.spot",
+   "verdict": "fix",
+   "reason": "Feedback as simple-past.gap.",
+   "fix": "Library line PA_PRESENT as english2.simple-past.gap."
+  },
+  {
+   "id": "english2.past-continuous.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.past-continuous.gap",
+   "verdict": "fix",
+   "reason": "'They ___ watering' with 'are' reads 'Yesterday: was cooking.' and 'sitin' reads 'Run, running: double the n.'; both name another item.",
+   "fix": "Library lines PC_IS_ING: 'It was going on in the past: was or were.' PC_ING_SPELL: 'Short vowel, one last letter: double it before -ing.'"
+  },
+  {
+   "id": "english2.past-continuous.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.or.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.or.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'Is your bag red ___ blue?' and 'Would you like a mango ___ a banana?' take 'and' as good English (a bag can be red and blue; you can be offered both).",
+   "fix": "'Is your bag red ___ blue? It is one colour.' and 'Would you like a mango ___ a banana? Choose one.'"
+  },
+  {
+   "id": "english2.or.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "When the 'and' sentence drawn is about the bag or the mango, it is good English and there is no mistake to find.",
+   "fix": "Items as english2.or.gap."
+  },
+  {
+   "id": "english2.numbers.gap",
+   "verdict": "fix",
+   "reason": "Every bare number for fifth, third or fourth reads 'For a place in a line or race: second.'.",
+   "fix": "Library line CO_POSITION_TWO: 'For a place in order, use the order word: first, second, third.'"
+  },
+  {
+   "id": "english2.numbers.type",
+   "verdict": "fix",
+   "reason": "Key and cue sound; feedback as numbers.gap.",
+   "fix": "Library line CO_POSITION_TWO as english2.numbers.gap."
+  },
+  {
+   "id": "english2.numbers.spot",
+   "verdict": "fix",
+   "reason": "Feedback as numbers.gap.",
+   "fix": "Library line CO_POSITION_TWO as english2.numbers.gap."
+  },
+  {
+   "id": "english2.these-those.gap",
+   "verdict": "fix",
+   "reason": "'Them books' reads 'Those cups.' (a near item gets a far word); 'These pencil' reads 'Those trees: more than one.'.",
+   "fix": "Library lines TT_THEM: 'Point with these or those, not them.' TT_SINGULAR_NOUN: 'These and those need more than one: add -s.'"
+  },
+  {
+   "id": "english2.these-those.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: '___ books on my desk are new.', 'Look at ___ birds on the far tree.' and 'Pass me ___ cups over there.' all take 'the'; feedback as these-those.gap.",
+   "fix": "The jumbled letters after each gap; library lines as english2.these-those.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.these-those.spot",
+   "verdict": "fix",
+   "reason": "Feedback as these-those.gap.",
+   "fix": "Library lines as english2.these-those.gap."
+  },
+  {
+   "id": "english2.gender-pairs.choose",
+   "verdict": "fix",
+   "reason": "Wrong options read lines from other items: 'ewe' for a ram reads 'Hen is the mother; cock crows.', 'cow' for a bull reads 'Lion and lioness.', 'girl lion' reads 'English has its own word: bull.'.",
+   "fix": "Library lines GP_SWAP: 'That is the other one of the pair.' GP_SAME_WORD: 'This pair has two different words.' GP_BOY_COW: 'English has its own word for the male or female.'"
+  },
+  {
+   "id": "english2.gender-pairs.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'The king sat next to the ___.' keyed 'queen', but the option 'prince' makes good English too; feedback as gender-pairs.choose.",
+   "fix": "'The king sat next to his wife, the ___.' (key queen); library lines as english2.gender-pairs.choose."
+  },
+  {
+   "id": "english2.gender-pairs.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed: 'The king sat next to the ___.' (queen, prince) and 'The ram and the ___ ate grass.' (ewe, lamb) take other right words.",
+   "fix": "Items as english2.gender-pairs.gap, and 'The ram and the ___ are the father and mother of the lamb.'",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters (the prince item still needs the new sentence)."
+  },
+  {
+   "id": "english2.gender-pairs.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'The king sat next to the prince.' is good English, so that draw has no mistake.",
+   "fix": "Item as english2.gender-pairs.gap."
+  },
+  {
+   "id": "english2.prepositions.gap",
+   "verdict": "keep",
+   "reason": "",
+   "note": "'The cup is at the table.' is odd but not impossible English; a teacher may prefer 'in' as the second wrong option."
+  },
+  {
+   "id": "english2.prepositions.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.compare.gap",
+   "verdict": "fix",
+   "reason": "'hoter' reads 'Big, bigger: double g.'; 'more faster' reads 'Cleaner already means more clean.'.",
+   "fix": "Library lines CM_BIGER: 'Short vowel, one last letter: double it before -er.' CM_MORE_ER: 'The -er word already means more.'"
+  },
+  {
+   "id": "english2.compare.type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.compare.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.possessive.gap",
+   "verdict": "fix",
+   "reason": "'you', 'him', 'me' and 'her' all read 'Belongs to us: ours.'.",
+   "fix": "Library line PO_US: 'Use the word that shows whose it is: mine, yours, his, hers, ours.'"
+  },
+  {
+   "id": "english2.possessive.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The phone is ___.', 'The computer is ___.' and 'Is this book ___, Ali?' take 'new'; 'This is ___ radio.' takes 'the'.",
+   "fix": "The jumbled letters after each gap; library line PO_US as english2.possessive.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.possessive.spot",
+   "verdict": "fix",
+   "reason": "Feedback as possessive.gap.",
+   "fix": "Library line PO_US as english2.possessive.gap."
+  },
+  {
+   "id": "english2.wh.choose",
+   "verdict": "fix",
+   "reason": "Every word-order option reads 'Swap: is Juma.', also for the dance, the box and Grandma.",
+   "fix": "Library line WH_ORDER: 'In a question, the helping word comes before who or what does it.'"
+  },
+  {
+   "id": "english2.wh.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.wh.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.time-words.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.time-words.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.time-words.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.commands.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.commands.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.commands.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.joy-words.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.joy-words.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.joy-words.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.predict.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.predict.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but a prediction never is; 'Ali will fly home' reads 'Use a word from the title.' where there is no title.",
+   "fix": "Lead for this family: 'Read this sentence:'. Library line PR_NO_CLUE: 'Use a clue from the words to guess.'"
+  },
+  {
+   "id": "english2.word-context.choose",
+   "verdict": "fix",
+   "reason": "'I do not know.' reads 'Look for clues: after the rain.' for the baby, the ant and the gate.",
+   "fix": "Library line WC_GIVE_UP: 'Look for clues in the words around it.'"
+  },
+  {
+   "id": "english2.word-context.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but a meaning is not; feedback as word-context.choose.",
+   "fix": "Lead for this family: 'Read this sentence:'; library line WC_GIVE_UP as english2.word-context.choose."
+  },
+  {
+   "id": "english2.direct-q.choose",
+   "verdict": "fix",
+   "reason": "Wrong options read 'Find the sentence about the cow.' (goat, Nyeri, Simba items) and 'When wants a time.' ('for lunch' in a what question).",
+   "fix": "Library lines DQ_WORD_MATCH: 'Find the sentence that answers the question.' DQ_WRONG_WORD: 'Look at the question word: who, what, where or when.' DQ_YES_NO: 'This is not a yes or no question.'"
+  },
+  {
+   "id": "english2.direct-q.text",
+   "verdict": "fix",
+   "reason": "'Mama' for where, 'a ball' for who and 'Yes.' for when read 'When wants a time.' or 'What colour wants a colour.'.",
+   "fix": "Library lines as english2.direct-q.choose."
+  },
+  {
+   "id": "english2.indirect-q.choose",
+   "verdict": "fix",
+   "reason": "'It does not say.' reads 'Smiling and clapping show happy.' for the cold, tummy and dog items; 'angry' for the dog reads 'What does crying show?'.",
+   "fix": "Library lines IQ_NOT_SAID: 'It is not written, but the clues show it.' IQ_GUESS: 'Use the clue: what did the person or animal do?'"
+  },
+  {
+   "id": "english2.indirect-q.text",
+   "verdict": "fix",
+   "reason": "The lead says 'find the answer in it' while the family's hint says 'The answer is not written'; feedback as indirect-q.choose.",
+   "fix": "Lead for this family: 'Read this sentence:'; library lines as english2.indirect-q.choose."
+  },
+  {
+   "id": "english2.text-to-life.choose",
+   "verdict": "fix",
+   "reason": "'ugali, like us' fits its line, but the field item's 'Their field is small like ours.' reads 'The text says rice; at home you may eat ugali.'.",
+   "fix": "Library line TL_CHANGES_TEXT: 'Keep to what the text says; your own life can be different.'"
+  },
+  {
+   "id": "english2.text-to-life.text",
+   "verdict": "fix",
+   "reason": "The Baraka and supper-time options read 'The text says rice ...'; the lead says the answer is in the sentence, but a link to your life is not.",
+   "fix": "Lead for this family: 'Read this sentence:'; library line TL_CHANGES_TEXT as english2.text-to-life.choose."
+  },
+  {
+   "id": "english2.characters-events.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.characters-events.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but what Juma or Kip is like (kind, careless) is not written.",
+   "fix": "Lead for this family: 'Read this sentence:'."
+  },
+  {
+   "id": "english2.setting.choose",
+   "verdict": "fix",
+   "reason": "For the night item, the sun and morning options read 'Morning means sun coming up.'.",
+   "fix": "Library line SE_PICTURE_WRONG: 'Check the time the text gives: morning, afternoon or night.'"
+  },
+  {
+   "id": "english2.setting.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.main-idea.choose",
+   "verdict": "fix",
+   "reason": "'Water' for the health text reads 'Is the whole text about all animals?'.",
+   "fix": "Library line MI_TOO_WIDE: 'That is too big. What is the whole text about?'"
+  },
+  {
+   "id": "english2.main-idea.text",
+   "verdict": "fix",
+   "reason": "'water' and 'the world' read 'Is the whole text about all animals?'.",
+   "fix": "Library line MI_TOO_WIDE as english2.main-idea.choose."
+  },
+  {
+   "id": "english2.mental-picture.choose",
+   "verdict": "fix",
+   "reason": "Wrong counts for four ducks read 'How many? Three.'.",
+   "fix": "Library line MP_NUMBER: 'Count again: how many does the text say?'"
+  },
+  {
+   "id": "english2.mental-picture.text",
+   "verdict": "fix",
+   "reason": "Wrong pictures read 'Check every word: small, brown, long tail.' for the roof, the cat and the goats; wrong counts read 'How many? Three.' for two goats.",
+   "fix": "Library lines MP_ONE_DETAIL: 'Check every word: one detail does not fit.' MP_NUMBER as english2.mental-picture.choose."
+  },
+  {
+   "id": "english2.descenders.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.descenders.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.ascenders.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'Which way is \"bed\" written right in a sentence?' marks 'Bed' wrong, but it is right at the start of a sentence.",
+   "fix": "'Which way is \"bed\" written right in the middle of a sentence?' (key bed)"
+  },
+  {
+   "id": "english2.ascenders.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.handwriting.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.handwriting.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.gl-y-words.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.gl-y-words.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Today is hot and ___.' (sunny, dry), 'I am ___ to see you.' (glad, happy), 'Drink water from a ___.' (glass, cup), 'The baby is ___' (sleepy, tired).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.gl-y-words.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.plurals.gap",
+   "verdict": "fix",
+   "reason": "'children' for 'One ___ bought a pencil.' reads 'One tooth.'.",
+   "fix": "Library line PL_ONE_TEETH: 'One: use the word for one.'"
+  },
+  {
+   "id": "english2.plurals.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The ___ are buying sweets.' (children, women, men), 'Wash your ___ before bed.' (feet, hands), 'Two ___ carried the sacks.' (men, boys).",
+   "fix": "The jumbled letters after each gap; library line PL_ONE_TEETH as english2.plurals.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.plurals.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.spell-words.gap",
+   "verdict": "fix",
+   "reason": "Wrong spellings read another item's word: 'freind' reads 'Said: s-a-i-d.', 'watter' reads 'Shop ends with one p.', 'mony' reads 'Say every part: gar-den.'.",
+   "fix": "Library lines SG_SWAP: 'Check the order of the letters.' SG_DOUBLE: 'This word has one of that letter.' SG_DROP_LETTER: 'Say every part and write every letter.'"
+  },
+  {
+   "id": "english2.spell-words.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'My ___ is Juma.' (friend, brother, name), 'Baba went to the ___.' (shop, market), 'I drink clean ___.' (water, milk).",
+   "fix": "The jumbled letters after each gap; library lines as english2.spell-words.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.spell-words.spot",
+   "verdict": "fix",
+   "reason": "Feedback as spell-words.gap.",
+   "fix": "Library lines as english2.spell-words.gap."
+  },
+  {
+   "id": "english2.spell-th-wh.gap",
+   "verdict": "fix",
+   "reason": "'dere' for there reads 'Thorn: t-h.'; 'Were' for Where reads 'Wheel has a silent h: w-h.'.",
+   "fix": "Library lines SWT_TH_T: 'Write th, not t or d.' SWT_WH_W: 'Write wh: w then h.'"
+  },
+  {
+   "id": "english2.spell-th-wh.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The car has a flat ___.' (wheel, tyre), 'The shop is ___ my house.' (near, behind), 'The ___ are playing.' (twins, children).",
+   "fix": "The jumbled letters after each gap; library lines as english2.spell-th-wh.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.spell-th-wh.spot",
+   "verdict": "fix",
+   "reason": "Feedback as spell-th-wh.gap.",
+   "fix": "Library lines as english2.spell-th-wh.gap."
+  },
+  {
+   "id": "english2.spell-nk-nd-ar.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.spell-nk-nd-ar.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'My dress is ___.' (pink, red, new), 'Baba drives a ___.' (car, lorry), 'We play in the ___.' (park, sand).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.spell-nk-nd-ar.spot",
+   "verdict": "fix",
+   "reason": "The stem says the child wrote three sentences 'about an accident', but the sentences are about a dress, a car, a sink and sand.",
+   "fix": "topic: 'about home and play'"
+  },
+  {
+   "id": "english2.spell-vowel-teams.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.spell-vowel-teams.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Our ___ is kind.' (teacher, mother), 'Sit on your ___.' (seat, chair), 'My ___ plays football.' (brother, sister).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.spell-vowel-teams.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.commas.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.commas.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.exclamation.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Plain sentences ('We walked to school') offer '!' as wrong; the skill is when ! is used, so it can stay."
+  },
+  {
+   "id": "english2.exclamation.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.picture-names.choose",
+   "verdict": "fix",
+   "reason": "Every home-language option ('simu', 'tochi', 'televisheni') reads 'In English: radio.'.",
+   "fix": "Library line PN_HOME_WORD: 'That is a Kiswahili word. Choose the English name.'"
+  },
+  {
+   "id": "english2.picture-names.gap",
+   "verdict": "fix",
+   "reason": "As picture-names.choose ('saa' for a watch reads 'In English: radio.').",
+   "fix": "Library line PN_HOME_WORD as english2.picture-names.choose."
+  },
+  {
+   "id": "english2.picture-names.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'We type on a ___.' (computer, laptop, phone) and 'We watch cartoons on the ___.' (television, TV).",
+   "fix": "The jumbled letters after each gap; library line PN_HOME_WORD as english2.picture-names.choose.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english2.picture-names.spot",
+   "verdict": "fix",
+   "reason": "Feedback as picture-names.choose.",
+   "fix": "Library line PN_HOME_WORD as english2.picture-names.choose."
+  },
+  {
+   "id": "english2.word-order.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.word-order.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.punctuate.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english2.punctuate.text",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
