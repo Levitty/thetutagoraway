@@ -98,7 +98,7 @@ Verdicts: docs/qa/blind-review/<subject>-g<N>.json. Sign-off sheets (Decision co
 **Cross-cutting, worth one fix each:**
 1. Type-the-gap families (English and Kiswahili, every grade) give no cue, so a correct typed answer is often marked wrong. 21 of 24 in English G5 and 14 of 38 in Kiswahili G6. The same builders (eng_lib.js, english_g*_lib.js, kiswahili_g*_lib.js `gap`) serve about 250 English and many Kiswahili gap families, including those blind-reviewed on 13 Nov; recheck them for this.
 2. Kiswahili misconception-library lines carry a fixed example word (koti/goti, fua/vua, kivuli, tahadhari), so wrong-option feedback names words that are not in the question (G4, G5, G6).
-3. Maths g5c and g6d find-the-mistake families start with \'Practising "<skill name>":\', added only to satisfy the quality gate (g5c_lib.js line 91, g6d_lib.js line 41).
+3. Maths g5c and g6d find-the-mistake families start with 'Practising "<skill name>":', added only to satisfy the quality gate (g5c_lib.js line 91, g6d_lib.js line 41).
 
 ## Still to do (no blind review yet)
 
