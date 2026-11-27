@@ -136,7 +136,7 @@ export const FAMILIES = [
     C('Waiting for your turn shows which fruit?', 'Patience', 'Waiting calmly is patience.', fr('Joy', 'STORY_MATCH'), fr('Money', 'MONEY')),
   ], 'c'),
   F('fruit.match', `${TC}THE_HOLY_SPIRIT.FRUIT_SPIRIT`, 'word', 2, 'match the action to the fruit', ['Think about what the child is doing.', 'Sharing is kindness. Waiting is patience.'], [
-    C('Chebet shares her lunch with a hungry friend. Which fruit does she show?', 'Kindness', 'Sharing is kindness.', fr('Patience', 'STORY_MATCH'), fr('A mango', 'EAT')),
+    C('Chebet helps a friend pick up the books she dropped. Which fruit does she show?', 'Kindness', 'Helping others is kindness.', fr('Patience', 'STORY_MATCH'), fr('A mango', 'EAT')),
     C('Kamau waits quietly in the lunch line. Which fruit is this?', 'Patience', 'Waiting calmly is patience.', fr('Joy', 'STORY_MATCH'), fr('Money', 'MONEY')),
     C('Amina says the fruit of the Spirit are mangoes and bananas. What are they?', 'Good ways of behaving', 'They are love, joy, peace, patience and more.', fr('Fruits we eat', 'EAT'), fr('Only love', 'ONE')),
     C('Ouma thinks love is the only fruit of the Spirit. What do you tell him?', 'There are many, like joy and peace', 'Galatians names many fruit.', fr('Only love', 'ONE'), fr('Love and money', 'MONEY')),

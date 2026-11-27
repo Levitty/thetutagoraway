@@ -19,7 +19,7 @@ export const FAMILIES = [
     ['Peter says CRE matters only in church. What can you tell him?', 'Values are lived at home and school too', 'He is right, it is for church only', 'He is right, it is for Sundays only', 'He is right, it is for adults only'],
     ['Wekesa says CRE is only for passing exams. What is a better view?', 'It helps us grow in values and know God', 'It is only for passing exams', 'It is only for marks in school', 'It is for nothing useful'],
     ['A class listens to each other kindly. Which value is this?', 'Respect', 'Anger', 'Greed', 'Pride'],
-    ['Mary shares her lunch with a hungry friend. Which value is this?', 'Love and sharing', 'Greed', 'Cheating', 'Pride'],
+    ['Mary shares her umbrella with a friend on a rainy day. Which value is this?', 'Love and sharing', 'Greed', 'Cheating', 'Pride'],
   ], [
     ['Which step is the mistake?', 'Step 1: CRE teaches values.', 'Step 2: Values are shown in daily life.', 'Step 3: So values are only for the church building.', 'Values are shown at home, school and church.', 1],
     ['Which step is the mistake?', 'Step 1: CRE helps us know God.', 'Step 2: It also helps us grow in values.', 'Step 3: So CRE is only for passing exams.', 'CRE helps us know God and grow in values.', 0],

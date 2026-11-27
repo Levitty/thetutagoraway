@@ -73,7 +73,7 @@ export const FAMILIES = [
     ['Which is an act of compassion in Matthew 25?', 'Visiting the sick', 'Avoiding the sick', 'Laughing at the sick', 'Ignoring the sick'],
     ['Which is an act of compassion in Matthew 25?', 'Visiting those in prison', 'Locking prison doors', 'Avoiding the prisoners', 'Mocking the prisoners'],
   ], [
-    ['A learner shares her lunch with a hungry classmate. What does Matthew 25 say about this?', 'It is done for Jesus', 'It is a waste', 'It is a mistake', 'It is unimportant'],
+    ['A learner visits a classmate who is sick in hospital. What does Matthew 25 say about this?', 'It is done for Jesus', 'It is a waste', 'It is a mistake', 'It is unimportant'],
     ['A family welcomes a traveller who has nowhere to stay. Which act is this?', 'Welcoming a stranger', 'Turning away', 'Ignoring a need', 'Blaming'],
     ['A church gives clothes to a family in need. Which act is this?', 'Clothing the naked', 'Wasting clothes', 'Hiding clothes', 'Selling clothes'],
     ['A youth group visits a sick neighbour. Which act is this?', 'Visiting the sick', 'Avoiding the sick', 'Laughing at the sick', 'Ignoring the sick'],

@@ -10,6 +10,7 @@ import { checkAnswerMatch } from '../../src/ai-tutor/answerCheck.js';
 import { buildChoices } from '../../src/ai-tutor/choices.js';
 import { checkTextAnswer } from '../../src/ai-tutor/answerCheckText.js';
 import { textOf, senseFlags } from '../../engine/scripts/content_measures.mjs';
+import { audienceProblem } from './audience-lint.mjs';
 
 export const CHECKS = ['key', 'distractors', 'reading', 'ambiguity', 'units'];
 
@@ -150,6 +151,12 @@ export function checkUnits(p) {
   return out;
 }
 
+// ---- 6. audience: no hungry or deprived child in a question (scripts/lib/audience-lint.mjs) --------------------------
+export function checkAudience(p) {
+  const why = audienceProblem(textOf(p));
+  return why ? [{ id: 'audience', level: 'hard', message: `not for a fee-paying school: ${why}` }] : [];
+}
+
 export function precheckItem(p, { grade = 5, family = false } = {}) {
-  return [...checkKey(p), ...checkDistractors(p, { family }), ...checkReading(p, grade), ...checkAmbiguity(p), ...checkUnits(p)];
+  return [...checkKey(p), ...checkDistractors(p, { family }), ...checkReading(p, grade), ...checkAmbiguity(p), ...checkUnits(p), ...checkAudience(p)];
 }

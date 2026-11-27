@@ -149,7 +149,7 @@ export const FAMILIES = [
       ['Achieng cooks the cabbage first, then the rice, then the beans. The cabbage is cold at lunch. What should she do?', 'Start the beans first, cabbage last', 'Cook the cabbage first again|0', 'Serve it blue plate style|1', 'Add meat to the cabbage|2'],
       ['At a family dinner, the dishes are put in the middle of the table and everyone helps themselves. Which style is this?', 'Family style', 'Blue plate style|1', 'Sick-person style|3', 'It is not a serving style|1'],
       ['At a hotel, each guest gets a plate already filled in the kitchen. Which style is this?', 'Blue plate style', 'Family style|1', 'Self-service at the table|1', 'A meal with no protein|2'],
-      ['Wekesa says his family cannot afford a balanced meal because meat is too dear. What can he use instead?', 'Ndengu or omena', 'Nothing, meat is needed|2', 'Only rice and potatoes|2', 'Fried chips|3'],
+      ['Wekesa\'s family does not eat meat. What can they use for protein instead?', 'Ndengu or omena', 'Nothing, meat is needed|2', 'Only rice and potatoes|2', 'Fried chips|3'],
       ['Mumbi\'s grandmother is unwell. Which meal should Mumbi plan?', 'Soft porridge, soup and fruit juice', 'Fried chips and sausages|3', 'Heavy stew with fried meat|3', 'Whatever cooks fastest first|0'],
     ], [
       ['Kevin explains his meal plan. ' + STEP, 'He chose foods from all the food groups.', 'He listed the ingredients.', 'He cooked the cabbage first and the beans last.', 'Cook the slowest food (beans) first and the cabbage last.', 0],

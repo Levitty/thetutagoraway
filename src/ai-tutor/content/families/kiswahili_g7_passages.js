@@ -23,7 +23,7 @@ export const PASSAGES = [
         ['Amina atahisije kuhusu shule siku zijazo?', 'Atapenda shule yake mpya.', 'Ataogopa shule daima.', 'Atachukia mwalimu wake.', 'Atakataa kwenda shule.'],
       ],
       infer: [
-        ['Kwa nini moyo wa Amina ulipiga kwa kasi asubuhi?', 'Hakumjua mtu yeyote shuleni.', 'Alikuwa amechelewa basi.', 'Alikuwa na njaa kali.', 'Alikuwa amepoteza kitabu.'],
+        ['Kwa nini moyo wa Amina ulipiga kwa kasi asubuhi?', 'Hakumjua mtu yeyote shuleni.', 'Alikuwa amechelewa basi.', 'Alikuwa amesahau sare yake ya michezo.', 'Alikuwa amepoteza kitabu.'],
         ['Zawadi ni mtu wa aina gani?', 'mkarimu na mwenye urafiki', 'mkali na mwenye hasira', 'mvivu na mwenye kiburi', 'mwoga na mnyamavu'],
       ],
       ctx: [

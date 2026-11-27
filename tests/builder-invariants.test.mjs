@@ -193,3 +193,21 @@ test('no English or Kiswahili wrong-answer feedback quotes a word that is not in
   }
   assert.deepEqual(short(bad), []);
 });
+
+// 7. The Whitestar audience rule: no learner, classmate or friend going hungry, no child's family unable to afford basics.
+import { audienceProblem } from '../scripts/lib/audience-lint.mjs';
+import { precheckItem } from '../scripts/lib/item-precheck.mjs';
+
+test('the audience lint flags a hungry or deprived child and leaves the curriculum topic alone', () => {
+  for (const t of ['Mary shares her lunch with a hungry friend.', 'A classmate comes to school without lunch.', 'Wekesa says his family cannot afford a balanced meal.', 'Mwanafunzi mmoja ana njaa darasani.', 'Baraka sees a hungry child at school.'])
+    assert.ok(audienceProblem(t), t);
+  for (const t of ['Which is a cause of poverty?', 'Jesus cares for the hungry, and we should care too.', 'Every day Hare grew more hungry.', 'Join "I was hungry." and "I ate." with because.', 'Njaa ni ya ngeli ya I-I: njaa inauma.'])
+    assert.equal(audienceProblem(t), null, t);
+  assert.ok(precheckItem({ question: 'A pupil came to school hungry. What should the teacher do?', answer: 'x' }).some(f => f.id === 'audience' && f.level === 'hard'));
+});
+
+test('no family of any subject shows a hungry or deprived child (Whitestar audience rule)', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) for (const t of childText(p)) { const w = audienceProblem(t); if (w) bad.push(`${f.id}: ${w}`); }
+  assert.deepEqual(short(bad), []);
+});
