@@ -1,0 +1,81 @@
+{
+ "subject": "maths",
+ "grade": 1,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, computer floats, unit symbols used as words and the Whitestar audience rule, and up to 6 more draws read where a story could break; no author notes read first; no paid calls)",
+ "scope": "All 15 Grade 1 Mathematics families (g1.*, none had a blind review).",
+ "notes": [
+  "Keys: all 15 fixed-seed draws were solved independently and all agreed with the key; no draw in 40 had a wrong option equal to the key.",
+  "The language is short and fits Grade 1. The fixes are a story that does not fit school (break at 4, 5 or 6 o'clock), an option word (\"same\") that does not answer the question, a round table top offered as having no curved edge, and lengths in \"cm\" for a grade that measures with hand spans and sticks."
+ ],
+ "families": [
+  {
+   "id": "g1.add.got-more",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.add.how-many-more",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.sub.gave-away",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.sub.how-many-ate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.counting.ten-more",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.prenumber.skip-gap",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.prenumber.bead-pattern",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.length.longest-of-three",
+   "verdict": "fix",
+   "reason": "Lengths are given in \"cm\" (\"A ruler is 30 cm\") to Grade 1, where length is measured with non-standard units, and \"is 30 cm\" leaves out \"long\".",
+   "fix": "Use non-standard units: \"A ruler is 6 hand spans long. A spoon is 4 hand spans long. A rubber is 1 hand span long. Which is the longest?\" (or write \"centimetres\" in full)."
+  },
+  {
+   "id": "g1.mass.lightest-chain",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.cap.holds-more",
+   "verdict": "fix",
+   "reason": "When the two hold the same, the question still asks \"Which holds less?\" and the right option is the bare word \"same\", which does not answer \"which\"; 2 of 6 draws were equal.",
+   "fix": "Make the option \"They hold the same\" and, for equal draws, ask \"Which holds more, or do they hold the same?\""
+  },
+  {
+   "id": "g1.time.days-ahead",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.time.hours-to-wait",
+   "verdict": "fix",
+   "reason": "Break is drawn at 4, 5, 6, 8 or 9 o'clock (\"Break is at 6 o'clock. It is 5 o'clock now\"), which is not a school break time, and the child's name is tacked on at the end (\"How many hours until break, Musa?\").",
+   "fix": "Use school times: \"Break is at 10 o'clock. It is 8 o'clock now. How many hours until break?\" (break 10 or 11, lunch 12 or 1, home time 3 or 4), with the name at the start if wanted: \"Musa looks at the clock.\""
+  },
+  {
+   "id": "g1.money.mixed-coins",
+   "verdict": "keep"
+  },
+  {
+   "id": "g1.lines.curved-edge",
+   "verdict": "fix",
+   "reason": "\"Which one has a curved edge: plate, table top, ruler?\" Many table tops are round, so \"table top\" can also be right.",
+   "fix": "Replace \"table top\" with an object that is never round: \"Which one has a curved edge: plate, book, ruler?\""
+  },
+  {
+   "id": "g1.shapes.which-shape",
+   "verdict": "keep"
+  }
+ ]
+}
