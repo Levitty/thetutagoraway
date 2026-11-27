@@ -1,0 +1,431 @@
+{
+ "subject": "socialstudies",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every row in socialstudies_g9_a.js to _c.js was read and answered before the key, with the explanation and misconception line a child reads; facts checked; no paid calls). A Social Studies teacher must still confirm.",
+ "scope": "All 72 Grade 9 Social Studies families (none had a blind review).",
+ "notes": [
+  "18 of the 24 skill trios (54 families) are built by S() in socialstudies_g9_lib.js: one family-wide explanation for every case, misconception tags by position, and wrong options few learners would ever pick. The six T() trios (career-support challenges, pyramids, emotions, plate tectonics, river projects, cultural relationships) are much better and are the model. This is the same builder as Integrated Science 9 and is not on qa/builder-fixes.",
+  "The S() find-the-mistake position is fixed by builder-fixes; the content still contradicts itself.",
+  "Facts checked and right: three senior school pathways, 2010 promulgation, Chapter 4, Kariba on the Zambezi, Seven Forks on the Tana, Aswan on the Nile, Lake Nakuru in the Rift, Serengeti in Tanzania, Fort Jesus a World Heritage site."
+ ],
+ "families": [
+  {
+   "id": "socialstudies9.pw.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pw.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pw.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.pc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.cs.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.cs.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.cs.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.sa.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.sa.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.sa.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.ik.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ik.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ik.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.po.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.po.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.po.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.pp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pp.story",
+   "verdict": "fix",
+   "reason": "\"Which two countries are used to compare population structure? Kenya and Germany\" asks what the textbook chose, not anything a learner can reason. Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "\"Germany's pyramid has a narrower base than Kenya's. Why?\" (key: Germany has fewer births; wrong: Germany has more children; Kenya has more old people; Germany has no children). Then Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.pe.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pe.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.pe.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.rl.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.rl.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.rl.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.tm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.tm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.tm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.lf.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.lf.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.lf.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.rv.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.rv.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.rv.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.ed.direct",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Which is a way of managing waste?\" keys Recycling, but the wrong option \"Burying in the garden\" is also a real way (burying or composting food and garden waste). Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Replace \"Burying in the garden\" with \"Throwing it by the roadside\". Then Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ed.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ed.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.wh.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.wh.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.wh.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.ck.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ck.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ck.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.ce.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ce.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.ce.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.br.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.br.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.br.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.gc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.gc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in socialstudies_g9_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Most wrong options are not believable (\"Mining and trade only\", \"A computer game\", \"The right to litter\"), so they test nothing.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (sc, py, ep, pt, rc, cf): each wrong option names its own misconception (\"text|i\"), each row carries its own why, and each wrong option is a mistake a Grade 9 learner really makes."
+  },
+  {
+   "id": "socialstudies9.gc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"Step 2: There are three of them. Step 3: So there are only two\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea, e.g. \"Step 1: Senior school has three pathways. Step 2: STEM is one of them. Step 3: So a learner who likes history must take STEM.\""
+  },
+  {
+   "id": "socialstudies9.sc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.sc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.sc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.py.direct",
+   "verdict": "fix",
+   "reason": "\"Which pyramid shape shows a developed country? Narrow base, wide top\": most developed countries have a narrow base and fairly straight sides; a top wider than the base is only for the oldest populations. The S() family on the same idea says \"a narrower base\".",
+   "fix": "Key: \"A narrower base and straighter sides\" (wrong options unchanged)."
+  },
+  {
+   "id": "socialstudies9.py.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.py.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.ep.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.ep.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.ep.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.pt.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.pt.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.pt.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.rc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.rc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.rc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.cf.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.cf.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies9.cf.spot",
+   "verdict": "fix",
+   "reason": "The fix shown for the Lilian case says \"Mockery is a stereotype\", which is not right: mocking an accent spreads a stereotype, it is not one.",
+   "fix": "Fix text: \"Mocking an accent spreads stereotypes and disrespect; tolerance does not mock.\""
+  }
+ ]
+}
