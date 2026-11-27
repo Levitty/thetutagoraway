@@ -19,21 +19,21 @@ Wrong or non-unique keys found: **0**.
 
 ### sci5.plants.fl.nowflower-spot
 
-Sample draw: Amina says a kale plant in her shamba is a non-flowering plant. Which step has the mistake? Key: Step 2.
+Sample draw: Chebet says every tree is a flowering plant. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Wekesa sorts plants. Step 1: He sees a tassel and silk on a maize plant. Step 2: He knows the tassel and silk are maize flowers. Step 3: He writes that maize is a non-flowering plant." (false: Step 3) and "Akinyi looks at a pine. Step 1: She sees woody cones on it. Step 2: She knows a pine never makes flowers. Step 3: She writes that a pine is a flowering plant." (false: Step 3).
 
 ### sci5.vert.vg.spot
 
-Sample draw: Hassan says a bat is a bird. Which step has the mistake? Key: Step 2.
+Sample draw: Karimi says a dolphin is a fish. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Halima sorts a bat. Step 1: She sees that a bat has fur. Step 2: She knows a bat feeds its young on milk. Step 3: She writes that a bat is a bird." (false: Step 3) and "Kiptoo sorts a frog. Step 1: He knows a frog has moist skin. Step 2: He knows it starts life in water as a tadpole. Step 3: He writes that a frog is a reptile." (false: Step 3).
 
 ### sci5.breath.bi.spot
 
-Sample draw: Nekesa describes a deep breath out. Which step has the mistake? Key: Step 2.
+Sample draw: Wambui tells the class what the diaphragm does. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Jabali explains breathing in. Step 1: The diaphragm moves down. Step 2: The ribs move up and out. Step 3: The chest gets smaller, so air flows in." (false: Step 3) and "Sanaipei explains breathing out. Step 1: The diaphragm moves up. Step 2: The ribs move down and in. Step 3: The chest gets bigger and air leaves the lungs." (false: Step 3).
@@ -47,7 +47,7 @@ Sample draw: Mwende says oil and water make a homogeneous mixture. Which step ha
 
 ### sci5.mix.mp.spot
 
-Sample draw: Zawadi explains sieving flour. Which step has the mistake? Key: Step 2.
+Sample draw: Mwende explains how to get clean water. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Atieno filters muddy water. Step 1: She pours muddy water through a cloth. Step 2: The soil stays on the cloth. Step 3: She says the clear water is now safe to drink." (false: Step 3) and "Musa uses a magnet. Step 1: He holds a magnet over iron nails mixed with sand. Step 2: The nails stick to the magnet. Step 3: He says the sand stuck to the magnet too." (false: Step 3).
@@ -61,14 +61,14 @@ Sample draw: Hassan says filtered stream water is safe to drink. Which step has 
 
 ### sci5.float.fa.table
 
-Sample draw: Read the table of results. Which object floated although it was the heaviest? Options: The coin / The stone / The wooden log / The key. Key: The wooden log.
+Sample draw: A learner tested four objects in a basin. Which statement about the results is true? Options: All the objects that float are small / All the heavy objects sank / Both objects made of metal behaved differently / All the metal objects sank. Key: Both objects made of metal behaved differently.
 
 - **Fix:** The case "Which statement about the results is true?" keys "Both objects made of metal behaved differently", but the table has three metal objects (iron nail, metal tin lid, steel spoon), so "both" is wrong.
 - **Corrected text:** Key: "The metal objects did not all do the same" (the lid floated, the nail and the spoon sank).
 
 ### sci5.float.fa.list
 
-Sample draw: A fisherman tests three things for his net. Which one floats? Options: A wet stone / A piece of dry wood / A metal key / A steel bolt. Key: A piece of dry wood.
+Sample draw: A learner says metal objects always sink. Which object disproves her? Options: A brass key / A steel bolt / A flat tin lid placed gently on the water / An iron nail. Key: A flat tin lid placed gently on the water.
 
 - **Fix:** "A fisherman tests three things for his net" but four options are shown.
 - **Corrected text:** "A fisherman tests four things for his net. Which one floats?"
@@ -82,14 +82,14 @@ Sample draw: Karimi says the heavier of two same-size blocks floats better. Whic
 
 ### sci5.sound.st.spot
 
-Sample draw: Hassan says sound cannot go through water. Which step has the mistake? Key: Step 2.
+Sample draw: Karimi says the loudest drum is heard first. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Waithera tests a desk. Step 1: She puts her ear on one end of a wooden desk. Step 2: A friend taps the other end. Step 3: She says she cannot hear it, because sound only travels through air." (false: Step 3) and "Ouma watches a storm. Step 1: He sees lightning. Step 2: He hears the thunder a few seconds later. Step 3: He says the thunder started after the lightning." (false: Step 3).
 
 ### sci5.heat.hm.spot
 
-Sample draw: Mwende explains why a candle flame warms her hand held sideways. Which step has the mistake? Key: Step 2.
+Sample draw: Karimi explains why ice feels cold. Which step has the mistake? Key: Step 2.
 
 - **Fix:** Systemic, see builder-fixes (causal-chain grades still open there: sci5 is on its CHAIN_GRADES list). Every case is observation, wrong rule, conclusion, so the false step is Step 2 of 3 in every draw and a child can answer by place. Only four cases (the kit asks for five).
 - **Corrected text:** Keep the four cases and add two written with the false step last (two true steps, then a wrong conclusion), so the place changes from draw to draw. Add: "Jeptoo boils water. Step 1: She heats a pan of water from below. Step 2: The hot water at the bottom rises. Step 3: She says this is conduction." (false: Step 3) and "Kiprop dries maize. Step 1: He spreads maize in the sun. Step 2: The Sun's heat crosses empty space. Step 3: He says it reaches the maize by convection." (false: Step 3).
@@ -103,7 +103,7 @@ Sample draw: Zawadi chooses a pot handle. Which step has the mistake? Key: Step 
 
 ### sci5.heat.hs.safe
 
-Sample draw: Wanjiru needs to lift a hot sufuria. Which cloth is safest to use? Options: A thin, wet cloth / A wet towel, folded / A wet cloth / A thick, dry cloth. Key: A thick, dry cloth.
+Sample draw: What is the safest place for a charcoal jiko? Options: In a closed bedroom, at night / In an open place, away from children / Where small children play / Close to the bed, to keep warm. Key: In an open place, away from children.
 
 - **Fix:** "A pot of hot water is on the floor" keys "Keep the child away and turn the handle in": turning the handle in is for a pot on a cooker, not on the floor.
 - **Corrected text:** "How should a small child be kept safe when a pot of hot water is on the cooker?" (key unchanged: Keep the child away and turn the handle in).
