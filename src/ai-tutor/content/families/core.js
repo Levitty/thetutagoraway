@@ -68,7 +68,7 @@ const polishAll = (v) => {
 // English items are authored with a full stop after every stem. A question ends with "?": any sentence that
 // opens with a question word and ends with a full stop (outside quotation marks) gets one. Instructions
 // ("Choose the noun.") do not open with a question word and keep their full stop.
-const Q_WORD = /(^|[.?!]\s+)((?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do|Does|Did|Can|Will|Would|Should|Has|Have)\b[^.?!"\n]*|(?:When|Where)\b[^.?!",\n]*)\.(?=\s|"|$)/g;
+const Q_WORD = /(^|[.?!]\s+)((?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\b)|Does|Did|Can|Will|Would|Should|Has|Have)\b[^.?!"\n]*|(?:When|Where)\b[^.?!",\n]*)\.(?=\s|"|$)/g;
 export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?') : t);
 
 // Turn one draw's make() output into the engine's problem object.
