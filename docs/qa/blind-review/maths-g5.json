@@ -1,0 +1,2957 @@
+{
+ "subject": "maths",
+ "grade": 5,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every family drawn (the 70 older g5.* twice, the 502 curriculum g5c.* once, and up to 15 more times where the numbers could make two options right); every key worked out again in Python before the key was read; no author notes read first; no paid calls)",
+ "scope": "All 572 Grade 5 Mathematics families: the 70 older g5.* families (5 of them label fixes already live) and the 502 curriculum families g5c.* (none had a blind review).",
+ "notes": [
+  "Keys were right in all but one family: g5c.dat.tf.complete asks for a total and keys a single row. The other wrong-key cases are options that are also right: five equation-forming families offer an equivalent or solved equation as a \"wrong\" option in every draw.",
+  "Every g5c find-the-mistake family (75 of them) opens with 'Practising \"<skill name>\":', a prefix added in g5c_lib.js only so the quality gate counts the questions as different forms. Children read it; it should go, and the gate rule should change instead. The working steps also start with \"Step 1:\", which doubles the step numbers the lesson already shows.",
+  "The factory unit families (g5c_units.js) write unit symbols as words (\"one l\", \"How many s is that?\"); one template change fixes all 19.",
+  "Contexts are Kenyan and mostly believable (chama, SACCO, matatu, sukuma wiki, VAT at 16%). The money-safety items (never share a PIN, check the name before sending) are good."
+ ],
+ "families": [
+  {
+   "id": "g5.money.budget-left",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g5.money.budget-why",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g5.money.tax-why",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g5.money.bank-service",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g5.money.save-weeks",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g5.money.budget-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.budget-steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.budget-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.budget-cut-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.tax-add",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.tax-receipt",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.bank-interest",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.bank-statement",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.save-goal-steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.save-place-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.money.save-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.add.estimate-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.add.estimate-check-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.sub.estimate-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.sub.estimate-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.sub.estimate-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mul.estimate-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mul.estimate-steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mul.estimate-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.div.estimate-word",
+   "verdict": "fix",
+   "reason": "Rounding the fund up gives a wrong real answer: sh 162 rounded to sh 200 and sh 24 to sh 20 says \"about 10 trips can be paid for\", but the fund pays for only 6. A 3-digit amount rounded to the nearest hundred is too rough for this story.",
+   "fix": "Use a fund between sh 1,000 and sh 9,999 rounded to the nearest hundred (for example \"A school bus fund has sh 2,060. Each trip costs sh 22. ... About how many trips is that?\"), so the estimate stays close to what can really be paid."
+  },
+  {
+   "id": "g5.div.estimate-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.let-add",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.let-twostep",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.balance-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.form-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.form-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.choose-direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.eq.solve-why",
+   "verdict": "fix",
+   "reason": "Some draws use a negative number (\"Solve y − 8 = -2\"); negative numbers are not in the Grade 5 design.",
+   "fix": "Draw only equations whose right-hand side and solution are positive whole numbers (for example \"Solve y − 8 = 12\")."
+  },
+  {
+   "id": "g5.missing.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.missing.machine-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.missing.think-number",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.dec.place-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.dec.place-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.dec.order-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.dec.order-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.dec.order-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decadd.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decsub.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decmul.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decmul.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decmul.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.decmul.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.pat.add-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.pat.add-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.pat.sub-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.pat.mul-word",
+   "verdict": "fix",
+   "reason": "A pumpkin patch that triples every week to 729 pumpkins by week 6 is not believable.",
+   "fix": "\"Baraka tells 3 friends a piece of school news in week 1. Each week, everyone who knows tells 3 more ... How many people hear it in week 6?\" or keep pumpkins but stop at week 3 or 4."
+  },
+  {
+   "id": "g5.pat.mul-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.round.news-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.round.crowd-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.round.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.length.est-trip-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mass.shop-left",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mass.parcels-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.mass.written-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.cap.dairy-left",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.cap.drums-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.cap.cups-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.cap.sensible-why",
+   "verdict": "fix",
+   "reason": "The reasons are glued to the wrong amounts (\"2 millilitres, because a big number means a big container\"; \"200 litres, because small units are always the right choice\"), so the wrong options read as nonsense and give the answer away.",
+   "fix": "Pair each wrong reason with an amount it fits: \"2 ml, because small units are always the right choice\"; \"200 litres, because a big number means a big container\"."
+  },
+  {
+   "id": "g5.frac.sub-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.frac.sub-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.frac.add-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.frac.equiv-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.length.cloth-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.area.tile-floor",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5.whole.words-to-digits",
+   "verdict": "fix",
+   "reason": "Awkward wording: \"raised eighty-eight thousand, nine hundred shillings in words\".",
+   "fix": "\"A notice says, in words, that Amina's school raised eighty-eight thousand, nine hundred shillings. Write the amount in figures.\""
+  },
+  {
+   "id": "g5c.whole.pv.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.pv.digit-in",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.pv.build",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.tv.worth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.tv.expand",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.tv.rebuild-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.words.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.words.cheque",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.words.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.sym.news",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.sym.match",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.sym.dictate",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cmp.longer",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cmp.symbol",
+   "verdict": "fix",
+   "reason": "\"Fill in the symbol so the statement is true, using the largest number as the guide\" is confusing; the last clause means nothing to a child.",
+   "fix": "\"Choose the symbol that makes the statement true: 99,017 ___ 98,117\""
+  },
+  {
+   "id": "g5c.whole.cmp.explain",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.ord.increasing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.ord.distances",
+   "verdict": "fix",
+   "reason": "\"The distances in metres from a school to three markets are: Kisumu 6,603, Mombasa 3,907 and Garissa 6,606\": three towns hundreds of kilometres apart cannot all be 4 to 7 km from one school.",
+   "fix": "Name local markets: \"the fish market 6,603 m, the cattle market 3,907 m and the fruit market 6,606 m\"."
+  },
+  {
+   "id": "g5c.whole.ord.out-of-place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rh.fees",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rh.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rh.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rt.crowd",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rt.both",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.rt.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d2.yesno",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d2.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d2.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d510.packs",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d510.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.d510.pattern",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.dp.share",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.dp.pack",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.dp.coins",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cf.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cf.common",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cf.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.hcf.find",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.hcf.truefalse",
+   "verdict": "fix",
+   "reason": "\"Is he right?\" is answered with \"False\" or \"True: it divides both\", and 72 does not divide 24 or 36, so the wrong option is not a believable reason.",
+   "fix": "Options: \"No. 72 is a multiple of both, not a factor; the GCD is 12\" / \"Yes, because 72 is the biggest number linked to both\"."
+  },
+  {
+   "id": "g5c.whole.hcf.three",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.hp.ribbon",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.hp.bags",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.hp.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cm.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cm.common",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.cm.yesno",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.lcm.find",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.lcm.truefalse",
+   "verdict": "fix",
+   "reason": "The stem says \"Give a reason\" but the options are only True and False.",
+   "fix": "Drop \"Give a reason\", or give reasoned options: \"False. 10 is the smallest; 5 and 10 both go into 10\" / \"True. 5 × 10 = 50\"."
+  },
+  {
+   "id": "g5c.whole.lcm.three",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.lp.matatu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.lp.clock",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.whole.lp.packs",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.noreg.harvest",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.noreg.zeros",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.noreg.different-lengths",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.dbl.fees",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.dbl.nines",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.dbl.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.sit.words",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.sit.extra",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.sit.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e100.round",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e100.best",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e100.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e1000.round",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e1000.both",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.e1000.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.chk.reasonable",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.chk.must-be-wrong",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.chk.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.pat.next",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.pat.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.pat.nth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.cre.rule",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.add.cre.make",
+   "verdict": "fix",
+   "reason": "\"Starts with sh 40,000 and adds sh 25,000 every month. How much in the fourth month?\" can mean 40,000 + 3 × 25,000 (key 115,000) or 40,000 + 4 × 25,000 (140,000, listed as wrong).",
+   "fix": "\"In month 1 the chama has sh 40,000. Each month after that it adds sh 25,000. How much does it have in month 4?\""
+  },
+  {
+   "id": "g5c.add.cre.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.noreg.stock",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.noreg.short",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.noreg.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.reg.budget",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.reg.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.reg.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.zero.round",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.zero.note",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.zero.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.wp.fewer",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.wp.target",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.wp.sentence",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.round.carry",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.round.both",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.round.halfway",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.est.thousand",
+   "verdict": "fix",
+   "reason": "\"A county had 62,977 learners last year and 25,251 learners in a smaller county\" mixes a year and a second county.",
+   "fix": "\"One county has 62,977 learners and a smaller county has 25,251. Estimate how many more learners the first county has ...\""
+  },
+  {
+   "id": "g5c.sub.est.hundred",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.sub.est.reasonable",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.calc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.calc.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.calc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.prob.money",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.prob.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.comb.prob.sentence",
+   "verdict": "fix",
+   "reason": "\"A bus had 41,000 passengers counted in one week. 6,000 got off at the first stage.\" is not believable.",
+   "fix": "\"A train had 410 passengers. 60 got off at the first station and 150 got on at the next. Which number sentence shows the passengers on the train now?\""
+  },
+  {
+   "id": "g5c.subpat.next",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.subpat.rule",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.subpat.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.subcre.stop",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.subcre.make",
+   "verdict": "fix",
+   "reason": "The keyed list goes below zero (80,000; 55,000; 30,000; 5,000; -20,000); negative numbers are not in the Grade 5 design, and the sister family says a tank \"cannot go below zero\".",
+   "fix": "Ask for the first four terms (80,000; 55,000; 30,000; 5,000), or choose a start and rule that stay positive for five terms."
+  },
+  {
+   "id": "g5c.subcre.spot",
+   "verdict": "fix",
+   "reason": "The working ends at -10,000, a negative number Grade 5 has not met.",
+   "fix": "Start at 115,000 so all four terms stay positive (115,000; 90,000; 65,000; 40,000)."
+  },
+  {
+   "id": "g5c.mul.d1.packets",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.d1.zero",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.d1.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.d2.grid",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.d2.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.d2.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.wp.buses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.wp.change",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.wp.sentence",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.est.round",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.est.best",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.est.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.chk.reasonable",
+   "verdict": "fix",
+   "reason": "\"Rounded to tens, the sum is 2,000\" for 35 × 46: it is a product, not a sum.",
+   "fix": "\"Rounded to tens, the estimate is 40 × 50 = 2,000.\""
+  },
+  {
+   "id": "g5c.mul.chk.money",
+   "verdict": "fix",
+   "reason": "\"If the money is enough, answer 1. If it is not enough, answer 0.\" asks a child to code yes/no as a number.",
+   "fix": "Make it a choice: \"Is the money enough?\" options \"Yes\", \"No, the estimate is about sh 7,800\"."
+  },
+  {
+   "id": "g5c.mul.chk.wrong",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.pat.next",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.pat.first",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.pat.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.cre.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.cre.stop",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mul.cre.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d1.zero",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d1.remainder",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d1.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d2.long",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d2.zero",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.d2.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.wp.roundup",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.wp.left",
+   "verdict": "fix",
+   "reason": "\"Ochieng has sh 825 ... She buys as many as she can\": Ochieng is a boy's name.",
+   "fix": "Take the pronoun from the name list (\"Ochieng ... He\" or \"Achieng ... She\")."
+  },
+  {
+   "id": "g5c.div.wp.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.fam.write",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.fam.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.fam.tf",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.chk.verify",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.chk.dividend",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.chk.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.k.grams",
+   "verdict": "fix",
+   "reason": "Brand name in a question (\"A packet of royco\").",
+   "fix": "\"A packet of soup mix weighs 75 g.\""
+  },
+  {
+   "id": "g5c.div.k.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.k.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.est.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.est.best",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.div.est.reasonable",
+   "verdict": "fix",
+   "reason": "\"Juma says 814 ÷ 27 is about 30. Rounding both numbers to tens gives 27.\" is garbled: 27 is the estimate, not the rounding.",
+   "fix": "\"Juma works out 814 ÷ 27 and gets 30 remainder 4. Rounding both numbers to tens gives 810 ÷ 30 = 27. Is his answer sensible?\""
+  },
+  {
+   "id": "g5c.ops.order.value",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.ops.order.addsub",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.ops.order.spot",
+   "verdict": "fix",
+   "reason": "The working shows \"16 ÷ 3 = 5.333333333333333\", a computer float, to a Grade 5 child.",
+   "fix": "Draw numbers so the wrong left-to-right result divides exactly (for example 10 + 8 ÷ 2: 18 ÷ 2 = 9), or show \"5 remainder 1\"."
+  },
+  {
+   "id": "g5c.ops.prob.change",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.ops.prob.share",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.ops.prob.expr",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.eq.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.eq.who-more",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.eq.truefalse",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.simp.mandazi",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.simp.is-it",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.simp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.cl.loaf",
+   "verdict": "fix",
+   "reason": "Grammar: \"Two loaf of breads of the same size\".",
+   "fix": "\"Two loaves of bread of the same size\""
+  },
+  {
+   "id": "g5c.fra.cl.symbol",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.cl.whole",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.cu.plot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.cu.symbol",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.cu.method",
+   "verdict": "fix",
+   "reason": "\"In 42ths\" is not a word.",
+   "fix": "\"In forty-seconds (as 42nds), 35/42 < 36/42\""
+  },
+  {
+   "id": "g5c.fra.ord.inc",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.ord.walk",
+   "verdict": "fix",
+   "reason": "\"Rename the fractions as 8ths\" uses a digit for the word.",
+   "fix": "\"Rename the fractions as eighths.\""
+  },
+  {
+   "id": "g5c.fra.ord.out",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.add.flour",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.add.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.add.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.sub.pawpaw",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.sub.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.sub.line",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.addr.sugar",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.addr.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.addr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.subr.milk",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.subr.moremissing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.fra.subr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.place.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.place.size",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.place.chart",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.value.worth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.value.write",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.value.expanded",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Some draws repeat a digit (5.909, 2.206), and the part then asks \"What is the value of the digit 9?\" without saying which 9, so 0.9 is as right as 0.009.",
+   "fix": "Draw numbers with no repeated non-zero digit, or ask \"the value of the digit in the thousandths place\"."
+  },
+  {
+   "id": "g5c.dec.cmp.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.cmp.symbol",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.cmp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.ord.race",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.ord.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.ord.between",
+   "verdict": "fix",
+   "reason": "\"Answer 1 for yes, 0 for no\" asks a child to code yes/no as a number.",
+   "fix": "Use Yes / No options for each part."
+  },
+  {
+   "id": "g5c.dec.add.same.market",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.add.same.thousandths",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.add.same.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.addm.market",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.addm.whole",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.addm.price",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.sub.same.change",
+   "verdict": "fix",
+   "reason": "\"A metre of cloth is cut from a roll ... 2.38 metres were used\" contradicts itself.",
+   "fix": "\"Some cloth is cut from a roll. The roll was 8.13 metres long and 2.38 metres were used.\""
+  },
+  {
+   "id": "g5c.dec.sub.same.zero",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.sub.same.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.subm.whole",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.subm.extra",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.subm.change",
+   "verdict": "fix",
+   "reason": "A money answer is keyed as \"41.7 sh\"; money is written sh 41.70, and cents are hardly used in Kenyan prices.",
+   "fix": "Use whole shillings (sh 44 and sh 14) or show and accept \"sh 41.70\"."
+  },
+  {
+   "id": "g5c.dec.k.grams",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.k.missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dec.k.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.mean.pick",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One wrong option is the solved equation (\"a = 330\", \"b = 28\"), which is true and does describe the story, so a child who picks it is not wrong.",
+   "fix": "Drop the solved-equation option and use another form mistake, e.g. \"330 − a = 90\" or \"b − 10 = 28\"."
+  },
+  {
+   "id": "g5c.eq.mean.truefalse",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.mean.balance",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.mean.letter",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.fadd.spent",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One wrong option is the solved equation (\"a = 330\", \"b = 28\"), which is true and does describe the story, so a child who picks it is not wrong.",
+   "fix": "Drop the solved-equation option and use another form mistake, e.g. \"330 − a = 90\" or \"b − 10 = 28\"."
+  },
+  {
+   "id": "g5c.eq.fadd.more",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One \"wrong\" option is also a correct equation for the story (for example \"n = 9 ÷ 3\" beside the key \"3n = 9\", \"x = 8 × 4\" beside \"x ÷ 4 = 8\", \"a = 23 − 6\" beside \"a + 6 = 23\"), so two options are right in every draw.",
+   "fix": "Replace the equivalent equation with a wrong one that keeps the same mistake idea, e.g. \"n ÷ 3 = 9\" (for 3n = 9), \"x = 8 ÷ 4\" (for x ÷ 4 = 8), \"a = 23 + 6\" (for a + 6 = 23)."
+  },
+  {
+   "id": "g5c.eq.fadd.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The step marked as the mistake (\"Write n = 20\") is a true statement (n is 20); the working only skipped writing the equation, so no step is false.",
+   "fix": "Make step 3 a real wrong equation: \"Step 3: Write n − 15 = 35.\""
+  },
+  {
+   "id": "g5c.eq.fmul.times",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One \"wrong\" option is also a correct equation for the story (for example \"n = 9 ÷ 3\" beside the key \"3n = 9\", \"x = 8 × 4\" beside \"x ÷ 4 = 8\", \"a = 23 − 6\" beside \"a + 6 = 23\"), so two options are right in every draw.",
+   "fix": "Replace the equivalent equation with a wrong one that keeps the same mistake idea, e.g. \"n ÷ 3 = 9\" (for 3n = 9), \"x = 8 ÷ 4\" (for x ÷ 4 = 8), \"a = 23 + 6\" (for a + 6 = 23)."
+  },
+  {
+   "id": "g5c.eq.fmul.share",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One \"wrong\" option is also a correct equation for the story (for example \"n = 9 ÷ 3\" beside the key \"3n = 9\", \"x = 8 × 4\" beside \"x ÷ 4 = 8\", \"a = 23 − 6\" beside \"a + 6 = 23\"), so two options are right in every draw.",
+   "fix": "Replace the equivalent equation with a wrong one that keeps the same mistake idea, e.g. \"n ÷ 3 = 9\" (for 3n = 9), \"x = 8 ÷ 4\" (for x ÷ 4 = 8), \"a = 23 + 6\" (for a + 6 = 23)."
+  },
+  {
+   "id": "g5c.eq.fmul.cost",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.sadd.plus",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.sadd.minus",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.sadd.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.smul.groups",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.smul.divide",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.smul.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.ctx.sukuma",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.ctx.matatu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.ctx.sense",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.two.pens",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.two.order",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.eq.two.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.rel.parts",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.len.rel.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.rel.half",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.len.k2s.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.len.k2s.options",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.len.k2s.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.s2k.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.len.s2k.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.s2k.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.add.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.add.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.add.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.sub.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.sub.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.sub.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.mul.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.mul.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.mul.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.div.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.div.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.len.div.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.rel.parts",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.cap.rel.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.rel.half",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.cap.k2s.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.cap.k2s.options",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.cap.k2s.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.s2k.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.cap.s2k.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.s2k.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.add.word",
+   "verdict": "fix",
+   "reason": "\"one water tank with 5 l 530 ml of rainwater\": a tank holds far more; the amounts fit a jerrican.",
+   "fix": "\"Nyambura fills one jerrican with 5 l 530 ml of rainwater and a second jerrican with ...\""
+  },
+  {
+   "id": "g5c.cap.add.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.add.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.sub.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.sub.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.sub.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.mul.word",
+   "verdict": "fix",
+   "reason": "\"5 bottles with 5 l 550 ml of juice each\": bottles do not hold 5 litres.",
+   "fix": "\"5 jerricans with 5 l 550 ml of water each\""
+  },
+  {
+   "id": "g5c.cap.mul.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.mul.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.div.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.div.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.cap.div.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.rel.parts",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.mas.rel.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.rel.half",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.mas.k2s.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.mas.k2s.options",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.mas.k2s.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.s2k.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.mas.s2k.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.s2k.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.add.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.add.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.add.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.sub.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.sub.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.sub.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.mul.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.mul.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.mul.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.div.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.div.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mas.div.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.rel.parts",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.tim.rel.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.rel.half",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.k2s.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.tim.k2s.options",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.tim.k2s.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.s2k.word",
+   "verdict": "fix",
+   "reason": "Unit symbols are used as words in the sentence (\"one l\", \"a quarter of a km\", \"half of a kg\", \"How many m is that?\", \"How many s is that?\"); a Grade 5 reader sees \"a l\" or \"s\" and cannot read it aloud.",
+   "fix": "In sentences write the unit in words (one litre, a quarter of a kilometre, how many metres, how many seconds); keep the symbol only after a number (3 km 26 m). One change in g5c_units.js covers all of them."
+  },
+  {
+   "id": "g5c.tim.s2k.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.s2k.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.add.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.add.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.add.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.sub.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.sub.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.sub.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.mul.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.mul.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.mul.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.div.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.div.options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.tim.div.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmid.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmid.sign",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmid.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmest.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmest.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.lenc.kmest.sense",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlid.label",
+   "verdict": "fix",
+   "reason": "\"how much a bottle of soda holds\": a 2-litre bottle is also a bottle of soda, so litres is defensible.",
+   "fix": "\"how much a small 300 ml-size bottle of soda holds\" or \"a small glass bottle of soda\"."
+  },
+  {
+   "id": "g5c.capc.mlid.odd",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlid.more",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlscale.read",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlscale.step",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlscale.eye",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.fill.count",
+   "verdict": "fix",
+   "reason": "\"fills a cup using a 250 ml spoon 12 times\" gives a 3-litre cup and a 250 ml spoon.",
+   "fix": "\"Kiprono fills a bucket using a 250 ml cup 12 times. How many millilitres does the bucket hold?\""
+  },
+  {
+   "id": "g5c.capc.fill.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.fill.needed",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlest.best",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.capc.mlest.which",
+   "verdict": "fix",
+   "reason": "The stem gives the answers (\"The glass holds 200 ml and the bowl holds 600 ml, but he has not measured them yet\"), which is both a giveaway and a contradiction.",
+   "fix": "\"Musa has a tall thin glass and a short wide bowl. Which is likely to hold more, if he looks at the whole shape and not only the height?\""
+  },
+  {
+   "id": "g5c.capc.mlest.record",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.gram.label",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.gram.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.gram.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.unit.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.unit.complete",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.unit.size",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.bal.sum",
+   "verdict": "fix",
+   "reason": "Grammar: \"A onion balances ...\".",
+   "fix": "\"An onion balances ...\" (add onion to the a/an list in core.js polish)."
+  },
+  {
+   "id": "g5c.masc.bal.heavier",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.bal.which-masses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.scale.dial",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.scale.half",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.scale.diff",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.est.bench",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.est.heavier",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.masc.est.record",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.sec.hand",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.sec.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.sec.tf",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.dur.which",
+   "verdict": "fix",
+   "reason": "The key \"clapping your hands 10 times\" takes about 3 to 5 seconds, not 10.",
+   "fix": "Key \"counting slowly from 1 to 10\"; keep blinking, assembly and cooking ugali as wrong options."
+  },
+  {
+   "id": "g5c.timc.dur.measure",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.dur.order",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.read.analog",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.read.marks",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.read.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.dig.stopwatch",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.dig.clock",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.timc.dig.match",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.unit.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.unit.side2",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.unit.mean",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.cover.count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.cover.stamp",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.cover.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.real.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.real.unit",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.real.list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.rows.array",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.rows.partial",
+   "verdict": "fix",
+   "reason": "\"A rectangle shows 4 squares along the top and 3 squares down the side ... What is its area?\" never says the squares are 1 cm squares, yet the options are in cm².",
+   "fix": "\"... 4 one-centimetre squares along the top and 3 down the side ...\""
+  },
+  {
+   "id": "g5c.arec.rows.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.calc.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.calc.square",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.calc.labelled",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.prob.cloth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.prob.side",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.arec.prob.choose",
+   "verdict": "fix",
+   "reason": "\"A small garden bed is 17 cm long and 15 cm wide\" is far too small for a garden bed.",
+   "fix": "Use metres: \"17 m long and 15 m wide ... Perimeter: 64 m\"."
+  },
+  {
+   "id": "g5c.volc.cm3.cubes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cm3.edge",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cm3.mass",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.count.layers",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.count.picture",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.count.same",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.derive.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.derive.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.derive.rotate",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.calc.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.calc.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.calc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.prob.metre",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.prob.extra",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.prob.fill",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cubederive.build",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cubederive.tf",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cubederive.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cube.calc",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cube.dice",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.volc.cube.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bm.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bm.complete",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bm.who",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bi.fail",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bi.drop",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bi.reasons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bic.line",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bic.table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bic.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bt.balance",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bt.total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bt.afford",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tm.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tm.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tm.tf",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tr.amount",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tr.total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.tr.before",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bs.match",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.bs.loan",
+   "verdict": "fix",
+   "reason": "\"Otieno borrows ... No, because the bank gave her the money\": the options use \"her\" for Otieno.",
+   "fix": "Take the pronoun from the name list in the options too."
+  },
+  {
+   "id": "g5c.mon.bs.notes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.mt.pin",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.mt.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.mt.order",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.sf.plan",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.sf.safe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.mon.sf.small",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.hv.classify",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.hv.tilted",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.hv.letters",
+   "verdict": "fix",
+   "reason": "The table already gives E with 3 horizontal lines in its first row, then asks how many horizontal lines E has.",
+   "fix": "Remove E from the given rows (keep H, T, L) and ask only for E."
+  },
+  {
+   "id": "g5c.geol.drawhv.ruler",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawhv.how",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawhv.spot",
+   "verdict": "fix",
+   "reason": "The feedback says \"measuring starts from 0\", but drawing from the 1 mark to the 7 mark does give 6 cm, and g5c.geol.drawhv.ruler teaches exactly that (1 cm to 9 cm is 8 cm). Only the leaning ruler is wrong.",
+   "fix": "Step 2: \"Turn the book so that the ruler leans, and draw from the 0 mark to the 6 mark.\" Feedback: \"A vertical line goes straight up the page; keep the book straight.\""
+  },
+  {
+   "id": "g5c.geol.perp.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.perp.shape",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.perp.tilted",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawperp.tool",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawperp.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawperp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.par.pairs",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.par.shape",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.par.sort",
+   "verdict": "fix",
+   "reason": "\"Choose one that is parallel and is a railway\" gives the answer away and reads oddly.",
+   "fix": "\"Which pair of lines is parallel?\" (the options already leave out the book cover)."
+  },
+  {
+   "id": "g5c.geol.drawpar.how",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawpar.dist",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geol.drawpar.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.turn.degrees",
+   "verdict": "fix",
+   "reason": "\"A door-handle turns through full turn\": missing \"a\", and a door handle does not make a full turn.",
+   "fix": "\"A wheel turns through a full turn. How many degrees is that?\""
+  },
+  {
+   "id": "g5c.geoa.turn.clock",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.turn.compass",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.deg.arms",
+   "verdict": "fix",
+   "reason": "The options name Angle P and Angle Q but the stem never says which is which.",
+   "fix": "\"Kamau draws angle P of 50° with arms 9 cm long and angle Q of 50° with arms 2 cm long. Which angle is bigger?\""
+  },
+  {
+   "id": "g5c.geoa.deg.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.deg.right",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.prot.scale",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.prot.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.prot.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.meas.place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.meas.tilted",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.meas.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.ctx.unit",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.ctx.sense",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.ctx.bigger",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.env.right",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.env.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geoa.env.roof",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.name.object",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.name.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.name.odd",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.feat.surfaces",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.feat.count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.feat.guess",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.dim.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.dim.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.dim.match",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.face.count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.geo3.face.shape",
+   "verdict": "fix",
+   "reason": "Brand name in a question (\"a tin of Kimbo\").",
+   "fix": "\"a tin of cooking fat\""
+  },
+  {
+   "id": "g5c.geo3.face.tf",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.plan.categories",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.plan.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.plan.method",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.col.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.col.error",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.col.fix",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tab.headings",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tab.align",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tab.build",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tg.draw",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tg.count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tg.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.traw.drinks",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.traw.sizes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.traw.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tf.read",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.tf.complete",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The question asks for \"the total frequency of the two rows together\", but the key is only the Orange frequency; the true total is listed as a wrong option with the feedback \"The question asks for the missing frequency\".",
+   "fix": "\"Complete the frequency column. What is the frequency of Orange?\""
+  },
+  {
+   "id": "g5c.dat.tf.bigger",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.prep.rows",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.prep.total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.prep.check",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.read.most",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.read.count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.read.least",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.cmp.more",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.cmp.total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.cmp.not",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.inf.majority",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.inf.decide",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g5c.dat.inf.support",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
