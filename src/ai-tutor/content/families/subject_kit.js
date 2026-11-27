@@ -52,16 +52,23 @@ export function makeKit({ subject, grade, prefix, map, signed }) {
   // What a child reads after a wrong answer: the explanation for this very question first (the case's own "why"), then the
   // library's line naming the idea behind the mistake. The library line alone could miss the option picked, so it never
   // stands by itself; a wrong answer may still carry its own feedback in place of both.
-  const feedback = (code, own, why) => {
+  // A library line is often the worked example of one row ("Choose a gentle expression: passed away."); shown under
+  // another row it names a word the child never saw (blind reviews, 28 Nov 2026). It is shown only when it shares a word
+  // of four or more letters with the question or its options; else the case's own "why" stands alone.
+  const STOP = new Set(['that', 'this', 'with', 'from', 'which', 'what', 'when', 'where', 'word', 'words', 'answer', 'they', 'their', 'there', 'them', 'have', 'does', 'only', 'about', 'into', 'your', 'will', 'should', 'would', 'because', 'kwa', 'ambayo', 'hiyo', 'hili', 'neno', 'maneno', 'jibu', 'sentensi', 'lakini', 'kama']);
+  const content = (t) => new Set([...String(t).toLowerCase().matchAll(/[\p{L}]{4,}/gu)].map(m => m[0]).filter(w => !STOP.has(w)));
+  const feedback = (code, own, why, ctx) => {
     if (own) return own;
     const f = MIS_FEEDBACK[code];
     if (!f) throw new Error(`${subject} family: no misconception ${code}`);
+    if (ctx && why) { const c = content(ctx); if (![...content(f)].some(w => c.has(w))) return why; }
     return why ? `${why} ${f}` : f;
   };
 
   const choose = (cases, opt = {}) => () => {
     const [q, r, w, why, extra = {}] = pick(cases);
-    const wrong = wrongs3(w).map(([text, mis, own]) => ({ text: String(text), right: false, why: feedback(mis, own, why), mis }));
+    const ctx = [q, r, ...w.map(x => x[0])].join(' ');
+    const wrong = wrongs3(w).map(([text, mis, own]) => ({ text: String(text), right: false, why: feedback(mis, own, why, ctx), mis }));
     const texts = [String(r), ...wrong.map(x => x.text)];
     if (new Set(texts).size !== texts.length) return null;
     const options = shuffle([{ text: String(r), right: true }, ...wrong]);
@@ -71,7 +78,8 @@ export function makeKit({ subject, grade, prefix, map, signed }) {
 
   const typed = (cases, opt = {}) => () => {
     const [q, a, ok = [], w, why, extra = {}] = pick(cases);
-    const wrong = wrongs3(w).map(([text, mis, own]) => [String(text), feedback(mis, own, why), mis]);
+    const ctx = [q, a, ...w.map(x => x[0])].join(' ');
+    const wrong = wrongs3(w).map(([text, mis, own]) => [String(text), feedback(mis, own, why, ctx), mis]);
     if (new Set([a, ...wrong.map(x => x[0])]).size !== wrong.length + 1) return null;
     const the = String(a).replace(/^(the|a|an) /i, '');
     return { question: q, answer: a, accepts: [...new Set([the, `the ${the}`, ...ok])], wrong, instruction: extra.i || opt.instruction || 'Type your answer.',
@@ -94,5 +102,25 @@ export function makeKit({ subject, grade, prefix, map, signed }) {
     const draw = () => gen();
     return family({ reviewed: signed.includes(id), subject, ...rest, id, form, rung, skill: code, cskill: code, outcome, draw, make: x => x, check: () => true });
   };
-  return { choose, typed, spot, sfam, pick, shuffle, tbl };
+  // An S() row (Grade 7-9 kits) is [question, right, wrong, wrong, wrong] with no code per wrong answer. The 27 Nov kits
+  // coded each wrong by its column and showed that code's library line, which is the worked example of another row
+  // (blind reviews 28 Nov 2026: a child who picked "yule" for "huyu" read "Sisi ni nafsi ya kwanza wingi."). Now a wrong
+  // answer is filed under the skill's code whose library line is about this row (it names the row's right answer, else the
+  // wrong answer), and the child reads the family reason with that line only when it names this row, else a line built
+  // from the row itself.
+  const lang = subject === 'kiswahili' ? 'sw' : 'en';
+  const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const names = (line, word) => !!line && new RegExp(`(^|[^\\p{L}])${esc(word)}($|[^\\p{L}])`, 'iu').test(line);
+  const rowCase = (q, r, w, why, codes) => {
+    const forRight = codes.find(c => names(MIS_FEEDBACK[c], r));
+    const wrongs = w.map((t, i) => {
+      const code = forRight || codes.find(c => names(MIS_FEEDBACK[c], t)) || codes[i % codes.length];
+      if (!MIS_FEEDBACK[code]) throw new Error(`${subject} family: no misconception ${code}`);
+      const lib = MIS_FEEDBACK[code];
+      const line = names(lib, r) || names(lib, t) ? lib : lang === 'sw' ? `Jibu ni "${r}", si "${t}".` : `The answer is "${r}", not "${t}".`;
+      return [t, code, why ? `${why} ${line}` : line];
+    });
+    return [q, r, wrongs, why];
+  };
+  return { choose, typed, spot, sfam, pick, shuffle, tbl, rowCase };
 }

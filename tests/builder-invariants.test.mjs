@@ -366,3 +366,30 @@ test('the audience lint also flags a child who has not eaten or wears torn cloth
   assert.ok(audienceProblem('Amina gave her last coin away, though she had not eaten all day.'));
   assert.ok(audienceProblem("Wanjiru laughed at the new girl's torn shoes."));
 });
+
+// 13. S() kits (Grades 7-9): each wrong answer is coded for its own row, and no library line names another row
+//     (blind reviews of Kiswahili G8-G9 and English G9, 28 Nov 2026).
+import { makeKit } from '../src/ai-tutor/content/families/subject_kit.js';
+test('rowCase files a wrong answer under the code about its row and never shows another row\'s worked example', () => {
+  const MIS = { M_A: 'Sisi ni nafsi ya kwanza wingi.', M_B: 'Huyu huonyesha aliye karibu.', M_C: 'Wawili ni kiwakilishi cha idadi.' };
+  const kit = makeKit({ subject: 'kiswahili', grade: 8, prefix: 'KISW', signed: [], map: { skills: {}, outcomes: {}, misFeedback: MIS } });
+  const [, , w] = kit.rowCase('Ni kiwakilishi kipi cha kuonyesha mtu aliye karibu?', 'huyu', ['yule', 'wao', 'ninyi'], 'Huyu, huyo na yule huonyesha.', ['M_A', 'M_B', 'M_C']);
+  assert.deepEqual(w.map(x => x[1]), ['M_B', 'M_B', 'M_B']);
+  assert.ok(w.every(x => !x[2].includes('Sisi ni nafsi')));
+  const [, , w2] = kit.rowCase('Wanafunzi walifika. ___ walikaa mbele.', 'Wao', ['Sisi', 'Mimi', 'Wewe'], 'Wao ni nafsi ya tatu wingi.', ['M_A', 'M_B', 'M_C']);
+  assert.equal(w2[0][1], 'M_A'); assert.match(w2[0][2], /Sisi ni nafsi/);
+  assert.match(w2[1][2], /Jibu ni "Wao", si "Mimi"\./);
+});
+test('in every Grade 7-9 subject-kit family a wrong answer\'s library line shares a word with its question or options', () => {
+  const bad = [];
+  const words = (t) => new Set([...String(t).toLowerCase().matchAll(/[\p{L}]{4,}/gu)].map(m => m[0]));
+  for (const { f, p } of allDraws()) {
+    if (!/^(agriculture|cre|creativearts|english|integratedscience|kiswahili|pretechnical|socialstudies)[789]\./.test(f.id) || !p.choices) continue;
+    const ctx = words([p.question, ...p.choices].join(' '));
+    for (const m of p.misconceptions || []) if (/Sisi ni nafsi ya kwanza wingi/.test(m.feedback) && !ctx.has('sisi')) bad.push(`${f.id}: ${m.when} | ${m.feedback}`);
+  }
+  assert.deepEqual(short(bad), []);
+  const vn = ALL_FAMILIES.find(x => x.id === 'kiswahili8.vn.direct');
+  for (let i = 0; i < 40; i++) { const { p } = drawFamily(vn); if (p.answer !== 'huyu') continue;
+    for (const m of p.misconceptions) assert.ok(!/Sisi ni nafsi/.test(m.feedback), m.feedback); }
+});

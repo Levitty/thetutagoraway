@@ -5,7 +5,7 @@ import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.agriculture.g7.
 import { SIGNED } from './agriculture_g7_signed.js';
 
 export { pick, shuffle, tbl };
-export const { choose, typed, spot, sfam } = makeKit({
+export const { choose, typed, spot, sfam, rowCase } = makeKit({
   subject: 'agriculture', grade: 7, prefix: 'AGRI', signed: SIGNED,
   map: { skills: SKILLS, outcomes: OUTCOMES, misFeedback: MIS_FEEDBACK },
 });
@@ -20,7 +20,7 @@ export const sp = (q, a, b, f, fix, mis) => movable([q, [[a, true], [b, true], [
 // oc is a letter or [story letter, spot letter, direct letter] to spread the official outcomes over the families.
 export const S = (tag, sub, skill, codes, h, direct, story, spots, oc) => {
   const mc = (i) => `M_AG7_${codes[i]}`;
-  const cases = (rows) => rows.map(([q, r, ...w]) => c(q, r, h[1], ...w.map((t, i) => [mc(i % codes.length), t])));
+  const cases = (rows) => rows.map(([q, r, ...w]) => rowCase(q, r, w, h[1], codes.map((_, i) => mc(i))));   // each wrong answer coded for its own row (subject_kit.js rowCase)
   const hint = { h, s1: h[0] };
   return [
     fam(`${tag}.direct`, `${sub}${skill}`, 'direct', 1, choose(cases(direct), hint), [].concat(oc || [])[2]),
