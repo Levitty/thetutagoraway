@@ -1,0 +1,278 @@
+{
+ "subject": "agriculture",
+ "grade": 6,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in agriculture_g6_a.js to _d.js was read and answered before the key; farming, food and laundry facts checked; no paid calls). An Agriculture and Nutrition teacher must still confirm.",
+ "scope": "All 51 Grade 6 Agriculture and Nutrition families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip. Erosion types and controls, seedbeds, wildlife deterrents (beehive and chilli fences, kei apple hedge), small-animal care, drying and storing, cooking methods, grooming, stain removal and crochet are all right for the KICD design.",
+  "The five 19 Nov depth-pass find-the-mistake families on procedures (deterrents, drying, baking, stains, crochet) put the false step at a place chosen from the question text, so a working can read out of order (\"She spread them on the bare ground. | She washed and peeled the mangoes. | She cut them...\"). One change in T() fixes all.",
+  "Two crochet families disagree on what comes first (a row of chain stitches, or a slip knot). Both are taught; a slip knot comes before the chain. A teacher may want one wording.",
+  "Several older direct families have wrong options no child would pick (\"A stone\", \"A cactus\" for a crop in a moist bed)."
+ ],
+ "families": [
+  {
+   "id": "agriculture6.er.ty.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.er.ty.cause",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.er.ty.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.er.ct.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.er.ct.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.er.ct.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wt.sb.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wt.sb.place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wt.sb.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wl.dt.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wl.dt.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.wl.dt.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.sm.sa.routine",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.sm.sa.care",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.sm.sa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ps.pr.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ps.pr.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ps.pr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ck.cm.method",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ck.cm.food",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ck.cm.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.gm.bc.practice",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.gm.bc.why",
+   "verdict": "fix",
+   "reason": "In \"Otieno brushes his teeth once a week. What may happen?\" the wrong option \"Nothing will happen to it however long it stays\" is copied from a grain-storage item and does not fit teeth.",
+   "fix": "Wrong option: \"Nothing will happen to his teeth\"."
+  },
+  {
+   "id": "agriculture6.gm.bc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ls.st.treat",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ls.st.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ls.st.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.cr.cs.tool",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.cr.cs.order",
+   "verdict": "keep",
+   "reason": "",
+   "note": "teacher to confirm: \"a row of chain stitches\" first, while csg6 says a slip knot is made first"
+  },
+  {
+   "id": "agriculture6.cr.cs.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.mb.gd.what",
+   "verdict": "keep",
+   "reason": "",
+   "note": "wrong options no child would pick (\"A stone\", \"A cactus\", \"A tall tree\")"
+  },
+  {
+   "id": "agriculture6.mb.gd.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.mb.gd.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ds.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ds.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ds.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g6_lib.js: the false step is put at a place chosen from the question text, not from the order of the work, so in a procedure it can land before the steps that must come first. Otieno: \"He left it in the same place all season (false). | He made it from old clothes and sticks. | He put it where birds land.\"",
+   "fix": "In T(), keep the true steps in the order of the work and never put the false step first (as subject_kit.js arrange() does on qa/builder-fixes); or write each row with the false step at its natural place. Otieno: \"He made it from old clothes and sticks. | He put it where birds land. | He left it in the same place all season because it works for ever. (false)\""
+  },
+  {
+   "id": "agriculture6.rh.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.rh.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.rh.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.dry.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.dry.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.dry.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g6_lib.js: the false step is put at a place chosen from the question text, not from the order of the work, so in a procedure it can land before the steps that must come first. Faith: \"She spread them on the bare ground in the sun (false). | She washed and peeled the mangoes. | She cut them in thin, even slices.\" Lilian is out of order too.",
+   "fix": "In T(), keep the true steps in the order of the work and never put the false step first (as subject_kit.js arrange() does on qa/builder-fixes); or write each row with the false step at its natural place. Faith: \"She washed and peeled the mangoes. | She cut them in thin, even slices. | She spread them on the bare ground in the sun. (false)\""
+  },
+  {
+   "id": "agriculture6.cpg6.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.cpg6.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.cpg6.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g6_lib.js: the false step is put at a place chosen from the question text, not from the order of the work, so in a procedure it can land before the steps that must come first. Barasa opens the oven before he shapes the dough; Achieng rubs in the fat before she sifts the flour.",
+   "fix": "In T(), keep the true steps in the order of the work and never put the false step first (as subject_kit.js arrange() does on qa/builder-fixes); or write each row with the false step at its natural place. Barasa: \"He shaped the dough. | He put it in a hot oven. | He opened the door often to help the scones cook. (false)\"; Achieng: \"She sifted the flour. | She cut the fat into small pieces. | She rubbed it in with her palms, pressing hard. (false)\""
+  },
+  {
+   "id": "agriculture6.ss.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ss.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.ss.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g6_lib.js: the false step is put at a place chosen from the question text, not from the order of the work, so in a procedure it can land before the steps that must come first. Nduta irons the cloth before she rinses and dries it.",
+   "fix": "In T(), keep the true steps in the order of the work and never put the false step first (as subject_kit.js arrange() does on qa/builder-fixes); or write each row with the false step at its natural place. Nduta: \"She rinsed the cloth. | She dried it. | She ironed it before checking the stain was gone. (false)\""
+  },
+  {
+   "id": "agriculture6.csg6.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.csg6.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture6.csg6.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g6_lib.js: the false step is put at a place chosen from the question text, not from the order of the work, so in a procedure it can land before the steps that must come first. Halima makes the chain before the slip knot; Wafula skips the turning chain before making the chain.",
+   "fix": "In T(), keep the true steps in the order of the work and never put the false step first (as subject_kit.js arrange() does on qa/builder-fixes); or write each row with the false step at its natural place. Halima: \"She made a slip knot. | She held the hook and yarn. | She made a chain without counting it. (false)\"; Wafula: \"He made a slip knot. | He made a chain. | At the row ends he skipped the turning chain. (false)\""
+  }
+ ]
+}
