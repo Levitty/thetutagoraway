@@ -18,6 +18,7 @@
 // ============================================================================
 import { randInt, pick } from '../schema.js';
 import { family } from './core.js';
+import { splitCue, hasCue, letterCue, showCue } from './gap_cue.js';   // a typed gap needs a cue (27 Nov 2026)
 import { person } from './kenya.js';
 
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -47,7 +48,7 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
       const line = MIS_FEEDBACK[mc];
       return [String(w), mc, line.length < 30 ? `${line} ${because}` : line];   // a very short library line is read with the reason
     });
-    return { text: it[0], right: String(it[1]), wrongs, because };
+    return { ...splitCue(it[0]), right: String(it[1]), wrongs, because };
   };
 
   const choices = (right, wrongs) => {
@@ -66,12 +67,14 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
     if (!options) return null;
     return { question: blankOf(it.text) ? `${stem} "${it.text}"` : it.text, options, instruction: 'Choose the best answer.', hints, steps: steps(it) };
   };
-  // type the missing word
+  // type the missing word. This family is spelling practice beside a tap family on the same pool, so an item with no
+  // cue of its own shows the word's letters, jumbled: the child spells a known word, never guesses which word (gap_cue.js).
   const typed = (pool, { hints }) => (cskill) => {
-    const it = pick(pool.map(x => parse(cskill, x)));
+    const raw = pick(pool.map(x => parse(cskill, x)));
+    const it = hasCue(raw) ? raw : { ...raw, cue: letterCue(raw.right) };
     const names = (h) => it.right.length >= 3 && new RegExp(`(^|[^A-Za-z])${esc(it.right)}([^A-Za-z]|$)`, 'i').test(h);
     const safe = [...hints, 'Look at the words around the gap.', 'Try each word you know in the gap. Which one fits?', 'Say the sentence out loud, then fill the gap.'].filter(h => !names(h)).slice(0, 2);
-    return { question: `Spell it yourself. Type the one missing word into the box below, then press check. "${it.text}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
+    return { question: `Spell it yourself. Type the one missing word into the box below, then press check. "${showCue(it)}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
       instruction: 'Type your answer.', hints: [...safe, `The word starts with "${it.right[0]}".`], steps: steps(it), chk: (a) => String(a) === it.right };
   };
   // three short sentences by a child, one with the mistake

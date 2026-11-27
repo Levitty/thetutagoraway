@@ -89,6 +89,7 @@ function buildProblem(def, d) {
   if (m.model) base.model = m.model;
   if (m.passage) base.passage = m.passage;   // a short text to read first (English comprehension): { title, text }
   if (m.mis) base.mis = [].concat(m.mis);
+  if (m.gapClosed) base.gapClosed = true;   // a typed gap whose author promised only the keyed answers fit (gap_cue.js)
   if (m.story !== false && def.form !== 'direct') base.story = true;
 
   if (m.parts) {

@@ -139,20 +139,20 @@ const ORDER_HINTS = H('Tafuta sentensi ya kwanza: inasema kilichotokea kwanza.',
 
 export const FAMILIES = [
   kw({ id: 'silabi.choose', cs: C_UNG, oc: 'a', kind: 'choose', form: 'direct', rung: 1, gen: choose(UNG.filter((_, i) => i % 2 === 0), { stem: 'Chagua neno sahihi:', hints: H('Tamka silabi ya kwanza, kisha ya pili.', 'Herufi za neno moja hukaa pamoja.') }) }),
-  kw({ id: 'silabi.gap', cs: C_UNG, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(UNG_GAP, { stem: 'Andika neno moja:', hints: H('Tamka silabi ya kwanza, kisha ya pili.', 'Andika herufi zote pamoja, bila nafasi.') }) }),
+  kw({ id: 'silabi.gap', cs: C_UNG, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(UNG_GAP, { closed: true, stem: 'Andika neno moja:', hints: H('Tamka silabi ya kwanza, kisha ya pili.', 'Andika herufi zote pamoja, bila nafasi.') }) }),
   ...one('silabi.mstari', C_UNG, UNG_W, { oc: 'b', tag: 'mstari', hints: H('Silabi za neno moja hukaa pamoja.', 'Neno moja huandikwa kwenye mstari mmoja.') }),
 
   ...duo('kikomo', C_KIK, KIK, { oc: ['c', 'a'], topic: 'zenye alama', hints: H('Je, sentensi inaeleza jambo au inauliza?', 'Sentensi huanza kwa herufi kubwa.') }),
   ...one('kikomo.matumizi', C_KIK, KIK_USE, { oc: 'a', tag: 'matumizi', hints: H('Kikomo huwekwa sentensi inapoisha.', 'Swali huishia kwa kiulizi.') }),
 
   ...one('imla.tahajia', C_IML, IML_W, { oc: 'a', tag: 'tahajia', hints: H('Tamka neno polepole, silabi moja moja.', 'Sikiliza sauti ya pua mwanzoni, na irabu mbili.') }),
-  kw({ id: 'imla.gap', cs: C_IML, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(IML, { stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole, silabi moja moja.', 'Sikiliza sauti ya pua mwanzoni, na irabu mbili.') }) }),
+  kw({ id: 'imla.gap', cs: C_IML, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(IML, { letters: true, stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole, silabi moja moja.', 'Sikiliza sauti ya pua mwanzoni, na irabu mbili.') }) }),
 
   ...one('maneno.tahajia', C_MAN, MAN_W, { oc: 'a', tag: 'tahajia', hints: H('Tamka neno polepole, silabi moja moja.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }),
-  kw({ id: 'maneno.gap', cs: C_MAN, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(MAN, { stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole, silabi moja moja.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }) }),
+  kw({ id: 'maneno.gap', cs: C_MAN, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(MAN, { letters: true, stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole, silabi moja moja.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }) }),
 
   ...one('tahajia.sentensi', C_TAH, TAH_S, { stem: 'Chagua sentensi sahihi.', oc: 'a', tag: 'sentensi', hints: H('Soma kila neno polepole.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }),
-  kw({ id: 'tahajia.gap', cs: C_TAH, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(TAH, { stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole kwa Kiswahili sanifu.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }) }),
+  kw({ id: 'tahajia.gap', cs: C_TAH, oc: 'b', kind: 'type', form: 'direct', rung: 2, gen: gap(TAH, { letters: true, stem: 'Andika neno linalokosekana kwa tahajia sahihi:', hints: H('Tamka neno polepole kwa Kiswahili sanifu.', 'Angalia r na l, sauti ya pua, na irabu mbili.') }) }),
 
   ...one('jikoni.mambo', C_KF9, KF9, { oc: 'a', tag: 'mambo', hints: H('Kifungu kina sentensi zinazoeleza kinachotokea.', 'Tumia wakati mmoja na maneno ya Kiswahili tu.') }),
   kw({ id: 'jikoni.panga', cs: C_KF9, oc: 'a', kind: 'order', form: 'steps', rung: 2, gen: order(KF9_ORD, { code: 'M1_INS_HALAFU_T9', why: ORDER_WHY, hints: ORDER_HINTS }) }),

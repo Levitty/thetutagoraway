@@ -15,6 +15,7 @@
 // ============================================================================
 import { randInt, pick } from '../schema.js';
 import { family } from './core.js';
+import { splitCue, gapPlan, showCue, chooseStem } from './gap_cue.js';   // a typed gap needs a cue (27 Nov 2026)
 import { person } from './kenya.js';
 
 export { randInt, pick, person };
@@ -72,7 +73,7 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
     const wrongs = it.slice(2).filter(Array.isArray).map(([w, code, why]) => [w, code, why || feedbackOf(cskill, code)]);
     const rights = String(it[1]).split('|');
     if (!because) throw new Error(`item "${it[0]}" has no because`);
-    return { text: it[0], right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
+    return { ...splitCue(it[0]), right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
   };
   const items = (cskill, pool) => pool.map(it => parse(cskill, it));
   const blankOf = (t) => t.includes('___');
@@ -90,11 +91,20 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
     return { question: q, options, instruction: instruction || 'Chagua jibu sahihi.', hints, steps: [it.because, jibu(it.right)] };
   };
   // gap: type the missing word. Only items with a gap.
-  const gap = (pool, { stem = 'Andika neno linalokosekana:', hints }) => (cskill) => {
-    const it = pick(items(cskill, pool.filter(x => blankOf(x[0]))));
-    return { question: pick([`${stem} "${it.text}"`, `Jaza pengo kwa kuandika neno moja: "${it.text}"`]), answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]),
+  const gap = (pool, { stem = 'Andika neno linalokosekana:', hints, closed, letters }) => (cskill) => {
+    const list = items(cskill, pool.filter(x => blankOf(x[0])));
+    const { typed } = gapPlan(list, { closed, letters });
+    if (!typed) {   // no cue in this pool, so a typed answer could be good Kiswahili and still marked wrong: a tap question (gap_cue.js)
+      const it = pick(list);
+      const options = mc(it.right, shuffle(it.wrongs).slice(0, 3).map(([w, code, why]) => [w, why, code]));
+      if (!options) return null;
+      return { question: pick([`${chooseStem(stem, 'sw')} "${it.text}"`, `Jaza pengo kwa kuchagua neno moja: "${it.text}"`]), options, instruction: 'Chagua jibu sahihi.', hints, steps: [it.because, jibu(it.right)] };
+    }
+    const it = pick(typed), shown = showCue(it);
+    return { question: pick([`${stem} "${shown}"`, `Jaza pengo kwa kuandika neno moja: "${shown}"`]), answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]), ...(it.closed ? { gapClosed: true } : {}),
       instruction: 'Andika jibu lako.', hints: [...hints, `Jibu linaanza na herufi "${it.right[0]}".`], steps: [it.because, `Jibu ni "${it.right}".`], chk: (a) => [it.right, ...it.alt].includes(String(a)) };
   };
+
   // spot: a child's four sentences, one wrong.
   const spot = (pool, { topic, hints }) => (cskill) => {
     const four = shuffle(items(cskill, pool.filter(x => x.length > 2))).slice(0, 4);
@@ -112,7 +122,7 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   const half = (pool, r) => pool.filter((_, i) => i % 2 === r);
   const trio = (key, cs, pool, { stem, hints, topic, rungs = [1, 2, 3], thinOk = false, oc = outcomeLetters(cs, 3), gapStem, tag }) => [
     kw({ id: `${key}.choose`, cs, oc: oc[0], form: 'direct', rung: rungs[0], kind: kindOf('choose', tag), gen: choose(half(pool, 0), { stem, hints }) }),
-    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), hints }) }),
+    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), letters: /tahajia/.test(gapStem || ''), hints }) }),   // a spelling gap: the letters are the cue
     kw({ id: `${key}.spot`, cs, oc: oc[2], form: 'spot', rung: rungs[2], kind: kindOf('spot', tag), gen: spot(pool, { topic, hints }) }),
   ];
   const duo = (key, cs, pool, { stem = 'Chagua sentensi sahihi.', hints, topic, oc = outcomeLetters(cs, 2), tag, rung = 1 }) => [

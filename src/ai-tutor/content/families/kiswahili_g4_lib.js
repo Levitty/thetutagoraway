@@ -16,6 +16,7 @@
 // ============================================================================
 import { randInt, pick } from '../schema.js';
 import { family } from './core.js';
+import { splitCue, gapPlan, showCue, chooseStem } from './gap_cue.js';   // a typed gap needs a cue (27 Nov 2026)
 import { SIGNED } from './kiswahili_g4_signed.js';
 import { person } from './kenya.js';
 import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.kiswahili.g4.js';
@@ -76,7 +77,7 @@ const parse = (cskill, it) => {
   const wrongs = it.slice(2).filter(Array.isArray).map(([w, code, why]) => [w, code, why || feedbackOf(cskill, code)]);
   const rights = String(it[1]).split('|');
   if (!because) throw new Error(`item "${it[0]}" has no because`);
-  return { text: it[0], right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
+  return { ...splitCue(it[0]), right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
 };
 export const items = (cskill, pool) => pool.map(it => parse(cskill, it));
 const blankOf = (t) => t.includes('___');
@@ -96,9 +97,17 @@ export const choose = (pool, { stem = STEM.word, hints, n = 3, instruction }) =>
   return { question: asked(it, stem), options, instruction: instruction || 'Chagua jibu sahihi.', hints, steps: [it.because, `Jibu ni "${it.right}".`] };
 };
 // gap: type the missing word or words. Only for items with a gap.
-export const gap = (pool, { stem = 'Andika neno linalokosekana katika sentensi hii:', hints }) => (cskill) => {
-  const list = items(cskill, pool.filter(it => blankOf(it[0]))), it = pick(list);
-  return { question: `${stem} "${it.text}"`, answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]),
+export const gap = (pool, { stem = 'Andika neno linalokosekana katika sentensi hii:', hints, closed, letters }) => (cskill) => {
+  const list = items(cskill, pool.filter(it => blankOf(it[0])));
+  const { typed } = gapPlan(list, { closed, letters });
+  if (!typed) {   // no cue in this pool, so a typed answer could be good Kiswahili and still marked wrong: a tap question (gap_cue.js)
+    const it = pick(list);
+    const options = mc(it.right, shuffle(it.wrongs).slice(0, 3).map(([w, code, why]) => [w, why, code]));
+    if (!options) return null;
+    return { question: `${chooseStem(stem, 'sw')} "${it.text}"`, options, instruction: 'Chagua jibu sahihi.', hints, steps: [it.because, `Jibu ni "${it.right}".`] };
+  }
+  const it = pick(typed);
+  return { question: `${stem} "${showCue(it)}"`, answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]), ...(it.closed ? { gapClosed: true } : {}),
     instruction: 'Andika jibu lako.', hints: [...hints, `Jibu linaanza na herufi "${it.right[0]}".`], steps: [it.because, `Jibu ni "${it.right}".`], chk: (a) => [it.right, ...it.alt].includes(String(a)) };
 };
 // spot: a child's four sentences, one wrong.

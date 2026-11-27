@@ -15,6 +15,7 @@
 // ============================================================================
 import { randInt, pick } from '../schema.js';
 import { family } from './core.js';
+import { splitCue, gapPlan, showCue, chooseStem } from './gap_cue.js';   // a typed gap needs a cue (27 Nov 2026)
 import { SIGNED as SIGNED_ENGLISH } from './english_g4_signed.js';   // ids of English Grade 4 families a Kenyan English teacher has signed off
 import { person } from './kenya.js';
 import { SKILLS as SKILLS_E5, MIS_FEEDBACK as MIS_SHORT } from '../curriculumMap.english.g4.js';
@@ -72,7 +73,7 @@ const parse = (cskill, it) => {
   const wrongs = it.slice(2).filter(Array.isArray).map(([w, code, why]) => [w, code, why || feedbackOf(cskill, code)]);
   const rights = String(it[1]).split('|');
   if (!because) throw new Error(`item "${it[0]}" has no because`);
-  return { text: it[0], right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
+  return { ...splitCue(it[0]), right: rights[0], alt: rights.slice(1), wrongs, because, label: it.label };
 };
 export const items = (cskill, pool) => pool.map(it => parse(cskill, it));
 const blankOf = (t) => t.includes('___');
@@ -88,13 +89,20 @@ export const choose = (pool, { stem, hints, n = 3, instruction }) => (cskill) =>
   return { question: asked(it, stem), options, instruction: instruction || 'Choose the best answer.', hints, steps: [it.because, `The answer is "${it.right}".`] };
 };
 // gap: type the missing word or words. Only for items with a gap.
-export const gap = (pool, { stem, hints }) => (cskill) => {
-  const list = items(cskill, pool.filter(it => blankOf(it[0]))), it = pick(list);
+export const gap = (pool, { stem, hints, closed, letters }) => (cskill) => {
+  const list = items(cskill, pool.filter(it => blankOf(it[0])));
+  const { typed } = gapPlan(list, { closed, letters });
+  const it = pick(typed || list);
   const many = /\s/.test(it.right);
   // A hint that names the answer (a rule listing am, is, are, or me, him, her) would give it away: keep only the hints that do not, and pad with two plain ones.
   const names = (h) => [it.right, ...it.alt].some(a => a.length >= 3 && new RegExp(`(^|[^A-Za-z])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^A-Za-z]|$)`, 'i').test(h));
   const safe = [...hints.filter(h => !names(h)), 'Read this sentence once more, slowly.', 'Try each choice in your head. Which sounds right?'].slice(0, 2);
-  return { question: `${stem.replace('{what}', many ? 'words' : 'word')} "${it.text}"`, answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]),
+  if (!typed) {   // no cue in this pool, so a typed answer could be good English and still marked wrong: a tap question (gap_cue.js)
+    const options = mc(it.right, shuffle(it.wrongs).slice(0, 3).map(([w, code, why]) => [w, why, code]));
+    if (!options) return null;
+    return { question: `${chooseStem(stem).replace('{what}', many ? 'words' : 'word')} "${it.text}"`, options, instruction: 'Choose the best answer.', hints: safe, steps: [it.because, `The answer is "${it.right}".`] };
+  }
+  return { question: `${stem.replace('{what}', many ? 'words' : 'word')} "${showCue(it)}"`, answer: it.right, accepts: it.alt, wrong: it.wrongs.map(([w, code, why]) => [w, why, code]), ...(it.closed ? { gapClosed: true } : {}),
     instruction: 'Type your answer.', hints: [...safe, `The answer starts with "${it.right[0]}".`], steps: [it.because, `The answer is "${it.right}".`], chk: (a) => [it.right, ...it.alt].includes(String(a)) };
 };
 // spot: a child's four sentences, one wrong.

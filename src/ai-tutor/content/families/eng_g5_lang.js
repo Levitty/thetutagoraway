@@ -58,25 +58,25 @@ const REFL = [
 ];
 // ---------------------------------------------------------------- too ... to
 const TOO = [
-  ['The soup was ___ drink.', 'too hot to', ['too hot for to', 'M_TOO_FOR_TO'], ['too hot', 'M_TOO_MISSING_TO'], ['too hot that we', 'M_TOO_THAT'], 'Too + adjective + to + verb: too hot to drink.'],
-  ['The box was ___ me to lift.', 'too heavy for', ['too heavy to', 'M_TOO_FOR_VERB'], ['too heavy that', 'M_TOO_THAT'], ['too heavy for to', 'M_TOO_FOR_TO'], 'Before a person use for: too heavy for me.'],
-  ['Otieno was ___ stay awake.', 'too tired to', ['too tired that', 'M_TOO_THAT'], ['too tired for to', 'M_TOO_FOR_TO'], ['too tired', 'M_TOO_MISSING_TO'], 'Before a verb use to: too tired to stay awake.'],
-  ['The river is ___ the children to cross.', 'too deep for', ['too deep to', 'M_TOO_FOR_VERB'], ['too deep that', 'M_TOO_THAT'], ['too deep for to', 'M_TOO_FOR_TO'], 'Before the children use for: too deep for the children.'],
-  ['This tea is ___ drink.', 'too sweet to', ['too sweet for to', 'M_TOO_FOR_TO'], ['too sweet', 'M_TOO_MISSING_TO'], ['too sweet that', 'M_TOO_THAT'], 'Too + adjective + to + verb: too sweet to drink.'],
-  ['The gate was ___ Baraka to climb.', 'too high for', ['too high to', 'M_TOO_FOR_VERB'], ['too high that', 'M_TOO_THAT'], ['too high for to', 'M_TOO_FOR_TO'], 'Before a person use for: too high for Baraka.'],
-  ['It was ___ go outside, so we stayed in.', 'too cold to', ['too cold for to', 'M_TOO_FOR_TO'], ['too cold that', 'M_TOO_THAT'], ['too cold', 'M_TOO_MISSING_TO'], 'Before a verb use to: too cold to go outside.'],
-  ['The stone was ___ the little boy to move.', 'too big for', ['too big to', 'M_TOO_FOR_VERB'], ['too big that', 'M_TOO_THAT'], ['too big for to', 'M_TOO_FOR_TO'], 'Before the little boy use for: too big for the little boy.'],
+  ['The soup was ___ drink. {hot}', 'too hot to', ['too hot for to', 'M_TOO_FOR_TO'], ['too hot', 'M_TOO_MISSING_TO'], ['too hot that we', 'M_TOO_THAT'], 'Too + adjective + to + verb: too hot to drink.'],
+  ['The box was ___ me to lift. {heavy}', 'too heavy for', ['too heavy to', 'M_TOO_FOR_VERB'], ['too heavy that', 'M_TOO_THAT'], ['too heavy for to', 'M_TOO_FOR_TO'], 'Before a person use for: too heavy for me.'],
+  ['Otieno was ___ stay awake. {tired}', 'too tired to', ['too tired that', 'M_TOO_THAT'], ['too tired for to', 'M_TOO_FOR_TO'], ['too tired', 'M_TOO_MISSING_TO'], 'Before a verb use to: too tired to stay awake.'],
+  ['The river is ___ the children to cross. {deep}', 'too deep for', ['too deep to', 'M_TOO_FOR_VERB'], ['too deep that', 'M_TOO_THAT'], ['too deep for to', 'M_TOO_FOR_TO'], 'Before the children use for: too deep for the children.'],
+  ['This tea is ___ drink. {sweet}', 'too sweet to', ['too sweet for to', 'M_TOO_FOR_TO'], ['too sweet', 'M_TOO_MISSING_TO'], ['too sweet that', 'M_TOO_THAT'], 'Too + adjective + to + verb: too sweet to drink.'],
+  ['The gate was ___ Baraka to climb. {high}', 'too high for', ['too high to', 'M_TOO_FOR_VERB'], ['too high that', 'M_TOO_THAT'], ['too high for to', 'M_TOO_FOR_TO'], 'Before a person use for: too high for Baraka.'],
+  ['It was ___ go outside, so we stayed in. {cold}', 'too cold to', ['too cold for to', 'M_TOO_FOR_TO'], ['too cold that', 'M_TOO_THAT'], ['too cold', 'M_TOO_MISSING_TO'], 'Before a verb use to: too cold to go outside.'],
+  ['The stone was ___ the little boy to move. {big}', 'too big for', ['too big to', 'M_TOO_FOR_VERB'], ['too big that', 'M_TOO_THAT'], ['too big for to', 'M_TOO_FOR_TO'], 'Before the little boy use for: too big for the little boy.'],
 ];
 // ---------------------------------------------------------------- must / should with an adverb
 const MUST = [
-  ['You should ___ to elders.', 'speak politely', ['speak polite', 'M_MODAL_ADJECTIVE'], ['to speak politely', 'M_MODAL_TO'], ['speaking politely', 'M_MODAL_VERB_FORM'], 'Should + plain verb + adverb: speak politely.'],
-  ['Children must ___ across the road.', 'walk carefully', ['walk careful', 'M_MODAL_ADJECTIVE'], ['to walk carefully', 'M_MODAL_TO'], ['walks carefully', 'M_MODAL_VERB_FORM'], 'Must + plain verb + adverb: walk carefully.'],
-  ['At the table you should ___ your food.', 'eat slowly', ['eat slow', 'M_MODAL_ADJECTIVE'], ['eats slowly', 'M_MODAL_VERB_FORM'], ['to eat slowly', 'M_MODAL_TO'], 'Should + plain verb + adverb: eat slowly.'],
+  ['You should ___ to elders. {speak, polite}', 'speak politely', ['speak polite', 'M_MODAL_ADJECTIVE'], ['to speak politely', 'M_MODAL_TO'], ['speaking politely', 'M_MODAL_VERB_FORM'], 'Should + plain verb + adverb: speak politely.'],
+  ['Children must ___ across the road. {walk, careful}', 'walk carefully', ['walk careful', 'M_MODAL_ADJECTIVE'], ['to walk carefully', 'M_MODAL_TO'], ['walks carefully', 'M_MODAL_VERB_FORM'], 'Must + plain verb + adverb: walk carefully.'],
+  ['At the table you should ___ and chew well. {eat, slow}', 'eat slowly', ['eat slow', 'M_MODAL_ADJECTIVE'], ['eats slowly', 'M_MODAL_VERB_FORM'], ['to eat slowly', 'M_MODAL_TO'], 'Should + plain verb + adverb: eat slowly.'],
   ['Passengers ___ a seat belt. It is the law.', 'must wear', ['should wear', 'M_MODAL_STRENGTH'], ['must to wear', 'M_MODAL_TO'], ['must wearing', 'M_MODAL_VERB_FORM'], 'A law is a strong rule, so must.'],
   ['You ___ wash your hands before eating. It is good advice.', 'should wash', ['must wash', 'M_MODAL_STRENGTH'], ['should to wash', 'M_MODAL_TO'], ['should washing', 'M_MODAL_VERB_FORM'], 'Advice is gentle, so should.'],
-  ['The learners must ___ when the teacher speaks.', 'listen carefully', ['listen careful', 'M_MODAL_ADJECTIVE'], ['to listen carefully', 'M_MODAL_TO'], ['listening carefully', 'M_MODAL_VERB_FORM'], 'Must + plain verb + adverb: listen carefully.'],
-  ['You must ___ in the library.', 'speak quietly', ['speak quiet', 'M_MODAL_ADJECTIVE'], ['speaks quietly', 'M_MODAL_VERB_FORM'], ['to speak quietly', 'M_MODAL_TO'], 'Must + plain verb + adverb: speak quietly.'],
-  ['Drivers must ___ near a school.', 'drive slowly', ['drive slow', 'M_MODAL_ADJECTIVE'], ['drives slowly', 'M_MODAL_VERB_FORM'], ['to drive slowly', 'M_MODAL_TO'], 'Must + plain verb + adverb: drive slowly.'],
+  ['The learners must ___ when the teacher speaks. {listen, careful}', 'listen carefully', ['listen careful', 'M_MODAL_ADJECTIVE'], ['to listen carefully', 'M_MODAL_TO'], ['listening carefully', 'M_MODAL_VERB_FORM'], 'Must + plain verb + adverb: listen carefully.'],
+  ['You must ___ in the library. {speak, quiet}', 'speak quietly', ['speak quiet', 'M_MODAL_ADJECTIVE'], ['speaks quietly', 'M_MODAL_VERB_FORM'], ['to speak quietly', 'M_MODAL_TO'], 'Must + plain verb + adverb: speak quietly.'],
+  ['Drivers must ___ near a school. {drive, slow}', 'drive slowly', ['drive slow', 'M_MODAL_ADJECTIVE'], ['drives slowly', 'M_MODAL_VERB_FORM'], ['to drive slowly', 'M_MODAL_TO'], 'Must + plain verb + adverb: drive slowly.'],
 ];
 // ---------------------------------------------------------------- possessive pronouns
 const POSS = [
@@ -91,15 +91,15 @@ const POSS = [
 ];
 // ---------------------------------------------------------------- comparative and superlative
 const COMP = [
-  ['Kamau is ___ Baraka.', 'taller than', ['taller then', 'M_ADJ_THAN'], ['more taller than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['tallest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Two people are compared: taller than.'],
-  ['This is the ___ story I have read.', 'most interesting', ['interestingest', 'M_ADJ_LONG_ER'], ['more interesting', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['most interestingest', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Interesting is a long word, and many stories are compared: most interesting.'],
-  ['This mango is ___ than that one.', 'better', ['gooder', 'M_ADJ_IRREGULAR'], ['more better', 'M_ADJ_DOUBLE_COMPARATIVE'], ['best', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Good is special: good, better, best. Two mangoes: better.'],
-  ['Of the two sisters, Achieng is the ___.', 'taller', ['tallest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['more taller', 'M_ADJ_DOUBLE_COMPARATIVE'], ['most taller', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Two sisters are compared: taller.'],
-  ['Today is ___ yesterday.', 'hotter than', ['hoter than', 'M_ADJ_SPELLING'], ['more hotter than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['hottest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Hot doubles its last letter: hotter than.'],
-  ['Nyambura is the ___ runner in the class of forty.', 'fastest', ['faster', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['more fastest', 'M_ADJ_DOUBLE_COMPARATIVE'], ['fastiest', 'M_ADJ_SPELLING'], 'Forty runners are compared: fastest.'],
-  ['Her cough is ___ today than it was yesterday.', 'worse', ['worser', 'M_ADJ_IRREGULAR'], ['badder', 'M_ADJ_IRREGULAR'], ['more worse', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Bad is special: bad, worse, worst.'],
-  ['This road is ___ the old road.', 'safer than', ['more safer than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['safest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['safer then', 'M_ADJ_THAN'], 'Two roads are compared: safer than.'],
-  ['My little brother is ___ me.', 'happier than', ['happyer than', 'M_ADJ_SPELLING'], ['more happier than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['happiest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Happy changes y to i: happier than.'],
+  ['Kamau is ___ Baraka. {tall}', 'taller than', ['taller then', 'M_ADJ_THAN'], ['more taller than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['tallest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Two people are compared: taller than.'],
+  ['This is the ___ story I have read. {interesting}', 'most interesting', ['interestingest', 'M_ADJ_LONG_ER'], ['more interesting', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['most interestingest', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Interesting is a long word, and many stories are compared: most interesting.'],
+  ['This mango is ___ than that one. {good}', 'better', ['gooder', 'M_ADJ_IRREGULAR'], ['more better', 'M_ADJ_DOUBLE_COMPARATIVE'], ['best', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Good is special: good, better, best. Two mangoes: better.'],
+  ['Of the two sisters, Achieng is the ___. {tall}', 'taller', ['tallest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['more taller', 'M_ADJ_DOUBLE_COMPARATIVE'], ['most taller', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Two sisters are compared: taller.'],
+  ['Today is ___ yesterday. {hot}', 'hotter than', ['hoter than', 'M_ADJ_SPELLING'], ['more hotter than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['hottest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Hot doubles its last letter: hotter than.'],
+  ['Nyambura is the ___ runner in the class of forty. {fast}', 'fastest', ['faster', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['more fastest', 'M_ADJ_DOUBLE_COMPARATIVE'], ['fastiest', 'M_ADJ_SPELLING'], 'Forty runners are compared: fastest.'],
+  ['Her cough is ___ today than it was yesterday. {bad}', 'worse', ['worser', 'M_ADJ_IRREGULAR'], ['badder', 'M_ADJ_IRREGULAR'], ['more worse', 'M_ADJ_DOUBLE_COMPARATIVE'], 'Bad is special: bad, worse, worst.'],
+  ['This road is ___ the old road. {safe}', 'safer than', ['more safer than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['safest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], ['safer then', 'M_ADJ_THAN'], 'Two roads are compared: safer than.'],
+  ['My little brother is ___ me. {happy}', 'happier than', ['happyer than', 'M_ADJ_SPELLING'], ['more happier than', 'M_ADJ_DOUBLE_COMPARATIVE'], ['happiest', 'M_ADJ_SUPERLATIVE_FOR_TWO'], 'Happy changes y to i: happier than.'],
 ];
 // ---------------------------------------------------------------- adjective order
 const ORDER = [
@@ -137,14 +137,14 @@ const QUANT = [
 ];
 // ---------------------------------------------------------------- will and shall
 const FUT = [
-  ['Tomorrow we will ___ to Nakuru.', 'go', ['went', 'M_FUT_WILL_PAST'], ['going', 'M_FUT_WILL_ING'], ['goes', 'M_FUT_WILL_S'], 'After will, the plain verb: will go.'],
-  ['My mother will ___ us a story tonight.', 'tell', ['told', 'M_FUT_WILL_PAST'], ['tells', 'M_FUT_WILL_S'], ['telling', 'M_FUT_WILL_ING'], 'After will, the plain verb: will tell.'],
-  ['Next week the school will ___ a match.', 'play', ['played', 'M_FUT_WILL_PAST'], ['plays', 'M_FUT_WILL_S'], ['playing', 'M_FUT_WILL_ING'], 'After will, the plain verb: will play.'],
-  ['I promise that I ___ you tomorrow.', 'will help|shall help', ['help', 'M_FUT_PRESENT_FOR_FUTURE'], ['will helps', 'M_FUT_WILL_S'], ['will helped', 'M_FUT_WILL_PAST'], 'A promise about tomorrow needs will or shall.'],
-  ['We ___ Grandmother next Saturday.', 'shall visit|will visit', ['visiting', 'M_FUT_WILL_ING'], ['will shall visit', 'M_FUT_DOUBLE_MODAL'], ['shall visited', 'M_FUT_WILL_PAST'], 'One helper verb, then the plain verb: shall visit.'],
-  ['It ___ soon, because the clouds are dark.', 'will rain', ['rain', 'M_FUT_PRESENT_FOR_FUTURE'], ['will rains', 'M_FUT_WILL_S'], ['will raining', 'M_FUT_WILL_ING'], 'Dark clouds point to the future: will rain.'],
-  ['I am sure Mwende ___ the race next week.', 'will win', ['win', 'M_FUT_PRESENT_FOR_FUTURE'], ['will won', 'M_FUT_WILL_PAST'], ['will winning', 'M_FUT_WILL_ING'], 'A sure guess about next week: will win.'],
-  ['My uncle ___ us a goat for Christmas.', 'will give|shall give', ['give', 'M_FUT_PRESENT_FOR_FUTURE'], ['will gives', 'M_FUT_WILL_S'], ['will gave', 'M_FUT_WILL_PAST'], 'Christmas has not come yet: will give.'],
+  ['Tomorrow we will ___ to Nakuru. {go}', 'go', ['went', 'M_FUT_WILL_PAST'], ['going', 'M_FUT_WILL_ING'], ['goes', 'M_FUT_WILL_S'], 'After will, the plain verb: will go.'],
+  ['My mother will ___ us a story tonight. {tell}', 'tell', ['told', 'M_FUT_WILL_PAST'], ['tells', 'M_FUT_WILL_S'], ['telling', 'M_FUT_WILL_ING'], 'After will, the plain verb: will tell.'],
+  ['Next week the school will ___ a match. {play}', 'play', ['played', 'M_FUT_WILL_PAST'], ['plays', 'M_FUT_WILL_S'], ['playing', 'M_FUT_WILL_ING'], 'After will, the plain verb: will play.'],
+  ['I promise that I ___ you tomorrow. {help}', 'will help|shall help', ['help', 'M_FUT_PRESENT_FOR_FUTURE'], ['will helps', 'M_FUT_WILL_S'], ['will helped', 'M_FUT_WILL_PAST'], 'A promise about tomorrow needs will or shall.'],
+  ['We ___ Grandmother next Saturday. {visit}', 'shall visit|will visit', ['visiting', 'M_FUT_WILL_ING'], ['will shall visit', 'M_FUT_DOUBLE_MODAL'], ['shall visited', 'M_FUT_WILL_PAST'], 'One helper verb, then the plain verb: shall visit.'],
+  ['It ___ soon, because the clouds are dark. {rain}', 'will rain', ['rain', 'M_FUT_PRESENT_FOR_FUTURE'], ['will rains', 'M_FUT_WILL_S'], ['will raining', 'M_FUT_WILL_ING'], 'Dark clouds point to the future: will rain.'],
+  ['I am sure Mwende ___ the race next week. {win}', 'will win', ['win', 'M_FUT_PRESENT_FOR_FUTURE'], ['will won', 'M_FUT_WILL_PAST'], ['will winning', 'M_FUT_WILL_ING'], 'A sure guess about next week: will win.'],
+  ['My uncle ___ us a goat for Christmas. {give}', 'will give|shall give', ['give', 'M_FUT_PRESENT_FOR_FUTURE'], ['will gives', 'M_FUT_WILL_S'], ['will gave', 'M_FUT_WILL_PAST'], 'Christmas has not come yet: will give.'],
 ];
 // ---------------------------------------------------------------- question tags
 const TAG = [
@@ -159,13 +159,13 @@ const TAG = [
 ];
 // ---------------------------------------------------------------- adverbs
 const ADV = [
-  ['Wambui spoke ___ so the baby would not wake.', 'softly|quietly|gently', ['soft', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['quiet', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['gentle', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how she spoke, so the adverb: softly.'],
-  ['Akinyi sings very ___.', 'well', ['good', 'M_ADV_GOOD_WELL'], ['goodly', 'M_ADV_GOOD_WELL'], ['nice', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'After a verb, well.'],
-  ['The farmers work ___ in the shamba.', 'hard', ['hardly', 'M_ADV_HARD_HARDLY'], ['hardily', 'M_ADV_HARD_HARDLY'], ['heavy', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The adverb of hard is hard.'],
-  ['Juma ___ to school on foot.', 'always walks', ['walks always', 'M_ADV_POSITION'], ['frequent walks', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['walks frequent', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'A frequency adverb goes before the main verb: always walks.'],
-  ['The old man walked ___ with his stick.', 'slowly', ['slow', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['slower', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['slowness', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how he walked, so the adverb: slowly.'],
-  ['Wanjiru ___ late for assembly.', 'is never', ['never is', 'M_ADV_POSITION'], ['never', 'M_ADV_POSITION'], 'A frequency adverb goes after is: is never.'],
-  ['The goalkeeper jumped ___ and caught the ball.', 'bravely', ['brave', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['braver', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['bravest', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how he jumped, so the adverb: bravely.'],
+  ['Wambui spoke ___ so the baby would not wake. {soft}', 'softly|quietly|gently', ['soft', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['quiet', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['gentle', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how she spoke, so the adverb: softly.'],
+  ['Akinyi sings very ___. {good}', 'well', ['good', 'M_ADV_GOOD_WELL'], ['goodly', 'M_ADV_GOOD_WELL'], ['nice', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'After a verb, well.'],
+  ['The farmers work ___ in the shamba. {hard}', 'hard', ['hardly', 'M_ADV_HARD_HARDLY'], ['hardily', 'M_ADV_HARD_HARDLY'], ['heavy', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The adverb of hard is hard.'],
+  ['Juma ___ to school on foot. {always, walk}', 'always walks', ['walks always', 'M_ADV_POSITION'], ['frequent walks', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['walks frequent', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'A frequency adverb goes before the main verb: always walks.'],
+  ['The old man walked ___ with his stick. {slow}', 'slowly', ['slow', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['slower', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['slowness', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how he walked, so the adverb: slowly.'],
+  ['Wanjiru ___ late for assembly. {is, never}', 'is never', ['never is', 'M_ADV_POSITION'], ['never', 'M_ADV_POSITION'], 'A frequency adverb goes after is: is never.'],
+  ['The goalkeeper jumped ___ and caught the ball. {brave}', 'bravely', ['brave', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['braver', 'M_ADV_ADJECTIVE_FOR_ADVERB'], ['bravest', 'M_ADV_ADJECTIVE_FOR_ADVERB'], 'The word tells how he jumped, so the adverb: bravely.'],
 ];
 const ADV_KIND = [
   ['In "She often visits her aunt", the adverb often tells us ___.', 'how often', ['when', 'M_ADV_TYPE_CONFUSION'], ['where', 'M_ADV_TYPE_CONFUSION'], ['how', 'M_ADV_TYPE_CONFUSION'], 'Often says how many times: it is an adverb of frequency.'],
@@ -179,14 +179,14 @@ const ADV_KIND = [
 ];
 // ---------------------------------------------------------------- could and would
 const COULD = [
-  ['When I was five, I ___ climb trees.', 'could', ['can', 'M_MOD_CAN_FOR_COULD'], ['cans', 'M_MOD_CAN_FOR_COULD'], ['can to', 'M_MOD_CAN_FOR_COULD'], 'The time is in the past, so could.'],
-  ['If I had a bicycle, I ___ ride to school.', 'would', ['will', 'M_MOD_WILL_FOR_WOULD'], ['can', 'M_MOD_WILL_FOR_WOULD'], ['shall', 'M_MOD_WILL_FOR_WOULD'], 'The if-part is in the past tense, so the result uses would.'],
-  ['Long ago, my grandfather ___ walk ten kilometres a day.', 'could|would', ['can', 'M_MOD_CAN_FOR_COULD'], ['will', 'M_MOD_WILL_FOR_WOULD'], ['can to', 'M_MOD_CAN_FOR_COULD'], 'Long ago is in the past: could (he was able to) or would (he used to).'],
-  ['He said he could ___ us.', 'help', ['helped', 'M_MOD_PAST_AFTER_MODAL'], ['helps', 'M_MOD_PAST_AFTER_MODAL'], ['helping', 'M_MOD_PAST_AFTER_MODAL'], 'After could, the plain verb: could help.'],
-  ['She would ___ if she had time.', 'come', ['came', 'M_MOD_PAST_AFTER_MODAL'], ['comes', 'M_MOD_PAST_AFTER_MODAL'], ['coming', 'M_MOD_PAST_AFTER_MODAL'], 'After would, the plain verb: would come.'],
+  ['When I was five, I ___ climb trees. {can}', 'could', ['can', 'M_MOD_CAN_FOR_COULD'], ['cans', 'M_MOD_CAN_FOR_COULD'], ['can to', 'M_MOD_CAN_FOR_COULD'], 'The time is in the past, so could.'],
+  ['If I had a bicycle, I ___ ride to school. {will}', 'would', ['will', 'M_MOD_WILL_FOR_WOULD'], ['can', 'M_MOD_WILL_FOR_WOULD'], ['shall', 'M_MOD_WILL_FOR_WOULD'], 'The if-part is in the past tense, so the result uses would.'],
+  ['Long ago, my grandfather ___ walk ten kilometres a day. {can}', 'could|would', ['can', 'M_MOD_CAN_FOR_COULD'], ['will', 'M_MOD_WILL_FOR_WOULD'], ['can to', 'M_MOD_CAN_FOR_COULD'], 'Long ago is in the past: could (he was able to) or would (he used to).'],
+  ['He said he could ___ us. {help}', 'help', ['helped', 'M_MOD_PAST_AFTER_MODAL'], ['helps', 'M_MOD_PAST_AFTER_MODAL'], ['helping', 'M_MOD_PAST_AFTER_MODAL'], 'After could, the plain verb: could help.'],
+  ['She would ___ if she had time. {come}', 'come', ['came', 'M_MOD_PAST_AFTER_MODAL'], ['comes', 'M_MOD_PAST_AFTER_MODAL'], ['coming', 'M_MOD_PAST_AFTER_MODAL'], 'After would, the plain verb: would come.'],
   ['___ eggs could you carry in one basket?', 'How many', ['How could many', 'M_MOD_HOW_MANY_ORDER'], ['How many could', 'M_MOD_HOW_MANY_ORDER'], ['How could', 'M_MOD_HOW_MANY_ORDER'], 'Keep how many together at the start: How many eggs could you carry.'],
-  ['Could you please ___ the window?', 'open', ['opened', 'M_MOD_PAST_AFTER_MODAL'], ['opens', 'M_MOD_PAST_AFTER_MODAL'], ['opening', 'M_MOD_PAST_AFTER_MODAL'], 'After could, the plain verb: could open.'],
-  ['If it rained, we ___ stay at home.', 'would', ['will', 'M_MOD_WILL_FOR_WOULD'], ['can', 'M_MOD_WILL_FOR_WOULD'], ['shall', 'M_MOD_WILL_FOR_WOULD'], 'The if-part is in the past tense, so the result uses would.'],
+  ['Could you please ___ the window? {open}', 'open', ['opened', 'M_MOD_PAST_AFTER_MODAL'], ['opens', 'M_MOD_PAST_AFTER_MODAL'], ['opening', 'M_MOD_PAST_AFTER_MODAL'], 'After could, the plain verb: could open.'],
+  ['If it rained, we ___ stay at home. {will}', 'would', ['will', 'M_MOD_WILL_FOR_WOULD'], ['can', 'M_MOD_WILL_FOR_WOULD'], ['shall', 'M_MOD_WILL_FOR_WOULD'], 'The if-part is in the past tense, so the result uses would.'],
 ];
 // ---------------------------------------------------------------- conjunctions
 const CONJ = [
