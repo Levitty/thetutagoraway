@@ -216,7 +216,7 @@ export const FAMILIES = [
     ], H1('Read Genesis 32:22-30 and find the detail asked.', 'The Jabbok, daybreak, "I will not let you go unless you bless me", Israel, Peniel.')) }),
   sfam({ id: 'cre6.jacob.lessons', cs: `${B}JACOB_WRESTLES_AN_ANGEL.JACOB`, oc: 'b', form: 'why', rung: 2, kind: 'lessons',
     gen: choose([
-      C('Why was Jacob blessed?', 'He held on and asked for a blessing', 'Jacob was blessed because he refused to let go until he was blessed.', ['He was stronger than the man', 'M_JAC6_WON'], ['He wrestled the whole night and won', 'M_JAC6_WON'], ['He ran away', 'M_JAC6_WON']),
+      C('Why was Jacob blessed?', 'He held on and asked for a blessing', 'Jacob was blessed because he refused to let go until he was blessed.', ['He was stronger than the man', 'M_JAC6_WON'], ['He let go of the man as soon as it got hard', 'M_JAC6_WON'], ['He ran away', 'M_JAC6_WON']),
       C('What lesson does Jacob teach us about prayer?', 'Be persistent and do not give up', 'Jacob did not let go until he was blessed.', ['Pray once and stop', 'M_JAC6_WON'], ['Pray only when strong', 'M_JAC6_WON'], ['Prayer is a contest', 'M_JAC6_WON']),
       C('Which value did Jacob show?', 'Persistence', 'He held on until he received a blessing.', ['Laziness', 'M_JAC6_WON'], ['Pride in his strength', 'M_JAC6_WON'], ['Carelessness', 'M_JAC6_WON']),
       C('Mwende prays every day for her sick grandmother and does not give up. Whom does she follow?', 'Jacob, who kept holding on', 'Persistence in prayer follows Jacob.', ['Samson, who used a jawbone', 'M_JAC6_WON'], ['Elisha, who cut a stick', 'M_JAC6_WON'], ['No one in the Bible', 'M_JAC6_WON']),

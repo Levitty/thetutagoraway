@@ -59,11 +59,11 @@ export const FAMILIES = [
 
   // ---------------------------------------------------------------- WORD_EQUATIONS
   fam('ec.we.pick', `${EC}WORD_EQUATIONS`, 'direct', 1, choose([
-    c('Which word equation is correct?', 'magnesium + oxygen gives magnesium oxide', 'The reactants come first and the product last.', ['M_G8_WE_ORDER', 'magnesium oxide gives magnesium + oxygen', 'oxygen oxide gives magnesium + magnesium']),
+    c('Which word equation shows magnesium burning in oxygen?', 'magnesium + oxygen gives magnesium oxide', 'The reactants come first and the product last.', ['M_G8_WE_ORDER', 'magnesium + oxygen gives magnesium', 'magnesium + oxide gives magnesium oxygen', 'oxygen oxide gives magnesium + magnesium']),
     c('What is made when iron reacts with sulphur?', 'Iron sulphide', 'A compound of two elements ends in -ide.', ['M_G8_WE_NAME', 'Iron sulphate', 'Iron sulphur', 'Sulphur iron']),
     c('What is made when carbon burns in oxygen?', 'Carbon dioxide', 'Carbon and oxygen make carbon dioxide.', ['M_G8_WE_NAME', 'Carbon oxygen', 'Oxygen carbide', 'Carbon sulphate']),
     c('What is made when sodium reacts with chlorine?', 'Sodium chloride', 'Sodium and chlorine make sodium chloride, common salt.', ['M_G8_WE_NAME', 'Sodium chlorate', 'Chlorine sodide', 'Sodium sulphide']),
-    c('Which word equation is correct?', 'hydrogen + oxygen gives water', 'Hydrogen and oxygen join to make water.', ['M_G8_WE_ORDER', 'water gives hydrogen + hydrogen', 'oxygen + water gives hydrogen']),
+    c('Which word equation shows hydrogen burning in oxygen?', 'hydrogen + oxygen gives water', 'Hydrogen and oxygen join to make water.', ['M_G8_WE_ORDER', 'water gives hydrogen + hydrogen', 'oxygen + water gives hydrogen', 'hydrogen + water gives oxygen']),
   ], OPT('Reactants first, then an arrow, then the product.', 'A compound of two elements ends in -ide.'))),
   fam('ec.we.use', `${EC}WORD_EQUATIONS`, 'why', 2, choose([
     c('What does the arrow mean in a word equation?', 'Gives, or makes', 'The arrow shows the reactants turn into the product.', ['M_G8_WE_ORDER', 'Is equal to the weight of', 'Take away', 'Go back to']),
@@ -129,7 +129,7 @@ export const FAMILIES = [
   // ---------------------------------------------------------------- IMPURITIES
   fam('pc.im.pick', `${PC}IMPURITIES`, 'direct', 1, choose([
     c('What does salt do to the boiling point of water?', 'It raises it', 'Impurities raise the boiling point.', ['M_G8_IM_LOWER_BOIL', 'It lowers it', 'It leaves it the same', 'It makes it zero']),
-    c('At what temperature does pure water boil?', '100 degrees Celsius', 'Pure water boils at 100 degrees Celsius at sea level.', ['M_G8_IM_NO_EFFECT', '50 degrees Celsius', '0 degrees Celsius', '200 degrees Celsius']),
+    c('At what temperature does pure water boil at sea level?', '100 degrees Celsius', 'Pure water boils at 100 degrees Celsius at sea level.', ['M_G8_IM_NO_EFFECT', '50 degrees Celsius', '0 degrees Celsius', '200 degrees Celsius']),
     c('What does an impurity do to the melting point of ice?', 'It lowers it', 'Salty water freezes below 0 degrees.', ['M_G8_IM_RAISE_MELT', 'It raises it', 'It leaves it the same', 'It makes ice hotter']),
     c('At what temperature does pure ice melt?', '0 degrees Celsius', 'Pure ice melts at 0 degrees Celsius.', ['M_G8_IM_NO_EFFECT', '100 degrees Celsius', '10 degrees Celsius', '37 degrees Celsius']),
     c('Salty water boils at 102 degrees Celsius. What does this show?', 'The salt raised the boiling point', 'Impurities raise the boiling point.', ['M_G8_IM_LOWER_BOIL', 'The salt lowered the boiling point', 'The salt has no effect', 'The water is pure']),
@@ -138,11 +138,11 @@ export const FAMILIES = [
     c('Why is salt put on icy roads?', 'It lowers the melting point of ice', 'Salty ice melts below 0 degrees.', ['M_G8_IM_RAISE_MELT', 'It raises the melting point', 'It makes the road warmer', 'It has no effect']),
     c('Why does salty water boil above 100 degrees Celsius?', 'The salt raises the boiling point', 'Impurities raise the boiling point.', ['M_G8_IM_LOWER_BOIL', 'The salt lowers the boiling point', 'The water is hotter', 'Salt has no effect']),
     c('A scientist wants to test if a liquid is pure. What can she measure?', 'Its boiling point', 'A pure liquid boils at a fixed temperature.', ['M_G8_IM_NO_EFFECT', 'Its colour only', 'Its smell only', 'Its name']),
-    c('Water boils at exactly 100 degrees Celsius. What does this suggest?', 'The water is probably pure', 'Pure water has a fixed boiling point.', ['M_G8_IM_NO_EFFECT', 'The water has salt', 'The water is dirty', 'The water is ice']),
+    c('At the coast, at sea level, a sample of water boils at exactly 100 degrees Celsius. What does this suggest?', 'The water is probably pure', 'Pure water has a fixed boiling point: 100 degrees Celsius at sea level, about 94 in Nairobi.', ['M_G8_IM_NO_EFFECT', 'The water has salt', 'The water is dirty', 'The water is ice']),
     c('Ice with salt melts at minus 5 degrees Celsius. What does this show?', 'Salt lowered the melting point', 'Impurities lower the melting point.', ['M_G8_IM_RAISE_MELT', 'Salt raised the melting point', 'Salt has no effect', 'The ice is pure']),
   ], OPT('Impurities raise the boiling point and lower the melting point.', 'A pure substance has a fixed point.'))),
   fam('pc.im.spot', `${PC}IMPURITIES`, 'spot', 3, spot([
-    sp('Baraka explains boiling.', 'Pure water boils at 100 degrees.', 'Salty water boils at a different temperature.', 'Salt lowers the boiling point.', 'Salt raises the boiling point.', 'M_G8_IM_LOWER_BOIL'),
+    sp('Baraka explains boiling.', 'Pure water boils at 100 degrees at sea level.', 'Salty water boils at a different temperature.', 'Salt lowers the boiling point.', 'Salt raises the boiling point.', 'M_G8_IM_LOWER_BOIL'),
     sp('Wanjiru explains melting.', 'Pure ice melts at 0 degrees.', 'Salt is put on icy roads.', 'Salt raises the melting point of ice.', 'Salt lowers the melting point of ice.', 'M_G8_IM_RAISE_MELT'),
     sp('Kamau explains purity.', 'A pure substance melts at a fixed point.', 'A pure substance boils at a fixed point.', 'Impurities do not change these points.', 'Impurities change the points.', 'M_G8_IM_NO_EFFECT'),
     sp('Mwende explains the test.', 'She boils the liquid.', 'She reads the temperature.', 'She says salt lowers the boiling point.', 'Salt raises the boiling point.', 'M_G8_IM_LOWER_BOIL'),

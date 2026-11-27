@@ -70,7 +70,7 @@ export const FAMILIES = [
     ['Which is an effect of environmental degradation?', 'Soil erosion', 'Better soil', 'More clean water', 'More wildlife'],
     ['Which helps to conserve the environment?', 'Terracing and afforestation', 'Burning forests', 'Dumping waste in rivers', 'Overgrazing the land'],
     ['Which is a cause of land degradation?', 'Overgrazing', 'Planting grass', 'Mulching', 'Contour farming'],
-    ['Which is a way of managing waste?', 'Recycling', 'Burning plastic', 'Dumping in rivers', 'Burying in the garden'],
+    ['Which is a way of managing waste?', 'Recycling', 'Burning plastic', 'Dumping in rivers', 'Throwing it by the roadside'],
   ], [
     ['A hillside has lost its trees and soil is washed away. What caused the problem?', 'Deforestation', 'Afforestation', 'Terracing', 'Recycling'],
     ['A river is brown with soil after heavy rain on bare land. What is this an effect of?', 'Soil erosion', 'Good farming', 'Recycling', 'Afforestation'],

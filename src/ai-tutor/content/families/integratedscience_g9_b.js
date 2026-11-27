@@ -45,10 +45,10 @@ export const FAMILIES = [
     ['Which step is the mistake?', 'Step 1: Carnivores eat flesh.', 'Step 2: Flesh must be torn.', 'Step 3: So carnivores have no canines.', 'Carnivores have large canines.', 2],
     ['Which step is the mistake?', 'Step 1: Herbivores eat plants.', 'Step 2: Plants need grinding.', 'Step 3: So herbivores have only canines.', 'Herbivores have broad molars.', 2],
   ], ['b', 'b']),
-  ...S('dg', NA, 'DIGESTION', ['DG_START', 'DG_ABSORB', 'DG_WATER'], ['Digestion starts in the mouth.', 'Food is absorbed in the small intestine; water in the large intestine.'], [
+  ...S('dg', NA, 'DIGESTION', ['DG_START', 'DG_ABSORB', 'DG_WATER'], ['Digestion starts in the mouth.', 'Food and most water are absorbed in the small intestine; the large intestine takes back water from the waste.'], [
     ['Where does digestion begin?', 'In the mouth', 'In the stomach', 'In the small intestine', 'In the large intestine'],
     ['Where is digested food absorbed?', 'In the small intestine', 'In the mouth', 'In the oesophagus', 'In the stomach only'],
-    ['Where is most water absorbed?', 'In the large intestine', 'In the oesophagus', 'In the mouth', 'In the stomach'],
+    ['Where is water taken back from the undigested waste?', 'In the large intestine', 'In the oesophagus', 'In the mouth', 'In the stomach'],
     ['Which juice in the mouth starts digesting starch?', 'Saliva', 'Bile', 'Blood', 'Urine'],
     ['What does the stomach start digesting?', 'Proteins', 'Water', 'Salt', 'Vitamins'],
   ], [
@@ -60,7 +60,7 @@ export const FAMILIES = [
   ], [
     ['Which step is the mistake?', 'Step 1: Chewing breaks food up.', 'Step 2: Saliva starts digesting starch.', 'Step 3: So digestion begins in the stomach.', 'Digestion begins in the mouth.', 2],
     ['Which step is the mistake?', 'Step 1: The small intestine is long.', 'Step 2: It has villi.', 'Step 3: So food is absorbed in the mouth.', 'Food is absorbed in the small intestine.', 2],
-    ['Which step is the mistake?', 'Step 1: Waste moves on.', 'Step 2: Water is taken back.', 'Step 3: So water is absorbed in the oesophagus.', 'Water is absorbed in the large intestine.', 2],
+    ['Which step is the mistake?', 'Step 1: Waste moves on.', 'Step 2: Water is taken back.', 'Step 3: So water is taken back in the oesophagus.', 'Water is taken back from the waste in the large intestine.', 2],
     ['Which step is the mistake?', 'Step 1: The stomach holds food.', 'Step 2: It churns it.', 'Step 3: So it absorbs most food.', 'Most food is absorbed in the small intestine.', 2],
     ['Which step is the mistake?', 'Step 1: The oesophagus carries food.', 'Step 2: It leads to the stomach.', 'Step 3: So it carries air.', 'It carries food.', 2],
   ], ['d', 'd']),

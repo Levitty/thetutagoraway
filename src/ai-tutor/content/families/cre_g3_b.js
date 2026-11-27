@@ -67,7 +67,7 @@ export const FAMILIES = [
   F('hebrews.facts', `${BI}BIBLE_STORY_THE_THREE_HE.THREE_HEBREWS`, 'direct', 1, 'what happened in Daniel 3', ['Shadrach, Meshach and Abednego would not bow to the gold statue.', 'They were thrown into a blazing furnace.'], [
     C('Where were the three Hebrew men thrown?', 'Into a blazing furnace', 'Daniel 3 tells of the blazing furnace.', he('Into a den of lions', 'LIONS'), he('Into a pit of lions', 'LIONS')),
     C('Did the three men bow to the gold statue?', 'No, they worshipped only God', 'They refused to bow.', he('Yes, to save their lives', 'BOWED'), he('Yes, once', 'BOWED')),
-    C('How many men did the king see in the fire?', 'Four', 'The king saw four men walking in the fire.', he('Four, one was a guard', 'FOUR_GUARD'), he('Three, all burning', 'BURNT')),
+    C('How many men did the king see in the fire?', 'Four', 'The king saw four men walking in the fire.', he('Three, all burning', 'BURNT'), he('Two', 'FOUR_GUARD')),
     C('How were the men when they came out?', 'Not harmed at all', 'They did not even smell of smoke.', he('Badly burnt', 'BURNT'), he('Their clothes burnt', 'BURNT')),
     C('Who did the fourth man in the fire look like?', 'An angel', 'The king said the fourth looked like an angel.', he('A guard', 'FOUR_GUARD'), he('Another prisoner', 'FOUR_GUARD')),
   ], 'a'),

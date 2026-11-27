@@ -53,19 +53,21 @@ export const FAMILIES = [
       ['Halima explains feeding hay. ' + STEP, 'She made hay in the long rains.', 'She stored it dry.', 'She keeps it in the open so the cows can reach it.', 'Keep it covered and off the ground until fed.', 1],
     ]),
 
+  // FOOD SAFETY, FOR A TEACHER (blind review 28 Nov 2026): with no fridge, leftovers are eaten within two hours, or cooled,
+  // covered, kept cool and eaten the same day (WHO: no more than two hours at room temperature). An Agriculture teacher confirms.
   ...T('lw', 'CONSER.CONSERVING_LEFTOVER_FOOD.LEFTOVER_WHY', M('LW_OPEN', 'LW_SMELL', 'LW_WASTE', 'LW_DAYS'),
-    ['Think about money, waste and germs.', 'Conserving leftovers saves food and money; they must be cooled quickly, covered, kept cool and used by the next day, because germs grow without changing the smell.'], [
+    ['Think about money, waste and germs.', 'Conserving leftovers saves food and money; eat them within two hours, or cool them quickly, cover them, keep them cool and eat them the same day, because germs grow without changing the smell.'], [
       ['Why should leftover food be conserved?', 'It saves food and money', 'There is no reason|2', 'Leftovers are rubbish|2', 'So it can be kept a week|3'],
       ['How is leftover food kept safe?', 'Cooled, covered, kept cool', 'Left uncovered in the warm pot|0', 'Kept for a week anywhere|3', 'Thrown out at once|2'],
       ['Is food that smells fine always safe?', 'No, germs may not smell', 'Yes, it smells fine|1', 'Yes, if it is a week old|3', 'Yes, if it was left open|0'],
-      ['Without a fridge, how long can leftovers be kept?', 'Until the next day', 'A week|3', 'Until they smell bad|1', 'As long as the pot is warm|0'],
+      ['Without a fridge, how long can leftovers be kept?', 'Eat within two hours, or cover, keep cool and eat the same day', 'A week|3', 'Until they smell bad|1', 'As long as the pot is warm|0'],
       ['What can unsafe leftovers cause?', 'Food poisoning', 'Nothing, if they smell fine|1', 'Nothing; they are just waste|2', 'Nothing in a warm pot|0'],
     ], [
       ['After supper Mama Njeri leaves the githeri in the warm sufuria, uncovered, overnight. What is the risk?', 'Germs grow in it', 'None, warm is safe|0', 'It smells fine, so none|1', 'It will keep a week|3'],
       ['Odera says the stew from three days ago is fine because it smells fine. What is true?', 'It may still carry germs', 'Smell shows it is safe|1', 'Old stew is rubbish|2', 'It is safe for a week|3'],
       ['Wanjiku throws away the rice left after every meal. What does her family lose?', 'Food and money', 'Nothing, leftovers are rubbish|2', 'Nothing, they smell|1', 'Only the pot|0'],
-      ['Mutua keeps leftover beans in a cupboard for a week. What should he do?', 'Use them by the next day', 'Keep them a week more|3', 'Leave them in the warm pot|0', 'Sniff them first, then eat|1'],
-      ['A school has leftover ugali and beans after lunch. Which plan is best?', 'Cool, cover and use tomorrow', 'Leave it in the warm pot|0', 'Throw it all away|2', 'Keep it for the next week|3'],
+      ['Mutua keeps leftover beans in a cupboard for a week. What should he do?', 'Use them the same day, cooled and covered', 'Keep them a week more|3', 'Leave them in the warm pot|0', 'Sniff them first, then eat|1'],
+      ['A school has leftover ugali and beans after lunch. Which plan is best?', 'Cool, cover, keep it cool and use it the same day', 'Leave it in the warm pot|0', 'Throw it all away|2', 'Keep it for the next week|3'],
     ], [
       ['Atieno explains keeping leftovers. ' + STEP, 'She saves leftovers to avoid waste.', 'She wants them to stay safe.', 'She leaves them in the warm pot, uncovered.', 'Cool them quickly, cover them and keep them cool.', 0],
       ['Kevin explains safety. ' + STEP, 'Germs grow in food left too long.', 'Some germs cause food poisoning.', 'If the food smells fine, it is always safe.', 'Germs may grow without changing the smell.', 1],

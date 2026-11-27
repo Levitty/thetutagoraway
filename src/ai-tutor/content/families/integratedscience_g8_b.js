@@ -89,11 +89,11 @@ export const FAMILIES = [
     c('The eyepiece is 15 times and the objective is 10 times. What is the total magnification?', '150 times', 'Multiply: 15 times 10 is 150.', ['M_G8_MG_ADD', '25 times', '10 times', '1500 times']),
   ], OPT('Multiply the eyepiece by the objective.', 'Do not add them.'))),
   fam('ce.mg.rule', `${CE}MAGNIFICATION`, 'why', 2, choose([
-    c('How is total magnification worked out?', 'Eyepiece magnification times objective magnification', 'Each lens magnifies the image of the other.', ['M_G8_MG_ADD', 'Eyepiece plus objective', 'The objective only', 'The eyepiece only']),
+    c('How is total magnification worked out?', 'Eyepiece magnification times objective magnification', 'The objective makes a magnified image and the eyepiece magnifies that image again, so the two are multiplied.', ['M_G8_MG_ADD', 'Eyepiece plus objective', 'The objective only', 'The eyepiece only']),
     c('Why is it wrong to use only the objective magnification?', 'The eyepiece also magnifies', 'Both lenses magnify.', ['M_G8_MG_ONE', 'The eyepiece makes it smaller', 'The objective does nothing', 'The eyepiece is a mirror']),
     c('Which lens is nearest the eye?', 'The eyepiece', 'The eye looks through the eyepiece.', ['M_G8_MG_ONE', 'The objective', 'The mirror', 'The stage']),
-    c('What is 10 times 40?', '400', 'Add a zero to 40.', ['M_G8_MG_FOUR', '50', '40', '4000']),
-    c('What is 5 times 20?', '100', 'Five twenties are one hundred.', ['M_G8_MG_FOUR', '25', '15', '1000']),
+    c('The eyepiece is 10 times and the objective is 40 times. What is the total magnification?', '400 times', 'Multiply the two: 10 times 40 is 400.', ['M_G8_MG_FOUR', '50 times', '40 times', '4,000 times']),
+    c('The eyepiece is 5 times and the objective is 20 times. Why is the total 100 times and not 25 times?', 'The magnifications multiply, they do not add', 'The eyepiece magnifies the image the objective made, so 5 times 20 is 100.', ['M_G8_MG_ADD', 'The magnifications add, so it is 25', 'Only the objective counts', 'Only the eyepiece counts']),
   ], OPT('Total magnification is the product of the two lenses.', 'Both lenses magnify.'))),
   fam('ce.mg.spot', `${CE}MAGNIFICATION`, 'spot', 3, spot([
     sp('Baraka finds a magnification.', 'The eyepiece is 10 times.', 'The objective is 40 times.', 'The total is 10 plus 40, which is 50 times.', 'The total is 10 times 40, which is 400 times.', 'M_G8_MG_ADD'),

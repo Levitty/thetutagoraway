@@ -267,7 +267,7 @@ export const FAMILIES = [
   ], [
     ['A family buys soap in a long block. Which form is this?', 'Bar soap', 'Liquid soap', 'Powder soap', 'Paste soap'],
     ['A school uses soap from a pump bottle. Which form is this?', 'Liquid soap', 'Bar soap', 'Powder soap', 'Paste soap'],
-    ['Mama washes clothes with a soap that is poured from a packet. Which form is this?', 'Powder soap', 'Bar soap', 'Liquid soap', 'Paste soap'],
+    ['Mama sprinkles dry soap granules from a box into the water. Which form is this?', 'Powder soap', 'Bar soap', 'Liquid soap', 'Paste soap'],
     ['A learner wants to make soap using strong chemicals. What should she do?', 'Do it only with the teacher', 'Do it alone at home', 'Do it with friends alone', 'Use any chemical'],
     ['Why do we wash hands with soap and water?', 'To remove dirt and germs', 'To make them dirty', 'To make them wet only', 'To waste water'],
   ], [

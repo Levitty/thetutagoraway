@@ -38,7 +38,7 @@ export const FAMILIES = [
   // ---------------------------------------------------------------- FERTILISATION
   fam('rp.fe.order', `${RP}FERTILISATION`, 'direct', 1, choose([
     c('Where does fertilisation happen?', 'In the oviduct', 'A sperm joins an egg in the oviduct.', ['M_G8_FE_PLACE', 'In the uterus', 'In the ovary', 'In the stomach']),
-    c('Which happens first?', 'Fertilisation', 'Fertilisation comes first, then implantation.', ['M_G8_FE_ORDER', 'Implantation', 'Birth', 'Menstruation']),
+    c('Which of these happens first when a baby begins to form?', 'Fertilisation', 'Fertilisation comes first, then the zygote divides, then implantation.', ['M_G8_FE_ORDER', 'Implantation', 'Division of the zygote', 'Birth']),
     c('What is a zygote?', 'The first cell made when sperm joins egg', 'The zygote starts to divide.', ['M_G8_FE_ZYGOTE', 'A newborn baby', 'A large cell in the ovary', 'An egg alone']),
     c('What is implantation?', 'The embryo attaching to the wall of the uterus', 'It happens after fertilisation.', ['M_G8_FE_ORDER', 'The sperm meeting the egg', 'The egg leaving the ovary', 'Birth']),
     c('What is fertilisation?', 'A sperm joining an egg', 'This makes a zygote.', ['M_G8_FE_ORDER', 'An embryo attaching to the uterus', 'An egg leaving the ovary', 'A baby being born']),
@@ -61,7 +61,7 @@ export const FAMILIES = [
   // ---------------------------------------------------------------- STIS
   fam('rp.st.know', `${RP}STIS`, 'direct', 1, choose([
     c('Which does NOT spread an STI?', 'Hugging or shaking hands', 'STIs do not spread by hugging, shaking hands or toilet seats.', ['M_G8_STI_MYTH', 'Unprotected sex', 'Sharing needles', 'Infected blood']),
-    c('What should a person with symptoms of an STI do?', 'See a health worker for testing and treatment', 'Many STIs can be treated.', ['M_G8_STI_NO_CURE', 'Nothing, because they cannot be treated', 'Hide it from everyone', 'Take any pills she finds at home']),
+    c('What should a person with symptoms of an STI do?', 'See a health worker for testing and treatment', 'Many STIs can be treated.', ['M_G8_STI_NO_CURE', 'Nothing, because they cannot be treated', 'Hide it from everyone', 'Take any pills found at home']),
     c('Which helps to prevent STIs?', 'Abstinence and faithfulness to one uninfected partner', 'These are the best protection.', ['M_G8_STI_PREVENT', 'Washing the body well after sex', 'Taking vitamins every morning', 'Drinking plenty of water each day']),
     c('Which is a symptom that may point to an STI?', 'Unusual discharge or sores', 'Such symptoms need a health worker.', ['M_G8_STI_MYTH', 'A sore throat and nothing else', 'A headache and nothing else', 'A blocked nose and nothing else']),
     c('Which is an STI?', 'HIV', 'HIV is a sexually transmitted infection.', ['M_G8_STI_MYTH', 'A cold', 'Malaria', 'A broken bone']),

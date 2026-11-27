@@ -131,7 +131,7 @@ export const FAMILIES = [
     sp('Baraka explains volleyball.', ['A team has six players.', 'The ball is hit over the net.', 'Players may catch the ball.'], 2, 'In volleyball the ball is never caught or held.', 'M_VB_FEET'),
     sp('Wanjiru explains the dig.', ['A dig pass lifts a low ball.', 'It uses the forearms.', 'It uses the head.'], 2, 'A dig pass uses the joined forearms.', 'M_VB_DIG'),
     sp('Kamau explains the under-arm serve.', ['It starts a rally.', 'The ball goes over the net.', 'The ball is struck above the head.'], 2, 'The ball is struck below the waist.', 'M_VB_SERVE'),
-    sp('Mwende explains the rules.', ['The ball may touch the floor in play.', 'A team has six players.', 'Players kick the ball.'], 2, 'Players hit the ball with the hands or arms. They do not kick it.', 'M_VB_FEET'),
+    sp('Mwende explains the rules.', ['The rally stops when the ball touches the floor.', 'Players catch the ball and throw it over.', 'A team has six players.'], 1, 'Players hit the ball; they never catch or hold it.', 'M_VB_FEET'),
     sp('Nekesa explains the dig.', ['The arms are joined.', 'The ball is low.', 'The ball is caught and held.'], 2, 'The ball is lifted, never held.', 'M_VB_FEET'),
   ], { h: ['Check each step against the rules of volleyball.', 'The ball is hit, never held.'], s1: 'Find the step that is not true.' })),
 

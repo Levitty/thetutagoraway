@@ -72,7 +72,7 @@ export const FAMILIES = [
     ['Which of these is used to make light pots and is a metal?', 'Aluminium', 'Chlorine', 'Oxygen', 'Sulphur'],
   ], [
     ['A learner tests a shiny wire and it conducts electricity. What is it likely to be?', 'A metal', 'A non-metal', 'A gas', 'A liquid'],
-    ['A black, brittle solid does not conduct electricity. What is it likely to be?', 'A non-metal such as carbon', 'A metal such as copper', 'A metal such as iron', 'A metal such as zinc'],
+    ['A yellow, brittle solid does not conduct electricity. What is it likely to be?', 'A non-metal such as sulphur', 'A metal such as copper', 'A metal such as iron', 'A metal such as zinc'],
     ['A teacher lists iron, zinc and copper. What are they?', 'Metals', 'Non-metals', 'Gases', 'Liquids'],
     ['A teacher lists oxygen, sulphur and carbon. What are they?', 'Non-metals', 'Metals', 'Alloys', 'Rocks'],
     ['Which element is used for electric wires?', 'Copper', 'Sulphur', 'Carbon', 'Oxygen'],
