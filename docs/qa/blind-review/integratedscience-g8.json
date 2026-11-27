@@ -1,0 +1,330 @@
+{
+ "subject": "integratedscience",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in integratedscience_g8_a.js to _d.js was read and answered before the key, with the explanation a child reads; chemistry, biology and physics facts checked against the KICD Grade 8 Integrated Science design; no paid calls). An Integrated Science teacher must still confirm.",
+ "scope": "All 60 Grade 8 Integrated Science families (none had a blind review).",
+ "notes": [
+  "Two keys a sharp learner can dispute: \"Which happens first?\" in fertilisation (menstruation is an option and starts a cycle) and one word-equation item where a wrong option is a correct decomposition equation.",
+  "Boiling point 100 degrees Celsius is given without \"at sea level\" in three families. Whitestar learners are at about 1,700 m, where pure water boils near 94 degrees; the Grade 9 water family already says \"at sea level\". Add it everywhere.",
+  "The find-the-mistake families here are lists of facts with the false one at different places (Grade 8 is not on the builder-fixes list), so no position problem.",
+  "Whitestar audience: two menstrual-health items had a girl wearing one pad all day \"to save pads\" or \"to save money\" (period poverty). Rewritten without the cost.",
+  "The two depth-pass families (dd, mm) show one long explanation for every case; it is right but long. A teacher may prefer one line per case."
+ ],
+ "families": [
+  {
+   "id": "integratedscience8.ec.ae.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.ae.mix",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.ae.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.sy.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.sy.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.sy.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.we.pick",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "In \"Which word equation is correct?\" the option \"magnesium oxide gives magnesium + oxygen\" is a correctly written word equation (a decomposition), so two options can be defended; both \"correct equation\" cases also show only two wrong options.",
+   "fix": "Ask \"Which word equation shows magnesium burning in oxygen?\" (key: magnesium + oxygen gives magnesium oxide) with wrong options \"magnesium + oxygen gives magnesium\", \"magnesium + oxide gives magnesium oxygen\", \"oxygen oxide gives magnesium + magnesium\"; and \"Which word equation shows hydrogen burning in oxygen?\" (key: hydrogen + oxygen gives water) with \"water gives hydrogen + hydrogen\", \"oxygen + water gives hydrogen\", \"hydrogen + water gives oxygen\"."
+  },
+  {
+   "id": "integratedscience8.ec.we.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.we.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.eu.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.eu.label",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ec.eu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.sp.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.sp.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.sp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.im.pick",
+   "verdict": "fix",
+   "reason": "\"At what temperature does pure water boil?\" keys 100 degrees Celsius with no \"at sea level\" in the question (only in the explanation). Most Whitestar campuses are near Nairobi (about 1,700 m), where pure water boils at about 94 degrees Celsius, so a class that boils water sees \"impure\" water.",
+   "fix": "\"At what temperature does pure water boil at sea level?\" (key 100 degrees Celsius)."
+  },
+  {
+   "id": "integratedscience8.pc.im.why",
+   "verdict": "fix",
+   "reason": "\"Water boils at exactly 100 degrees Celsius. What does this suggest? The water is probably pure\" is true only at sea level. Most Whitestar campuses are near Nairobi (about 1,700 m), where pure water boils at about 94 degrees Celsius, so a class that boils water sees \"impure\" water.",
+   "fix": "\"At the coast, at sea level, a sample of water boils at exactly 100 degrees Celsius. What does this suggest?\" (key unchanged)."
+  },
+  {
+   "id": "integratedscience8.pc.im.spot",
+   "verdict": "fix",
+   "reason": "The true step \"Pure water boils at 100 degrees.\" is true only at sea level. Most Whitestar campuses are near Nairobi (about 1,700 m), where pure water boils at about 94 degrees Celsius, so a class that boils water sees \"impure\" water.",
+   "fix": "\"Pure water boils at 100 degrees at sea level.\""
+  },
+  {
+   "id": "integratedscience8.pc.ch.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.ch.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pc.ch.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.ft.parts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.ft.stop",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.ft.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.fc.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.fc.act",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.cf.fc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ce.cp.part",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ce.cp.compare",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ce.cp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ce.mg.calc",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.ce.mg.rule",
+   "verdict": "fix",
+   "reason": "The explanation \"Each lens magnifies the image of the other\" is wrong: the eyepiece magnifies the image made by the objective, not the other way. Two of the five cases are bare multiplication (\"What is 5 times 20?\"), not magnification.",
+   "fix": "Explanation: \"The objective makes a magnified image and the eyepiece magnifies that image again, so the two are multiplied.\" Replace the bare sums with \"The eyepiece is 5 times and the objective is 20 times. Why is the total 100 times and not 25 times?\" (key: The magnifications multiply, they do not add)."
+  },
+  {
+   "id": "integratedscience8.ce.mg.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.mv.do.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.mv.do.role",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.mv.do.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.mc.cycle",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.mc.cope",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.mc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.fe.order",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Which happens first?\" with options Fertilisation, Implantation, Birth, Menstruation: menstruation starts a cycle and can come before fertilisation, so the key is not the only answer.",
+   "fix": "\"Which of these happens first when a baby begins to form?\" with options Fertilisation (key), Implantation, Division of the zygote, Birth."
+  },
+  {
+   "id": "integratedscience8.rp.fe.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.fe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.st.know",
+   "verdict": "fix",
+   "reason": "\"What should a person with symptoms of an STI do?\" has the wrong option \"Take any pills she finds at home\": the pronoun does not match \"a person\".",
+   "fix": "Wrong option: \"Take any pills found at home\"."
+  },
+  {
+   "id": "integratedscience8.rp.st.help",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.rp.st.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.fs.forms",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.fs.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.fs.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.tr.change",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.tr.safe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.te.tr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pr.pr.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.pr.pr.use",
+   "verdict": "keep",
+   "reason": "",
+   "note": "snow shoes are not Kenyan context; a teacher may prefer \"wide tyres on a tractor in a muddy shamba\""
+  },
+  {
+   "id": "integratedscience8.pr.pr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.dd.direct",
+   "verdict": "keep",
+   "reason": "",
+   "note": "one long explanation is shown for every case (right, but long)"
+  },
+  {
+   "id": "integratedscience8.dd.story",
+   "verdict": "keep",
+   "reason": "",
+   "note": "one long explanation is shown for every case (right, but long)"
+  },
+  {
+   "id": "integratedscience8.dd.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.mm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience8.mm.story",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Mercy uses one pad from morning until night to save pads\" frames the girl as short of pads (period poverty).",
+   "fix": "\"Mercy wears one pad from morning until night because she forgets to change it. What is the problem?\" (key unchanged)."
+  },
+  {
+   "id": "integratedscience8.mm.spot",
+   "verdict": "fix",
+   "reason": "Whitestar audience: the step \"She keeps one pad on all day to save money.\" frames the girl as short of money.",
+   "fix": "False step: \"She keeps one pad on all day because changing it is a bother.\" (fix unchanged)."
+  }
+ ]
+}
