@@ -1,0 +1,173 @@
+{
+ "subject": "environmentalactivities",
+ "grade": 1,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in environmentalactivities_g1_a.js and _b.js was read and answered before the key; facts, reading level, safeguarding and Whitestar audience checked for Grade 1; no paid calls). A lower-primary teacher must still confirm.",
+ "scope": "All 32 Grade 1 Environmental Activities families (none had a blind review).",
+ "notes": [
+  "No wrong key, no factual slip and nothing to fix. Hygiene, home cleaning tools, poisons in soda bottles and medicines out of reach, basic needs (a manyatta is shelter), foods from plants and animals, features on the way to school (goats move, so they are not features), road and stranger safety, market people, fruit and vegetables (avocado is a fruit), day and night sky, weather, soil play, danger sounds, water sources, plant parts and domestic animals are right.",
+  "Safeguarding is strong: a stranger offering sweets or a lift is refused and an adult told."
+ ],
+ "families": [
+  {
+   "id": "environmentalactivities1.body.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.body.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.home.tools",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.home.help",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.accidents.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.accidents.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.needs.basic",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.needs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.food.source",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.food.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.features.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.features.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.way.safe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.way.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.market.people",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.market.peoplestory",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.fruitveg.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.fruitveg.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.sky.daynight",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.sky.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.weather.kinds",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.weather.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.soil.play",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.soil.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.sound.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.sound.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.water.sources",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.water.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.plant.parts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.plant.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.domestic.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities1.domestic.story",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

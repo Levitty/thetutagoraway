@@ -1,0 +1,173 @@
+{
+ "subject": "environmentalactivities",
+ "grade": 2,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in environmentalactivities_g2_a.js and _b.js was read and answered before the key; facts, reading level, safeguarding and Whitestar audience checked for Grade 2; no paid calls). A lower-primary teacher must still confirm.",
+ "scope": "All 32 Grade 2 Environmental Activities families (none had a blind review).",
+ "notes": [
+  "No wrong key, no factual slip and nothing to fix. Personal and common items, needs and wants, places that meet needs, keeping school clean (sprinkle water before sweeping), preventing accidents, the Kenya flag (black, red, green with white; black at the top) and flag etiquette, rights and responsibilities, directions with landmarks, market activities and bargaining, weather through the day, sand, clay and loam by feel, light sources (the moon reflects), storing water, caring for plants and foods from animals are right.",
+  "Whitestar audience, noted only: two items frame a family with little money or no tap (needs and wants; where to get water). They are about needs, not a deprived child, and were left."
+ ],
+ "families": [
+  {
+   "id": "environmentalactivities2.home.personal",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.home.clean",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.needs.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.needs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.places.where",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.places.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.school.clean",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.school.cleanstory",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.accidents.common",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.accidents.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.flag.colours",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.flag.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.flag.etiquette",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.flag.etistory",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.rights.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.rights.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.market.way",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.market.directions",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.market.activities",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.market.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.weather.times",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.weather.predict",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.soil.kinds",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.soil.test",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.light.sources",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.light.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.water.store",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.water.storestory",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.plants.care",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.plants.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.animalfood.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities2.animalfood.story",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
