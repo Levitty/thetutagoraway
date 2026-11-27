@@ -99,7 +99,7 @@ export const choose = (pool, { stem = STEM.word, hints, n = 3, instruction }) =>
 // gap: type the missing word or words. Only for items with a gap.
 export const gap = (pool, { stem = 'Andika neno linalokosekana katika sentensi hii:', hints, closed, letters }) => (cskill) => {
   const list = items(cskill, pool.filter(it => blankOf(it[0])));
-  const { typed } = gapPlan(list, { closed, letters });
+  const { typed } = gapPlan(list, { closed: closed || pool.closed, letters: letters || pool.letters });
   if (!typed) {   // no cue in this pool, so a typed answer could be good Kiswahili and still marked wrong: a tap question (gap_cue.js)
     const it = pick(list);
     const options = mc(it.right, shuffle(it.wrongs).slice(0, 3).map(([w, code, why]) => [w, why, code]));

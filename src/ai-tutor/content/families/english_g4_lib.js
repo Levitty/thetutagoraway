@@ -91,7 +91,7 @@ export const choose = (pool, { stem, hints, n = 3, instruction }) => (cskill) =>
 // gap: type the missing word or words. Only for items with a gap.
 export const gap = (pool, { stem, hints, closed, letters }) => (cskill) => {
   const list = items(cskill, pool.filter(it => blankOf(it[0])));
-  const { typed } = gapPlan(list, { closed, letters });
+  const { typed } = gapPlan(list, { closed: closed || pool.closed, letters: letters || pool.letters });
   const it = pick(typed || list);
   const many = /\s/.test(it.right);
   // A hint that names the answer (a rule listing am, is, are, or me, him, her) would give it away: keep only the hints that do not, and pad with two plain ones.

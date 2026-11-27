@@ -12,6 +12,10 @@
 //     - {!} at the end of an item's text: the author's promise that only the keyed answer(s) (right|alt) fit
 //     - closed: true on a gap() call: the whole pool is fixed wording (a proverb, an idiom, a simile), so one answer fits
 //     - letters: true on a gap() call: a spelling builder; the cue is the word's letters, jumbled
+//     - closedPool(POOL) / letterPool(POOL) where a pool is handed to a builder: the same two promises, made for the
+//       pool itself, so a trio() that builds choose, gap and spot from one pool needs no extra option (28 Nov 2026).
+//       letterPool suits a word-meaning pool (first aid, synonyms): the jumbled letters pick the one word meant, and
+//       an item whose answer is several words is not typed.
 //   A pool with fewer than MIN_TYPED such items is drawn as a tap question instead (the item's own wrong answers, with
 //   their misconception feedback). A child is then never marked wrong for good English. Typing comes back for that pool
 //   as soon as its items are given cues.
@@ -59,6 +63,10 @@ export const gapPlan = (list, { closed = false, letters = false } = {}) => {
   const typed = ready.filter(hasCue).map(it => (it.cue === '!' ? { ...it, closed: true } : it));
   return typed.length >= Math.min(MIN_TYPED, list.length) ? { typed } : { typed: null };
 };
+
+/** Mark a whole pool as fixed wording (only the keyed answers fit), or as cued by the jumbled letters of its answer. */
+export const closedPool = (pool) => Object.assign(pool, { closed: true });
+export const letterPool = (pool) => Object.assign(pool, { letters: true });
 
 /** The stem of a typed gap, turned into the stem of a tap question ("Type the missing word" -> "Choose the missing word"). */
 export const chooseStem = (stem, lang = 'en') => (lang === 'sw'

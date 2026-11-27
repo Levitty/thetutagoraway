@@ -93,7 +93,7 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   // gap: type the missing word. Only items with a gap.
   const gap = (pool, { stem = 'Andika neno linalokosekana:', hints, closed, letters }) => (cskill) => {
     const list = items(cskill, pool.filter(x => blankOf(x[0])));
-    const { typed } = gapPlan(list, { closed, letters });
+    const { typed } = gapPlan(list, { closed: closed || pool.closed, letters: letters || pool.letters });
     if (!typed) {   // no cue in this pool, so a typed answer could be good Kiswahili and still marked wrong: a tap question (gap_cue.js)
       const it = pick(list);
       const options = mc(it.right, shuffle(it.wrongs).slice(0, 3).map(([w, code, why]) => [w, why, code]));
