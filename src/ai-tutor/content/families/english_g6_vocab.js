@@ -7,6 +7,7 @@
 // reviewer must confirm them. Speaking itself (pronunciation, stress, intonation) is a teacher's speaking check.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters } from './english_g6_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const GH = ['Read the sentence slowly, one word at a time.', 'Check your word by reading the sentence aloud.'];
@@ -116,14 +117,14 @@ const PV_MEAN = [
   I('What does the phrasal verb "agree with" mean.', 'have the same opinion as', [['argue with', 'M_PV_SAME_MEANING'], ['walk beside', 'M_PV_LITERAL'], ['say goodbye to', 'M_PV_SAME_MEANING']], 'To agree with someone is to share their opinion.'),
 ];
 const PV_GAP = [
-  I('He did not ___ trying until he passed.', 'give up', [['give in', 'M_PV_PARTICLE'], ['give out', 'M_PV_PARTICLE'], ['give away', 'M_PV_PARTICLE']], 'Give up means stop trying.'),
-  I('I agree ___ you about the date.', 'with', [['to', 'M_PV_PREP'], ['in', 'M_PV_PREP'], ['on', 'M_PV_PREP']], 'We agree with a person.'),
-  I('The old matatu ___ on the way to Nairobi.', 'broke down', [['broke up', 'M_PV_SAME_MEANING'], ['broke in', 'M_PV_SAME_MEANING'], ['broke out', 'M_PV_SAME_MEANING']], 'Broke down means stopped working.'),
-  I('We must ___ early to reach Mombasa by noon.', 'set off', [['set up', 'M_PV_PARTICLE'], ['set in', 'M_PV_PARTICLE'], ['set down', 'M_PV_PARTICLE']], 'Set off means begin a journey.'),
-  I('Please ___ your little brother while I am out.', 'look after', [['look for', 'M_PV_PARTICLE'], ['look at', 'M_PV_PARTICLE'], ['look up', 'M_PV_PARTICLE']], 'Look after means take care of.'),
-  I('We have ___ sugar, so we cannot bake today.', 'run out of', [['run out', 'M_PV_PREP'], ['run out from', 'M_PV_PREP'], ['run out off', 'M_PV_PREP']], 'Run out of means have none left.'),
-  I('Wafula could not ___ the noise in the hall.', 'put up with', [['put up to', 'M_PV_PREP'], ['put on with', 'M_PV_PARTICLE'], ['put off with', 'M_PV_PARTICLE']], 'Put up with means bear patiently.'),
-  I('How do people ___ the heat in the dry season.', 'cope with', [['cope in', 'M_PV_PREP'], ['cope to', 'M_PV_PREP'], ['cope at', 'M_PV_PREP']], 'We cope with a problem.'),
+  I('He did not ___ trying until he passed. {give}', 'give up', [['give in', 'M_PV_PARTICLE'], ['give out', 'M_PV_PARTICLE'], ['give away', 'M_PV_PARTICLE']], 'Give up means stop trying.'),
+  I('I agree ___ you about the date. {!}', 'with', [['to', 'M_PV_PREP'], ['in', 'M_PV_PREP'], ['on', 'M_PV_PREP']], 'We agree with a person.'),
+  I('The old matatu ___ on the way to Nairobi. {break}', 'broke down', [['broke up', 'M_PV_SAME_MEANING'], ['broke in', 'M_PV_SAME_MEANING'], ['broke out', 'M_PV_SAME_MEANING']], 'Broke down means stopped working.'),
+  I('We must ___ early to reach Mombasa by noon. {set}', 'set off|set out', [['set up', 'M_PV_PARTICLE'], ['set in', 'M_PV_PARTICLE'], ['set down', 'M_PV_PARTICLE']], 'Set off means begin a journey.'),
+  I('Please ___ your little brother while I am out. {look}', 'look after', [['look for', 'M_PV_PARTICLE'], ['look at', 'M_PV_PARTICLE'], ['look up', 'M_PV_PARTICLE']], 'Look after means take care of.'),
+  I('We have ___ sugar, so we cannot bake today. {run}', 'run out of', [['run out', 'M_PV_PREP'], ['run out from', 'M_PV_PREP'], ['run out off', 'M_PV_PREP']], 'Run out of means have none left.'),
+  I('Wafula could not ___ the noise in the hall. {put}', 'put up with', [['put up to', 'M_PV_PREP'], ['put on with', 'M_PV_PARTICLE'], ['put off with', 'M_PV_PARTICLE']], 'Put up with means bear patiently.'),
+  I('How do people ___ the heat in the dry season. {cope}', 'cope with', [['cope in', 'M_PV_PREP'], ['cope to', 'M_PV_PREP'], ['cope at', 'M_PV_PREP']], 'We cope with a problem.'),
 ];
 // ---------------------------------------------------------------- theme words
 const CL = [
@@ -185,12 +186,12 @@ const POL_SCEN = [
   I('You did not understand the teacher\'s example. What do you say.', 'Could you explain that once more, please?', [['That makes no sense.', 'M_POL_CLARIFY'], ['Explain again.', 'M_POL_CLARIFY'], ['What are you saying?', 'M_POL_CLARIFY']], 'Ask politely for an explanation with Could you ... please.'),
 ];
 const POL_GAP = [
-  I('Excuse me, ___ I add something to what you said?', 'may', [['must', 'M_POL_BLUNT'], ['will', 'M_POL_BLUNT'], ['do', 'M_POL_BLUNT']], 'May I asks permission politely.'),
+  I('Excuse me, ___ I add something to what you said? {do, may}', 'may', [['must', 'M_POL_BLUNT'], ['will', 'M_POL_BLUNT'], ['do', 'M_POL_BLUNT']], 'May I asks permission politely.'),
   I('Could you say that ___, please?', 'again', [['now', 'M_POL_CLARIFY'], ['yes', 'M_POL_CLARIFY'], ['fast', 'M_POL_CLARIFY']], 'Could you say that again, please asks for repetition politely.'),
-  I('I beg your ___?', 'pardon', [['sorry', 'M_POL_CLARIFY'], ['thanks', 'M_POL_CLARIFY'], ['help', 'M_POL_CLARIFY']], 'I beg your pardon is a polite way to ask for something to be repeated.'),
-  I('Hello, this is Amina ___. How may I help you?', 'speaking', [['smiling', 'M_POL_PHONE_START'], ['saying', 'M_POL_PHONE_START'], ['calling', 'M_POL_PHONE_START']], 'On the telephone we say this is ... speaking.'),
-  I('She is out at the moment. May I take a ___?', 'message', [['talk', 'M_POL_MESSAGE'], ['call', 'M_POL_MESSAGE'], ['letter', 'M_POL_MESSAGE']], 'We offer to take a message for someone who is out.'),
-  I('Thank you for ___. Goodbye.', 'calling', [['call', 'M_POL_PHONE_START'], ['called', 'M_POL_PHONE_START'], ['to call', 'M_POL_PHONE_START']], 'After thank you for we use the -ing form: calling.'),
+  I('I beg your ___? {!}', 'pardon', [['sorry', 'M_POL_CLARIFY'], ['thanks', 'M_POL_CLARIFY'], ['help', 'M_POL_CLARIFY']], 'I beg your pardon is a polite way to ask for something to be repeated.'),
+  I('Hello, this is Amina ___. How may I help you? {speak}', 'speaking', [['smiling', 'M_POL_PHONE_START'], ['saying', 'M_POL_PHONE_START'], ['calling', 'M_POL_PHONE_START']], 'On the telephone we say this is ... speaking.'),
+  I('She is out at the moment. May I take a ___? {!}', 'message', [['talk', 'M_POL_MESSAGE'], ['call', 'M_POL_MESSAGE'], ['letter', 'M_POL_MESSAGE']], 'We offer to take a message for someone who is out.'),
+  I('Thank you for ___. Goodbye. {call}', 'calling', [['call', 'M_POL_PHONE_START'], ['called', 'M_POL_PHONE_START'], ['to call', 'M_POL_PHONE_START']], 'After thank you for we use the -ing form: calling.'),
 ];
 // ---------------------------------------------------------------- fact and opinion
 const FO_FACT = [
@@ -272,9 +273,9 @@ export const FAMILIES = [
   eng({ id: 'english6.phrasal.gap', cs: 'LISTEN.T8.PHRASAL_VERBS_USE', oc: 'c', form: 'direct', rung: 2, gen: gap(PV_GAP, { stem: 'Type the missing {what} in the sentence.', hints: GH }) }),
   eng({ id: 'english6.phrasal.choose', cs: 'LISTEN.T8.PHRASAL_VERBS_USE', oc: 'c', form: 'direct', rung: 2, gen: choose(PV_GAP, { stem: WORD, hints: ['Think about the meaning: which phrasal verb fits?', 'Some phrasal verbs go with a fixed preposition: agree with, cope with.'] }) }),
   eng({ id: 'english6.phrasal.spot', cs: 'LISTEN.T8.PHRASAL_VERBS_USE', oc: 'c', form: 'spot', rung: 3, gen: spot(PV_GAP, { topic: 'with phrasal verbs', hints: ['Check each phrasal verb for its meaning and its little word.', 'Give up and give in are different.'] }) }),
-  ...P('childlab', 'LISTEN.T1.CHILD_LABOUR_WORDS', CL, { topic: 'about child labour', hints: ['Decide whether the sentence needs a person or an action.', 'Wages are for work. Fees are for a service.'], oc: ['b', 'b', 'b'] }),
-  ...P('rescue', 'LISTEN.T4.RESCUE_WORDS', RES, { topic: 'about emergency services', hints: ['Is a person, a vehicle, a sound or an action needed?', 'A paramedic is a person. An ambulance is a vehicle.'], oc: ['b', 'b', 'b'] }),
-  ...P('money', 'LISTEN.T13.MONEY_TRADE_WORDS', MON, { topic: 'about money and trade', hints: ['Think about who is buying and who is selling, and which way the goods go.', 'Profit is gain. Loss is the opposite.'], oc: ['a', 'a', 'a'] }),
+  ...P('childlab', 'LISTEN.T1.CHILD_LABOUR_WORDS', letterPool(CL), { topic: 'about child labour', hints: ['Decide whether the sentence needs a person or an action.', 'Wages are for work. Fees are for a service.'], oc: ['b', 'b', 'b'] }),
+  ...P('rescue', 'LISTEN.T4.RESCUE_WORDS', letterPool(RES), { topic: 'about emergency services', hints: ['Is a person, a vehicle, a sound or an action needed?', 'A paramedic is a person. An ambulance is a vehicle.'], oc: ['b', 'b', 'b'] }),
+  ...P('money', 'LISTEN.T13.MONEY_TRADE_WORDS', letterPool(MON), { topic: 'about money and trade', hints: ['Think about who is buying and who is selling, and which way the goods go.', 'Profit is gain. Loss is the opposite.'], oc: ['a', 'a', 'a'] }),
   eng({ id: 'english6.sound.same', kind: 'choose-same-sound', cs: 'LISTEN.T6.SOUNDS', oc: 'a', form: 'word', rung: 1, gen: choose(SND_SAME, { stem: 'Choose.', hints: ['Say each word aloud. Listen to the sound, not to the spelling.', 'Words can look alike and sound different.'] }) }),
   eng({ id: 'english6.sound.odd', kind: 'choose-odd-sound', cs: 'LISTEN.T6.SOUNDS', oc: 'a', form: 'word', rung: 2, gen: choose(SND_ODD, { stem: 'Choose.', hints: ['Say all the words aloud and listen to the sound.', 'Three words share a sound. One does not.'] }) }),
   eng({ id: 'english6.polite.choose', kind: 'choose-polite', cs: 'LISTEN.T3.POLITE_TALK', oc: 'b', form: 'direct', rung: 1, gen: choose(POL_SCEN, { stem: 'Choose.', hints: ['Polite words: excuse me, please, could you, may I, pardon.', 'Greet, say who you are and offer to help.'] }) }),

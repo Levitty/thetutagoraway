@@ -6,6 +6,7 @@
 // teacher with the composition rubric (see the non-question outcomes list); these families test the knowledge.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters, mc, feedbackOf, shuffle, pick, randInt } from './english_g6_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const SENT = 'Which sentence is correct.';
@@ -244,9 +245,9 @@ export const FAMILIES = [
   ...D('comma', 'WRITIN.T7.COMMA_USE', COMMA, { topic: 'with commas', hints: ['A comma goes between list items and after an opening phrase, not between subject and verb.', 'A comma alone cannot join two sentences.'], oc: ['a', 'b'] }),
   ...D('quote', 'WRITIN.T7.QUOTATION_MARKS', QM, { topic: 'with direct speech', hints: ['The exact words spoken go inside double quotation marks, and the end mark goes inside them.', 'Reported speech has no quotation marks.'], oc: ['a', 'b'] }),
   ...D('hyphen', 'WRITIN.T9.HYPHENS', HYP, { topic: 'with hyphens', hints: ['Numbers from 21 to 99 and compound words before a noun take a hyphen.', 'Before a noun, the unit stays singular: a ten-year-old boy.'], oc: ['a', 'c'] }),
-  ...P('synant', 'WRITIN.T11.SYNONYMS_ANTONYMS', SA, { topic: 'with synonyms and antonyms', hints: ['A synonym has the same meaning. An antonym has the opposite meaning.', 'Read the first part of the sentence to see which one is needed.'], oc: ['a', 'b', 'b'] }),
+  ...P('synant', 'WRITIN.T11.SYNONYMS_ANTONYMS', letterPool(SA), { topic: 'with synonyms and antonyms', hints: ['A synonym has the same meaning. An antonym has the opposite meaning.', 'Read the first part of the sentence to see which one is needed.'], oc: ['a', 'b', 'b'] }),
   ...P('affix', 'WRITIN.T13.AFFIXES', AFF, { stem: 'Choose the word part that completes the word.', topic: 'with prefixes and suffixes', hints: ['Say the whole word out loud with each choice.', 'Each word takes its own prefix or suffix. Keep every letter of both parts.'], oc: ['a', 'b', 'd'] }),
-  ...P('spell', 'WRITIN.T13.SPELLING_RULES', SPELL, { stem: 'Choose the correct spelling.', topic: 'that are often spelt wrongly', hints: ['Say the word slowly, with every letter.', 'I before e, except after c.'], oc: ['c', 'c', 'c'] }),
+  ...P('spell', 'WRITIN.T13.SPELLING_RULES', letterPool(SPELL), { stem: 'Choose the correct spelling.', topic: 'that are often spelt wrongly', hints: ['Say the word slowly, with every letter.', 'I before e, except after c.'], oc: ['c', 'c', 'c'] }),
   eng({ id: 'english6.form.entry', kind: 'choose-entry', cs: 'WRITIN.T1.FORM_FIELDS', oc: 'a', form: 'direct', rung: 1, gen: choose(FORM_ENTRY, { stem: 'Choose.', hints: ['Read the name of the box carefully and what it asks for.', 'A form asks for one piece of information in each box.'] }) }),
   eng({ id: 'english6.form.plan', kind: 'choose-field', cs: 'WRITIN.T1.FORM_FIELDS', oc: 'b', form: 'why', rung: 2, gen: choose(FORM_PLAN, { stem: 'Choose.', hints: ['Ask: what will the reader do with this answer?', 'A form should ask only for what its purpose needs.'] }) }),
   eng({ id: 'english6.letter.part', kind: 'choose-part', cs: 'WRITIN.T4.FORMAL_LETTER', oc: 'a', form: 'direct', rung: 1, gen: choose(LET_PARTS, { stem: 'Choose.', hints: ['Dear Sir or Madam ends with faithfully. A named person ends with sincerely.', 'The sender\'s address is at the top right.'] }) }),
