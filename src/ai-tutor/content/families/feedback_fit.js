@@ -27,8 +27,31 @@ export const fits = (line, context, lang = 'en') => {
   const ctx = ` ${norm([].concat(context).filter(x => x != null).join(' '))} `;
   if (lang === 'sw' && ENGLISH.test(String(line).replace(QUOTED, ''))) return false;
   if (lang === 'sw' && quotedIn(line).some(q => ENGLISH.test(q) && !ctx.includes(` ${norm(q)} `))) return false;
-  return quotedIn(line).every(q => ctx.includes(norm(q)));
+  // In English a quoted phrase of two or more words is usually a gloss ("hardly any", "some, enough to use"), not a word
+  // from another item; a quoted single word ("Hour", "Uniform") must be in the item.
+  return quotedIn(line).filter(q => lang === 'sw' || !/\s/.test(q.trim())).every(q => ctx.includes(norm(q)));
 };
 
-/** The line to show: the library's when it fits, else the item's own explanation. */
-export const fitted = (line, context, own, lang = 'en') => (fits(line, context, lang) ? line : own);
+// A line is judged sentence by sentence: "Listen to the sound, not the letter." fits any article question; the next
+// sentence, about "Hour" and "Uniform", fits only an item that has those words.
+const SENTENCES = /(?<=[.!?])\s+(?=["'‘“(]?[\p{Lu}\d])/u;
+const STEP_ONLY = /^(The answer is|Jibu ni|The correct sentence is|Sentensi sahihi ni)\b/;
+
+/** What a child reads after a wrong answer, keeping only the sentences that fit this problem. */
+export const fitFeedback = (line, context, own, lang = 'en') => {
+  const kept = String(line).split(SENTENCES).filter(t => fits(t, context, lang));
+  const out = kept.join(' ').trim();
+  return out.length >= 12 ? out : own;
+};
+
+/** Every wrong-answer line of a built problem, fitted to it (core.js toProblem, every family with a subject). */
+export const fitProblem = (p, lang = 'en') => {
+  if (!(p.misconceptions || []).length && !p.explain) return p;
+  const context = [p.question, ...(p.choices || []), p.answer, ...(p.accepts || []), p.passage?.text, p.passage?.title, ...(p.shownSteps || []), ...(p.solutionSteps || []), ...(p.misconceptions || []).map(m => m.when)];
+  const own = (p.solutionSteps || []).find(t => !STEP_ONLY.test(t) && t.length >= 12)
+    || (lang === 'sw' ? 'Soma swali tena, kisha linganisha jibu lako na jibu sahihi.' : 'Read the question again, then compare your answer with the right one.');
+  const out = { ...p };
+  if (p.misconceptions) out.misconceptions = p.misconceptions.map(m => (m.feedback ? { ...m, feedback: fitFeedback(m.feedback, context, own, lang) } : m));
+  if (p.explain) out.explain = fitFeedback(p.explain, context, p.explain, lang);   // a working's fix: "Step 2 has the mistake." stays
+  return out;
+};

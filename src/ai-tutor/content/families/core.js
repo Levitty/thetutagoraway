@@ -32,6 +32,7 @@
 import { accepts, hintLadder, stepText } from '../schema.js';
 import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
 import { kidNumbers, unitWords } from './child_text.js';
+import { fitProblem } from './feedback_fit.js';
 
 const num = (v) => Number(Number(v).toPrecision(12));
 export const fmtNum = (v) => String(num(v));
@@ -74,7 +75,13 @@ export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$
 // Numbers as a child reads them (no computer floats), and in Maths unit symbols that stand as words written out (child_text.js).
 const isMaths = (def) => !def.subject || /^math/.test(def.subject);
 const tidy = (v, f) => (typeof v === 'string' ? f(v) : Array.isArray(v) ? v.map(x => tidy(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'function' ? x : tidy(x, f)])) : v);
-export const toProblem = (def, d) => tidy(polishAll(buildProblem(def, d)), isMaths(def) ? (t) => unitWords(kidNumbers(t)) : kidNumbers);
+// English and Kiswahili: a library feedback line that names words from another item (or, in Kiswahili, English) is cut to
+// what fits this problem (feedback_fit.js).
+const langOf = (def) => (def.lang === 'sw' || def.subject === 'kiswahili' ? 'sw' : 'en');
+export const toProblem = (def, d) => {
+  const p = tidy(polishAll(buildProblem(def, d)), isMaths(def) ? (t) => unitWords(kidNumbers(t)) : kidNumbers);
+  return def.subject === 'english' || def.subject === 'kiswahili' ? fitProblem(p, langOf(def)) : p;
+};
 function buildProblem(def, d) {
   const m = def.make(d);
   const base = {

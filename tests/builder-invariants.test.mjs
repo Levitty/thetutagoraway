@@ -171,3 +171,25 @@ test('no unit symbol stands as a word ("a l", "How many m") in any Maths text a 
   for (const { f, p } of allDraws()) if (!f.subject || /^math/.test(f.subject)) for (const t of childText(p)) if (unitWords(t) !== t) bad.push(`${f.id}: ${t.slice(0, 80)}`);
   assert.deepEqual(short(bad), []);
 });
+
+// 6. Wrong-answer feedback is about this question: no word from another item, no English inside Kiswahili.
+import { fits, fitFeedback } from '../src/ai-tutor/content/families/feedback_fit.js';
+
+test('feedback_fit: a library line about koti/goti is not shown for kitapu; an English gloss is not shown in Kiswahili', () => {
+  const line = "Neno lenye maana ya 'a coat' ni 'koti'. 'goti' lina maana ya 'a knee'.";
+  assert.equal(fitFeedback(line, ['Andika neno kwa tahajia sahihi: kitapu', 'kitabu'], 'Kitabu kina sauti /b/.', 'sw'), 'Kitabu kina sauti /b/.');
+  assert.equal(fits('Neno lenye maana ya "to wash clothes" ni "fua".', ['Mama ___ nguo.', 'anafua'], 'sw'), false);
+  assert.equal(fits('Listen to the sound, not the letter.', ['She ate ___ apple.'], 'en'), true);
+  assert.equal(fits('"Uniform" starts with the sound "yoo".', ['She ate ___ apple.'], 'en'), false);
+});
+
+test('no English or Kiswahili wrong-answer feedback quotes a word that is not in its question, and none in Kiswahili has English', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) {
+    if (f.subject !== 'english' && f.subject !== 'kiswahili') continue;
+    const lang = f.subject === 'kiswahili' ? 'sw' : 'en';
+    const ctx = [p.question, ...(p.choices || []), p.answer, ...(p.accepts || []), p.passage?.text, p.passage?.title, ...(p.shownSteps || []), ...(p.solutionSteps || []), ...(p.misconceptions || []).map(m => m.when)];
+    for (const m of p.misconceptions || []) for (const s of String(m.feedback || '').split(/(?<=[.!?])\s+(?=["'‘“(]?[\p{Lu}\d])/u)) if (!fits(s, ctx, lang)) bad.push(`${f.id}: ${s.slice(0, 90)}`);
+  }
+  assert.deepEqual(short(bad), []);
+});
