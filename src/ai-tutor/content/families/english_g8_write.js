@@ -7,6 +7,7 @@
 // docs/qa/english-g8-non-question-outcomes-2026-11-13.md.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters } from './english_g8_lib.js';
+import { letterPool, closedPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const SENT = 'Which sentence is correct.';
@@ -44,13 +45,13 @@ const SPELL = [
   I('The lights hang from the ___.', 'ceiling', w('M8_SP_IE_EI', 'cieling', 'cealing', 'seiling'), 'After c, write ei: ceiling.'),
 ];
 const AFFIX = [
-  I('The boys had a ___ about the rules.', 'disagreement', w('M8_PS_WRONG_PREFIX', 'unagreement', 'misagreement', 'reagreement'), 'Dis- goes with agree: disagree, disagreement.'),
-  I('Juma was ___ when he lost his bag.', 'unhappy', w('M8_PS_WRONG_PREFIX', 'dishappy', 'mishappy', 'rehappy'), 'Un- goes with happy: unhappy.'),
-  I('The teacher asked us to ___ the story in our own words.', 'retell', w('M8_PS_WRONG_PREFIX', 'untell', 'distell', 'mistel'), 'Re- means again: retell.'),
-  I('I did not hear well, so I ___ what he said.', 'misunderstood', w('M8_PS_WRONG_PREFIX', 'disunderstood', 'ununderstood', 'reunderstood'), 'Mis- means wrongly: misunderstood.'),
-  I('Kindness and ___ are good values.', 'happiness', w('M8_PS_SPELL', 'happyness', 'happynes', 'happines'), 'Change y to i before -ness: happiness.'),
-  I('Wanjiru is very ___ when she crosses the road.', 'careful', w('M8_PS_SPELL', 'carefull', 'carful', 'carefal'), 'The suffix -ful has one l: careful.'),
-  I('The old pen was ___ and could not write.', 'useless', w('M8_PS_SPELL', 'uselesss', 'usles', 'useles'), 'The suffix -less has two s: useless.'),
+  I('The boys had a ___ about the rules. {agree}', 'disagreement', w('M8_PS_WRONG_PREFIX', 'unagreement', 'misagreement', 'reagreement'), 'Dis- goes with agree: disagree, disagreement.'),
+  I('Juma was ___ when he lost his bag. {happy}', 'unhappy', w('M8_PS_WRONG_PREFIX', 'dishappy', 'mishappy', 'rehappy'), 'Un- goes with happy: unhappy.'),
+  I('The teacher asked us to ___ the story in our own words. {tell}', 'retell', w('M8_PS_WRONG_PREFIX', 'untell', 'distell', 'mistel'), 'Re- means again: retell.'),
+  I('I did not hear well, so I ___ what he said. {understand}', 'misunderstood', w('M8_PS_WRONG_PREFIX', 'disunderstood', 'ununderstood', 'reunderstood'), 'Mis- means wrongly: misunderstood.'),
+  I('Kindness and ___ are good values. {happy}', 'happiness', w('M8_PS_SPELL', 'happyness', 'happynes', 'happines'), 'Change y to i before -ness: happiness.'),
+  I('Wanjiru is very ___ when she crosses the road. {care}', 'careful', w('M8_PS_SPELL', 'carefull', 'carful', 'carefal'), 'The suffix -ful has one l: careful.'),
+  I('The old pen was ___ and could not write. {use}', 'useless', w('M8_PS_SPELL', 'uselesss', 'usles', 'useles'), 'The suffix -less has two s: useless.'),
 ];
 const AFFIX_MEAN = [
   ['What does careless mean?', 'without care', ['full of care', 'M8_PS_MEANING'], ['very careful', 'M8_PS_MEANING'], ['again and again', 'M8_PS_MEANING'], 'The suffix -less means without.'],
@@ -121,14 +122,14 @@ const SILENT_SPELL = [
 export const FAMILIES = [
   C('punct.choose', 'choose-sentence', 'WRITIN.T2.PUNCTUATION', PUNCT, { stem: SENT, oc: 'a', hints: ['An apostrophe is for belonging or a short form, not a plural.', 'A comma separates the items in a list.'] }),
   SP('punct', 'WRITIN.T2.PUNCTUATION', PUNCT, { topic: 'with commas and apostrophes', hints: ['Check each apostrophe and each comma.', 'Its has no apostrophe when it shows belonging.'], oc: 'b' }),
-  ...P('spelling', 'WRITIN.T6.SPELLING', SPELL, { stem: 'Choose the correct spelling.', hints: ['Look at the letters in the middle of the word.', 'I before e, except after c.'], topic: 'with tricky spellings', oc: ['a', 'c', 'a'] }),
+  ...P('spelling', 'WRITIN.T6.SPELLING', letterPool(SPELL), { stem: 'Choose the correct spelling.', hints: ['Look at the letters in the middle of the word.', 'I before e, except after c.'], topic: 'with tricky spellings', oc: ['a', 'c', 'a'] }),
   ...P('affix', 'WRITIN.T11.PREFIXES_SUFFIXES', AFFIX, { stem: 'Choose the correct word.', hints: ['A prefix goes at the front and a suffix at the end.', 'Change y to i before -ness.'], topic: 'with prefixes and suffixes', oc: ['b', 'b', 'c'] }),
   C('affix.mean', 'choose-meaning', 'WRITIN.T11.PREFIXES_SUFFIXES', AFFIX_MEAN, { stem: 'Choose the meaning.', oc: 'c', form: 'word', rung: 2, hints: ['-ful means full of, -less means without.', 'un- and dis- mean not; re- means again; mis- means wrongly.'] }),
-  ...P('figure', 'READIN.T9_INTENSIVE_READING_SI.SIMILE_METAPHOR', FIG, { stem: 'Choose the figure of speech.', hints: ['Look for like or as.', 'A metaphor says one thing is another.'], topic: 'about figures of speech', oc: ['a', 'a', 'a'] }),
+  ...P('figure', 'READIN.T9_INTENSIVE_READING_SI.SIMILE_METAPHOR', closedPool(FIG), { stem: 'Choose the figure of speech.', hints: ['Look for like or as.', 'A metaphor says one thing is another.'], topic: 'about figures of speech', oc: ['a', 'a', 'a'] }),
   C('figure.mean', 'choose-meaning', 'READIN.T9_INTENSIVE_READING_SI.SIMILE_METAPHOR', FIG_MEAN, { stem: 'Choose the meaning.', oc: 'c', form: 'word', rung: 2, hints: ['Ask what quality the two things share.', 'Do not read the comparison word for word.'] }),
   C('person', 'choose-example', 'READIN.T13_SHORT_STORY_STYLE_CL.LITERARY_DEVICES', PERSON, { stem: 'Choose the sentence.', oc: 'a', hints: ['Does a thing act or feel like a person?', 'A simile uses like or as.'] }),
   C('flash', 'choose-device', 'READIN.T13_SHORT_STORY_STYLE_CL.LITERARY_DEVICES', FLASH, { stem: 'Choose the answer.', oc: 'a', form: 'word', rung: 2, hints: ['Flashback means go back.', 'Personification gives human actions to things.'] }),
-  ...P('poem', 'READIN.T3_INTENSIVE_READING_PO.POEM_PARTS', POEM, { stem: 'Choose the word for the part of a poem.', hints: ['A stanza is a group of lines.', 'Rhyme is the same end sound; repetition is the same words again.'], topic: 'about the parts of a poem', oc: ['a', 'a', 'a'] }),
+  ...P('poem', 'READIN.T3_INTENSIVE_READING_PO.POEM_PARTS', letterPool(POEM), { stem: 'Choose the word for the part of a poem.', hints: ['A stanza is a group of lines.', 'Rhyme is the same end sound; repetition is the same words again.'], topic: 'about the parts of a poem', oc: ['a', 'a', 'a'] }),
   ...P('silent', 'LISTEN.T14.SILENT_LETTERS', SILENT, { stem: 'Choose the silent letter.', hints: ['Say the word slowly and listen for each letter.', 'The silent letter is written but not said.'], topic: 'about silent letters', oc: ['a', 'a', 'a'] }),
   eng({ id: 'english8.silent.spell.choose', kind: 'choose-spelling', cs: 'LISTEN.T14.SILENT_LETTERS', oc: 'a', form: 'word', rung: 2, gen: choose(SILENT_SPELL, { stem: 'Choose the correct spelling.', hints: ['A silent letter is still written.', 'Say the word slowly and picture it.'] }) }),
   eng({ id: 'english8.silent.spell.gap', kind: 'type-spelling', cs: 'LISTEN.T14.SILENT_LETTERS', oc: 'a', form: 'word', rung: 2, gen: gap(SILENT_SPELL, { stem: 'Type the missing {what} in the sentence.', hints: GH }) }),
