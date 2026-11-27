@@ -1,0 +1,949 @@
+{
+ "subject": "maths",
+ "grade": 6,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every family drawn at least once and up to 12 more times where the numbers could make two options right; every key worked out again in Python before the key was read; no author notes read first; no paid calls)",
+ "scope": "All 181 Grade 6 Mathematics families: 78 older g6.* (15 of them label fixes already live), 46 coverage families g6c.* and 57 curriculum families g6d.* (none had a blind review).",
+ "notes": [
+  "Keys were right on every draw checked except two families: an unsimplified but equal mixed number offered as a wrong option in every draw, and a find-the-mistake family whose working is sometimes all correct.",
+  "The g6d find-the-mistake families (12) carry the same 'Practising \"<skill>\":' prefix as Grade 5 (g6d_lib.js line 41); it should go with the Grade 5 one.",
+  "Contexts are Kenyan and mostly believable (VAT at 16%, PAYE on a pay slip, matatu timetables in 24-hour time, tonnes of maize). The fixes are mostly a word or a unit that does not fit the object (a 10 cm \"tank\", 17 cm screws)."
+ ],
+ "families": [
+  {
+   "id": "g6.solids.count",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.solids.net",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.solids.wire-frame",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.solve-add",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.form-matatu",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.most-tickets",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.money.budget-left",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.money.profit-loss",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.money.tax-type",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.angle.protractor-read",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.angle.protractor-diff",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.angle.which-scale",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.mass.to-kg",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.mass.bags-to-tonnes",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.mass.tonnes-kg-add",
+   "verdict": "keep",
+   "live": true,
+   "reason": ""
+  },
+  {
+   "id": "g6.place.two-digits",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.place.words-to-figures",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.place.figures-to-words",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.whole.round-stadium",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.whole.round-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.squares.root-plot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.squares.not-square",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.squares.seeds-left",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mul.estimate-cost",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mul.estimate-pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mul.estimate-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pattern.growth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pattern.table-rule",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pattern.rule-pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.div.estimate-trips",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.div.estimate-pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.div.bodmas-pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fadd.flour",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fadd.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fadd.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fsub.jerrycan",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fsub.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mixed.add-cloth",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "In every draw one \"wrong\" option is the right amount written unsimplified (2 6/4 m beside the key 3 1/2 m; 6 5/4 m beside 7 1/4 m), and the question never asks for simplest form; some draws also read \"How much beans does she have now?\"",
+   "fix": "Replace the unsimplified-equal option with a different wrong one (for example the whole numbers added and the fractions dropped: 2 m), or add \"Give your answer as a mixed number in its simplest form\"; for beans ask \"How many kilograms of beans ...\"."
+  },
+  {
+   "id": "g6.mixed.sub-quarters",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mixed.convert-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.recip.pick",
+   "verdict": "fix",
+   "reason": "One wrong option is a negative fraction (−5/8); negative numbers are not in the Grade 6 design.",
+   "fix": "Replace it with the fraction itself (5/8), which is a real mistake."
+  },
+  {
+   "id": "g6.recip.check-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fsq.pick",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fsq.cloth",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.fsq.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pct.score",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pct.simplest-fraction",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.pct.best-subject",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec.round-scale",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec.round-carry",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec.to-percent",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec.to-fraction",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec.table-forms",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec4.add-options",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.dec4.wire-cuts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.at-least-fees",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.count-solutions",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.ineq.spot-solve",
+   "verdict": "fix",
+   "reason": "The working shows \"x ≤ 14.333333333333334\", a computer float, to a Grade 6 child.",
+   "fix": "Draw numbers so the wrong step divides exactly, or write \"x ≤ 14 1/3\"."
+  },
+  {
+   "id": "g6.money.budget-over",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.money.vat-total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.money.payslip",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.money.tomatoes-spoiled",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.area.l-floor",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.area.circle-count",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.area.circle-half-why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.area.triangle-bed",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.area.triangle-height",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.circ.string-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.circ.wheel-turns",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.circ.find-diameter",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mass.deliveries-table",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.mass.which-in-tonnes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.time.wait-then-ride",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.time.shortest-trip",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.angle.sectors-point",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.angle.line-double",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.data.freq-learners",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6.data.freq-missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.whole.symbols-from-parts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.whole.order-list",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.dec.name-the-place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.dec.write-ten-thousandths",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.dec.to-percent",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.dec.from-percent",
+   "verdict": "fix",
+   "reason": "\"A shop takes 79% off the price of Kioko's school shoes\" is not believable.",
+   "fix": "\"79% of the learners in Kioko's school walk to school. Write 79% as a decimal.\""
+  },
+  {
+   "id": "g6c.dec.subtract-four-places",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.frac.subtract-lcm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.frac.subtract-mixed",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.frac.percent-to-fraction",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.ineq.simplify-add",
+   "verdict": "fix",
+   "reason": "\"A hall can hold at least 29 people ... so n + 13 ≥ 29\" mixes up the meaning: a hall that holds at least 29 gives no lower limit on n.",
+   "fix": "\"A meeting needs at least 29 people. 13 people are inside and n more are coming, so n + 13 ≥ 29.\""
+  },
+  {
+   "id": "g6c.ineq.simplify-multiply",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.best-in-mm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.ruler-marks",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.to-millimetres",
+   "verdict": "fix",
+   "reason": "\"each screw measures 17 cm 7 mm\": screws are not 17 cm long.",
+   "fix": "\"each metal rod measures 17 cm 7 mm\""
+  },
+  {
+   "id": "g6c.len.subtract-cm-mm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.multiply-cm-mm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.divide-cm-mm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.len.round-the-edge",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.cap.litres-to-ml",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.cap.ml-to-litres",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.which-in-tonnes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.sacks-in-tonne",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.estimate-tonnes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.add-tonnes-kg",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.subtract-tonnes-kg",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.multiply-tonnes-kg",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.mass.divide-tonnes-kg",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.money.selling-price",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.money.buying-price",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.money.loss-amount",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.money.profit-or-loss",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.time.ampm-event",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.time.write-ampm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.time.to-24-hour",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.time.to-12-hour",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.ang.straight-two",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.ang.straight-three",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.3d.cylinder-parts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.3d.plane-in-solid",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.data.pictograph-symbols",
+   "verdict": "fix",
+   "reason": "\"How many whole symbols should she draw for 375? Count a half symbol as 0.5.\" is keyed 7.5, which is not a number of whole symbols.",
+   "fix": "\"How many symbols should she draw for 375? Count a half symbol as 0.5.\" (key 7.5)"
+  },
+  {
+   "id": "g6c.data.pictograph-key",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.data.bar-squares",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.data.bar-heights",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6c.data.bar-difference",
+   "verdict": "fix",
+   "reason": "The graph is of eggs \"collected\" but the question asks how many more were \"sold\".",
+   "fix": "\"How many more eggs were collected on the busiest day than on the quietest day?\""
+  },
+  {
+   "id": "g6c.data.bar-second-highest",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.which-place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.total-value",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.expanded-gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.symbols-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.largest-crowd",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.whole.square-of-tens",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mul.shop-total",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mul.partial-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.div.share-sacks",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.div.trays-left",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.ops.brackets-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.dec.to-fraction-word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.dec.fraction-to-decimal",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.dec.percent-to-decimal-small",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.dec.add-aligned-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.read-ruler",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.mm-in-cm-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.longest-piece",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.add-ropes",
+   "verdict": "fix",
+   "reason": "\"Two ropes ... 2 cm 7 mm long and 5 cm 3 mm long\": ropes are not a few centimetres long.",
+   "fix": "\"Mutua joins two pieces of string ...\""
+  },
+  {
+   "id": "g6d.len.add-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.subtract-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.multiply-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.share-rod-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.len.measure-round-tin",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.area.wall-gable",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.cap.litre-equals",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.cap.box-litres",
+   "verdict": "fix",
+   "reason": "A \"water tank\" 10 cm long holding 8 litres is a small box, not a tank.",
+   "fix": "\"Mwangi's water container is a box 10 cm long ...\""
+  },
+  {
+   "id": "g6d.cap.decimal-litres",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.cap.pool-litres",
+   "verdict": "fix",
+   "reason": "\"A water tank holds 2,750 ml\" is under 3 litres.",
+   "fix": "\"A jug holds 2,750 ml.\""
+  },
+  {
+   "id": "g6d.mass.choose-unit",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mass.sensible-load",
+   "verdict": "fix",
+   "reason": "\"A lorry brings maize to a building site\" mixes the load and the place.",
+   "fix": "\"A lorry brings sand to a building site near Nakuru.\""
+  },
+  {
+   "id": "g6d.mass.tonne-or-kg",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mass.estimate-load",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mass.subtract-spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.mass.multiply-spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Some draws have no mistake: with 3 t 300 kg × 3 the working \"9 t 900 kg\" is right, yet Step 3 is keyed as wrong with the feedback \"900 kg is more than 1,000 kg\".",
+   "fix": "Draw the kilograms and the number of trips so that kilograms × trips is at least 1,000 (for example kg from 400 to 800 and trips from 3 to 6)."
+  },
+  {
+   "id": "g6d.mass.share-load",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.time.which-pm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.time.write-quarter-to",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.time.match-24",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.time.match-12",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.which-parallel",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.draw-parallel-how",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.half-length",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.bisect-meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.angle-between",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.lines.which-perpendicular",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.ang.name-type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.ang.triangle-missing",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.ang.rectangle-sum",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.tri.name-by-sides",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.tri.equilateral-angle",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.tri.isosceles-base",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.tri.right-other",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.3d.cylinder-true",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.3d.trace-face",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.data.tallest-pile",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "g6d.data.pile-total",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
