@@ -3,9 +3,9 @@
 // The blind review found builders printing a computed number as JavaScript writes it ("16 ÷ 3 = 5.333333333333333",
 // "x ≤ 14.333333333333334", "2 min 9.333333333333334 s") and unit symbols used as words ("a quarter of a l",
 // "How many m is that?"). Fixing each builder would leave the next one to make the same slip, so the text is tidied here.
-//   kidNumbers  a number with 7 or more decimal places is a computer float, never a decimal a lesson means (those stop
-//               at 5 places: 0.00001). It is written as the short decimal it is (0.30000000000000004 is 0.3), else as the
+//   kidNumbers  a computer float (see below) is written as the short decimal it is (0.30000000000000004 is 0.3), else as the
 //               fraction it is (5 1/3) when its denominator is 12 or less, which is exact, else rounded to 2 decimal places.
+//               A small or recurring number the builder meant (0.0000047, 0.59595959...) is left alone.
 //   unitWords   Maths only: a symbol after "a", "an", "one", "each" or "how many" is written as the word ("a litre",
 //               "how many metres"). After a number the symbol stays (3 km 26 m).
 // tests/builder-invariants.test.mjs checks every family for both.
@@ -23,12 +23,19 @@ const asFraction = (v) => {
   }
   return null;
 };
-export const FLOAT = /-?\d+\.\d{7,}/g;
+export const FLOAT = /-?\d+\.\d{7,}(?!\d*(?:\.\.\.|…))/g;
+// Only a floating-point artefact is rewritten, never a value the builder meant (28 Nov 2026: 0.0000047 m in standard form
+// became "0 m", and 0.59595959... became "0.59..."). An artefact is a number within 1e-9 of a decimal of 6 places or fewer
+// that it is not (0.30000000000000004 is 0.3), or a full-length float (15 or more decimals, as JavaScript prints 16 / 3)
+// that is a fraction with a denominator of 12 or less (5 1/3), else rounded to 2 places. Anything else is left as written.
 export const kidNumbers = (t) => t.replace(FLOAT, (s) => {
   const v = Number(s);
   if (!Number.isFinite(v)) return s;
-  const short = Math.round(v * 1e5) / 1e5;
-  if (Math.abs(short - v) < 1e-9) return String(short);   // 0.30000000000000004 is 0.3
+  for (let k = 0; k <= 6; k++) {
+    const r = Math.round(v * 10 ** k) / 10 ** k;
+    if (Math.abs(r - v) < 1e-9 * Math.max(1, Math.abs(v)) && Math.abs(r - v) > 0) return String(r);
+  }
+  if (s.split('.')[1].length < 15) return s;
   return asFraction(v) ?? String(Math.round(v * 100) / 100);
 });
 

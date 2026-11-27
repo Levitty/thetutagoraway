@@ -161,9 +161,9 @@ test('child_text: floats become the number a child reads; unit symbols standing 
   assert.equal(unitWords('It reads 3 km 26 m. A g/cm³ value. a t-shirt.'), 'It reads 3 km 26 m. A g/cm³ value. a t-shirt.');
 });
 
-test('no number with 7 or more decimal places (a computer float) in any text a child reads, in any family', () => {
+test('no computer float (a number kidNumbers would still rewrite) in any text a child reads, in any family', () => {
   const bad = [];
-  for (const { f, p } of allDraws()) for (const t of childText(p)) for (const m of t.matchAll(/\d\.\d{7,}(?!\.\.\.|…)/g)) bad.push(`${f.id}: ${t.slice(Math.max(0, m.index - 30), m.index + 25)}`);
+  for (const { f, p } of allDraws()) for (const t of childText(p)) if (kidNumbers(t) !== t) bad.push(`${f.id}: ${t.slice(0, 80)}`);
   assert.deepEqual(short(bad), []);
 });
 
@@ -281,4 +281,31 @@ test('no curriculum map or teaching pack shows a hungry or deprived child (White
   assert.deepEqual(short(bad), []);
   for (const t of ['Point at the picture of a child with no lunch.', 'Write: She gave her lunch to a hungry boy.']) assert.ok(audienceProblem(t), t);
   assert.equal(audienceProblem('He was as hungry as a wolf.'), null);
+});
+
+// 10. kidNumbers rewrites only floating-point artefacts (28 Nov 2026: g8c.dec.to-standard-form showed "a width of 0 m"
+//     for 0.0000047 m, and g8c.dec.recurring-to-fraction showed "0.59..." for 0.59595959...).
+test('kidNumbers leaves small and recurring numbers the builder meant, and still fixes computer floats', () => {
+  for (const t of ['a width of 0.0000047 m', '0.000000315 kg', '0.59595959...', '0.59595959…', '0.142857142857 recurring', '3.1415926', '1.2345678 × 10⁻⁷'])
+    assert.equal(kidNumbers(t), t);
+  assert.equal(kidNumbers('2.0000000000000004'), '2');
+  assert.equal(kidNumbers('0.7000000000000001 m'), '0.7 m');
+  assert.equal(kidNumbers('100 ÷ 7 = 14.285714285714286'), '100 ÷ 7 = 14 2/7');
+});
+
+const supsToInt = (s) => Number(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => ({ '⁻': '-' }[c] ?? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))));
+test('g8c.dec.to-standard-form shows the number its key is, and g8c.dec.recurring-to-fraction the decimal of its key', () => {
+  const sf = ALL_FAMILIES.find(x => x.id === 'g8c.dec.to-standard-form'), rec = ALL_FAMILIES.find(x => x.id === 'g8c.dec.recurring-to-fraction');
+  for (let i = 0; i < 40; i++) {
+    const { p } = drawFamily(sf);
+    const shown = Number(/(\d[\d,]*(?:\.\d+)?)\s*(?:m|kg|g|shillings|people|s|km|litres)?\b[^\d]*Which is this number/.exec(p.question)[1].replace(/,/g, ''));
+    const [, a, e] = /^([\d.]+) × 10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)$/.exec(p.answer);
+    assert.ok(shown > 0 && Math.abs(shown - Number(a) * 10 ** supsToInt(e)) < 1e-12 * Math.max(1, shown), `${p.question} | ${p.answer}`);
+  }
+  for (let i = 0; i < 40; i++) {
+    const { p } = drawFamily(rec);
+    const [, dec] = /(\d+\.\d{4,})(?:\.\.\.|…)/.exec(p.question);
+    const [n, d] = p.answer.split('/').map(Number);
+    assert.ok(Math.abs(Number(dec) - n / d) < 1e-3, `${p.question} | ${p.answer}`);
+  }
 });
