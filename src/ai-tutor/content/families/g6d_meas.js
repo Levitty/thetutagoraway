@@ -53,7 +53,7 @@ export const FAMILIES = [
       const [c1, m1] = split(), [c2, m2] = split();
       if (m1 + m2 < 10) return null;
       return spot(`${person().name} adds ${c1} cm ${m1} mm and ${c2} cm ${m2} mm.`, [`Step 1: The centimetres: ${c1} + ${c2} = ${c1 + c2} cm.`, `Step 2: The millimetres: ${m1} + ${m2} = ${m1 + m2} mm.`, `Step 3: The total is ${c1 + c2} cm ${m1 + m2} mm.`], 2,
-        `${m1 + m2} mm is more than 10 mm, so rename 10 mm as 1 cm: ${m1 + m2} mm is 1 cm ${m1 + m2 - 10} mm. The total is ${cmmm(c1 * 10 + m1 + c2 * 10 + m2)}.`, 'M_MM_OVER_NINE_LEFT', ['Look at the millimetres in the answer.', 'A length in cm and mm never has 10 mm or more in the mm part.']);
+        `${m1 + m2} mm is 10 mm or more, so rename 10 mm as 1 cm: ${m1 + m2} mm is 1 cm ${m1 + m2 - 10} mm. The total is ${cmmm(c1 * 10 + m1 + c2 * 10 + m2)}.`, 'M_MM_OVER_NINE_LEFT', ['Look at the millimetres in the answer.', 'A length in cm and mm never has 10 mm or more in the mm part.']);
     } }),
   fam({ id: 'g6d.len.subtract-spot', cs: `${L}SUBTRACT_CM_MM`, form: 'spot', rung: 3,
     gen: () => {
@@ -167,8 +167,9 @@ export const FAMILIES = [
   fam({ id: 'g6d.mass.multiply-spot', cs: `${S}MULTIPLY_TONNES_KG`, form: 'spot', rung: 3,
     gen: () => {
       const t = randInt(1, 4), k = pick([300, 400, 600, 700, 800]), n = randInt(3, 6), tot = (t * 1000 + k) * n;
+      if (k * n < 1000) return null;   // 300 kg x 3 = 900 kg needs no renaming, so the working would have no mistake (blind review 27 Nov)
       return spot(`A lorry makes ${n} trips, each carrying ${t} t ${k} kg of sand. ${person().name} works out the total.`, [`Step 1: The tonnes: ${t} × ${n} = ${t * n} t.`, `Step 2: The kilograms: ${k} × ${n} = ${commas(k * n)} kg.`, `Step 3: The total is ${t * n} t ${commas(k * n)} kg.`], 2,
-        `${commas(k * n)} kg is more than 1,000 kg, so rename it: ${commas(k * n)} kg is ${Math.floor(k * n / 1000)} t ${k * n % 1000} kg. The total is ${Math.floor(tot / 1000)} t ${tot % 1000} kg.`, 'M_KG_NOT_RENAMED_AFTER_MULT', ['Look at the kilograms in the answer.', 'The kg part of a mass in tonnes and kg must be less than 1,000.']);
+        `${commas(k * n)} kg is 1,000 kg or more, so rename it: ${commas(k * n)} kg is ${Math.floor(k * n / 1000)} t ${k * n % 1000} kg. The total is ${Math.floor(tot / 1000)} t ${tot % 1000} kg.`, 'M_KG_NOT_RENAMED_AFTER_MULT', ['Look at the kilograms in the answer.', 'The kg part of a mass in tonnes and kg must be less than 1,000.']);
     } }),
   fam({ id: 'g6d.mass.share-load', cs: `${S}DIVIDE_TONNES_KG`, form: 'word', rung: 3,
     gen: () => {

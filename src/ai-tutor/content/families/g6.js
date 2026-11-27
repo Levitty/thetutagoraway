@@ -412,12 +412,13 @@ export const FAMILIES = [
       const w1 = randInt(1, 5), w2 = randInt(1, 5), a = randInt(1, 3), b = randInt(1, 3);
       if (a + b < 5) return null;
       const r = a + b - 4, W = w1 + w2;
-      const right = `${W + 1} ${simp(r, 4)}`, ws = [`${W} ${simp(r, 4)}`, `${W} ${fr(a + b, 4)}`, `${W} ${fr(simpPart(a, 4)[0] + simpPart(b, 4)[0], simpPart(a, 4)[1] + simpPart(b, 4)[1])}`];
+      const right = `${W + 1} ${simp(r, 4)}`, ws = [`${W} ${simp(r, 4)}`, `${W}`,   // ws[1]: the fractions dropped (W + (a+b)/4 written unsimplified was the right amount: blind review 27 Nov)
+         `${W} ${fr(simpPart(a, 4)[0] + simpPart(b, 4)[0], simpPart(a, 4)[1] + simpPart(b, 4)[1])}`];
       return uniq(right, ...ws) ? { w1, w2, a, b, right, ws, p: person(), k: randInt(0, 3), thing: pick([['cloth', 'm'], ['rope', 'm'], ['beans', 'kg']]) } : null;
     },
     make: ({ w1, w2, a, b, right, ws, p, k, thing }) => ({
-      question: `${p.name} has ${w1} ${simp(a, 4)} ${thing[1]} of ${thing[0]} and gets ${w2} ${simp(b, 4)} ${thing[1]} more. How much ${thing[0]} does ${p.she} have now?`,
-      options: optionsOf(`${right} ${thing[1]}`, [[`${ws[0]} ${thing[1]}`, 'The fractions add up to more than 1 whole. That extra whole must be added in.'], [`${ws[1]} ${thing[1]}`, 'The fraction part is more than 1 whole. Change it to a whole number and a smaller fraction.'], [`${ws[2]} ${thing[1]}`, 'The tops and bottoms were both added. Use the same denominator and add only the tops.']], k),
+      question: `${p.name} has ${w1} ${simp(a, 4)} ${thing[1]} of ${thing[0]} and gets ${w2} ${simp(b, 4)} ${thing[1]} more. ${thing[1] === 'kg' ? `How many kilograms of ${thing[0]}` : `How much ${thing[0]}`} does ${p.she} have now?`,
+      options: optionsOf(`${right} ${thing[1]}`, [[`${ws[0]} ${thing[1]}`, 'The fractions add up to more than 1 whole. That extra whole must be added in.'], [`${ws[1]} ${thing[1]}`, 'Only the whole numbers were added. The fractions are part of the amount too: add them and put any whole they make with the whole numbers.'], [`${ws[2]} ${thing[1]}`, 'The tops and bottoms were both added. Use the same denominator and add only the tops.']], k),
       hints: ['Add the whole numbers, then add the fractions.', 'If the fractions make more than 1, move the extra whole to the whole numbers.'],
       steps: [`Wholes: ${w1} + ${w2} = ${w1 + w2}.`, `Fractions: ${fr(a, 4)} + ${fr(b, 4)} = ${fr(a + b, 4)}, which is 1 whole and ${simp(a + b - 4, 4)}.`, `Total: ${right} ${thing[1]}.`],
     }) }),

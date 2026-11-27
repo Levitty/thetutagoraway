@@ -54,3 +54,57 @@ test('no wrong option equals the key numerically, in any family (the raw draws, 
   }
   assert.deepEqual(short(bad), []);
 });
+
+// 3. The right amount written another way is not a wrong option (g6.mixed.add-cloth offered 6 5/4 m beside 7 1/4 m),
+//    a "mistake" is a real mistake (g6d.mass.multiply-spot called 900 kg "more than 1,000 kg"), and a key answers the
+//    question asked (g5c.dat.tf.complete asked for a total and keyed one row).
+import { sameValueWrongs, numberValue } from '../src/ai-tutor/content/families/equation_check.js';
+import { drawFamily } from '../src/ai-tutor/content/families/core.js';
+
+test('numbers in options are read as values: mixed numbers, fractions, decimals, units', () => {
+  assert.deepEqual(numberValue('7 1/4 m'), { v: 7.25, unit: 'm' });
+  assert.deepEqual(numberValue('30/16'), { v: 30 / 16, unit: '' });
+  assert.deepEqual(numberValue('1,250 kg'), { v: 1250, unit: 'kg' });
+  assert.equal(numberValue('Step 3'), null);
+  const opts = [{ text: '7 1/4 m', right: true }, { text: '6 5/4 m', right: false }, { text: '6 1/4 m', right: false }];
+  assert.deepEqual(sameValueWrongs(opts, 'How much rope does she have now?'), ['6 5/4 m']);
+  assert.deepEqual(sameValueWrongs(opts, 'Give the answer as a mixed number in its simplest form.'), []);
+});
+
+test('no wrong option has the value and unit of the key unless the question asks for a form, in any family', () => {
+  const bad = [];
+  for (const f of ALL_FAMILIES) for (let i = 0; i < 12; i++) {
+    let d; try { d = f.draw(); } catch { break; }
+    if (!d) continue;
+    let p; try { p = toProblem(f, d); } catch { break; }
+    if (!p.choices || !p.optionTruth) continue;
+    const e = sameValueWrongs(p.choices.map((text, j) => ({ text, right: p.optionTruth[j] })), p.question);
+    if (e.length) bad.push(`${f.id}: key ${p.answer}, same value ${e.join(', ')}`);
+  }
+  assert.deepEqual(short(bad), []);
+});
+
+const n = (s) => Number(String(s).replace(/,/g, ''));
+test('no explanation a child reads states a false "more than" or "less than" between two amounts in one unit', () => {
+  const RE = /(\d[\d,]*(?:\.\d+)?)\s*([a-z]+)\s+is\s+(more|less|bigger|smaller|greater)\s+than\s+(\d[\d,]*(?:\.\d+)?)\s*([a-z]+)/gi;
+  const bad = [];
+  for (const { f, p } of allDraws()) for (const t of [p.explain, ...(p.solutionSteps || []), ...(p.misconceptions || []).map(m => m.feedback)].filter(Boolean)) {
+    for (const m of String(t).matchAll(RE)) {
+      if (m[2].toLowerCase() !== m[5].toLowerCase()) continue;
+      const up = /more|bigger|greater/i.test(m[3]);
+      if (up ? !(n(m[1]) > n(m[4])) : !(n(m[1]) < n(m[4]))) bad.push(`${f.id}: ${m[0]}`);
+    }
+  }
+  assert.deepEqual(short(bad), []);
+});
+
+test('g5c.dat.tf.complete keys the frequency it asks for', () => {
+  const f = ALL_FAMILIES.find(x => x.id === 'g5c.dat.tf.complete');
+  for (let i = 0; i < 30; i++) {
+    const { p } = drawFamily(f);
+    const row = p.model.data.rows.find(r => r.cells[2] === '?');
+    assert.match(p.question, new RegExp(`frequency of ${row.cells[0]}`));
+    const tally = row.cells[1];
+    assert.equal(Number(p.answer), (tally.match(/\[\|\|\|\|\/\]/g) || []).length * 5 + (tally.replace(/\[\|\|\|\|\/\]/g, '').match(/\|/g) || []).length);
+  }
+});

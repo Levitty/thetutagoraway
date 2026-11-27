@@ -56,3 +56,26 @@ export const equivalentWrongs = (options) => {
   if (v == null) return [];
   return options.filter(o => !o.right).filter(o => { const e = parseEquation(o.text); return e && e.letter === key.letter && holdsAt(e, v); }).map(o => String(o.text));
 };
+
+// ---- the same for numbers: "6 5/4 m" beside the key "7 1/4 m" is the right amount, unsimplified (g6.mixed.add-cloth).
+// A wrong option with the key's value and unit is refused, unless the question asks for a form (simplest form, a mixed
+// number, an improper fraction, lowest terms): there the form is what is being tested.
+const NUM = /^(-?)(?:sh\s*)?(?:(\d+(?:\.\d+)?)(?:\s+(\d+)\/(\d+))?|(\d+)\/(\d+))\s*([a-zA-Z%²³]*)$/;
+/** "7 1/4 m" -> { v: 7.25, unit: 'm' }; null when the text is not one number (with an optional unit). */
+export const numberValue = (t) => {
+  const m = NUM.exec(String(t).trim().replace(/,(?=\d{3})/g, '').replace(/−/g, '-'));
+  if (!m) return null;
+  let v;
+  if (m[5]) v = +m[5] / +m[6];
+  else { if (m[3] && m[2].includes('.')) return null; v = +m[2] + (m[3] ? +m[3] / +m[4] : 0); }
+  return Number.isFinite(v) ? { v: m[1] ? -v : v, unit: m[7] } : null;
+};
+const ASKS_FORM = /simplest|lowest terms|mixed number|improper fraction|as a fraction|as a decimal|equivalent|which fraction|write .* as|in (?:its|their) /i;
+/** Wrong options with the key's value and unit, when the question does not ask for a particular form. */
+export const sameValueWrongs = (options, question = '') => {
+  if (ASKS_FORM.test(question)) return [];
+  const right = options.find(o => o.right);
+  const k = right && numberValue(right.text);
+  if (!k) return [];
+  return options.filter(o => !o.right).filter(o => { const w = numberValue(o.text); return w && w.unit === k.unit && close(w.v, k.v); }).map(o => String(o.text));
+};

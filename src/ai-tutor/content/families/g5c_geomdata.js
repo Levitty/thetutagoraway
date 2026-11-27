@@ -428,7 +428,7 @@ export const FAMILIES = [
     gen: () => {
       const g = [randInt(1, 3), randInt(1, 3)], r = [randInt(0, 4), randInt(0, 4)], f = [g[0] * 5 + r[0], g[1] * 5 + r[1]], tl = (gg, rr) => `${Array(gg).fill('[||||/]').join(' ')}${rr ? ' ' + '|'.repeat(rr) : ''}`.trim();
       if (f[0] === f[1]) return null;
-      return { question: 'Complete the frequency column. What is the total frequency of the two rows together?', model: tbl(['Fruit', 'Tally', 'Frequency'], [['Mango', tl(g[0], r[0]), String(f[0])], ['Orange', tl(g[1], r[1]), '?']]), answer: f[1],
+      return { question: 'Complete the frequency column. What is the frequency of Orange?', model: tbl(['Fruit', 'Tally', 'Frequency'], [['Mango', tl(g[0], r[0]), String(f[0])], ['Orange', tl(g[1], r[1]), '?']]), answer: f[1],
         wrong: [[f[1] - g[1], 'A group of five counts as 5, so use all the strokes.', 'M_GATE_READ_AS_FOUR'], [f[0] + f[1], 'That is the total of both rows. The question asks for the missing frequency.', 'M_GATE_READ_AS_FOUR'], [f[1] + 1, 'Count the groups of five and the single strokes.', 'M_GATE_READ_AS_FOUR'], [g[1] + r[1], 'Each group is 5, not 1.', 'M_GATE_READ_AS_FOUR']],
         hints: ['Read the tally for Orange.', 'Each group of five is 5.'], steps: [`${g[1]} groups of 5 and ${r[1]} more.`, `${f[1]}.`], chk: (v) => v === f[1] };
     } }),

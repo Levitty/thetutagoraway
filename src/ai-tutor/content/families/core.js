@@ -30,7 +30,7 @@
 // ============================================================================
 
 import { accepts, hintLadder, stepText } from '../schema.js';
-import { equivalentWrongs } from './equation_check.js';
+import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
 
 const num = (v) => Number(Number(v).toPrecision(12));
 export const fmtNum = (v) => String(num(v));
@@ -150,8 +150,12 @@ export function drawFamily(def, tries = 200) {
     const d = def.draw();
     if (!d) continue;
     const p = toProblem(def, d);
-    // A wrong option that is a true equation wherever the key is (the key solved, or rearranged) makes two options right: draw again.
-    if (p.choices && p.optionTruth && equivalentWrongs(p.choices.map((text, j) => ({ text, right: p.optionTruth[j] }))).length) continue;
+    // A wrong option that is a true equation wherever the key is (the key solved, or rearranged), or the key's own value
+    // written another way, makes two options right: draw again (equation_check.js).
+    if (p.choices && p.optionTruth) {
+      const opts = p.choices.map((text, j) => ({ text, right: p.optionTruth[j] }));
+      if (equivalentWrongs(opts).length || sameValueWrongs(opts, p.question).length) continue;
+    }
     return { d, p };
   }
   throw new Error(`family ${def.id}: no acceptable draw in ${tries} tries`);
