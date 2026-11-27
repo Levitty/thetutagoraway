@@ -1,0 +1,270 @@
+{
+ "subject": "cre",
+ "grade": 2,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in cre_g2_a.js to _c.js was read and answered before the key; Bible references checked; reading level, safeguarding and Whitestar audience checked; no paid calls). A CRE teacher must still confirm.",
+ "scope": "All 50 Grade 2 CRE families (none had a blind review).",
+ "notes": [
+  "No wrong key and no Bible slip: day four of creation, Genesis and Exodus first, 39 Old Testament books, Samuel called in the night, Daniel praying three times a day, the widow of Zarephath, the shepherds, the dedication (two doves, Simeon, Anna), the wise men's three gifts, the storm, the great catch, the withered hand, Easter, the prodigal son, the friend at midnight and the promise of the Spirit.",
+  "One wrong option says the only good thing about a child is \"my fair skin\": colourism, replaced.",
+  "Whitestar audience: \"Kioko's family has little food but shares with a visitor\" shows a child's family short of food; rewritten.",
+  "Two items give \"beating\" as a reason to obey or as what a father gives; rewritten. Safeguarding on gifts from strangers and unsafe orders from older pupils is good."
+ ],
+ "families": [
+  {
+   "id": "cre2.self.likes",
+   "verdict": "fix",
+   "reason": "The wrong option \"Only my fair skin\" for \"Which is a good thing about you that God made?\" brings in skin colour as a measure of worth (colourism) for seven-year-olds.",
+   "fix": "Wrong option: \"Only my new shoes\"."
+  },
+  {
+   "id": "cre2.self.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.family.ext",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.family.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.items.share",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.items.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.sky.creation",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.sky.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.bible.read",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.bible.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.ot.books",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.ot.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.samuel.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.samuel.lesson",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.daniel.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.daniel.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.widow.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.widow.lessons",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Kioko's family has little food but shares with a visitor\" shows a child's family short of food.",
+   "fix": "\"Kioko's family has only a small cake when visitors arrive, but they cut it to share. What lesson does the widow teach?\" (key unchanged: God provides for those who share)."
+  },
+  {
+   "id": "cre2.shepherds.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.shepherds.joy",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.dedication.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.dedication.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.gifts.three",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.gifts.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.storm.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.storm.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.catch.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.catch.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.hand.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.hand.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.easter.love",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.easter.church",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.share.school",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.share.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.obey.ways",
+   "verdict": "fix",
+   "reason": "Safeguarding tone: the wrong option \"Only to avoid a beating\" presents beating by teachers as normal; corporal punishment is banned in Kenyan schools.",
+   "fix": "Wrong option: \"Only so they are not sent out of class\"."
+  },
+  {
+   "id": "cre2.obey.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.truth.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.truth.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.thanks.others",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.thanks.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.prodigal.order",
+   "verdict": "fix",
+   "reason": "Safeguarding tone: \"What did the father give him?\" offers \"A beating\" as a wrong option for seven-year-olds.",
+   "fix": "Wrong option: \"Nothing at all\"."
+  },
+  {
+   "id": "cre2.prodigal.drama",
+   "verdict": "keep",
+   "reason": "",
+   "note": "a teacher may prefer the wrong option \"Shout at him\" to \"Beat him\""
+  },
+  {
+   "id": "cre2.schoolitems.care",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.schoolitems.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.help.ways",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.help.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.midnight.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.midnight.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.promise.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre2.promise.story",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
