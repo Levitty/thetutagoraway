@@ -6,25 +6,26 @@
 // Claude could not read the design's own lists of methali and nahau: a native speaker must replace or confirm every one.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g6_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
 const MAAM = [
-  ['Unamsalimia mtu mmoja mnayekutana mchana: "___!"', 'Hujambo', ['Hamjambo', 'M_MAA_NUMBER'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Lala salama', 'M_MAA_TIME'], 'Kwa mtu mmoja tunasema Hujambo. Hamjambo ni ya watu wengi.'],
-  ['Unawasalimia wanafunzi wengi darasani: "___!"', 'Hamjambo', ['Hujambo', 'M_MAA_NUMBER'], ['Kwa herini', 'M_MAA_FAREWELL'], ['Lala salama', 'M_MAA_TIME'], 'Kwa watu wengi tunasema Hamjambo.'],
-  ['Unaondoka na kumwaga mtu mmoja: "___!"', 'Kwaheri', ['Kwa herini', 'M_MAA_NUMBER'], ['Hujambo', 'M_MAA_FAREWELL'], ['Karibu', 'M_MAA_FAREWELL'], 'Kuaga mtu mmoja ni Kwaheri. Kwa herini ni ya watu wengi.'],
-  ['Unaondoka na kuwaaga watu wengi: "___!"', 'Kwa herini', ['Kwaheri', 'M_MAA_NUMBER'], ['Hamjambo', 'M_MAA_FAREWELL'], ['Karibuni', 'M_MAA_FAREWELL'], 'Kuwaaga watu wengi ni Kwa herini.'],
-  ['Usiku, kabla ya kulala, unamwambia mama: "___, mama."', 'Lala salama', ['Habari za asubuhi', 'M_MAA_TIME'], ['Hamjambo', 'M_MAA_NUMBER'], ['Karibu', 'M_MAA_FAREWELL'], 'Usiku tunaagana kwa Lala salama au Usiku mwema.'],
-  ['Asubuhi unamwamkia mwalimu: "___, mwalimu."', 'Habari za asubuhi', ['Lala salama', 'M_MAA_TIME'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Usiku mwema', 'M_MAA_TIME'], 'Asubuhi tunasalimia kwa Habari za asubuhi.'],
-  ['Mdogo anamwambia mzee "Shikamoo". Mzee anajibu: "___."', 'Marahaba', ['Shikamoo', 'M_MAA_REPLY'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Hamjambo', 'M_MAA_NUMBER'], 'Jibu la Shikamoo ni Marahaba.'],
+  ['Unamsalimia mtu mmoja mnayekutana mchana: "___!" {!}', 'Hujambo|Habari za mchana', ['Hamjambo', 'M_MAA_NUMBER'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Lala salama', 'M_MAA_TIME'], 'Kwa mtu mmoja tunasema Hujambo. Hamjambo ni ya watu wengi.'],
+  ['Unawasalimia wanafunzi wengi darasani: "___!" {!}', 'Hamjambo', ['Hujambo', 'M_MAA_NUMBER'], ['Kwa herini', 'M_MAA_FAREWELL'], ['Lala salama', 'M_MAA_TIME'], 'Kwa watu wengi tunasema Hamjambo.'],
+  ['Unaondoka na kumwaga mtu mmoja: "___!" {!}', 'Kwaheri', ['Kwa herini', 'M_MAA_NUMBER'], ['Hujambo', 'M_MAA_FAREWELL'], ['Karibu', 'M_MAA_FAREWELL'], 'Kuaga mtu mmoja ni Kwaheri. Kwa herini ni ya watu wengi.'],
+  ['Unaondoka na kuwaaga watu wengi: "___!" {!}', 'Kwa herini|Kwaherini', ['Kwaheri', 'M_MAA_NUMBER'], ['Hamjambo', 'M_MAA_FAREWELL'], ['Karibuni', 'M_MAA_FAREWELL'], 'Kuwaaga watu wengi ni Kwa herini.'],
+  ['Usiku, kabla ya kulala, unamwambia mama: "___, mama." {!}', 'Lala salama|Usiku mwema', ['Habari za asubuhi', 'M_MAA_TIME'], ['Hamjambo', 'M_MAA_NUMBER'], ['Karibu', 'M_MAA_FAREWELL'], 'Usiku tunaagana kwa Lala salama au Usiku mwema.'],
+  ['Asubuhi unamwamkia mwalimu: "___, mwalimu."', 'Habari za asubuhi|Shikamoo', ['Lala salama', 'M_MAA_TIME'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Usiku mwema', 'M_MAA_TIME'], 'Asubuhi tunasalimia kwa Habari za asubuhi.'],
+  ['Mdogo anamwambia mzee "Shikamoo". Mzee anajibu: "___." {!}', 'Marahaba', ['Shikamoo', 'M_MAA_REPLY'], ['Kwaheri', 'M_MAA_FAREWELL'], ['Hamjambo', 'M_MAA_NUMBER'], 'Jibu la Shikamoo ni Marahaba.'],
 ];
 
 const HESH = [
   ['Ukimwomba mwalimu kalamu unasema, "Mwalimu, nipe kalamu, ___."', 'tafadhali', ['asante', 'M_HESH_MISUSE'], ['pole', 'M_HESH_MISUSE'], ['kwaheri', 'M_HESH_MISUSE'], 'Tafadhali hutumika tunapoomba kitu kwa heshima.'],
-  ['Mtu akikupa zawadi unamwambia ___.', 'asante', ['pole', 'M_HESH_MISUSE'], ['tafadhali', 'M_HESH_MISUSE'], ['karibu', 'M_HESH_MISUSE'], 'Asante hutumika kushukuru.'],
-  ['Mwenzako akijikwaa na kuanguka, unamwambia ___.', 'pole', ['asante', 'M_HESH_MISUSE'], ['karibu', 'M_HESH_MISUSE'], ['hongera', 'M_HESH_MISUSE'], 'Pole hutumika kumfariji aliyepata shida.'],
+  ['Mtu akikupa zawadi unamwambia ___.', 'asante|asante sana|ahsante', ['pole', 'M_HESH_MISUSE'], ['tafadhali', 'M_HESH_MISUSE'], ['karibu', 'M_HESH_MISUSE'], 'Asante hutumika kushukuru.'],
+  ['Mwenzako akijikwaa na kuanguka, unamwambia ___.', 'pole|pole sana', ['asante', 'M_HESH_MISUSE'], ['karibu', 'M_HESH_MISUSE'], ['hongera', 'M_HESH_MISUSE'], 'Pole hutumika kumfariji aliyepata shida.'],
   ['Umemkanyaga mtu kwa bahati mbaya. Unasema ___.', 'samahani', ['asante', 'M_HESH_MISUSE'], ['hongera', 'M_HESH_MISUSE'], ['karibu', 'M_HESH_MISUSE'], 'Samahani hutumika kuomba msamaha.'],
-  ['Mgeni anapofika nyumbani kwenu, unamwambia ___.', 'karibu', ['kwaheri', 'M_HESH_MISUSE'], ['samahani', 'M_HESH_MISUSE'], ['pole', 'M_HESH_MISUSE'], 'Karibu hutumika kumkaribisha mgeni.'],
+  ['Mgeni anapofika nyumbani kwenu, unamwambia ___.', 'karibu|karibu sana', ['kwaheri', 'M_HESH_MISUSE'], ['samahani', 'M_HESH_MISUSE'], ['pole', 'M_HESH_MISUSE'], 'Karibu hutumika kumkaribisha mgeni.'],
   ['Unapomsalimia babu kwa heshima unasema "___, babu."', 'Shikamoo', ['Marahaba', 'M_HESH_MISUSE'], ['Kwaheri', 'M_HESH_MISUSE'], ['Samahani', 'M_HESH_MISUSE'], 'Shikamoo ni salamu ya heshima kwa mkubwa. Marahaba ni jibu lake.'],
 ];
 const HESH_S = [
@@ -107,7 +108,7 @@ const VIT = [
 ];
 const VIT_A = [
   ['Kitendawili: "Nyumba yangu haina mlango." Jibu ni ___.', 'yai', ['kibanda', 'M_VIT_WRONG_ANSWER'], ['sanduku', 'M_VIT_WRONG_ANSWER'], ['gari', 'M_VIT_WRONG_ANSWER'], 'Yai lina ganda lakini halina mlango.'],
-  ['Kitendawili: "Nina meno lakini sili." Jibu ni ___.', 'kitana', ['mbwa', 'M_VIT_WRONG_ANSWER'], ['duka', 'M_VIT_WRONG_ANSWER'], ['kikapu', 'M_VIT_WRONG_ANSWER'], 'Kitana kina meno ya kuchana nywele, lakini hakili.'],
+  ['Kitendawili: "Nina meno lakini sili." Jibu ni ___.', 'kitana|chanuo|kichanuo', ['mbwa', 'M_VIT_WRONG_ANSWER'], ['duka', 'M_VIT_WRONG_ANSWER'], ['kikapu', 'M_VIT_WRONG_ANSWER'], 'Kitana kina meno ya kuchana nywele, lakini hakili.'],
   ['Kitendawili: "Kitu gani kinaongezeka kikichukuliwa?" Jibu ni ___.', 'shimo', ['mchanga', 'M_VIT_WRONG_ANSWER'], ['maji', 'M_VIT_WRONG_ANSWER'], ['pesa', 'M_VIT_WRONG_ANSWER'], 'Ukichukua udongo kutoka shimoni, shimo linakua kubwa.'],
   ['Kitendawili: "Ninakufuata mchana lakini usiku sionekani." Jibu ni ___.', 'kivuli', ['rafiki', 'M_VIT_WRONG_ANSWER'], ['mbwa', 'M_VIT_WRONG_ANSWER'], ['mwalimu', 'M_VIT_WRONG_ANSWER'], 'Kivuli hukufuata mchana kwenye jua na hupotea gizani.'],
   ['Kitendawili: "Hukimbia bila miguu." Jibu ni ___.', 'mto', ['gari', 'M_VIT_WRONG_ANSWER'], ['mbuzi', 'M_VIT_WRONG_ANSWER'], ['mpira', 'M_VIT_WRONG_ANSWER'], 'Mto hutiririka bila miguu.'],
@@ -131,19 +132,19 @@ const MUK_S = [
 ];
 
 export const FAMILIES = [
-  ...trio('maamkuzi', 'KUSIKI.T2_MAAMKUZI_NA_MAAGANO.MAAMKUZI', MAAM, { stem: 'Chagua salamu au kuaga kunakofaa.', gapStem: 'Andika salamu au kuaga kunakofaa:', topic: 'kuhusu maamkuzi na maagano', hints: H('Salamu na kuaga hutegemea wakati na idadi ya watu.', 'Jiulize unakutana na mtu au unaondoka, na ni mmoja au wengi.') }),
-  ...trio('heshima', 'KUSIKI.T4_HESHIMA_ADABU_NA_VYE.HESHIMA', HESH, { stem: 'Chagua neno la heshima linalofaa.', gapStem: 'Andika neno la heshima linalofaa:', oc: ['a', 'b', 'b'], topic: 'kuhusu maneno ya heshima', hints: H('Kila neno la heshima lina kazi yake: kuomba, kushukuru, kuomba msamaha, kufariji au kukaribisha.', 'Fikiria hali ya sentensi kabla ya kuchagua.') }),
+  ...trio('maamkuzi', 'KUSIKI.T2_MAAMKUZI_NA_MAAGANO.MAAMKUZI', closedPool(MAAM), { stem: 'Chagua salamu au kuaga kunakofaa.', gapStem: 'Andika salamu au kuaga kunakofaa:', topic: 'kuhusu maamkuzi na maagano', hints: H('Salamu na kuaga hutegemea wakati na idadi ya watu.', 'Jiulize unakutana na mtu au unaondoka, na ni mmoja au wengi.') }),
+  ...trio('heshima', 'KUSIKI.T4_HESHIMA_ADABU_NA_VYE.HESHIMA', closedPool(HESH), { stem: 'Chagua neno la heshima linalofaa.', gapStem: 'Andika neno la heshima linalofaa:', oc: ['a', 'b', 'b'], topic: 'kuhusu maneno ya heshima', hints: H('Kila neno la heshima lina kazi yake: kuomba, kushukuru, kuomba msamaha, kufariji au kukaribisha.', 'Fikiria hali ya sentensi kabla ya kuchagua.') }),
   ...duo('heshima.sentensi', 'KUSIKI.T4_HESHIMA_ADABU_NA_VYE.HESHIMA', HESH_S, { stem: 'Chagua sentensi yenye heshima zaidi.', tag: 'sentensi', oc: ['a', 'b'], topic: 'kuhusu maneno ya heshima', hints: H('Maneno kama tafadhali, naomba, samahani na asante huonyesha heshima.', 'Amri bila heshima si ya adabu.') }),
-  ...trio('methali', 'KUSIKI.T5_METHALI_KUFIKIA_MWIS.METHALI', METHALI, { stem: 'Chagua neno linalokamilisha methali.', gapStem: 'Andika neno linalokamilisha methali:', topic: 'kuhusu methali za umoja na ushirikiano', hints: H('Methali ni msemo mfupi wenye mafundisho.', 'Kumbuka methali kamili.') }),
+  ...trio('methali', 'KUSIKI.T5_METHALI_KUFIKIA_MWIS.METHALI', closedPool(METHALI), { stem: 'Chagua neno linalokamilisha methali.', gapStem: 'Andika neno linalokamilisha methali:', topic: 'kuhusu methali za umoja na ushirikiano', hints: H('Methali ni msemo mfupi wenye mafundisho.', 'Kumbuka methali kamili.') }),
   ...one('methali.maana', 'KUSIKI.T5_METHALI_KUFIKIA_MWIS.METHALI', METHALI_M, { stem: 'Chagua maana sahihi ya methali.', oc: 'b', tag: 'maana', rung: 2, hints: H('Methali haimaanishi maneno yake kama yalivyo.', 'Fikiria funzo linalofundishwa.') }),
-  ...trio('nahau', 'KUSIKI.T7_NAHAU.NAHAU', NAHAU, { stem: 'Chagua neno linalokamilisha nahau.', gapStem: 'Andika neno linalokamilisha nahau:', topic: 'kuhusu nahau za kazi na ushirikiano', hints: H('Nahau ni maneno yenye maana tofauti na maana ya kawaida.', 'Kumbuka nahau kamili.') }),
+  ...trio('nahau', 'KUSIKI.T7_NAHAU.NAHAU', closedPool(NAHAU), { stem: 'Chagua neno linalokamilisha nahau.', gapStem: 'Andika neno linalokamilisha nahau:', topic: 'kuhusu nahau za kazi na ushirikiano', hints: H('Nahau ni maneno yenye maana tofauti na maana ya kawaida.', 'Kumbuka nahau kamili.') }),
   ...one('nahau.maana', 'KUSIKI.T7_NAHAU.NAHAU', NAHAU_M, { stem: 'Chagua maana sahihi ya nahau.', oc: 'b', tag: 'maana', rung: 2, hints: H('Nahau haimaanishi maneno yake kama yalivyo.', 'Fikiria kinachomaanishwa.') }),
-  ...trio('visawe', 'KUSIKI.T8_VISAWE.VISAWE', VIS, { stem: 'Chagua neno lenye maana sawa.', gapStem: 'Andika neno lenye maana sawa:', topic: 'kuhusu visawe', hints: H('Visawe ni maneno yenye maana sawa.', 'Kinyume ni neno la upande wa pili, si kisawe.') }),
+  ...trio('visawe', 'KUSIKI.T8_VISAWE.VISAWE', letterPool(VIS), { stem: 'Chagua neno lenye maana sawa.', gapStem: 'Andika neno lenye maana sawa:', topic: 'kuhusu visawe', hints: H('Visawe ni maneno yenye maana sawa.', 'Kinyume ni neno la upande wa pili, si kisawe.') }),
   ...one('visawe.kundi', 'KUSIKI.T8_VISAWE.VISAWE', VIS_G, { stem: 'Chagua kundi sahihi.', oc: 'a', tag: 'kundi', rung: 2, hints: H('Kila neno la kundi lazima liwe na maana sawa na neno lililotajwa.', 'Kundi lenye kinyume kimoja si sahihi.') }),
-  ...trio('sitiari', 'KUSIKI.T10_SITIARI_ZA_TABIA.SITIARI', SIT, { stem: 'Chagua neno linalokamilisha sitiari.', gapStem: 'Andika neno linalokamilisha sitiari:', topic: 'kuhusu sitiari za tabia', hints: H('Sitiari husema mtu ni kitu kingine kwa sababu ya tabia, bila kutumia "kama".', 'Fikiria tabia ya mnyama huyo.') }),
+  ...trio('sitiari', 'KUSIKI.T10_SITIARI_ZA_TABIA.SITIARI', closedPool(SIT), { stem: 'Chagua neno linalokamilisha sitiari.', gapStem: 'Andika neno linalokamilisha sitiari:', topic: 'kuhusu sitiari za tabia', hints: H('Sitiari husema mtu ni kitu kingine kwa sababu ya tabia, bila kutumia "kama".', 'Fikiria tabia ya mnyama huyo.') }),
   ...duo('sitiari.tambua', 'KUSIKI.T10_SITIARI_ZA_TABIA.SITIARI', SIT_S, { stem: 'Chagua sentensi iliyo sitiari.', tag: 'tambua', oc: ['a', 'b'], topic: 'kuhusu sitiari', hints: H('Sitiari haina "kama".', 'Tashbihi ina "kama" au "mithili ya".') }),
   ...one('vitendawili.tambua', 'KUSIKI.T3_MATAMSHI_BORA.VITENDAWILI', VIT, { stem: 'Chagua kitendawili.', oc: 'a', tag: 'tambua', hints: H('Kitendawili ni fumbo lenye jibu la kutegua.', 'Methali na nahau si vitendawili.') }),
-  ...trio('vitendawili.jibu', 'KUSIKI.T3_MATAMSHI_BORA.VITENDAWILI', VIT_A, { stem: 'Chagua jibu la kitendawili.', gapStem: 'Andika jibu la kitendawili:', oc: ['a', 'a', 'a'], topic: 'kuhusu vitendawili', hints: H('Fikiria kitu chenye sifa zote zilizotajwa.', 'Jibu ni kitu cha kawaida.') }),
-  ...trio('muktadha', 'KUSIKI.T9_MAZUNGUMZO_YA_KIMUKT.MUKTADHA', MUK, { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu lugha rasmi na isiyo rasmi', hints: H('Maneno ya heshima kwa viongozi na mikutano ni ya aina moja; ya marafiki na nyumbani ni ya aina nyingine.', 'Jiulize anayezungumza ni nani na anamwambia nani.') }),
+  ...trio('vitendawili.jibu', 'KUSIKI.T3_MATAMSHI_BORA.VITENDAWILI', closedPool(VIT_A), { stem: 'Chagua jibu la kitendawili.', gapStem: 'Andika jibu la kitendawili:', oc: ['a', 'a', 'a'], topic: 'kuhusu vitendawili', hints: H('Fikiria kitu chenye sifa zote zilizotajwa.', 'Jibu ni kitu cha kawaida.') }),
+  ...trio('muktadha', 'KUSIKI.T9_MAZUNGUMZO_YA_KIMUKT.MUKTADHA', closedPool(MUK), { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu lugha rasmi na isiyo rasmi', hints: H('Maneno ya heshima kwa viongozi na mikutano ni ya aina moja; ya marafiki na nyumbani ni ya aina nyingine.', 'Jiulize anayezungumza ni nani na anamwambia nani.') }),
   ...one('muktadha.sentensi', 'KUSIKI.T9_MAZUNGUMZO_YA_KIMUKT.MUKTADHA', MUK_S, { stem: 'Chagua sentensi inayofaa.', oc: 'b', tag: 'sentensi', rung: 2, hints: H('Fikiria unazungumza na nani na wapi.', 'Mkubwa na mkutano rasmi huhitaji lugha ya heshima.') }),
 ];

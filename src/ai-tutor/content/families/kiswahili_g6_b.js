@@ -4,6 +4,7 @@
 // Nouns used are the clear members of each class; a native speaker must confirm them (see the native-speaker list).
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g6_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 const PFX = 'Chagua kiambishi kinachokamilisha sentensi.';
@@ -71,7 +72,7 @@ const II_ID = [
 
 // PA-KU-MU: pa- (a place that is near and exact), ku- (far or general), mu- or m- (inside).
 const PKM = [
-  ['Mahali pale ___ kwa takataka.', 'pamejaa', ['kumejaa', 'M_PKM_MIX'], ['mmejaa', 'M_PKM_MIX'], ['imejaa', 'M_PKM_CLASS'], 'Pale ni mahali maalum, kwa hiyo pa-: pamejaa.'],
+  ['Mahali pale ___ kwa takataka. {-jaa, -me-}', 'pamejaa', ['kumejaa', 'M_PKM_MIX'], ['mmejaa', 'M_PKM_MIX'], ['imejaa', 'M_PKM_CLASS'], 'Pale ni mahali maalum, kwa hiyo pa-: pamejaa.'],
   ['Kule shambani ___ mazao mengi.', 'kuna', ['pana', 'M_PKM_MIX'], ['mna', 'M_PKM_MIX'], ['ina', 'M_PKM_CLASS'], 'Kule ni mahali pa mbali, kwa hiyo ku-: kuna.'],
   ['Humu ndani ___ giza.', 'mna', ['kuna', 'M_PKM_MIX'], ['pana', 'M_PKM_MIX'], ['una', 'M_PKM_CLASS'], 'Humu ndani ni ndani ya kitu, kwa hiyo mu- (m-): mna.'],
   ['Pale chini ya mti ___ kivuli.', 'pana', ['kuna', 'M_PKM_MIX'], ['mna', 'M_PKM_MIX'], ['una', 'M_PKM_CLASS'], 'Pale ni mahali maalum, kwa hiyo pa-: pana kivuli.'],
@@ -88,12 +89,12 @@ const PKM_S = [
 ];
 
 export const FAMILIES = [
-  ...trio('ngeli.yaya', 'SARUFI.T4_NGELI_YA_YA_YA.YA_YA', YAYA, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya YA-YA', hints: H('Maji, maziwa, mafuta, mate na machozi hupatana na ya-.', 'Nomino za YA-YA huanza na ma- na hazina umoja.') }),
+  ...trio('ngeli.yaya', 'SARUFI.T4_NGELI_YA_YA_YA.YA_YA', closedPool(YAYA), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya YA-YA', hints: H('Maji, maziwa, mafuta, mate na machozi hupatana na ya-.', 'Nomino za YA-YA huanza na ma- na hazina umoja.') }),
   ...one('ngeli.yaya.tambua', 'SARUFI.T4_NGELI_YA_YA_YA.YA_YA', YAYA_ID, { stem: 'Chagua nomino ya ngeli ya YA-YA.', oc: 'b', tag: 'tambua', hints: H('Nomino za YA-YA hupatana na ya-: maji yamemwagika.', 'Hazina umoja, kama maji na maziwa.') }),
-  ...trio('ngeli.uu', 'SARUFI.T5_NGELI_YA_U_U.U_U', UU, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya U-U', hints: H('Uji, unga, ugali, usingizi na uchafu hupatana na u-.', 'Nomino za U-U hazina wingi, kwa hiyo hazitumii ya-.') }),
+  ...trio('ngeli.uu', 'SARUFI.T5_NGELI_YA_U_U.U_U', closedPool(UU), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya U-U', hints: H('Uji, unga, ugali, usingizi na uchafu hupatana na u-.', 'Nomino za U-U hazina wingi, kwa hiyo hazitumii ya-.') }),
   ...one('ngeli.uu.tambua', 'SARUFI.T5_NGELI_YA_U_U.U_U', UU_ID, { stem: 'Chagua nomino ya ngeli ya U-U.', oc: 'b', tag: 'tambua', hints: H('Nomino za U-U hupatana na u-: uji umepoa.', 'Hazina wingi.') }),
-  ...trio('ngeli.ii', 'SARUFI.T6_NGELI_YA_I_I.I_I', II, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya I-I', hints: H('Afya, njaa, nguvu na subira hupatana na i-.', 'Nomino za I-I hazihesabiki, kwa hiyo hazitumii zi-.') }),
+  ...trio('ngeli.ii', 'SARUFI.T6_NGELI_YA_I_I.I_I', closedPool(II), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'c', 'c'], topic: 'kuhusu ngeli ya I-I', hints: H('Afya, njaa, nguvu na subira hupatana na i-.', 'Nomino za I-I hazihesabiki, kwa hiyo hazitumii zi-.') }),
   ...one('ngeli.ii.tambua', 'SARUFI.T6_NGELI_YA_I_I.I_I', II_ID, { stem: 'Chagua nomino ya ngeli ya I-I.', oc: 'b', tag: 'tambua', hints: H('Nomino za I-I hupatana na i-: afya imeimarika.', 'Hizi ni hali au mawazo yasiyohesabika.') }),
-  ...trio('ngeli.pakumu', 'SARUFI.T7_NGELI_YA_PA_KU_MU.PA_KU_MU', PKM, { stem: 'Chagua neno linalokamilisha sentensi.', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'kuhusu ngeli ya PA-KU-MU', hints: H('Pa- ni mahali maalum, ku- ni mahali pa mbali, mu- (m-) ni ndani ya kitu.', 'Soma neno la mahali mwanzoni: pale, kule, humu.') }),
+  ...trio('ngeli.pakumu', 'SARUFI.T7_NGELI_YA_PA_KU_MU.PA_KU_MU', closedPool(PKM), { stem: 'Chagua neno linalokamilisha sentensi.', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'kuhusu ngeli ya PA-KU-MU', hints: H('Pa- ni mahali maalum, ku- ni mahali pa mbali, mu- (m-) ni ndani ya kitu.', 'Soma neno la mahali mwanzoni: pale, kule, humu.') }),
   ...duo('ngeli.pakumu.sentensi', 'SARUFI.T7_NGELI_YA_PA_KU_MU.PA_KU_MU', PKM_S, { stem: 'Chagua sentensi sahihi.', tag: 'sentensi', oc: ['a', 'b'], topic: 'kuhusu ngeli ya PA-KU-MU', hints: H('Pa- ni mahali maalum, ku- ni mahali pa mbali, mu- (m-) ni ndani.', 'Neno la mahali na kiambishi cha kitenzi lazima vipatane.') }),
 ];

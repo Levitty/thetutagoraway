@@ -6,6 +6,7 @@
 // A native Kiswahili speaker must check every item, above all the layout of the barua rasmi.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g6_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -68,10 +69,10 @@ const STYLE = [
 
 export const FAMILIES = [
   ...one('insha.kifungu', 'KUANDI.T5_INSHA_ZA_MAELEZO.AINA_ZA_INSHA', INSHA_TEXT, { stem: 'Chagua aina ya insha.', oc: 'a', tag: 'kifungu', rung: 2, hints: H('Je, kifungu kinamwelezea mtu, kinasimulia matukio au kinaeleza jinsi ya kufanya kitu?', 'Wasifu huelezea, masimulizi husimulia, maelezo hueleza hatua.') }),
-  ...trio('insha.maana', 'KUANDI.T5_INSHA_ZA_MAELEZO.AINA_ZA_INSHA', INSHA_DEF, { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Kila aina ya insha ina kazi yake: kumwelezea mtu, kusimulia matukio au kueleza hatua.', 'Soma ufafanuzi kwa makini.') }),
-  ...trio('insha.muundo', 'KUANDI.T6_INSHA_YA_WASIFU.MUUNDO_WASIFU', MUUNDO, { stem: 'Chagua sehemu sahihi ya insha.', gapStem: 'Andika sehemu ya insha:', oc: ['a', 'a', 'a'], topic: 'kuhusu muundo wa insha', hints: H('Insha ina sehemu nne, na kila moja ina nafasi yake.', 'Fikiria kama sehemu hiyo iko juu, mwanzoni, katikati au mwishoni.') }),
+  ...trio('insha.maana', 'KUANDI.T5_INSHA_ZA_MAELEZO.AINA_ZA_INSHA', letterPool(INSHA_DEF), { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Kila aina ya insha ina kazi yake: kumwelezea mtu, kusimulia matukio au kueleza hatua.', 'Soma ufafanuzi kwa makini.') }),
+  ...trio('insha.muundo', 'KUANDI.T6_INSHA_YA_WASIFU.MUUNDO_WASIFU', closedPool(MUUNDO), { stem: 'Chagua sehemu sahihi ya insha.', gapStem: 'Andika sehemu ya insha:', oc: ['a', 'a', 'a'], topic: 'kuhusu muundo wa insha', hints: H('Insha ina sehemu nne, na kila moja ina nafasi yake.', 'Fikiria kama sehemu hiyo iko juu, mwanzoni, katikati au mwishoni.') }),
   ...one('insha.muundo.sentensi', 'KUANDI.T6_INSHA_YA_WASIFU.MUUNDO_WASIFU', MUUNDO_S, { stem: 'Chagua sentensi sahihi.', oc: 'a', tag: 'sentensi', rung: 2, hints: H('Utangulizi hutaja anayeelezwa, mwili hueleza, hitimisho hufunga.', 'Jiulize sentensi inaanzisha, inaeleza au inafunga.') }),
-  ...trio('barua.rasmi', 'KUANDI.T4_BARUA_RASMI.BARUA_RASMI', BARUA, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu sehemu za barua rasmi', hints: H('Kila sehemu ya barua rasmi ina mahali pake na kazi yake.', 'Fikiria karatasi kutoka juu hadi chini, na upande wa karatasi.') }),
+  ...trio('barua.rasmi', 'KUANDI.T4_BARUA_RASMI.BARUA_RASMI', closedPool(BARUA), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu sehemu za barua rasmi', hints: H('Kila sehemu ya barua rasmi ina mahali pake na kazi yake.', 'Fikiria karatasi kutoka juu hadi chini, na upande wa karatasi.') }),
   ...one('barua.rasmi.sentensi', 'KUANDI.T4_BARUA_RASMI.BARUA_RASMI', BARUA_S, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'sentensi', rung: 2, hints: H('Barua rasmi hutumia lugha ya heshima.', 'Salamu na mwisho wa barua rasmi hutofautiana na ule wa barua ya kirafiki.') }),
-  ...trio('tarakilishi.mitindo', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.MAANDISHI_TARAKILISHI', STYLE, { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', topic: 'kuhusu maandishi ya tarakilishi', hints: H('Kila mtindo na kila kitendo cha tarakilishi kina jina lake.', 'Fikiria jinsi herufi zinavyoonekana au kinachotokea kwa kazi yako.') }),
+  ...trio('tarakilishi.mitindo', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.MAANDISHI_TARAKILISHI', letterPool(STYLE), { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', topic: 'kuhusu maandishi ya tarakilishi', hints: H('Kila mtindo na kila kitendo cha tarakilishi kina jina lake.', 'Fikiria jinsi herufi zinavyoonekana au kinachotokea kwa kazi yako.') }),
 ];

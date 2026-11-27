@@ -7,6 +7,7 @@
 // A native Kiswahili speaker must check every passage and item.
 // ============================================================================
 import { kw, mc, feedbackOf, shuffle, pick, randInt, trio, duo, one, outcomeLetters } from './kiswahili_g6_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -263,7 +264,7 @@ export const FAMILIES = [
   kw({ id: 'kiswahili6.igizo.andika', cs: C_IGI, oc: 'c', kind: 'type-short', form: 'word', rung: 2, gen: passType('fact', { kind: 'igizo', hints: H('Jibu liko kwenye igizo.', 'Andika jibu fupi tu.') }) }),
   kw({ id: 'kiswahili6.igizo.nani.andika', cs: C_IGI, oc: 'c', kind: 'type-who', form: 'word', rung: 2, gen: passType('who', { kind: 'igizo', hints: H('Tafuta mstari huo kwenye igizo.', 'Andika jina la mhusika tu.') }) }),
   // ---- SHAIRI
-  ...trio('shairi.aina', C_SHA, SHAIRI, { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu aina za mashairi', hints: H('Jina la ubeti hutegemea idadi ya mishororo yake.', 'Hesabu mishororo kabla ya kutaja aina.') }),
+  ...trio('shairi.aina', C_SHA, closedPool(SHAIRI), { stem: 'Chagua jibu sahihi.', gapStem: 'Andika jibu sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu aina za mashairi', hints: H('Jina la ubeti hutegemea idadi ya mishororo yake.', 'Hesabu mishororo kabla ya kutaja aina.') }),
   // ---- KUSOMA KWA UFASAHA (what a fluent reader does: the reading aloud itself is for the teacher)
   ...one('ufasaha.tambua', C_UFS, UFS, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'tambua', hints: H('Msomaji mzuri husoma ili msikilizaji aelewe kila neno.', 'Alama za uakifishi zinaonyesha jinsi ya kusoma.') }),
   ...duo('ufasaha.sentensi', C_UFS, UFS_S, { stem: 'Chagua sentensi sahihi kuhusu kusoma kwa ufasaha.', oc: ['a', 'a'], tag: 'sentensi', topic: 'kuhusu kusoma kwa ufasaha', hints: H('Msomaji mzuri husoma ili msikilizaji aelewe kila neno.', 'Kasi ifaayo na sauti ipasavyo si ya kupindukia.') }),
@@ -271,5 +272,5 @@ export const FAMILIES = [
   ...one('usalama.hali', C_DIG, DIG_SITUATION, { stem: 'Chagua hatua ya kiusalama.', oc: 'a', tag: 'hali', rung: 2, hints: H('Nenosiri na maelezo yako binafsi ni siri.', 'Mwonyeshe mtu mzima kiungo kisichojulikana kabla ya kukifungua.') }),
   ...duo('usalama.sentensi', C_DIG, DIG_STATEMENT, { stem: 'Chagua sentensi inayoonyesha hatua ya kiusalama.', oc: ['a', 'a'], tag: 'sentensi', topic: 'kuhusu usalama wa kidijitali', hints: H('Tovuti salama hupendekezwa na mwalimu au mzazi.', 'Usitoe maelezo yako binafsi.') }),
   // ---- KAMUSI
-  ...trio('kamusi', C_KAM, KAMUSI, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'a'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
+  ...trio('kamusi', C_KAM, closedPool(KAMUSI), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'a'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
 ];

@@ -5,6 +5,7 @@
 // above all the kutendeana glosses and the ji- and kiji- forms.
 // ============================================================================
 import { trio, one } from './kiswahili_g6_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -31,12 +32,12 @@ const VINY = [
 ];
 
 const MASH = [
-  ['___ kwa bidii, utafaulu mtihani.', 'Ukisoma', ['Ulisoma', 'M_MASH_TENSE'], ['Unasoma', 'M_MASH_TENSE'], ['Usiposoma', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: Ukisoma, utafaulu.'],
-  ['___ mapema, utamkuta mwalimu.', 'Ukiamka', ['Uliamka', 'M_MASH_TENSE'], ['Unaamka', 'M_MASH_TENSE'], ['Usipoamka', 'M_MASH_NEG'], 'Sharti la kufanya jambo lifuate: Ukiamka mapema, utamkuta mwalimu.'],
-  ['___ mimea, itakauka.', 'Usipomwagilia', ['Ukimwagilia', 'M_MASH_NEG'], ['Ulimwagilia', 'M_MASH_TENSE'], ['Unamwagilia', 'M_MASH_TENSE'], '-sipo- huonyesha sharti la kutofanya: Usipomwagilia, itakauka.'],
-  ['___ tajiri, ningejenga shule kijijini.', 'Ningekuwa', ['Nilikuwa', 'M_MASH_TENSE'], ['Nitakuwa', 'M_MASH_TENSE'], ['Ninakuwa', 'M_MASH_TENSE'], '-nge- huonyesha jambo ambalo halikutokea: Ningekuwa tajiri, ningejenga shule.'],
-  ['Wanafunzi ___ pamoja, watamaliza kazi haraka.', 'wakifanya', ['walifanya', 'M_MASH_TENSE'], ['wanafanya', 'M_MASH_TENSE'], ['wasipofanya', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: wakifanya pamoja, watamaliza haraka.'],
-  ['Mkulima ___ mbegu bora, atavuna mazao mengi.', 'akipanda', ['alipanda', 'M_MASH_TENSE'], ['anapanda', 'M_MASH_TENSE'], ['asipopanda', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: akipanda mbegu bora, atavuna mengi.'],
+  ['___ kwa bidii, utafaulu mtihani. {-soma}', 'Ukisoma', ['Ulisoma', 'M_MASH_TENSE'], ['Unasoma', 'M_MASH_TENSE'], ['Usiposoma', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: Ukisoma, utafaulu.'],
+  ['___ mapema, utamkuta mwalimu. {-amka}', 'Ukiamka', ['Uliamka', 'M_MASH_TENSE'], ['Unaamka', 'M_MASH_TENSE'], ['Usipoamka', 'M_MASH_NEG'], 'Sharti la kufanya jambo lifuate: Ukiamka mapema, utamkuta mwalimu.'],
+  ['___ mimea, itakauka. {-mwagilia}', 'Usipomwagilia', ['Ukimwagilia', 'M_MASH_NEG'], ['Ulimwagilia', 'M_MASH_TENSE'], ['Unamwagilia', 'M_MASH_TENSE'], '-sipo- huonyesha sharti la kutofanya: Usipomwagilia, itakauka.'],
+  ['___ tajiri, ningejenga shule kijijini. {-wa}', 'Ningekuwa', ['Nilikuwa', 'M_MASH_TENSE'], ['Nitakuwa', 'M_MASH_TENSE'], ['Ninakuwa', 'M_MASH_TENSE'], '-nge- huonyesha jambo ambalo halikutokea: Ningekuwa tajiri, ningejenga shule.'],
+  ['Wanafunzi ___ pamoja, watamaliza kazi haraka. {-fanya}', 'wakifanya', ['walifanya', 'M_MASH_TENSE'], ['wanafanya', 'M_MASH_TENSE'], ['wasipofanya', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: wakifanya pamoja, watamaliza haraka.'],
+  ['Mkulima ___ mbegu bora, atavuna mazao mengi. {-panda}', 'akipanda', ['alipanda', 'M_MASH_TENSE'], ['anapanda', 'M_MASH_TENSE'], ['asipopanda', 'M_MASH_NEG'], 'Ki- hutumika kuonyesha sharti: akipanda mbegu bora, atavuna mengi.'],
 ];
 const MASH_ID = [
   ['Ni kiambishi kipi cha masharti katika "Ukisoma, utafaulu"?', '-ki-', ['-ta-', 'M_MASH_ID_TENSE'], ['-u-', 'M_MASH_ID_PERSON'], 'Ki- ndicho kiambishi cha sharti. Ta- ni cha wakati ujao, na u- ni cha mtu wa pili.'],
@@ -77,10 +78,10 @@ const UKUB_PL = [
 
 export const FAMILIES = [
   ...trio('mnyambuliko', 'SARUFI.T8_MNYAMBULIKO_WA.MNYAMBULIKO', MNY, { stem: 'Chagua kitenzi kinachofaa.', gapStem: 'Andika kitenzi kinachokosekana:', topic: 'kuhusu kutendeana, kutendesha na kutendua', hints: H('Kutendeana ni kila mmoja kumtendea mwenzake, kutendesha ni kumfanya mtu atende, kutendua ni kufanya kinyume.', 'Soma maelezo yaliyo kwenye mabano.') }),
-  ...trio('vinyume.vivumishi', 'SARUFI.T9_VINYUME_VYA_VIVUMISH.VINYUME_VIVUMISHI', VINY, { stem: 'Chagua kinyume cha kivumishi.', gapStem: 'Andika kinyume kinachokosekana:', topic: 'kuhusu vinyume vya vivumishi', hints: H('Kinyume ni neno lenye maana ya upande wa pili.', 'Kinyume lazima kipatane na nomino iliyo mbele yake.') }),
+  ...trio('vinyume.vivumishi', 'SARUFI.T9_VINYUME_VYA_VIVUMISH.VINYUME_VIVUMISHI', letterPool(VINY), { stem: 'Chagua kinyume cha kivumishi.', gapStem: 'Andika kinyume kinachokosekana:', topic: 'kuhusu vinyume vya vivumishi', hints: H('Kinyume ni neno lenye maana ya upande wa pili.', 'Kinyume lazima kipatane na nomino iliyo mbele yake.') }),
   ...trio('masharti', 'SARUFI.T10_HALI_YA_MASHARTI_NGE.MASHARTI', MASH, { stem: 'Chagua kitenzi cha masharti kinachofaa.', gapStem: 'Andika kitenzi cha masharti kinachokosekana:', topic: 'kuhusu hali ya masharti', hints: H('Hali ya masharti hutumia -ki-, -sipo- au -nge-.', 'Kitenzi cha masharti hakina -li-, -na- wala -ta-.') }),
   ...one('masharti.tambua', 'SARUFI.T10_HALI_YA_MASHARTI_NGE.MASHARTI', MASH_ID, { stem: 'Chagua kiambishi cha masharti.', oc: 'a', tag: 'tambua', n: 2, hints: H('Kiambishi cha masharti huonyesha sharti: -ki-, -sipo- au -nge-.', 'Ta- ni cha wakati ujao, si cha sharti.') }),
-  ...trio('ukanushaji.masharti', 'SARUFI.T11_UKANUSHAJI_WA_MANENO.UKANUSHAJI_MASHARTI', UKAN, { stem: 'Chagua ukanushaji sahihi.', gapStem: 'Andika ukanushaji sahihi:', topic: 'kuhusu ukanushaji wa masharti', hints: H('Ki- hubadilika kuwa -sipo- katika ukanushaji.', 'Kitenzi hakirudii ki-, na si- haiji mbele ya ki-.') }),
-  ...trio('ukubwa.ki', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N.UKUBWA_KI', UKUB, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu ukubwa na udogo wa nomino za ki-', hints: H('Ukubwa na udogo hubadilisha mwanzo wa nomino ya ki-.', 'Ukubwa hupata ji-, na udogo hupata kiji- mbele ya shina la neno.') }),
+  ...trio('ukanushaji.masharti', 'SARUFI.T11_UKANUSHAJI_WA_MANENO.UKANUSHAJI_MASHARTI', closedPool(UKAN), { stem: 'Chagua ukanushaji sahihi.', gapStem: 'Andika ukanushaji sahihi:', topic: 'kuhusu ukanushaji wa masharti', hints: H('Ki- hubadilika kuwa -sipo- katika ukanushaji.', 'Kitenzi hakirudii ki-, na si- haiji mbele ya ki-.') }),
+  ...trio('ukubwa.ki', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N.UKUBWA_KI', closedPool(UKUB), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'b'], topic: 'kuhusu ukubwa na udogo wa nomino za ki-', hints: H('Ukubwa na udogo hubadilisha mwanzo wa nomino ya ki-.', 'Ukubwa hupata ji-, na udogo hupata kiji- mbele ya shina la neno.') }),
   ...trio('ukubwa.ki.wingi', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N.UKUBWA_KI', UKUB_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi unaokosekana:', oc: ['c', 'c', 'c'], tag: 'wingi', topic: 'kuhusu wingi wa ukubwa na udogo', hints: H('Ukubwa (ji-) hupata ma- katika wingi, udogo (kiji-) hupata vi-.', 'Wingi wa kitabu cha kawaida (vitabu) si wingi wa jitabu.') }),
 ];
