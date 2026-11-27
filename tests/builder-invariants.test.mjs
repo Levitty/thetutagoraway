@@ -421,3 +421,13 @@ test('no English Grade 9 reading key stops mid-phrase, and the key is not the sh
   const summaries = rows.filter(r => /best summary/.test(r[0]));
   assert.ok(summaries.every(r => r[1].split(/\s+/).length >= 8), 'a "best summary" key that is one short detail');
 });
+
+// 16. A gap glued to its verb stem with whole words as options ("Aliamka ___oga." + "akaoga") shows the stem as the cue.
+test('no subject-kit tap question glues the gap to a stem its options already contain', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) { if (!p.choices) continue; const g = /___(\p{L}+)/u.exec(p.question);
+    if (g && p.choices.some(c => c.length > g[1].length && c.endsWith(g[1]))) bad.push(`${f.id}: ${p.question.slice(0, 70)}`); }
+  assert.deepEqual(short(bad), []);
+  const kk = ALL_FAMILIES.find(x => x.id === 'kiswahili9.kk.direct');
+  for (let i = 0; i < 30; i++) { const { p } = drawFamily(kk); assert.ok(!/___\p{L}/u.test(p.question), p.question); }
+});

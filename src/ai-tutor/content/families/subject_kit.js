@@ -111,7 +111,11 @@ export function makeKit({ subject, grade, prefix, map, signed }) {
   const lang = subject === 'kiswahili' ? 'sw' : 'en';
   const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const names = (line, word) => !!line && new RegExp(`(^|[^\\p{L}])${esc(word)}($|[^\\p{L}])`, 'iu').test(line);
-  const rowCase = (q, r, w, why, codes) => {
+  const rowCase = (q0, r, w, why, codes) => {
+    // A gap glued to its verb stem ("Aliamka ___oga.") with whole words as options read "akaogaoga" (Kiswahili G9 blind
+    // review): the stem becomes the cue after the gap ("Aliamka ___ (-oga).").
+    const glued = /___(\p{L}+)/u.exec(q0);
+    const q = glued && String(r).endsWith(glued[1]) && String(r).length > glued[1].length ? q0.replace(glued[0], `___ (-${glued[1]})`) : q0;
     const forRight = codes.find(c => names(MIS_FEEDBACK[c], r));
     const wrongs = w.map((t, i) => {
       const code = forRight || codes.find(c => names(MIS_FEEDBACK[c], t)) || codes[i % codes.length];
