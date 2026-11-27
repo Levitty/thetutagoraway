@@ -1,0 +1,428 @@
+{
+ "subject": "creativearts",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every row in creativearts_g9_a.js and _b.js was read and answered before the key; working order checked; music, sport, art and drama facts checked; no paid calls). A Creative Arts and Sports teacher must still confirm.",
+ "scope": "All 78 Grade 9 Creative Arts and Sports families (none had a blind review).",
+ "notes": [
+  "All 26 trios are T() (19 Nov) and are well written: wrong options are real mistakes and each names its own misconception. No wrong key and no factual slip: grand stave and middle C, four-four stress, dotted notes and ties, F major and B flat (also on the recorder), harmony and analogous colours, triple jump, long-distance pacing, rugby passes, camera viewpoints, play-script layout, basketball violations, coil pottery, 2/1 twill, butterfly and the standing dive, bao, critique steps and sport ethics are right.",
+  "The one systemic problem is the find-the-mistake order: T() takes the false step's place from a hash of the question, so many workings open with the false step before the scene is set.",
+  "Teacher to confirm: a mosaic \"usually uses one kind of material\" (KICD wording; mixed-material mosaics exist)."
+ ],
+ "families": [
+  {
+   "id": "creativearts9.cr.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cr.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cr.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]These performing careers are the only ones. | Singers and actors perform. | Athletes compete.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.pe.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.pe.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.pe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.fp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.fp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.fp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.gs.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.gs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.gs.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]The brace joins two different songs. | It has a treble staff on top. | It has a bass staff below.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.t4.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.t4.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.t4.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]All four beats are stressed equally. | Four-four has four beats. | They are crotchets.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.fmj.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.fmj.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.fmj.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Plain B is right in F major. | It runs F G A. | Then it has B.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.hm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.hm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.hm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She never repeats a shape, as it is boring. | She wants harmony. | She uses similar colours.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.an.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.an.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.an.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ne.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ne.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ne.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He claps them as two even notes. | He sees a dotted crotchet and a quaver. | Together they make two beats.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.tj.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.tj.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.tj.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]They are jump, step, hop. | The approach run builds speed. | Then come three phases.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.ld.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ld.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ld.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She uses long bounding strides. | She keeps her arms relaxed. | She breathes steadily.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.ms.direct",
+   "verdict": "keep",
+   "reason": "",
+   "note": "teacher to confirm: \"one kind of material, in many colours\" is the KICD definition; mixed mosaics exist"
+  },
+  {
+   "id": "creativearts9.ms.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ms.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]It is made by painting small dots. | A mosaic is a picture. | It shows shapes with colour.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.va.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.va.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.va.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Only pitches can ever be varied. | Pitches can be changed. | He wants more ideas.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.ru.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ru.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ru.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]This is called a drop kick. | The kicker places the ball on a tee. | She kicks it at the posts.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.vp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.vp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.vp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]It is the worst viewpoint and never used. | The camera is level with the subject. | It shows things as we see them.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.ff.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ff.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.ff.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She uses the fingering for B. | She plays F, E, D, C. | Next comes B flat.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.sf.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.sf.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.sf.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]A scene is bigger than an act. | A play can have acts. | Each part has a number.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.bb.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.bb.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.bb.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She uses a high dribble. | A defender is close. | She keeps her body between them.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.lg.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.lg.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.lg.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He filled it with tiny waves and fish details. | His team is the Sharks. | He chose a shark shape.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.cp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She pressed them together without scoring. | She wedged the clay. | She rolled even coils.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.tw.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.tw.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.tw.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She started the next row in the same place. | She wove over two, under one. | She finished the first row.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.db.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.db.story",
+   "verdict": "fix",
+   "reason": "\"Mwende jumps in feet first and calls it a standing dive\" has the wrong option \"Feet first, as he did\": Mwende is a girl elsewhere in the family set.",
+   "fix": "Wrong option: \"Feet first, as she did\"."
+  },
+  {
+   "id": "creativearts9.db.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He enters the water feet first. | He bends at the hips. | He pushes off.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.bg.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.bg.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.bg.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Winning depends only on luck. | Players take turns. | They capture seeds.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.pa.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.pa.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.pa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.se.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.se.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.se.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Lying about age is harmless if it helps the team. | Age groups keep games fair. | Younger players are smaller.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts9.cq.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cq.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts9.cq.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He said the artist is not a nice person. | He described the lines. | He analysed the balance.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  }
+ ]
+}
