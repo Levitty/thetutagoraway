@@ -69,8 +69,13 @@ const polishAll = (v) => {
 // English items are authored with a full stop after every stem. A question ends with "?": any sentence that
 // opens with a question word and ends with a full stop (outside quotation marks) gets one. Instructions
 // ("Choose the noun.") do not open with a question word and keep their full stop.
-const Q_WORD = /(^|[.?!]\s+)((?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\b)|Does|Did|Can|Will|Would|Should|Has|Have)\b[^.?!"\n]*|(?:When|Where)\b[^.?!",\n]*)\.(?=\s|"|$)/g;
-export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?') : t);
+// A question may also follow a closing quotation mark ('..." Which is the polite way to disagree.'), and one that ends
+// with a quoted sentence ('Which word is the conjunction in this sentence: "We ran because it rained."') ends with "?"
+// after the quotation (blind reviews, English Grades 7-8, 28 Nov 2026).
+const QW = '(?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\\b)|Does|Did|Can|Will|Would|Should|Has|Have)';
+const Q_WORD = new RegExp(`(^|[.?!]["'”’]?\\s+)(${QW}\\b[^.?!"\\n]*|(?:When|Where)\\b[^.?!",\\n]*)\\.(?=\\s|"|$)`, 'g');
+const Q_QUOTED = new RegExp(`((?:^|[.?!]["'”’]?\\s+)(?:${QW}|When|Where)\\b[^.?!"\\n]*:\\s*"[^"\\n]*["”])\\s*$`);
+export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?').replace(Q_QUOTED, '$1?') : t);
 
 // Turn one draw's make() output into the engine's problem object.
 // Numbers as a child reads them (no computer floats), and in Maths unit symbols that stand as words written out (child_text.js).

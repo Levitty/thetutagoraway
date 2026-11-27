@@ -16,6 +16,8 @@ const RULES = [
   [/\b(?:comes?|came|come|went|goes)\s+to\s+school\s+(?:hungry|without\s+(?:lunch|breakfast|food|eating))\b/i, 'a child coming to school hungry'],
   [/\bfamily\s+(?:cannot|can't|could not|couldn't|is unable to)\s+afford\b/i, "a child's family that cannot afford basics"],
   [/\b(?:mwanafunzi|wanafunzi|rafiki|mwenzake|mwenzangu|mtoto|watoto)\b[^.?!]{0,40}\b(?:ana|alikuwa na|wana|walikuwa na)\s+njaa\b/i, 'mwanafunzi mwenye njaa'],
+  [/\b(?:though|but|because)\s+(?:she|he)\s+(?:had not|hadn't|has not|hasn't)\s+eaten\b/i, 'a child who has not eaten'],
+  [new RegExp(`\\b${CHILD.replace(')s?', ')')}(?:'s|’s)\\s+torn\\s+(?:shoes|uniform|clothes)\\b`, 'i'), 'a child in torn clothes'],
   [/\b(?:alikuwa na|ana)\s+njaa\s+kali\b/i, 'mtoto mwenye njaa kali'],
   [/\b(?:hana|hawana|hakuwa na)\s+chakula\b/i, 'mtoto bila chakula'],
   [/\bfamilia\s+(?:yake\s+)?(?:haiwezi|haikuweza)\s+kumudu\b/i, 'familia isiyoweza kumudu'],

@@ -352,3 +352,17 @@ test('g7.construct.arc-reasons offers one true reason: the same-width reason is 
     assert.ok(p.choices.includes('So that the new line is as long as the two arms')); }
   assert.ok(seen > 5);
 });
+
+// 12. A question after a closing quotation mark, or ending with a quoted sentence, ends with "?" (English G7-8 blind reviews).
+test('asQuestion adds "?" after a closing quote and after a quoted sentence that ends a question', () => {
+  assert.equal(asQuestion('Asha says, "Homework does not help anyone." Which is the polite way to disagree.'), 'Asha says, "Homework does not help anyone." Which is the polite way to disagree?');
+  assert.equal(asQuestion('Which word is the conjunction in this sentence: "We ran because it rained."'), 'Which word is the conjunction in this sentence: "We ran because it rained."?');
+  assert.equal(asQuestion('Type the missing word in the sentence. "How ___ you?"'), 'Type the missing word in the sentence. "How ___ you?"');
+  assert.equal(asQuestion('Choose the word: "Mama is cooking."'), 'Choose the word: "Mama is cooking."');
+  const bad = allDraws().filter(({ f, p }) => f.subject === 'english' && /(^|[.?!]["”]?\s+)(Which|What|Who|Why|How)\b[^.?!"]*\.$/.test(p.question)).map(({ f, p }) => `${f.id}: ${p.question.slice(-70)}`);
+  assert.deepEqual(short(bad), []);
+});
+test('the audience lint also flags a child who has not eaten or wears torn clothes', () => {
+  assert.ok(audienceProblem('Amina gave her last coin away, though she had not eaten all day.'));
+  assert.ok(audienceProblem("Wanjiru laughed at the new girl's torn shoes."));
+});
