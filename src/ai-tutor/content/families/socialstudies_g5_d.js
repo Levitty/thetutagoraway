@@ -245,7 +245,7 @@ export const FAMILIES = [
     ['Juma sees a classmate being hurt by an older boy. What should he do?', 'Tell a teacher at once', [['Say nothing', 'M_HR_NO_REPORT'], ['Join in', 'M_HR_NO_LIMIT'], ['Laugh', 'M_HR_NO_LIMIT']], 'Telling a teacher protects the classmate\'s rights.'],
     ['Amina says she can say anything she likes to a classmate because of her right to speak. What is missing?', 'Respect for the classmate\'s feelings and rights', [['Nothing is missing', 'M_HR_NO_LIMIT'], ['A louder voice', 'M_HR_NO_LIMIT'], ['More friends', 'M_HR_NO_LIMIT']], 'Rights come with the duty to respect others.'],
     ['A child tells her teacher that an adult hurts her at home. What should the teacher do?', 'Take her seriously and get help', [['Tell her to keep it secret', 'M_HR_NO_REPORT'], ['Ignore it', 'M_HR_NO_REPORT'], ['Blame her', 'M_HR_NO_REPORT']], 'Abuse must be reported so the child is safe.'],
-    ['Which number can a child call in Kenya to get help when in danger?', '116', [['100', 'M_HR_NO_REPORT'], ['999 only for fires', 'M_HR_NO_REPORT'], ['No number exists', 'M_HR_NO_REPORT']], 'Childline 116 is a free helpline for children.'],
+    ['Which number can a child call in Kenya to get help when in danger?', '116', [['100', 'M_HR_NO_REPORT'], ['555', 'M_HR_NO_REPORT'], ['No number exists', 'M_HR_NO_REPORT']], 'Childline 116 is a free helpline for children. In danger, 999 or 112 reaches the police.'],
   ], { h: ['Which choice respects the rights of others?', 'Abuse should be reported, not hidden.'], s1: 'Think about the rights of everyone in the story.' }), 'd'),
 
   // ---------------------------------------------------------------- TYPES

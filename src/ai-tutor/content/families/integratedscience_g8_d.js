@@ -41,7 +41,7 @@ export const FAMILIES = [
       ['Which belongs in a plan for the days of a period?', 'A spare pad in the school bag', 'Missing school every month|0', 'One pad for the whole day|1', 'Ignoring very heavy bleeding|2'],
     ], [
       ['Amina\'s period starts during a maths lesson and she has no pad. What is a good plan?', 'Ask the school nurse for a pad', 'Go home and stay away for a week|0', 'Tell nobody and wait|3', 'Use one pad all day tomorrow|1'],
-      ['Mercy uses one pad from morning until night to save pads. What is the problem?', 'Change it every four to six hours', 'Nothing, once a day is fine|1', 'She should stay at home|0', 'She must keep it secret|3'],
+      ['Mercy wears one pad from morning until night because she forgets to change it. What is the problem?', 'Change it every four to six hours', 'Nothing, once a day is fine|1', 'She should stay at home|0', 'She must keep it secret|3'],
       ['Wanjiku bleeds so heavily that she soaks a pad every hour and feels dizzy. What should she do?', 'See a health worker', 'Nothing, it is normal|2', 'Stay home and tell no one|3', 'Use one pad for the day|1'],
       ['Esther thinks she must miss school every month during her period. What can she do instead?', 'Carry pads and keep going to school', 'Stay home for the week|0', 'Keep it secret from all adults|3', 'Ignore any severe pain|2'],
       ['Some boys tease a girl about her period. Who should she tell?', 'A trusted adult such as a teacher', 'No one, it must stay secret|3', 'She should stay home instead|0', 'Nobody, teasing is normal|2'],
@@ -50,6 +50,6 @@ export const FAMILIES = [
       ['Nyokabi explains missing school. ' + STEP, 'Her period started on Monday.', 'She had cramps.', 'So she stayed home for the whole week.', 'Use a pad, rest if needed and keep going to school.', 0],
       ['Zainabu explains severe pain. ' + STEP, 'Some cramps are common.', 'A warm drink and rest help.', 'Pain that stops her walking is normal too.', 'Severe pain or very heavy bleeding needs a health worker.', 2],
       ['Joyce explains who to talk to. ' + STEP, 'Periods are a normal part of growing up.', 'She had questions.', 'She decided she must never talk to any adult about it.', 'Talk to a trusted adult: a parent, the nurse or a female teacher.', 3],
-      ['Rose explains staying clean. ' + STEP, 'She uses a clean pad or cloth.', 'She washes her hands after changing.', 'She keeps one pad on all day to save money.', 'Change every four to six hours, or more often if heavy.', 1],
+      ['Rose explains staying clean. ' + STEP, 'She uses a clean pad or cloth.', 'She washes her hands after changing.', 'She keeps one pad on all day because changing it is a bother.', 'Change every four to six hours, or more often if heavy.', 1],
     ]),
 ];

@@ -114,7 +114,7 @@ export const FAMILIES = [
     C('G8_HR8_REPORT', 'Who protects children against abuse?', 'Parents, teachers, the chief and the police', ['Only the children themselves', 'No one', 'Only shop owners'], 'Many people share the duty to protect children.'),
     C('G8_HR8_CHILD', 'A boy of ten is made to work all day instead of going to school. Which right is broken?', 'The right to education and protection from child labour', ['The right to drive a car to school each day', 'The right to vote in an election at school age', 'The right to a long holiday abroad every year'], 'Child labour breaks the right to education.'),
     C('G8_HR8_DUTY', 'Wanjiru uses her right to speak to insult others. What is wrong?', 'She forgets her responsibility to respect others', ['Nothing, because rights have no limits', 'Speech is not a right at all', 'She must stay silent in future'], 'Rights come with responsibilities.'),
-    C('G8_HR8_REPORT', 'What number can a child call in Kenya to get help?', '116 (Childline Kenya)', ['999 only for sweets', '000', '555'], 'Childline Kenya is 116.'),
+    C('G8_HR8_REPORT', 'What number can a child call in Kenya to get help?', '116 (Childline Kenya)', ['555', '000', '123'], 'Childline Kenya is 116, free. In danger, 999 or 112 reaches the police.'),
   ], { h: ['A trusted adult, the chief, the police and Childline 116 protect children.', 'Rights come with responsibilities.'], s1: 'Think about who can help and what a right needs.' })),
   fam('hr.hr.spot', `${HR}HUMAN_RIGHTS`, 'spot', 3, spot([
     S('Baraka explains child rights.', ['Children have a right to education.', '!Only adults have rights.', 'Children have a right to protection.'], 'Children have rights too.', 'G8_HR8_CHILD'),

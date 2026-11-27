@@ -20,7 +20,7 @@ export const FAMILIES = [
   F('self.likes', `${SA}SELF_LIKES`, 'direct', 1, 'good things God made in me', ['God made every part of you (Psalm 139:13).', 'A chore is work that helps at home.'], [
     C('Who made every part of you?', 'God', 'Psalm 139:13 says God put us together in our mother\'s womb.', se('Nobody, I am nothing special', 'NOTHING'), se('Only my nice clothes make me', 'LOOKS_ONLY')),
     C('Which is a chore at home?', 'Washing the dishes', 'A chore is a job that helps the family.', se('Watching TV', 'CHORE_PLAY'), se('Playing football', 'CHORE_PLAY')),
-    C('Which is a good thing about you that God made?', 'My kind heart', 'Good things about us are more than looks.', se('Only my fair skin', 'LOOKS_ONLY'), se('Nothing at all', 'NOTHING')),
+    C('Which is a good thing about you that God made?', 'My kind heart', 'Good things about us are more than looks.', se('Only my new shoes', 'LOOKS_ONLY'), se('Nothing at all', 'NOTHING')),
     C('Liking yourself means...', 'Thanking God for how he made you', 'We like ourselves and respect others too.', se('Saying you are better than others', 'PROUD'), se('Only liking your clothes', 'LOOKS_ONLY')),
     C('Which of these is work that helps the family?', 'Fetching water', 'Fetching water is a chore. Cartoons and toys are play.', se('Watching cartoons', 'CHORE_PLAY'), se('Playing with toys', 'CHORE_PLAY')),
   ], 'a'),
@@ -157,6 +157,6 @@ export const FAMILIES = [
     C('Moraa says, "Elijah was greedy to eat before the boy." What is the better answer?', 'To show God would provide', 'God would not let her flour run out.', wd('He was greedy', 'SELFISH'), wd('He did not care about her', 'SELFISH')),
     C('In Ali\'s drawing, Jesus knocks at the widow\'s door. Who should be there?', 'Elijah', 'The prophet Elijah came.', wd('Jesus', 'JESUS'), wd('Peter', 'JESUS')),
     C('Faith thinks the flour ran out the next day. What happened?', 'It did not run out', 'God kept the flour and oil from running out.', wd('It ran out', 'RAN_OUT'), wd('It lasted one day', 'RAN_OUT')),
-    C('Kioko\'s family has little food but shares with a visitor. What lesson does the widow teach?', 'God provides for those who share', 'The widow shared and God provided.', wd('Never share when food is little', 'SELFISH'), wd('Food always runs out', 'RAN_OUT')),
+    C('Kioko\'s family has only a small cake when visitors arrive, but they cut it to share. What lesson does the widow teach?', 'God provides for those who share', 'The widow shared and God provided.', wd('Never share when food is little', 'SELFISH'), wd('Food always runs out', 'RAN_OUT')),
   ], 'b'),
 ];

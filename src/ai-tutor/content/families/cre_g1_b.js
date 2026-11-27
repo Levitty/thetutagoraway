@@ -130,18 +130,18 @@ export const FAMILIES = [
 
   // ---------------------------------------------------------------- OBEYING PARENTS
   F('obey.why', `${CH}OBEDIENCE.OBEY_PARENTS`, 'direct', 1, 'why we obey parents', ['Ephesians 6:1: children, obey your parents, for this is right.', 'Never obey anyone who asks for a secret or something unsafe.'], [
-    C('Why should children obey their parents?', 'God says it is right', 'Ephesians 6:1 says it is the right thing to do.', op('Only so they are not beaten', 'FEAR'), op('Only out of fear', 'FEAR')),
+    C('Why should children obey their parents?', 'God says it is right', 'Ephesians 6:1 says it is the right thing to do.', op('Only so they are not told off', 'FEAR'), op('Only out of fear', 'FEAR')),
     C('Mum asks you to come now. Is "later" the same as obeying?', 'No, obey now', 'Obeying means doing it when asked.', op('Yes, later is fine', 'LATER'), op('Yes, tomorrow is fine', 'LATER')),
     C('Whom should children obey at home?', 'Both parents', 'We obey father and mother.', op('Only Mum', 'MOTHER_ONLY'), op('Only the mother', 'MOTHER_ONLY')),
     C('An adult asks you to keep a secret and go with him alone. Should you obey?', 'No, tell a parent', 'Never obey such an adult.', op('Yes, obey all adults', 'ANY_ADULT'), op('Yes, he is a grown-up', 'ANY_ADULT')),
-    C('What does Ephesians 6:3 promise to those who obey?', 'Things will go well', 'It will go well with you.', op('Nothing', 'FEAR'), op('Only no beating', 'FEAR')),
+    C('What does Ephesians 6:3 promise to those who obey?', 'Things will go well', 'It will go well with you.', op('Nothing', 'FEAR'), op('Only that they are not told off', 'FEAR')),
   ]),
   F('obey.story', `${CH}OBEDIENCE.OBEY_PARENTS`, 'word', 2, 'obeying at home', ['Obey because it is right and keeps you safe.', 'Unsafe or secret requests are never obeyed.'], [
     C('Baba asks Juma to bring water. Juma says, "Later." What should he do?', 'Bring it now', 'Obeying means doing it when asked.', op('Wait till later', 'LATER'), op('Do it tomorrow', 'LATER')),
     C('Neema obeys Mama but not Baba. What is right?', 'Obey both parents', 'We obey father and mother.', op('Only Mama', 'MOTHER_ONLY'), op('Only the mother', 'MOTHER_ONLY')),
     C('Kip obeys only so he will not be punished. What is a better reason?', 'It pleases God', 'Obeying parents is right.', op('Fear is the reason', 'FEAR'), op('There is no reason', 'FEAR')),
     C('A neighbour tells Akinyi to come to his house alone and keep it secret. What should she do?', 'Say no and tell her mother', 'Never go alone or keep such secrets.', op('Go, he is an adult', 'ANY_ADULT'), op('Go and keep the secret', 'ANY_ADULT')),
-    C('Mama says, "Do not touch the jiko." Why should Wanjiru obey?', 'It keeps her safe', 'Obeying parents keeps us safe.', op('Only to avoid a beating', 'FEAR'), op('She can touch it later', 'LATER')),
+    C('Mama says, "Do not touch the jiko." Why should Wanjiru obey?', 'It keeps her safe', 'Obeying parents keeps us safe.', op('Only so Mama is not cross', 'FEAR'), op('She can touch it later', 'LATER')),
   ]),
 
   // ---------------------------------------------------------------- TELLING THE TRUTH

@@ -37,7 +37,7 @@ export const FAMILIES = [
     ['A couple promise to stay together for life. What does the Bible say of marriage?', 'It is meant to last', 'It is meant for a day', 'It is a game', 'It is a job'],
     ['A family shares the work at home. What does this show?', 'Cooperation', 'Laziness', 'Selfishness', 'Anger'],
     ['A learner says the Bible does not speak about families. What can you say?', 'It teaches about marriage and family', 'He is right', 'It is silent', 'It only speaks about kings'],
-    ['A family prays together and respects each other. What does this build?', 'A stable family', 'A weak family', 'A hungry family', 'A lonely family'],
+    ['A family prays together and respects each other. What does this build?', 'A stable family', 'A weak family', 'A divided family', 'A lonely family'],
   ], [
     ['Which step is the mistake?', 'Step 1: Genesis 2:24 speaks of marriage.', 'Step 2: A man is joined to his wife.', 'Step 3: So he leaves her.', 'He is joined to his wife.', 2],
     ['Which step is the mistake?', 'Step 1: Families have problems.', 'Step 2: Forgiveness helps.', 'Step 3: So anger keeps families stable.', 'Forgiveness keeps families stable.', 2],
@@ -53,7 +53,7 @@ export const FAMILIES = [
     ['Which is a substance often abused?', 'Alcohol', 'Water', 'Maize', 'Milk'],
   ], [
     ['A classmate offers Peter a cigarette. What should he do?', 'Refuse and tell a trusted adult', 'Accept to be liked', 'Hide it', 'Share it'],
-    ['A father spends money on alcohol and the family goes hungry. What effect is this?', 'Family suffering', 'Family wealth', 'Family joy', 'Family health'],
+    ['A father spends the family\'s savings on alcohol and the home is full of quarrels. What effect is this?', 'Family suffering', 'Family wealth', 'Family joy', 'Family health'],
     ['Why is drug abuse dangerous?', 'It harms health and school work', 'It makes you stronger in every way', 'It makes you smarter at your lessons', 'It saves money for the whole family'],
     ['A learner says drugs are harmless. What can you say?', 'They harm the body and family', 'He is right, they harm no one', 'They are healthy for the whole body', 'They help a learner do well at school'],
     ['Where can a young person get help to stay drug-free?', 'From a parent, teacher or pastor', 'From the dealer who sells the drugs', 'From a stranger met on the road', 'From a friend who uses drugs too'],

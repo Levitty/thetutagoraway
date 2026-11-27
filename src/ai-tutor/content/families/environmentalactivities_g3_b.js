@@ -133,7 +133,7 @@ export const FAMILIES = [
   // ---------------------------------------------------------------- WASTE THAT EARNS MONEY
   F('waste.which', `${WS}WASTE_INCOME`, 'direct', 1, 'which waste can earn money', ['Some waste can be sold or made into things.', 'Never pick sharp or dangerous waste.'], [
     C('Can an empty plastic bottle earn money?', 'Yes, it can be sold to collectors', 'Bottles can be sold to recyclers.', ws('No, it is rubbish', 'ALL_RUBBISH'), ws('No, only burn it', 'BURN_BEST')),
-    C('You see a used syringe on the dumping site. What do you do?', 'Leave it and tell an adult', 'Syringes and broken glass are dangerous. Never pick them.', ws('Pick it to sell', 'PICK_ANY'), ws('Carry it home', 'PICK_ANY')),
+    C('On a school walk, the class sees a used syringe by the road. What do you do?', 'Leave it and tell an adult', 'Syringes and broken glass are dangerous. Never pick them.', ws('Pick it up to show the class', 'PICK_ANY'), ws('Carry it home', 'PICK_ANY')),
     C('What is better than burning plastic bottles?', 'Selling or reusing them', 'Burning plastic makes harmful smoke.', ws('Burning, it disappears', 'BURN_BEST'), ws('Throwing them in the river', 'ALL_RUBBISH')),
     C('What can banana and potato peels be used for?', 'Making compost', 'Kitchen waste makes compost for gardens.', ws('Nothing', 'KITCHEN_NONE'), ws('Only burning', 'BURN_BEST')),
     C('Which waste can earn money?', 'Old scrap metal', 'Scrap metal is bought by collectors.', ws('None, waste is useless', 'ALL_RUBBISH'), ws('Broken glass picked by a child', 'PICK_ANY')),
@@ -142,7 +142,7 @@ export const FAMILIES = [
     C('Halima makes mats from old clothes. What does this show?', 'Old clothes can become things to sell', 'Old clothes can become mats and bags.', ws('Old clothes are only rubbish to throw', 'ALL_RUBBISH'), ws('Old clothes should always be burnt', 'BURN_BEST')),
     C('Musa wants to burn plastic bags behind the house. What could he do instead?', 'Sell or reuse them', 'Plastic can be sold to recyclers. Burning harms us.', ws('Burn them, it is best', 'BURN_BEST'), ws('Throw them in the bush', 'ALL_RUBBISH')),
     C('Mama Wanjiku puts peels in a pit. Later she sells vegetables. How did the peels help?', 'They made compost', 'Compost from peels helps vegetables grow.', ws('They did not help at all', 'KITCHEN_NONE'), ws('Peels have no use', 'KITCHEN_NONE')),
-    C('Otieno sees broken glass bottles at a dump. Should he collect them to sell?', 'No, leave them to an adult', 'Broken glass cuts. Children must not pick it.', ws('Yes, glass bottles earn money', 'PICK_ANY'), ws('Yes, with his bare hands', 'PICK_ANY')),
+    C('Otieno sees broken glass bottles in the school compound. Should he pick them up?', 'No, leave them and tell an adult', 'Broken glass cuts. Children must not pick it.', ws('Yes, and put them in the bin himself', 'PICK_ANY'), ws('Yes, with his bare hands', 'PICK_ANY')),
     C('The school collects old cartons and sells them. What does this show?', 'Paper waste earns money', 'Paper and cartons can be sold.', ws('Cartons are useless', 'ALL_RUBBISH'), ws('Cartons are best burnt', 'BURN_BEST')),
   ], 'b'),
 ];

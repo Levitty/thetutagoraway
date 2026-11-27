@@ -46,3 +46,35 @@ test('every Science Grade 5 find-the-mistake family puts its false step in more 
   }
   assert.deepEqual(short(one), []);
 });
+
+// 5. Safeguarding (scripts/lib/audience-lint.mjs, extended 28 Nov 2026): corporal punishment as a motive or as normal,
+//    colourism, an emergency number made light of, a child scavenging, and the deprivation the first lint missed.
+import { readFileSync } from 'node:fs';
+import { audienceProblem } from '../scripts/lib/audience-lint.mjs';
+
+test('the safeguarding lint flags the 28 Nov review items and leaves teaching about abuse, cooking and animals alone', () => {
+  for (const t of ['Only so they are not beaten', 'Only to avoid a beating', 'A beating', 'Only no beating', 'Only my fair skin',
+    '999 only for sweets', 'Call 116 for fun', 'The father beat the boy so he would obey',
+    'A father spends money on alcohol and the family goes hungry.', 'Kioko\'s family has little food but shares with a visitor.',
+    'The plot may not feed everyone', 'She keeps one pad on all day to save money.', 'Mercy uses one pad from morning until night to save pads.',
+    'Juma says he has no toy because he has no money.', 'A gunny-bag mattress',
+    'Otieno sees broken glass bottles at a dump. Should he collect them to sell?', 'You see a used syringe on the dumping site. Pick it to sell'])
+    assert.ok(audienceProblem(t), t);
+  for (const t of ['Ali beats the ox so it ploughs faster. Is this caring?', 'Beat the eggs until they are fluffy.', 'The eggs are beaten.',
+    'Her heart is beating fast.', 'The beating of drums', 'Dial 999 in an emergency.', 'Jesus fed the hungry crowd.',
+    'A girl is beaten badly at home. Which right is broken?', 'Elias says a hard caning is good discipline. Which step has the mistake?',
+    'He had no money and could not pay for his needs', 'Take waste to the dump or collection point.'])
+    assert.equal(audienceProblem(t), null, t);
+});
+
+test('no string in any family source breaks the audience or safeguarding lint (every case, not only the ones a draw shows)', () => {
+  const bad = [];
+  for (const file of readdirSync(FAM_DIR).filter(x => x.endsWith('.js'))) {
+    const src = readFileSync(new URL(file, FAM_DIR), 'utf8').split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n');
+    for (const m of src.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+      const w = audienceProblem((m[1] ?? m[2] ?? m[3]).replace(/\\'/g, "'"));
+      if (w) bad.push(`${file}: ${w}`);
+    }
+  }
+  assert.deepEqual(short(bad), []);
+});

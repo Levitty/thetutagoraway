@@ -16,9 +16,9 @@ const bed = w('M_E3_BED_'), fe = w('M_E3_FEEL_'), em = w('M_E3_EMO_'), fo = w('M
 
 export const FAMILIES = [
   // ---------------------------------------------------------------- BEDDING
-  F('bedding.what', `${LE}BEDDING`, 'direct', 1, 'which is bedding', ['Bedding is what we sleep on or cover ourselves with.', 'A mat or a sack mattress is bedding too.'], [
+  F('bedding.what', `${LE}BEDDING`, 'direct', 1, 'which is bedding', ['Bedding is what we sleep on or cover ourselves with.', 'A mat or a pillow is bedding too.'], [
     C('Which of these is bedding?', 'A sisal mat', 'We can sleep on a sisal mat, so it is bedding.', bed('A cooking pot', 'ONLY_MATTRESS'), bed('A spoon', 'ONLY_MATTRESS')),
-    C('Which of these can we use as bedding?', 'A gunny-bag mattress', 'A mattress made from gunny bags is bedding we can make at home.', bed('Only a shop mattress', 'ONLY_MATTRESS'), bed('A jerrycan', 'ONLY_MATTRESS')),
+    C('Which of these can we use as bedding?', 'A foam mattress', 'We sleep on a foam mattress, so it is bedding.', bed('A jerrycan', 'ONLY_MATTRESS'), bed('A cooking pot', 'ONLY_MATTRESS')),
     C('How do we keep a blanket clean?', 'Wash it and dry it in the sun', 'Bedding is washed and aired in the sun, even when it looks clean.', bed('Never wash it if it looks clean', 'WASH_NEVER'), bed('Eat on it and shake it', 'FOOD_OK')),
     C('Where should we eat our food?', 'At the table, not on the bed', 'Crumbs on the bed bring ants and dirt.', bed('On the bed, then shake it', 'FOOD_OK'), bed('Under the blanket', 'FOOD_OK')),
     C('Bedding got wet in the night. What should be done?', 'Wash it and dry it in the sun', 'Wet bedding is washed and dried so it stays clean and does not smell.', bed('Fold it and hide it', 'WET_HIDE'), bed('Leave it, it looks clean', 'WASH_NEVER')),

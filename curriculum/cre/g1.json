@@ -2526,14 +2526,14 @@
     {
      "code": "CRES.G1.CHRIST.OBEDIENCE.OBEY_PARENTS.M_C1_OP_FEAR",
      "skill": "CRES.G1.CHRIST.OBEDIENCE.OBEY_PARENTS",
-     "error": "Thinks we obey parents only so we are not beaten.",
+     "error": "Thinks we obey parents only so we are not told off.",
      "example": {
       "question": "Why should children obey parents?",
-      "wrong_answer": "So we are not beaten",
+      "wrong_answer": "So we are not told off",
       "correct_answer": "God says it is right, and it keeps us safe"
      },
      "cause": "Fear is the reason children hear.",
-     "reveals": "Offer \"So we are not beaten\" beside \"God says it is right, and it keeps us safe\" and ask the child to choose.",
+     "reveals": "Offer \"So we are not told off\" beside \"God says it is right, and it keeps us safe\" and ask the child to choose.",
      "help": "Read Ephesians 6:1-3 simply.",
      "feedback": "We obey parents because God says it is right and it keeps us safe.",
      "source": "To confirm by a CRE teacher: a common classroom error, not traced to a study by the author.",

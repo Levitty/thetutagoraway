@@ -34,7 +34,7 @@ export const FAMILIES = [
   F('obey.ways', `${CH}OBEDIENCE.OBEY_TEACHERS`, 'direct', 1, 'ways and reasons to obey', ['Hebrews 13:17 says obey your leaders.', 'Never obey anyone who asks you to do something unsafe or wrong.'], [
     C('When should you obey class rules?', 'Always, even when the teacher is away', 'We obey whether or not we are watched.', ob('Only when the teacher watches', 'ONLY_WATCHED'), ob('Only on Monday', 'ONLY_WATCHED')),
     C('Should pupils obey the class monitor?', 'Yes, monitors help keep order', 'The children\'s government helps the school.', ob('No, monitors are children too', 'PREFECT'), ob('No, only teachers count', 'PREFECT')),
-    C('Why do we obey teachers?', 'They guide and care for us', 'Teachers help us learn and keep safe.', ob('Only to avoid a beating', 'FEAR'), ob('Only out of fear', 'FEAR')),
+    C('Why do we obey teachers?', 'They guide and care for us', 'Teachers help us learn and keep safe.', ob('Only so they are not sent out of class', 'FEAR'), ob('Only out of fear', 'FEAR')),
     C('Someone tells you to do something unsafe. Should you obey?', 'No, say no and tell a teacher', 'We never obey a wrong or unsafe order.', ob('Yes, obey anyone', 'WRONG_ORDER'), ob('Yes, if they are older', 'WRONG_ORDER')),
     C('Which is a way of obeying teachers?', 'Doing homework on time', 'Homework done on time is obedience.', ob('Working only when watched', 'ONLY_WATCHED'), ob('Ignoring the monitor', 'PREFECT')),
   ], 'a'),
@@ -83,7 +83,7 @@ export const FAMILIES = [
     C('Which son left home?', 'The younger son', 'The younger son asked for his share and left.', ps('The elder son', 'ELDER'), ps('Both sons', 'ELDER')),
     C('What work did the son do when the money ran out?', 'Looked after pigs', 'He was sent to take care of pigs.', ps('Looked after cows', 'COWS'), ps('Herded goats', 'COWS')),
     C('What did the father do when the son came home?', 'Ran and hugged him', 'The father ran to him and kissed him.', ps('Chased him away', 'FATHER_ANGRY'), ps('Punished him', 'FATHER_ANGRY')),
-    C('What did the father give him?', 'The best robe, a ring and shoes', 'He gave him the best robe, a ring and shoes.', ps('A beating', 'FATHER_ANGRY'), ps('Some goats to herd', 'COWS')),
+    C('What did the father give him?', 'The best robe, a ring and shoes', 'He gave him the best robe, a ring and shoes.', ps('Nothing at all', 'FATHER_ANGRY'), ps('Some goats to herd', 'COWS')),
     C('What is the main lesson?', 'God forgives those who come back', 'Like the father, God forgives.', ps('Save your money', 'LESSON_MONEY'), ps('Never leave home', 'LESSON_MONEY')),
   ]),
   F('prodigal.drama', `${CH}FORGIVENESS.PRODIGAL_SON`, 'word', 2, 'acting the story', ['Get the people and their actions right.', 'The lesson is forgiveness.'], [

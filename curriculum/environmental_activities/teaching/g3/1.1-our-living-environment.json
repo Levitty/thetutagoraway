@@ -55,7 +55,7 @@
       "None of them, bedding is a mattress"
      ],
      "ask": "Which of these can be used as bedding? A sisal mat, a cooking pot, a spoon.",
-     "repair": "Show a mat, a blanket and a gunny-bag mattress. Ask: can you sleep on it or under it? Then it is bedding."
+     "repair": "Show a mat, a blanket and a pillow. Ask: can you sleep on it or under it? Then it is bedding."
     },
     {
      "code": "ENVI.G3.SOCIAL.OUR_LIVING_ENVIRONMENT.BEDDING.M_E3_BED_WASH_NEVER",

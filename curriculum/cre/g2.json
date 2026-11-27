@@ -131,7 +131,7 @@
     {
      "code": "CRES.G2.CREATI.SELF_AWARENESS.SELF_LIKES.M_C2_SELF_LOOKS_ONLY",
      "skill": "CRES.G2.CREATI.SELF_AWARENESS.SELF_LIKES",
-     "error": "Thinks only looks (fair skin, nice clothes) are good things about a person.",
+     "error": "Thinks only looks (new shoes, nice clothes) are good things about a person.",
      "example": {
       "question": "Is being kind something to like about yourself?",
       "wrong_answer": "No, only how I look counts",
@@ -2960,11 +2960,11 @@
      "error": "Thinks the only reason to obey is fear of punishment.",
      "example": {
       "question": "Why should we obey our teachers?",
-      "wrong_answer": "So we are not beaten",
+      "wrong_answer": "So we are not told off",
       "correct_answer": "They guide us and God asks us to obey leaders"
      },
      "cause": "Punishment is the reason the child hears most.",
-     "reveals": "Offer \"So we are not beaten\" beside \"They guide us and God asks us to obey leaders\" and ask the child to choose.",
+     "reveals": "Offer \"So we are not told off\" beside \"They guide us and God asks us to obey leaders\" and ask the child to choose.",
      "help": "List reasons: learning, safety, order, pleasing God.",
      "feedback": "We obey teachers because they guide us and God asks us to.",
      "source": "To confirm by a CRE teacher: a common classroom error, not traced to a study by the author.",

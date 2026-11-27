@@ -43,7 +43,7 @@ export const FAMILIES = [
   fam('pg.po.kenya', `${PG}POPULATION`, 'word', 2, choose([
     C('G8_PG_EFFECT', 'About how many people lived in Kenya at the 2019 census?', 'About 47.6 million', ['About 4.7 million', 'About 470 million', 'About 7 million'], 'The 2019 census counted about 47.6 million people.'),
     C('G8_PG_EFFECT', 'What is true of Kenya\'s population?', 'It is young, with many children and youth', ['It is mostly old', 'It has no children', 'It is falling each year'], 'Kenya has a young population.'),
-    C('G8_PG_CAUSE', 'Achieng\'s family has seven children and farms a small plot. What can happen?', 'The plot may not feed everyone', ['The plot will grow bigger', 'Food will be plentiful', 'Nothing will change'], 'A small plot may not feed a large family.'),
+    C('G8_PG_CAUSE', 'A farmer\'s plot was shared among his sons, and each son later shared his part among his own sons. What can happen?', 'Each share becomes too small to farm well', ['The plot grows bigger', 'Nothing changes', 'Every share gets bigger'], 'Land shared again in each generation gets smaller and smaller.'),
     C('G8_PG_MIGRATION', 'Many young people move from villages to Nairobi for work. What is this?', 'Rural-urban migration', ['Forced migration only', 'Tourism', 'Trade'], 'Moving from a village to a town is rural-urban migration.'),
     C('G8_PG_EFFECT', 'What can a fast-growing town struggle to provide?', 'Enough houses, water and jobs', ['Empty streets', 'Silence', 'Free land for all'], 'Fast growth strains houses, water and jobs.'),
   ], { h: ['Remember about 47.6 million at the 2019 census.', 'Fast growth puts pressure on land, food, houses and jobs.'], s1: 'Think about Kenya\'s numbers and what a crowded place needs.' })),

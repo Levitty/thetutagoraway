@@ -1,7 +1,7 @@
 {
  "ENVI.G3.SOCIAL.OUR_LIVING_ENVIRONMENT.BEDDING.M_E3_BED_ONLY_MATTRESS": {
   "skill": "ENVI.G3.SOCIAL.OUR_LIVING_ENVIRONMENT.BEDDING",
-  "error": "Thinks only a bought mattress counts as bedding, not a mat, reeds or a gunny-bag mattress.",
+  "error": "Thinks only a bought mattress counts as bedding, not a mat, a reed mat or a sleeping bag.",
   "example": {
    "question": "Which of these can be used as bedding? A sisal mat, a cooking pot, a spoon.",
    "wrong_answer": "None of them, bedding is a mattress",
@@ -9,7 +9,7 @@
   },
   "cause": "The child has seen bedding sold in shops and links the word only with a mattress.",
   "reveals": "Offer \"None of them, bedding is a mattress\" beside \"A sisal mat\" and ask the child to choose.",
-  "help": "Show a mat, a blanket and a gunny-bag mattress. Ask: can you sleep on it or under it? Then it is bedding.",
+  "help": "Show a mat, a blanket and a pillow. Ask: can you sleep on it or under it? Then it is bedding.",
   "feedback": "Bedding is anything we sleep on or under. A mat or a blanket is bedding too.",
   "source": "To confirm by a CBC Environmental Activities teacher: a common error of young children, not traced to a study by the author.",
   "status": "draft"

@@ -135,7 +135,7 @@ export const FAMILIES = [
     C('Which is a toy made by assemblage?', 'A bottle-top lorry', 'It is put together from found objects.', ta('A drawing of a car', 'DRAWN'), ta('A plastic doll from a shop', 'BOUGHT')),
   ]),
   F('toys.story', 'PERFOR.SCULPTURE_TOY_ASSEMBLAGE.ASSEMBLAGE', 'word', 2, 'making a toy safely', ['Collect, clean, make safe, then join.', 'Think of many ways to join parts.'], [
-    C('Juma says he has no toy because he has no money. What can he do?', 'Make one from old boxes', 'Toys can be made from found objects.', ta('Wait until he can buy one', 'BOUGHT'), ta('Only draw one on paper', 'DRAWN')),
+    C('Juma wants a toy lorry for a game this afternoon. What can he do?', 'Make one from old boxes', 'Toys can be made from found objects.', ta('Wait until someone buys one', 'BOUGHT'), ta('Only draw one on paper', 'DRAWN')),
     C('Achieng draws a lorry and calls it assemblage. What is assemblage?', 'Joining real objects', 'Assemblage uses real found objects.', ta('Drawing a toy on paper', 'DRAWN'), ta('Buying a toy at a shop', 'BOUGHT')),
     C('Kevin wants to use a tin with a jagged lid edge. What first?', 'Cover the sharp edge', 'Make edges safe before building.', ta('Use it straight away', 'SHARP'), ta('Hold it very tightly', 'SHARP')),
     C('Lina has no glue for her box robot. How else can she join the boxes?', 'Tie them with string', 'String, wire and rubber bands also join parts.', ta('She cannot join them', 'ONE_JOIN'), ta('Only glue works', 'ONE_JOIN')),

@@ -42,7 +42,7 @@ export const FAMILIES = [
     gen: choose([
       C('Who is called the creator in the creed?', 'God the Father', 'The creed names the Father as maker of heaven and earth.', ['The Holy Spirit', 'M_TRI6_ROLE'], ['Jesus Christ', 'M_TRI6_ROLE'], ['The apostles', 'M_TRI6_MEMBER']),
       C('Who is the saviour who died and rose again?', 'God the Son, Jesus Christ', 'Jesus died and rose to save people.', ['God the Father', 'M_TRI6_ROLE'], ['The Holy Spirit', 'M_TRI6_ROLE'], ['An angel', 'M_TRI6_MEMBER']),
-      C('Who is the helper and comforter who lives in believers?', 'The Holy Spirit', 'The Holy Spirit helps and comforts believers.', ['God the Father alone', 'M_TRI6_ROLE'], ['Jesus Christ, who is not living', 'M_TRI6_ROLE'], ['The church leaders', 'M_TRI6_MEMBER']),
+      C('Who is the helper and comforter who lives in believers?', 'The Holy Spirit', 'The Holy Spirit helps and comforts believers.', ['God the Father alone', 'M_TRI6_ROLE'], ['Jesus Christ only', 'M_TRI6_ROLE'], ['The church leaders', 'M_TRI6_MEMBER']),
       C('Why is the Holy Trinity important to Christians?', 'It teaches that God is Father, Son and Spirit and is near to us', 'It shows the nature of the one God.', ['It means there are three gods', 'M_TRI6_THREE_GODS'], ['It is not important', 'M_TRI6_THREE_GODS'], ['It is only for pastors', 'M_TRI6_MEMBER']),
       C('Which sentence is false?', 'There are three separate gods', 'Christians believe in one God in three persons.', ['The Father, the Son and the Holy Spirit are one God', 'M_TRI6_THREE_GODS'], ['The Holy Spirit is a helper', 'M_TRI6_ROLE'], ['The Son is Jesus Christ', 'M_TRI6_ROLE']),
     ], H1('Father: creator. Son: saviour. Holy Spirit: helper.', 'There is one God, not three.')) }),

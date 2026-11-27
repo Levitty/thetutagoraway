@@ -4,7 +4,10 @@
 // Matthew 5:37; 1 John 4:1), teenage pregnancy, and threats to the sacredness of life.
 // CHILD SAFETY, FOR THE TEACHER FIRST: the pregnancy and life-threat families never blame a victim of abuse, never describe
 // methods, and always point to a trusted adult, a counsellor or Childline Kenya (116, free). A CRE teacher and the school
-// counsellor confirm every line before any child sees it. Verses follow the NIV and GNT used in Kenyan schools.
+// counsellor confirm every line before any child sees it. Safe messaging (blind review 28 Nov 2026): no method is ever named,
+// and help is always a trusted adult, a counsellor or Childline 116. Numbers a teacher may add after checking them with the
+// organisation itself (UNVERIFIED here: found only on directories, 28 Nov 2026): Kenya Red Cross toll-free 1199 (tele-counselling),
+// Befrienders Kenya 0722 178 177. Verses follow the NIV and GNT used in Kenyan schools.
 // Every wrong answer names the library misconception it reveals. All stay reviewed:false.
 // ============================================================================
 import { T } from './cre_g8_lib.js';
