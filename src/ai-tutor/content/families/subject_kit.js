@@ -18,13 +18,33 @@
 // A draw picks a case at random and shuffles the options, so a family needs at least five cases.
 // Answers marked as words (English) use `marker: 'text'` and a different kit (eng_lib.js); this kit marks like Maths.
 // ============================================================================
-import { pick } from '../schema.js';
+import { pick, randInt } from '../schema.js';
 import { family } from './core.js';
 
 export { pick };
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const tbl = (head, rows) => ({ type: 'table', data: { head, rows: rows.map(cells => ({ cells })) } });
 const wrongs3 = (w) => (w.length > 3 ? shuffle(w).slice(0, 3) : w);
+// A working written true, true, false (sp() in the Grade 7-9 kits) put the false step last in every draw, so a child could
+// learn the place and not the idea (blind review 27 Nov 2026, Kiswahili Grade 7). movable(case) marks such a case; each draw
+// puts the false step second or last, at random, and numbers the steps again. It never goes first: the first step sets the
+// scene (who "she" is, what "it" is). When it is not last, a leading "so" ("Kwa hiyo ...", "So ...") is dropped, so it
+// reads as a claim to check.
+const LABEL = /^(Hatua|Step)\s+\d+:\s*/;
+const SO = /^(Kwa hiyo|Kwa sababu hiyo|Hivyo|So|Therefore|This means|That means|Hence),?\s+/i;
+const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+export const movable = (c) => Object.assign(c, { movable: true });
+export const arrange = (steps) => {
+  const fi = steps.findIndex(([, ok]) => !ok);
+  if (fi < 0 || steps.filter(([, ok]) => !ok).length !== 1) return steps;
+  const label = LABEL.exec(steps[0][0])?.[1];
+  const bare = steps.map(([t, ok]) => [String(t).replace(LABEL, ''), ok]);
+  const [ft] = bare[fi], rest = bare.filter((_, i) => i !== fi);
+  const so = SO.test(ft), at = randInt(1, rest.length);
+  const out = [...rest];
+  out.splice(at, 0, [at === rest.length || !so ? ft : cap1(ft.replace(SO, '')), false]);
+  return out.map(([t, ok], i) => [label ? `${label} ${i + 1}: ${t}` : t, ok]);
+};
 const hintsOf = (opt) => [opt.h?.[0], opt.h?.[1]].filter(Boolean);
 
 export function makeKit({ subject, grade, prefix, map, signed }) {
@@ -59,7 +79,7 @@ export function makeKit({ subject, grade, prefix, map, signed }) {
   };
 
   const spot = (cases, opt = {}) => () => {
-    const [q, steps, fix, mis] = pick(cases);
+    const c = pick(cases), [q, , fix, mis] = c, steps = c.movable ? arrange(c[1]) : c[1];
     feedback(mis);
     return { question: q, working: steps.map(([text, ok]) => ({ text, ok })), fix, mis, hints: hintsOf(opt), steps: [opt.s1 || 'Check each step against what you know.'], topicDone: true };
   };

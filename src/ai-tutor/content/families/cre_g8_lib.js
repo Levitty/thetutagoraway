@@ -1,6 +1,6 @@
 // The family kit for Christian Religious Education Grade 8 (shared kit: subject_kit.js). sfam({ id, cs, form, rung, gen }) builds a family;
 // cs is the skill code without 'CRES.G8.'. choose, typed and spot write the gen(): see subject_kit.js.
-import { makeKit, pick, shuffle, tbl } from './subject_kit.js';
+import { makeKit, movable, pick, shuffle, tbl } from './subject_kit.js';
 import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.cre.g8.js';
 import { SIGNED } from './cre_g8_signed.js';
 
@@ -12,7 +12,7 @@ export const { choose, typed, spot, sfam } = makeKit({
 export const fam = (tag, cs, form, rung, gen, oc) => sfam({ id: `cre8.${tag}`, cs, form, rung, gen, ...(oc ? { oc } : {}) });
 export const m = (code, ...texts) => texts.map(t => [t, code]);
 export const c = (q, right, why, ...groups) => [q, right, groups.flatMap(([code, ...t]) => m(code, ...t)), why];
-export const sp = (q, a, b, f, fix, mis) => [q, [[a, true], [b, true], [f, false]], fix, mis];
+export const sp = (q, a, b, f, fix, mis) => movable([q, [[a, true], [b, true], [f, false]], fix, mis]);   // the false step's place changes each draw (subject_kit.js)
 
 // S(tag, 'SUB.', 'SKILL', ['SUFFIX', ...], [hint1, hint2], directRows, storyRows, spotRows, oc?)
 // A direct or story row is [question, right, wrong for code 1, wrong for code 2, wrong for code 3]; the second hint is the reason shown.
@@ -25,7 +25,7 @@ export const S = (tag, sub, skill, codes, h, direct, story, spots, oc) => {
   return [
     fam(`${tag}.direct`, `${sub}${skill}`, 'direct', 1, choose(cases(direct), hint), [].concat(oc || [])[2]),
     fam(`${tag}.story`, `${sub}${skill}`, 'word', 2, choose(cases(story), hint), [].concat(oc || [])[0]),
-    fam(`${tag}.spot`, `${sub}${skill}`, 'spot', 3, spot(spots.map(([q, a, b, f, fix, i]) => sp(`${a} ${q}`, a, b, f, fix, mc(i))), hint), [].concat(oc || [])[1]),
+    fam(`${tag}.spot`, `${sub}${skill}`, 'spot', 3, spot(spots.map(([q, a, b, f, fix, i]) => sp(q, a, b, f, fix, mc(i))), hint), [].concat(oc || [])[1]),
   ];
 };
 

@@ -1,6 +1,6 @@
 // The family kit for Pre-Technical Studies Grade 8 (shared kit: subject_kit.js). sfam({ id, cs, form, rung, gen }) builds a family;
 // cs is the skill code without 'PRET.G8.'. choose, typed and spot write the gen(): see subject_kit.js.
-import { makeKit, pick, shuffle, tbl } from './subject_kit.js';
+import { makeKit, movable, pick, shuffle, tbl } from './subject_kit.js';
 import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.pretechnical.g8.js';
 import { SIGNED } from './pretechnical_g8_signed.js';
 
@@ -13,7 +13,7 @@ export const { choose, typed, spot, sfam } = makeKit({
 export const fam = (tag, cs, form, rung, gen, oc) => sfam({ id: `pretechnical8.${tag}`, cs, form, rung, gen, ...(oc ? { oc } : {}) });
 export const m = (code, ...texts) => texts.map(t => [t, code]);
 export const c = (q, right, why, ...groups) => [q, right, groups.flatMap(([code, ...t]) => m(code, ...t)), why];
-export const sp = (q, a, b, f, fix, mis) => [q, [[a, true], [b, true], [f, false]], fix, mis];
+export const sp = (q, a, b, f, fix, mis) => movable([q, [[a, true], [b, true], [f, false]], fix, mis]);   // the false step's place changes each draw (subject_kit.js)
 
 // S(tag, 'SUB.', 'SKILL', ['SUFFIX', ...], [hint1, hint2], directRows, wordRows, spotRows, wordOutcome?)
 // A direct or word row is [question, right, wrong for code 1, wrong for code 2, wrong for code 3, (a fourth wrong)]; the second hint is the reason shown.

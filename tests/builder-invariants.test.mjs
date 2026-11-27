@@ -108,3 +108,36 @@ test('g5c.dat.tf.complete keys the frequency it asks for', () => {
     assert.equal(Number(p.answer), (tally.match(/\[\|\|\|\|\/\]/g) || []).length * 5 + (tally.replace(/\[\|\|\|\|\/\]/g, '').match(/\|/g) || []).length);
   }
 });
+
+// 4. The false step of a find-the-mistake working moves from draw to draw, or a child learns the place, not the idea
+//    (Kiswahili Grade 7 S() put it last every time; sp() in every Grade 7-9 kit now uses subject_kit.js movable()).
+import { arrange } from '../src/ai-tutor/content/families/subject_kit.js';
+
+test('arrange() moves a false step to second or last, renumbers, and keeps the first step first', () => {
+  const steps = [['Hatua 1: Wanjiru ni jina la msichana.', true], ['Hatua 2: Ni jina mahususi.', true], ['Hatua 3: Kwa hiyo ni nomino ya kawaida.', false]];
+  const seen = new Set();
+  for (let i = 0; i < 60; i++) {
+    const s = arrange(steps);
+    const at = s.findIndex(([, ok]) => !ok);
+    seen.add(at);
+    assert.equal(s[0][0], 'Hatua 1: Wanjiru ni jina la msichana.');
+    s.forEach(([t], j) => assert.match(t, new RegExp(`^Hatua ${j + 1}: `)));
+    if (at === 1) assert.equal(s[1][0], 'Hatua 2: Ni nomino ya kawaida.');
+  }
+  assert.deepEqual([...seen].sort(), [1, 2]);
+});
+
+// Causal chains (observation, wrong rule, what follows) keep the wrong rule in the middle by design: their content must be
+// rewritten to move it. They are listed so the list can only shrink.
+const CHAIN_GRADES = new Set(['sci5', 'g5c', 'science4', 'socialstudies4', 'socialstudies5', 'socialstudies6', 'socialstudies7']);
+test('in every subject-grade the false step is not in one place in more than 80% of draws (chain-style grades listed)', () => {
+  const by = {};
+  for (const { f, p } of allDraws()) {
+    if (!p.workingTruth) continue;
+    const g = f.id.split('.')[0], at = p.workingTruth.indexOf(false);
+    (by[g] ||= { n: 0, at: {} }).n++;
+    by[g].at[at] = (by[g].at[at] || 0) + 1;
+  }
+  const fixed = Object.entries(by).filter(([, v]) => v.n >= 20 && Math.max(...Object.values(v.at)) / v.n > 0.8).map(([g]) => g);
+  assert.deepEqual(fixed.filter(g => !CHAIN_GRADES.has(g)), []);
+});
