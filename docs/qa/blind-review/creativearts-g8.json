@@ -1,0 +1,404 @@
+{
+ "subject": "creativearts",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times; every direct and story row in creativearts_g8_a.js and _b.js read and answered before the key; find-the-mistake workings read for order and placement; no paid calls). A Creative Arts and Sports teacher must still confirm.",
+ "scope": "All 66 Grade 8 Creative Arts and Sports families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip: bass staff (G B D F A, A C E G) and every line and space asked, three-four time and the dotted minim, G major and F sharp, complementary pairs, middle-distance races, netball (seven players, three seconds), volleyball (six players, three touches), Kenyan folk dances (chakacha, isukuti, mwomboko, adumu), coil basketry, water treading and inverted breaststroke are right.",
+  "20 of the 22 skill trios (60 families) are built by S() in creativearts_g8_lib.js: one family-wide explanation, misconception tags by position, and many dead wrong options (\"To catch fish\" for a volleyball net). Spot position fixed by builder-fixes. The two T() trios (three-four time, analysing performances) are good."
+ ],
+ "families": [
+  {
+   "id": "creativearts8.ro.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ro.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ro.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.ve.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ve.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ve.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.fa.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fa.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fa.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.bs.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.bs.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.bs.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.t3.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.t3.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.t3.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.gm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.gm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.gm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.dm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.dm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.dm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.cp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.cp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.cp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.mr.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.mr.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.mr.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.my.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.my.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.my.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.nb.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.nb.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.nb.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.fd.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fd.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fd.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.rt.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.rt.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.rt.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.vl.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.vl.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.vl.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.vb.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.vb.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.vb.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.fo.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fo.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.fo.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.bk.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.bk.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.bk.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.ss.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ss.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.ss.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.tg.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.tg.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.tg.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.sp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.sp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in creativearts_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (tf, an8): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "creativearts8.sp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "creativearts8.tf.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts8.tf.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts8.tf.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in creativearts_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]The top number is the note value. | The time signature is 3 over 4. | The lower 4 means the beat is a crotchet.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "creativearts8.an8.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts8.an8.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts8.an8.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
