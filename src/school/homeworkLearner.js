@@ -4,6 +4,7 @@
 import { step, sittingView, resultsFor, whyOf } from './homeworkSitting.js';
 import { learnerHome } from './learnerHome.js';
 import { homeworkEvidence } from '../learner/evidence.js';
+import { exitAnswer } from './exitDoor.js';
 
 export const CODE = /^[A-Z2-9]{10}$/;
 const ok = (body) => ({ status: 200, body: { success: true, ...body } });
@@ -21,6 +22,9 @@ export async function learnerHomework(p, deps) {
   const found = await store.sittingByCode(code);
   if (!found) return no(404, 'This link is not right. Ask the teacher for it again.');
   const { sitting, homework, door } = found;
+  // A learner who left the school (Tuta's learner_exits): the old homework link closes, nothing is saved.
+  const gone = store.learnerExit && door?.id ? await store.learnerExit(door.id, sitting.learner_ref) : null;
+  if (gone) return exitAnswer(door.name, gone);
   const s0 = { ...sitting, mode: homework.mode };
   const head = { title: homework.title, due_on: homework.due_on, count: (sitting.items || []).length, mode: homework.mode };
   if (homework.mode === 'paper') return ok({ ...head, view: { status: 'paper' } });

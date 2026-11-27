@@ -12,6 +12,8 @@
 //        check is verified with the door's secret; ten wrong checks an hour per learner reference and
 //        200 an hour per network address (both kept as hashes: school_home_attempts, 20261111_learner_home.sql)
 //   POST { action: "learner_home", child: "<uuid>" } + the parent's sign-in   the family app, a linked child
+// A learner Tuta says has left the school (school-practice action learner_exits, 27 Nov 2026) gets 410
+// { left: true, school, error } on every one of these, and nothing is shown or saved (src/school/exitDoor.js).
 // Deploy: supabase functions deploy school-homework --no-verify-jwt
 // Then record it: node scripts/function-drift.mjs --record school-homework
 

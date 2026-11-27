@@ -18,9 +18,11 @@
 //
 // deps: { store, now: () => ms, ipKey: string (a hash of the address), userId: async () => uuid|null }
 // store: homeDoor(code), homeSittings(doorId, learnerRef) -> [{ sitting, homework }],
-//        homeTries(key, sinceIso) -> wrong tries, homeTry(key, ok, atIso), childLink(userId, childId) -> { door, learner_ref } | null
+//        homeTries(key, sinceIso) -> wrong tries, homeTry(key, ok, atIso), childLink(userId, childId) -> { door, learner_ref } | null,
+//        learnerExit(doorId, learnerRef) -> { reason, left_on } | null   a learner Tuta says has left (exitDoor.js): no homework shown
 // ============================================================================
 import { parseLinkCode, linkCheck } from './schoolDoor.js';
+import { exitAnswer } from './exitDoor.js';
 import { SKILLS_G5, SUBSTRANDS } from '../ai-tutor/content/curriculumMap.g5.js';
 
 export const HOME_TRIES_PER_HOUR = 10;        // wrong checks on one door and learner reference
@@ -139,6 +141,8 @@ export async function learnerHome(p, deps) {
     if (!uid) return no(401, 'Sign in first.');
     const link = await store.childLink(uid, String(p.child));
     if (!link) return ok({ linked: false });
+    const gone = store.learnerExit ? await store.learnerExit(link.door.id, link.learner_ref) : null;
+    if (gone) return exitAnswer(link.door.name, gone);
     return ok({ linked: true, home: buildHome(link.door.name, await store.homeSittings(link.door.id, link.learner_ref), deps.now()) });
   }
   // No account: the link code is the key.
@@ -160,5 +164,8 @@ export async function learnerHome(p, deps) {
     await store.homeTry(refKey, false, at);
     return no(404, WRONG);
   }
+  // A learner who left the school (Tuta's learner_exits): the right link, but nothing of theirs is shown.
+  const gone = store.learnerExit ? await store.learnerExit(door.id, c.ref) : null;
+  if (gone) return exitAnswer(door.name, gone);
   return ok({ linked: true, home: buildHome(door.name, await store.homeSittings(door.id, c.ref), deps.now()) });
 }
