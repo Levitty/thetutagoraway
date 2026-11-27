@@ -1,0 +1,30 @@
+{
+ "subject": "english",
+ "grade": 7,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every item of english_g7_a.js answered before the key; each family drawn 60 times on main with the feedback a child reads; British English and Kenyan context checked; no paid calls). A Kenyan English teacher must still confirm",
+ "scope": "The 3 Grade 7 English families added after the 13 Nov blind review (english_g7_a.js, the 19 Nov questions wave: author and setting of a class reader). The other 213 Grade 7 families were blind-reviewed on 13 Nov.",
+ "notes": [
+  "No wrong key. Two families end their questions with a full stop (core.js adds the question mark only when the question word opens the string); the clue family carries a hungry-child distractor."
+ ],
+ "families": [
+  {
+   "id": "english7.author.who",
+   "verdict": "fix",
+   "reason": "Every question ends with a full stop, not a question mark (\"Who is the author.\", \"Is Chebet the author.\", \"Which best describes the setting.\"): the item text in english_g7_a.js is written that way and core.js only adds \"?\" to some draws. Keys and options are sound; \"Tom Mwangi\" and \"Brian Kiprop\" (illustrators) are coded as publisher, so the child reads the publisher line, which still fits.",
+   "fix": "End each AUTHOR item with \"?\": \"... Who is the author?\", \"... Who wrote the book?\", \"... Is Chebet the author?\", \"... Who wrote the story?\""
+  },
+  {
+   "id": "english7.setting.describe",
+   "verdict": "fix",
+   "reason": "Every question ends with a full stop, not a question mark (\"Who is the author.\", \"Is Chebet the author.\", \"Which best describes the setting.\"): the item text in english_g7_a.js is written that way and core.js only adds \"?\" to some draws.",
+   "fix": "End each SETTING item with \"Which best describes the setting?\""
+  },
+  {
+   "id": "english7.setting.clue",
+   "verdict": "fix",
+   "reason": "The wrong option \"Baraka was very hungry when he came home.\" puts a hungry child on screen, against the Whitestar audience rule.",
+   "fix": "Wrong option \"Baraka was very tired when he came home.\"; its explanation \"Bread, tiredness and sun could be in any time.\".\""
+  }
+ ]
+}
