@@ -5,6 +5,7 @@
 // (jumba, jibwa, jindoo) and the opposites: docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { trio, one } from './kiswahili_g5_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -93,7 +94,7 @@ const UKN = [
   ['Nyumba kubwa sana huitwa ___.', 'jumba', ['jinyumba', 'M_UKN_KEEP_N'], ['kijumba', 'M_UKN_SWAP']],
   ['Nyumba ndogo huitwa ___.', 'kijumba', ['kinyumba', 'M_UKN_KEEP_N'], ['jumba', 'M_UKN_SWAP']],
   ['Mbwa mkubwa sana huitwa ___.', 'jibwa', ['jimbwa', 'M_UKN_KEEP_N'], ['kibwa', 'M_UKN_SWAP']],
-  ['Mbwa mdogo huitwa ___.', 'kibwa', ['kimbwa', 'M_UKN_KEEP_N'], ['jibwa', 'M_UKN_SWAP']],
+  ['Mbwa mdogo huitwa ___.', 'kibwa|kijibwa', ['kimbwa', 'M_UKN_KEEP_N'], ['jibwa', 'M_UKN_SWAP']],
   ['Ndoo kubwa sana huitwa ___.', 'jindoo', ['jinndoo', 'M_UKN_KEEP_N'], ['kindoo', 'M_UKN_SWAP']],
   ['Ndoo ndogo huitwa ___.', 'kindoo', ['kinndoo', 'M_UKN_KEEP_N'], ['jindoo', 'M_UKN_SWAP']],
 ].map(it => [...it, `${it[1]} ndilo umbo sahihi: ki- huonyesha udogo, na ukubwa huonyeshwa na ji- au umbo la pekee kama jumba.`]);
@@ -101,10 +102,10 @@ const UKN = [
 export const FAMILIES = [
   ...one('mnyambuliko.tambua', 'SARUFI.T8_MNYAMBULIKO_WA_VITEN.MNYAMBULIKO', MNY_ID, { stem: 'Chagua kitenzi sahihi.', oc: 'a', tag: 'tambua', hints: H('Tazama mwisho wa kitenzi: -ika, -iwa au -ana.', '-ika: kinaweza kutendwa. -iwa: kimefanyiwa mtu. -ana: wanafanyiana.') }),
   ...trio('mnyambuliko.tumia', 'SARUFI.T8_MNYAMBULIKO_WA_VITEN.MNYAMBULIKO', MNY, { stem: 'Chagua kitenzi kinachokamilisha sentensi.', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['b', 'b', 'b'], tag: 'tumia', topic: 'kuhusu hali za vitenzi', hints: H('Fikiria nani anafanya kitendo na kwa ajili ya nani.', 'Watu wanapofanyiana kitendo, tumia -ana.') }),
-  ...trio('vinyume.tambua', 'SARUFI.T9_VINYUME_VYA_VITENZI.VINYUME', VIN, { stem: 'Chagua kinyume sahihi.', gapStem: 'Andika kinyume kinachokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu vinyume vya vitenzi', hints: H('Kinyume ni neno moja lenye maana ya kutengua kitendo.', '"Kutofanya" si kinyume cha "kufanya".') }),
+  ...trio('vinyume.tambua', 'SARUFI.T9_VINYUME_VYA_VITENZI.VINYUME', letterPool(VIN), { stem: 'Chagua kinyume sahihi.', gapStem: 'Andika kinyume kinachokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu vinyume vya vitenzi', hints: H('Kinyume ni neno moja lenye maana ya kutengua kitendo.', '"Kutofanya" si kinyume cha "kufanya".') }),
   ...trio('vinyume.tumia', 'SARUFI.T9_VINYUME_VYA_VITENZI.VINYUME', VIN_USE, { stem: 'Chagua kitenzi kinachokamilisha sentensi.', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['b', 'b', 'b'], tag: 'tumia', topic: 'kuhusu vinyume vya vitenzi', hints: H('Tafuta kitendo cha kinyume na kilichotajwa mwanzoni.', 'Soma sentensi nzima kabla ya kuchagua.') }),
   ...trio('nyakati.mazoea', 'SARUFI.T10_NYAKATI_NA_HALI.MAZOEA_TIMILIFU', NYK, { stem: 'Chagua kitenzi kinachokamilisha sentensi.', gapStem: 'Andika kitenzi kinachokosekana:', topic: 'kuhusu hali ya mazoea na hali timilifu', hints: H('Mazoea (kila mara) hutumia hu- bila kiambishi cha mtu.', 'Kitendo kilichokamilika na matokeo yake yanaonekana sasa hutumia -me-.') }),
-  ...trio('ukanushaji', 'SARUFI.T11_UKANUSHAJI.UKANUSHAJI', NEG, { stem: 'Chagua ukanushaji sahihi.', gapStem: 'Andika ukanushaji unaokosekana:', topic: 'kuhusu ukanushaji', hints: H('Kiambishi cha nafsi hubadilika katika ukanusho: ni- inakuwa si-, a- inakuwa ha-.', '-na- huondolewa, -me- inakuwa -ja-, -li- inakuwa -ku-, na -ta- hubaki.') }),
-  ...trio('ukubwa.m', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N.UKUBWA_M', UKM, { stem: 'Chagua umbo sahihi.', gapStem: 'Andika umbo linalokosekana:', oc: ['b', 'd', 'c'], thinOk: true, topic: 'kuhusu ukubwa na udogo wa nomino za m-', hints: H('Ji- huonyesha ukubwa na ki- huonyesha udogo.', 'Ondoa m- ya mwanzo kabla ya kuongeza kiambishi.') }),
-  ...trio('ukubwa.n', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N_2.UKUBWA_N', UKN, { stem: 'Chagua umbo sahihi.', gapStem: 'Andika umbo linalokosekana:', oc: ['b', 'd', 'c'], thinOk: true, topic: 'kuhusu ukubwa na udogo wa nomino za n-', hints: H('Ki- huonyesha udogo.', 'Ukubwa huonyeshwa na ji- au umbo la pekee.') }),
+  ...trio('ukanushaji', 'SARUFI.T11_UKANUSHAJI.UKANUSHAJI', closedPool(NEG), { stem: 'Chagua ukanushaji sahihi.', gapStem: 'Andika ukanushaji unaokosekana:', topic: 'kuhusu ukanushaji', hints: H('Kiambishi cha nafsi hubadilika katika ukanusho: ni- inakuwa si-, a- inakuwa ha-.', '-na- huondolewa, -me- inakuwa -ja-, -li- inakuwa -ku-, na -ta- hubaki.') }),
+  ...trio('ukubwa.m', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N.UKUBWA_M', closedPool(UKM), { stem: 'Chagua umbo sahihi.', gapStem: 'Andika umbo linalokosekana:', oc: ['b', 'd', 'c'], thinOk: true, topic: 'kuhusu ukubwa na udogo wa nomino za m-', hints: H('Ji- huonyesha ukubwa na ki- huonyesha udogo.', 'Ondoa m- ya mwanzo kabla ya kuongeza kiambishi.') }),
+  ...trio('ukubwa.n', 'SARUFI.T11_UKUBWA_NA_UDOGO_WA_N_2.UKUBWA_N', closedPool(UKN), { stem: 'Chagua umbo sahihi.', gapStem: 'Andika umbo linalokosekana:', oc: ['b', 'd', 'c'], thinOk: true, topic: 'kuhusu ukubwa na udogo wa nomino za n-', hints: H('Ki- huonyesha udogo.', 'Ukubwa huonyeshwa na ji- au umbo la pekee.') }),
 ];

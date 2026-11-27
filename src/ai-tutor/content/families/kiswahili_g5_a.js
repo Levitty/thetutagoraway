@@ -5,6 +5,7 @@
 // A native Kiswahili speaker must check every item: docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { trio, duo, STEM } from './kiswahili_g5_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -55,14 +56,14 @@ const WINGI = [
 
 // ---------------------------------------------------------------- nomino za vitenzi-jina
 const VJ = [
-  ['___ vitabu vya hadithi kunakuza akili.', 'Kusoma', ['Soma', 'M_VJ_NO_KU'], ['Anasoma', 'M_VJ_CONJUGATED'], ['Msomaji', 'M_VJ_DOER'], 'Kitenzi-jina huanza na ku-: kusoma. Kinatumika kama nomino, bila mtu wala wakati.'],
-  ['___ mpira kwenye uwanja ni mchezo ninaoupenda.', 'Kucheza', ['Cheza', 'M_VJ_NO_KU'], ['Anacheza', 'M_VJ_CONJUGATED'], ['Mchezaji', 'M_VJ_DOER'], 'Kucheza ni kitenzi-jina: kitendo kinachotumika kama nomino.'],
-  ['___ shambani ni kazi ya wazazi wetu.', 'Kulima', ['Lima', 'M_VJ_NO_KU'], ['Analima', 'M_VJ_CONJUGATED'], ['Mkulima', 'M_VJ_DOER'], 'Kulima ni kitendo chenyewe. Mkulima ni mtu anayelima.'],
-  ['___ nyimbo za shule hunifurahisha.', 'Kuimba', ['Imba', 'M_VJ_NO_KU'], ['Anaimba', 'M_VJ_CONJUGATED'], ['Mwimbaji', 'M_VJ_DOER'], 'Kuimba ni kitenzi-jina. Mwimbaji ni mtu anayeimba.'],
-  ['___ maji kwa wingi hulinda afya.', 'Kunywa', ['Nywa', 'M_VJ_NO_KU'], ['Ananywa', 'M_VJ_CONJUGATED'], ['Mnywaji', 'M_VJ_DOER'], 'Kunywa ni kitenzi-jina kinachoanza na ku-.'],
-  ['___ mapema huleta afya njema.', 'Kuamka', ['Amka', 'M_VJ_NO_KU'], ['Anaamka', 'M_VJ_CONJUGATED'], ['Aliamka', 'M_VJ_CONJUGATED'], 'Kuamka ni kitenzi-jina. Anaamka na aliamka ni vitenzi vyenye mtu na wakati.'],
-  ['___ chakula bila kunawa mikono si salama.', 'Kula', ['La', 'M_VJ_NO_KU'], ['Anakula', 'M_VJ_CONJUGATED'], ['Mlaji', 'M_VJ_DOER'], 'Kula ni kitenzi-jina: kitendo kinachotumika kama nomino.'],
-  ['___ kwa makini darasani huongeza uelewa.', 'Kusikiliza', ['Sikiliza', 'M_VJ_NO_KU'], ['Anasikiliza', 'M_VJ_CONJUGATED'], ['Msikilizaji', 'M_VJ_DOER'], 'Kusikiliza ni kitenzi-jina. Msikilizaji ni mtu anayesikiliza.'],
+  ['___ vitabu vya hadithi kunakuza akili. {-soma}', 'Kusoma', ['Soma', 'M_VJ_NO_KU'], ['Anasoma', 'M_VJ_CONJUGATED'], ['Msomaji', 'M_VJ_DOER'], 'Kitenzi-jina huanza na ku-: kusoma. Kinatumika kama nomino, bila mtu wala wakati.'],
+  ['___ mpira kwenye uwanja ni mchezo ninaoupenda. {-cheza}', 'Kucheza', ['Cheza', 'M_VJ_NO_KU'], ['Anacheza', 'M_VJ_CONJUGATED'], ['Mchezaji', 'M_VJ_DOER'], 'Kucheza ni kitenzi-jina: kitendo kinachotumika kama nomino.'],
+  ['___ shambani ni kazi ya wazazi wetu. {-lima}', 'Kulima', ['Lima', 'M_VJ_NO_KU'], ['Analima', 'M_VJ_CONJUGATED'], ['Mkulima', 'M_VJ_DOER'], 'Kulima ni kitendo chenyewe. Mkulima ni mtu anayelima.'],
+  ['___ nyimbo za shule hunifurahisha. {-imba}', 'Kuimba', ['Imba', 'M_VJ_NO_KU'], ['Anaimba', 'M_VJ_CONJUGATED'], ['Mwimbaji', 'M_VJ_DOER'], 'Kuimba ni kitenzi-jina. Mwimbaji ni mtu anayeimba.'],
+  ['___ maji kwa wingi hulinda afya. {-nywa}', 'Kunywa', ['Nywa', 'M_VJ_NO_KU'], ['Ananywa', 'M_VJ_CONJUGATED'], ['Mnywaji', 'M_VJ_DOER'], 'Kunywa ni kitenzi-jina kinachoanza na ku-.'],
+  ['___ mapema huleta afya njema. {-amka}', 'Kuamka', ['Amka', 'M_VJ_NO_KU'], ['Anaamka', 'M_VJ_CONJUGATED'], ['Aliamka', 'M_VJ_CONJUGATED'], 'Kuamka ni kitenzi-jina. Anaamka na aliamka ni vitenzi vyenye mtu na wakati.'],
+  ['___ chakula bila kunawa mikono si salama. {-la}', 'Kula', ['La', 'M_VJ_NO_KU'], ['Anakula', 'M_VJ_CONJUGATED'], ['Mlaji', 'M_VJ_DOER'], 'Kula ni kitenzi-jina: kitendo kinachotumika kama nomino.'],
+  ['___ kwa makini darasani huongeza uelewa. {-sikiliza}', 'Kusikiliza', ['Sikiliza', 'M_VJ_NO_KU'], ['Anasikiliza', 'M_VJ_CONJUGATED'], ['Msikilizaji', 'M_VJ_DOER'], 'Kusikiliza ni kitenzi-jina. Msikilizaji ni mtu anayesikiliza.'],
 ];
 
 // ---------------------------------------------------------------- nomino za makundi
@@ -91,13 +92,13 @@ const AMBATA = [
 
 // ---------------------------------------------------------------- nomino za dhahania
 const DHAHANIA = [
-  ['Mama ana moyo wa ___ kwa watoto wake.', 'upendo', ['kupenda', 'M_DHA_VERB'], ['mpenzi', 'M_DHA_PERSON'], ['kitabu', 'M_DHA_CONCRETE'], 'Upendo ni hisia. Haishikiki kwa mkono, kwa hiyo ni nomino ya dhahania.'],
-  ['Bibi yetu ana ___ mwingi; hukaribisha kila mgeni.', 'ukarimu', ['mkarimu', 'M_DHA_PERSON'], ['kukarimu', 'M_DHA_VERB'], ['chakula', 'M_DHA_CONCRETE'], 'Ukarimu ni tabia. Mkarimu ni mtu mwenye tabia hiyo.'],
+  ['Mama ana moyo wa ___ kwa watoto wake. {-penda}', 'upendo', ['kupenda', 'M_DHA_VERB'], ['mpenzi', 'M_DHA_PERSON'], ['kitabu', 'M_DHA_CONCRETE'], 'Upendo ni hisia. Haishikiki kwa mkono, kwa hiyo ni nomino ya dhahania.'],
+  ['Bibi yetu ana ___ mwingi; hukaribisha kila mgeni. {mkarimu}', 'ukarimu', ['mkarimu', 'M_DHA_PERSON'], ['kukarimu', 'M_DHA_VERB'], ['chakula', 'M_DHA_CONCRETE'], 'Ukarimu ni tabia. Mkarimu ni mtu mwenye tabia hiyo.'],
   ['Wananchi wote wanataka ___ katika nchi yao.', 'amani', ['kupatana', 'M_DHA_VERB'], ['mpatanishi', 'M_DHA_PERSON'], ['nyumba', 'M_DHA_CONCRETE'], 'Amani ni hali isiyoshikika, kwa hiyo ni nomino ya dhahania.'],
-  ['Alipopata zawadi, alijawa na ___.', 'furaha', ['kufurahi', 'M_DHA_VERB'], ['mcheshi', 'M_DHA_PERSON'], ['zawadi', 'M_DHA_CONCRETE'], 'Furaha ni hisia, kwa hiyo ni nomino ya dhahania.'],
-  ['___ ni tabia mbaya ya kusema yasiyo kweli.', 'Uongo', ['Kudanganya', 'M_DHA_VERB'], ['Mwongo', 'M_DHA_PERSON'], ['Kalamu', 'M_DHA_CONCRETE'], 'Uongo ni wazo la kusema yasiyo kweli. Mwongo ni mtu anayesema uongo.'],
-  ['Mwalimu anatufundisha kuonyesha ___ kwa wazee.', 'heshima', ['kuheshimu', 'M_DHA_VERB'], ['mheshimiwa', 'M_DHA_PERSON'], ['kiti', 'M_DHA_CONCRETE'], 'Heshima ni tabia ya moyo, kwa hiyo ni nomino ya dhahania.'],
-  ['Mtoto alilia kwa ___ kwa sababu alipoteza daftari lake.', 'huzuni', ['kuhuzunika', 'M_DHA_VERB'], ['mhuzunifu', 'M_DHA_PERSON'], ['meza', 'M_DHA_CONCRETE'], 'Huzuni ni hisia, kwa hiyo ni nomino ya dhahania.'],
+  ['Alipopata zawadi, alijawa na ___. {-furahi}', 'furaha', ['kufurahi', 'M_DHA_VERB'], ['mcheshi', 'M_DHA_PERSON'], ['zawadi', 'M_DHA_CONCRETE'], 'Furaha ni hisia, kwa hiyo ni nomino ya dhahania.'],
+  ['___ ni tabia mbaya ya kusema yasiyo kweli. {mwongo}', 'Uongo', ['Kudanganya', 'M_DHA_VERB'], ['Mwongo', 'M_DHA_PERSON'], ['Kalamu', 'M_DHA_CONCRETE'], 'Uongo ni wazo la kusema yasiyo kweli. Mwongo ni mtu anayesema uongo.'],
+  ['Mwalimu anatufundisha kuonyesha ___ kwa wazee. {-heshimu}', 'heshima', ['kuheshimu', 'M_DHA_VERB'], ['mheshimiwa', 'M_DHA_PERSON'], ['kiti', 'M_DHA_CONCRETE'], 'Heshima ni tabia ya moyo, kwa hiyo ni nomino ya dhahania.'],
+  ['Mtoto alilia kwa ___ kwa sababu alipoteza daftari lake. {-huzunika}', 'huzuni', ['kuhuzunika', 'M_DHA_VERB'], ['mhuzunifu', 'M_DHA_PERSON'], ['meza', 'M_DHA_CONCRETE'], 'Huzuni ni hisia, kwa hiyo ni nomino ya dhahania.'],
   ['Kila mwanafunzi anahitaji ___ ili apate alama nzuri.', 'bidii', ['kujitahidi', 'M_DHA_VERB'], ['mchapakazi', 'M_DHA_PERSON'], ['mlima', 'M_DHA_CONCRETE'], 'Bidii ni tabia ya kujitahidi, kwa hiyo ni nomino ya dhahania.'],
 ];
 const DHA_ID = [
@@ -126,10 +127,10 @@ export const FAMILIES = [
   ...trio('nomino.pekee', 'SARUFI.T1_AINA_ZA_NOMINO.PEKEE', PEKEE, { stem: 'Chagua nomino ya pekee inayokamilisha sentensi.', gapStem: 'Andika nomino ya pekee inayokosekana:', topic: 'kuhusu nomino za pekee', hints: H('Nomino ya pekee ni jina la mtu mmoja au mahali pamoja.', 'Kazi na vyeo, kama mwalimu au daktari, si nomino za pekee.') }),
   ...duo('nomino.pekee.sentensi', 'SARUFI.T1_AINA_ZA_NOMINO.PEKEE', PEKEE_ID, { stem: 'Chagua nomino ya pekee.', tag: 'tafuta', oc: ['a', 'a'], topic: 'kuhusu nomino za pekee', hints: H('Tafuta jina la mtu mmoja au mahali pamoja.', 'Neno la kwanza la sentensi huanza kwa herufi kubwa kila wakati, hata likiwa nomino ya kawaida.') }),
   ...trio('nomino.kawaida', 'SARUFI.T1_AINA_ZA_NOMINO_2.KAWAIDA', KAWAIDA, { stem: 'Chagua nomino ya kawaida inayokamilisha sentensi.', gapStem: 'Andika nomino ya kawaida inayokosekana:', topic: 'kuhusu nomino za kawaida', hints: H('Nomino ya kawaida ni jina la jumla la aina ya kitu, mtu au mahali.', 'Majina ya watu na miji si nomino za kawaida. Vitenzi na vivumishi pia si nomino.') }),
-  ...trio('nomino.wingi', 'SARUFI.T2_AINA_ZA_NOMINO.WINGI', WINGI, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika neno la wingi linalokosekana:', topic: 'kuhusu nomino za umoja na wingi', hints: H('Wingi mara nyingi hubadilisha mwanzo wa neno.', 'Soma sentensi nzima: neno la pili linaonyesha ni wingi.') }),
+  ...trio('nomino.wingi', 'SARUFI.T2_AINA_ZA_NOMINO.WINGI', closedPool(WINGI), { stem: 'Chagua wingi sahihi.', gapStem: 'Andika neno la wingi linalokosekana:', topic: 'kuhusu nomino za umoja na wingi', hints: H('Wingi mara nyingi hubadilisha mwanzo wa neno.', 'Soma sentensi nzima: neno la pili linaonyesha ni wingi.') }),
   ...trio('nomino.vitenzijina', 'SARUFI.T2_AINA_ZA_NOMINO_2.VITENZI_JINA', VJ, { stem: 'Chagua kitenzi-jina kinachokamilisha sentensi.', gapStem: 'Andika kitenzi-jina kinachokosekana:', topic: 'kuhusu vitenzi-jina', hints: H('Kitenzi-jina huanza na ku-.', 'Kitenzi-jina hutumika kama nomino: hakina mtu wala wakati.') }),
-  ...trio('nomino.makundi', 'SARUFI.T3_AINA_ZA_NOMINO.MAKUNDI', MAKUNDI, { stem: 'Chagua nomino ya kundi inayokamilisha sentensi.', gapStem: 'Andika nomino ya kundi inayokosekana:', topic: 'kuhusu nomino za makundi', hints: H('Nomino ya kundi hutaja wengi kwa pamoja.', 'Kila kundi lina jina lake: watu, askari, magari, ndizi, kuni, ndege.') }),
-  ...trio('nomino.ambata', 'SARUFI.T3_AINA_ZA_NOMINO_2.AMBATA', AMBATA, { stem: 'Chagua nomino ambata inayokamilisha sentensi.', gapStem: 'Andika nomino ambata inayokosekana:', topic: 'kuhusu nomino ambata', hints: H('Nomino ambata huundwa kwa maneno mawili yaliyoungana.', 'Huandikwa kama neno moja, bila nafasi katikati.') }),
+  ...trio('nomino.makundi', 'SARUFI.T3_AINA_ZA_NOMINO.MAKUNDI', letterPool(MAKUNDI), { stem: 'Chagua nomino ya kundi inayokamilisha sentensi.', gapStem: 'Andika nomino ya kundi inayokosekana:', topic: 'kuhusu nomino za makundi', hints: H('Nomino ya kundi hutaja wengi kwa pamoja.', 'Kila kundi lina jina lake: watu, askari, magari, ndizi, kuni, ndege.') }),
+  ...trio('nomino.ambata', 'SARUFI.T3_AINA_ZA_NOMINO_2.AMBATA', letterPool(AMBATA), { stem: 'Chagua nomino ambata inayokamilisha sentensi.', gapStem: 'Andika nomino ambata inayokosekana:', topic: 'kuhusu nomino ambata', hints: H('Nomino ambata huundwa kwa maneno mawili yaliyoungana.', 'Huandikwa kama neno moja, bila nafasi katikati.') }),
   ...trio('nomino.dhahania', 'SARUFI.T3_AINA_ZA_NOMINO_3.DHAHANIA', DHAHANIA, { stem: 'Chagua nomino ya dhahania inayokamilisha sentensi.', gapStem: 'Andika nomino ya dhahania inayokosekana:', topic: 'kuhusu nomino za dhahania', hints: H('Nomino ya dhahania ni wazo au hisia isiyoshikika.', 'Kitenzi na neno la mtu havifai hapa: tafuta jina la tabia au hisia.') }),
   ...duo('nomino.dhahania.tambua', 'SARUFI.T3_AINA_ZA_NOMINO_3.DHAHANIA', DHA_ID, { stem: 'Chagua nomino ya dhahania.', tag: 'tambua', oc: ['a', 'b'], topic: 'kuhusu nomino za dhahania', hints: H('Jiulize: naweza kuishika kwa mkono?', 'Nomino ya dhahania ni hisia, tabia au wazo.') }),
   ...duo('uakifishi', 'SARUFI.T3_UAKIFISHI.UAKIFISHI', UAK, { stem: STEM.sentence, topic: 'kuhusu alama za uakifishi', hints: H('Angalia herufi ya kwanza ya sentensi na ya kila jina la pekee.', 'Angalia alama ya mwisho na mahali pa kupumzika katika orodha.') }),

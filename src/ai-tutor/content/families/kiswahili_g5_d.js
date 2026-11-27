@@ -8,6 +8,7 @@
 // A native Kiswahili speaker must check every passage and item: docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { kw, mc, feedbackOf, shuffle, pick, randInt, trio, duo, one, outcomeLetters } from './kiswahili_g5_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -159,14 +160,14 @@ const IGI_PART = [
   ['Ni kipi kati ya hivi kinatoka kwenye hadithi, si igizo?', 'Wanjiru alichemsha maji katika sufuria kubwa.', ['Bibi: Leo tutapika uji wa ulezi.', 'M_IGI_STORY'], ['Wanjiru: Nimeshachemsha maji.', 'M_IGI_STORY'], ['Mzee Otieno: Asante kwa uji.', 'M_IGI_STORY'], 'Hadithi huelezwa na msimulizi. Igizo huwa na majina ya wahusika na nukta mbili.'],
 ];
 const MIZ = [
-  ['Mshororo "Mama anapika" una mizani ___.', '6', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ma-ma a-na-pi-ka ni mizani 6.'],
-  ['Mshororo "Baba analima" una mizani ___.', '6', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ba-ba a-na-li-ma ni mizani 6.'],
-  ['Mshororo "Jua linawaka" una mizani ___.', '6', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ju-a li-na-wa-ka ni mizani 6.'],
-  ['Mshororo "Kila siku" una mizani ___.', '4', ['2', 'M_SHA_COUNT_WORDS'], ['8', 'M_SHA_COUNT_LETTERS'], ['3', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ki-la si-ku ni mizani 4.'],
-  ['Mshororo "Tunda tamu" una mizani ___.', '4', ['2', 'M_SHA_COUNT_WORDS'], ['9', 'M_SHA_COUNT_LETTERS'], ['3', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: tu-nda ta-mu ni mizani 4.'],
-  ['Mshororo "Watoto wanacheza" una mizani ___.', '7', ['2', 'M_SHA_COUNT_WORDS'], ['15', 'M_SHA_COUNT_LETTERS'], ['6', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: wa-to-to wa-na-che-za ni mizani 7.'],
-  ['Mshororo "Soma kwa bidii" una mizani ___.', '6', ['3', 'M_SHA_COUNT_WORDS'], ['12', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: so-ma kwa bi-di-i ni mizani 6. Irabu mbili za bidii ni silabi mbili tofauti.'],
-  ['Mshororo "Rafiki yangu" una mizani ___.', '5', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['4', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ra-fi-ki ya-ngu ni mizani 5.'],
+  ['Mshororo "Mama anapika" una mizani ___.', '6|sita', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ma-ma a-na-pi-ka ni mizani 6.'],
+  ['Mshororo "Baba analima" una mizani ___.', '6|sita', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ba-ba a-na-li-ma ni mizani 6.'],
+  ['Mshororo "Jua linawaka" una mizani ___.', '6|sita', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ju-a li-na-wa-ka ni mizani 6.'],
+  ['Mshororo "Kila siku" una mizani ___.', '4|nne', ['2', 'M_SHA_COUNT_WORDS'], ['8', 'M_SHA_COUNT_LETTERS'], ['3', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ki-la si-ku ni mizani 4.'],
+  ['Mshororo "Tunda tamu" una mizani ___.', '4|nne', ['2', 'M_SHA_COUNT_WORDS'], ['9', 'M_SHA_COUNT_LETTERS'], ['3', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: tu-nda ta-mu ni mizani 4.'],
+  ['Mshororo "Watoto wanacheza" una mizani ___.', '7|saba', ['2', 'M_SHA_COUNT_WORDS'], ['15', 'M_SHA_COUNT_LETTERS'], ['6', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: wa-to-to wa-na-che-za ni mizani 7.'],
+  ['Mshororo "Soma kwa bidii" una mizani ___.', '6|sita', ['3', 'M_SHA_COUNT_WORDS'], ['12', 'M_SHA_COUNT_LETTERS'], ['5', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: so-ma kwa bi-di-i ni mizani 6. Irabu mbili za bidii ni silabi mbili tofauti.'],
+  ['Mshororo "Rafiki yangu" una mizani ___.', '5|tano', ['2', 'M_SHA_COUNT_WORDS'], ['11', 'M_SHA_COUNT_LETTERS'], ['4', 'M_SHA_MISCOUNT'], 'Mizani ni silabi: ra-fi-ki ya-ngu ni mizani 5.'],
 ];
 const VINA = [
   ['Mishororo inayoishia "shambani" na "nyumbani" ina vina vya ___.', 'ani', ['sha', 'M_SHA_VINA_START'], ['nyu', 'M_SHA_VINA_START'], ['hakuna', 'M_SHA_VINA_WORD'], 'Vina ni sauti za mwisho zinazofanana: shambani na nyumbani zote zinaishia -ani.'],
@@ -230,11 +231,11 @@ export const FAMILIES = [
   kw({ id: 'kiswahili5.igizo.andika', cs: C_IGI, oc: 'd', kind: 'type-short', form: 'word', rung: 2, gen: passType('fact', { kind: 'igizo', hints: H('Jibu liko kwenye igizo.', 'Andika jibu fupi tu.') }) }),
   kw({ id: 'kiswahili5.igizo.nani.andika', cs: C_IGI, oc: 'd', kind: 'type-who', form: 'word', rung: 2, gen: passType('who', { kind: 'igizo', hints: H('Tafuta mstari huo kwenye igizo.', 'Andika jina la mhusika tu.') }) }),
   // ---- SHAIRI
-  ...trio('shairi.mizani', C_SHA, MIZ, { stem: 'Chagua idadi sahihi ya mizani.', gapStem: 'Andika idadi ya mizani:', oc: ['a', 'a', 'a'], topic: 'kuhusu mizani', hints: H('Mizani ni silabi: hesabu kila irabu.', 'Piga makofi kwa kila silabi: ma-ma a-na-pi-ka.') }),
+  ...trio('shairi.mizani', C_SHA, closedPool(MIZ), { stem: 'Chagua idadi sahihi ya mizani.', gapStem: 'Andika idadi ya mizani:', oc: ['a', 'a', 'a'], topic: 'kuhusu mizani', hints: H('Mizani ni silabi: hesabu kila irabu.', 'Piga makofi kwa kila silabi: ma-ma a-na-pi-ka.') }),
   ...trio('shairi.vina', C_SHA, VINA, { stem: 'Chagua vina sahihi.', gapStem: 'Andika vina:', oc: ['b', 'b', 'b'], tag: 'vina', topic: 'kuhusu vina', hints: H('Vina ni sauti za mwisho zinazofanana katika mishororo.', 'Sema maneno mawili kwa sauti na usikilize mwisho wake.') }),
   // ---- KUSOMA KWA UFASAHA (what a fluent reader does: the reading aloud itself is for the teacher)
   ...one('ufasaha.tambua', 'KUSOMA.T3_KUSOMA_KWA_UFASAHA.UFASAHA_VIPENGELE', UFS, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'tambua', hints: H('Msomaji mzuri husoma ili msikilizaji aelewe kila neno.', 'Alama za uakifishi zinaonyesha mahali pa kupumzika.') }),
   ...duo('ufasaha.sentensi', 'KUSOMA.T3_KUSOMA_KWA_UFASAHA.UFASAHA_VIPENGELE', UFS_S, { stem: 'Chagua sentensi sahihi kuhusu kusoma kwa ufasaha.', oc: ['a', 'a'], tag: 'sentensi', topic: 'kuhusu kusoma kwa ufasaha', hints: H('Msomaji mzuri husoma ili msikilizaji aelewe kila neno.', 'Kasi ifaayo na sauti ipasavyo si ya kupindukia.') }),
   // ---- KAMUSI
-  ...trio('kamusi', C_KAM, KAMUSI, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'a'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
+  ...trio('kamusi', C_KAM, closedPool(KAMUSI), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'b', 'a'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
 ];

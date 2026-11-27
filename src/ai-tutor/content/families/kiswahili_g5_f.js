@@ -7,6 +7,7 @@
 // docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g5_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -34,7 +35,7 @@ const BARUA = [
   ['Kichwa kifupi kinachosema baruapepe inahusu nini huandikwa katika sehemu ya "___".', 'Mada', ['Ujumbe', 'M_BAR_NO_SUBJECT'], ['Salamu', 'M_BAR_ORDER'], ['kona ya juu', 'M_BAR_LETTER_FORM'], 'Mada ni kichwa kifupi cha baruapepe.'],
   ['Mwili wa baruapepe huanza kwa ___.', 'salamu', ['hitimisho', 'M_BAR_ORDER'], ['jina la mwandishi', 'M_BAR_ORDER'], ['mada', 'M_BAR_NO_SUBJECT'], 'Mwili wa baruapepe huanza kwa salamu, kisha ujumbe.'],
   ['Baruapepe huisha kwa hitimisho na ___ la mwandishi.', 'jina', ['salamu', 'M_BAR_ORDER'], ['mada', 'M_BAR_NO_SUBJECT'], ['anwani', 'M_BAR_LETTER_FORM'], 'Baruapepe huisha kwa hitimisho kisha jina la mwandishi.'],
-  ['Maelezo kamili ya baruapepe huandikwa katika ___.', 'ujumbe', ['mada', 'M_BAR_NO_SUBJECT'], ['anwani', 'M_BAR_LETTER_FORM'], ['salamu', 'M_BAR_ORDER'], 'Ujumbe wote huandikwa katika mwili wa baruapepe. Mada ni kichwa kifupi tu.'],
+  ['Maelezo kamili ya baruapepe huandikwa katika ___.', 'ujumbe|mwili', ['mada', 'M_BAR_NO_SUBJECT'], ['anwani', 'M_BAR_LETTER_FORM'], ['salamu', 'M_BAR_ORDER'], 'Ujumbe wote huandikwa katika mwili wa baruapepe. Mada ni kichwa kifupi tu.'],
   ['Sehemu ya mada huja ___ ya ujumbe.', 'kabla', ['baada', 'M_BAR_ORDER'], ['mwishoni', 'M_BAR_ORDER'], ['ndani', 'M_BAR_NO_SUBJECT'], 'Mada huja juu, kabla ya ujumbe, ili mpokeaji ajue baruapepe inahusu nini.'],
 ];
 
@@ -76,11 +77,11 @@ const DIG_STATEMENT = [
 export const FAMILIES = [
   // ---- AINA ZA INSHA
   ...one('insha.kifungu', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', INSHA_TEXT, { stem: 'Chagua aina ya insha.', oc: 'a', tag: 'kifungu', rung: 2, hints: H('Je, kifungu kinamwelezea mtu, kinasimulia matukio, au kinaeleza jinsi ya kufanya kitu?', 'Wasifu humwelezea mtu, masimulizi husimulia kilichotokea, na maelezo hueleza jambo.') }),
-  ...trio('insha.maana', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', INSHA_DEF, { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Fikiria insha hiyo inafanya nini: kumwelezea mtu, kusimulia matukio, au kueleza jinsi ya kufanya kitu.', 'Aina tatu za insha zina majina tofauti.') }),
+  ...trio('insha.maana', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', letterPool(INSHA_DEF), { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Fikiria insha hiyo inafanya nini: kumwelezea mtu, kusimulia matukio, au kueleza jinsi ya kufanya kitu.', 'Aina tatu za insha zina majina tofauti.') }),
   // ---- BARUAPEPE
-  ...trio('baruapepe', 'KUANDI.T4_BARUAPEPE.BARUAPEPE', BARUA, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu muundo wa baruapepe', hints: H('Baruapepe ina sehemu kadhaa zenye mpangilio wake.', 'Baruapepe haitumii anwani kwenye kona kama barua ya karatasi.') }),
+  ...trio('baruapepe', 'KUANDI.T4_BARUAPEPE.BARUAPEPE', closedPool(BARUA), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu muundo wa baruapepe', hints: H('Baruapepe ina sehemu kadhaa zenye mpangilio wake.', 'Baruapepe haitumii anwani kwenye kona kama barua ya karatasi.') }),
   // ---- SEHEMU ZA TARAKILISHI
-  ...trio('tarakilishi.sehemu', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', TARA, { stem: 'Chagua sehemu ya tarakilishi inayokamilisha sentensi.', gapStem: 'Andika sehemu ya tarakilishi inayokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za tarakilishi', hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachoshika au unachotazama.') }),
+  ...trio('tarakilishi.sehemu', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', letterPool(TARA), { stem: 'Chagua sehemu ya tarakilishi inayokamilisha sentensi.', gapStem: 'Andika sehemu ya tarakilishi inayokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za tarakilishi', hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachoshika au unachotazama.') }),
   ...one('tarakilishi.kazi', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', TARA_FN, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'kazi', rung: 2, hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachofanya unapotumia sehemu hiyo.') }),
   // ---- USALAMA WA KIDIJITALI
   ...one('usalama.hali', 'KUSOMA.T4_KUSOMA_KWA_MAPANA.USALAMA_DIJITALI', DIG_SITUATION, { stem: 'Chagua hatua ya kiusalama.', oc: 'a', tag: 'hali', rung: 2, hints: H('Nenosiri na maelezo yako binafsi ni siri.', 'Mwonyeshe mtu mzima kabla ya kufungua kitu usichokijua.') }),

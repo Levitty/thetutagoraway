@@ -8,6 +8,7 @@
 // riddles and their answers: docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g5_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -100,25 +101,25 @@ const HES = [
   ['Mtoto wa shangazi yako anaitwa ___.', 'binamu', ['kaka', 'M_HES_COUSIN'], ['dada', 'M_HES_COUSIN'], ['mjomba', 'M_HES_SIDE'], 'Mtoto wa shangazi au mjomba ni binamu.'],
   ['Mtoto humsalimia babu kwa kusema ___.', 'shikamoo', ['marahaba', 'M_HES_GREETING'], ['hujambo', 'M_HES_GREETING'], ['kwaheri', 'M_HES_GREETING'], 'Mdogo humsalimia mkubwa kwa "shikamoo".'],
   ['Mtoto akisema "shikamoo", babu hujibu ___.', 'marahaba', ['shikamoo', 'M_HES_GREETING'], ['hujambo', 'M_HES_GREETING'], ['asante', 'M_HES_GREETING'], 'Mkubwa hujibu "shikamoo" kwa "marahaba".'],
-  ['Mama wa baba yako anaitwa ___.', 'bibi', ['shangazi', 'M_HES_SIDE'], ['mama mkubwa', 'M_HES_SIDE'], ['binamu', 'M_HES_COUSIN'], 'Mama wa baba (na wa mama) ni bibi.'],
+  ['Mama wa baba yako anaitwa ___.', 'bibi|nyanya', ['shangazi', 'M_HES_SIDE'], ['mama mkubwa', 'M_HES_SIDE'], ['binamu', 'M_HES_COUSIN'], 'Mama wa baba (na wa mama) ni bibi.'],
   ['Baba wa baba yako anaitwa ___.', 'babu', ['mjomba', 'M_HES_SIDE'], ['baba mkubwa', 'M_HES_SIDE'], ['binamu', 'M_HES_COUSIN'], 'Baba wa baba (na wa mama) ni babu.'],
 ];
 
 export const FAMILIES = [
   // ---- METHALI
-  ...trio('methali.kamilisha', 'KUSIKI.T5_METHALI.METHALI', METHALI_END, { stem: 'Chagua neno linalokamilisha methali.', gapStem: 'Andika neno linalokamilisha methali:', oc: ['a', 'a', 'a'], topic: 'kuhusu methali za bidii', hints: H('Sema methali yote tangu mwanzo.', 'Methali haibadiliki: kila neno liko mahali pake.') }),
+  ...trio('methali.kamilisha', 'KUSIKI.T5_METHALI.METHALI', closedPool(METHALI_END), { stem: 'Chagua neno linalokamilisha methali.', gapStem: 'Andika neno linalokamilisha methali:', oc: ['a', 'a', 'a'], topic: 'kuhusu methali za bidii', hints: H('Sema methali yote tangu mwanzo.', 'Methali haibadiliki: kila neno liko mahali pake.') }),
   ...one('methali.maana', 'KUSIKI.T5_METHALI.METHALI', METHALI_MEANING, { stem: 'Chagua maana sahihi.', oc: 'b', tag: 'maana', rung: 2, hints: H('Methali ina maana ya pili, si maneno yake peke yake.', 'Jiulize methali inafundisha nini kuhusu maisha.') }),
   // ---- NAHAU
-  ...trio('nahau.kamilisha', 'KUSIKI.T7_NAHAU.NAHAU', NAHAU_END, { stem: 'Chagua neno linalokamilisha nahau.', gapStem: 'Andika neno linalokamilisha nahau:', oc: ['a', 'a', 'a'], topic: 'kuhusu nahau', hints: H('Nahau haibadiliki: sema nahau yote.', 'Soma sentensi nzima kabla ya kuchagua.') }),
+  ...trio('nahau.kamilisha', 'KUSIKI.T7_NAHAU.NAHAU', closedPool(NAHAU_END), { stem: 'Chagua neno linalokamilisha nahau.', gapStem: 'Andika neno linalokamilisha nahau:', oc: ['a', 'a', 'a'], topic: 'kuhusu nahau', hints: H('Nahau haibadiliki: sema nahau yote.', 'Soma sentensi nzima kabla ya kuchagua.') }),
   ...one('nahau.maana', 'KUSIKI.T7_NAHAU.NAHAU', NAHAU_MEANING, { stem: 'Chagua maana sahihi.', oc: 'b', tag: 'maana', rung: 2, hints: H('Nahau ina maana tofauti na maneno yake.', 'Jiulize: je, kitu hicho kinatendeka kweli?') }),
   // ---- VISAWE
-  ...trio('visawe', 'KUSIKI.T8_VISAWE.VISAWE', VISAWE, { stem: 'Chagua kisawe sahihi.', gapStem: 'Andika kisawe kinachokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu visawe', hints: H('Kisawe ni neno lenye maana sawa na jingine.', 'Kinyume na neno linalohusiana si visawe.') }),
+  ...trio('visawe', 'KUSIKI.T8_VISAWE.VISAWE', letterPool(VISAWE), { stem: 'Chagua kisawe sahihi.', gapStem: 'Andika kisawe kinachokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu visawe', hints: H('Kisawe ni neno lenye maana sawa na jingine.', 'Kinyume na neno linalohusiana si visawe.') }),
   // ---- TASHBIHI
-  ...trio('tashbihi.kamilisha', 'KUSIKI.T10_TASHBIHI.TASHBIHI', TASH, { stem: 'Chagua neno linalokamilisha tashbihi.', gapStem: 'Andika neno linalokamilisha tashbihi:', oc: ['b', 'b', 'b'], topic: 'kuhusu tashbihi', hints: H('Tashbihi hulinganisha tabia na mnyama kwa neno kama.', 'Fikiria mnyama anayejulikana kwa tabia hiyo.') }),
+  ...trio('tashbihi.kamilisha', 'KUSIKI.T10_TASHBIHI.TASHBIHI', letterPool(TASH), { stem: 'Chagua neno linalokamilisha tashbihi.', gapStem: 'Andika neno linalokamilisha tashbihi:', oc: ['b', 'b', 'b'], topic: 'kuhusu tashbihi', hints: H('Tashbihi hulinganisha tabia na mnyama kwa neno kama.', 'Fikiria mnyama anayejulikana kwa tabia hiyo.') }),
   ...one('tashbihi.tambua', 'KUSIKI.T10_TASHBIHI.TASHBIHI', TASH_ID, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'tambua', hints: H('Tashbihi ina neno kama au mithili ya.', 'Tashbihi inaelezea tabia kwa kulinganisha, si kusema mtu ni mnyama.') }),
   // ---- VITENDAWILI
   ...one('vitendawili.tambua', 'KUSIKI.T3_VITENDAWILI.VITENDAWILI', VIT_ID, { stem: 'Chagua kitendawili.', oc: 'a', tag: 'tambua', hints: H('Kitendawili huficha jibu na huuliza "ni nini?".', 'Methali hufundisha, na nahau zina maana maalum, lakini hazina jibu la kutegua.') }),
   ...trio('vitendawili.jibu', 'KUSIKI.T3_VITENDAWILI.VITENDAWILI', VIT_ANS, { stem: 'Chagua jibu la kitendawili.', gapStem: 'Andika jibu la kitendawili:', oc: ['a', 'a', 'a'], tag: 'jibu', topic: 'kuhusu vitendawili na majibu yake', hints: H('Jibu lazima lilingane na kila sehemu ya kitendawili.', 'Jaribu kila jibu dhidi ya maneno yote ya kitendawili.') }),
   // ---- MANENO YA HESHIMA
-  ...trio('heshima', 'KUSIKI.T4_MANENO_YA_HESHIMA_NA.HESHIMA', HES, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu maneno ya heshima ya udugu', hints: H('Ndugu wa baba na ndugu wa mama wana majina tofauti.', 'Mdogo hutangulia kusalimia mkubwa, na mkubwa hujibu.') }),
+  ...trio('heshima', 'KUSIKI.T4_MANENO_YA_HESHIMA_NA.HESHIMA', closedPool(HES), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu maneno ya heshima ya udugu', hints: H('Ndugu wa baba na ndugu wa mama wana majina tofauti.', 'Mdogo hutangulia kusalimia mkubwa, na mkubwa hujibu.') }),
 ];

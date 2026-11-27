@@ -6,6 +6,7 @@
 // and the plurals of the U-ZI nouns: docs/qa/kiswahili-g5-native-check-2026-11-12.md.
 // ============================================================================
 import { trio, duo } from './kiswahili_g5_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 const PFX = 'Chagua kiambishi kinachokamilisha sentensi.';
@@ -94,12 +95,12 @@ const KUKU_PL = [
 ];
 
 export const FAMILIES = [
-  ...trio('ngeli.izi', 'SARUFI.T4_NGELI_YA_I_ZI.I_ZI', IZI, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'b', 'a'], topic: 'kuhusu ngeli ya I-ZI', hints: H('Nyumba, meza, barabara, taa na simu ni za ngeli ya I-ZI.', 'Umoja hutumia i-, na wingi hutumia zi-.') }),
+  ...trio('ngeli.izi', 'SARUFI.T4_NGELI_YA_I_ZI.I_ZI', closedPool(IZI), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'b', 'a'], topic: 'kuhusu ngeli ya I-ZI', hints: H('Nyumba, meza, barabara, taa na simu ni za ngeli ya I-ZI.', 'Umoja hutumia i-, na wingi hutumia zi-.') }),
   ...duo('ngeli.izi.wingi', 'SARUFI.T4_NGELI_YA_I_ZI.I_ZI', IZI_PL, { stem: 'Chagua sentensi sahihi ya wingi.', oc: ['c', 'c'], tag: 'wingi', topic: 'kuhusu wingi wa sentensi za I-ZI', hints: H('Nomino za I-ZI hazibadiliki katika wingi.', 'Kitenzi kinabadilika: i- inakuwa zi-.') }),
-  ...trio('ngeli.uzi', 'SARUFI.T5_NGELI_YA_U_ZI.U_ZI', UZI, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya U-ZI', hints: H('Ukuta, wimbo, ubao, ufunguo na uso ni za ngeli ya U-ZI.', 'Umoja hutumia u-, na wingi hutumia zi-.') }),
+  ...trio('ngeli.uzi', 'SARUFI.T5_NGELI_YA_U_ZI.U_ZI', closedPool(UZI), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya U-ZI', hints: H('Ukuta, wimbo, ubao, ufunguo na uso ni za ngeli ya U-ZI.', 'Umoja hutumia u-, na wingi hutumia zi-.') }),
   ...trio('ngeli.uzi.wingi', 'SARUFI.T5_NGELI_YA_U_ZI.U_ZI', UZI_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi unaokosekana:', oc: ['b', 'c', 'c'], tag: 'wingi', topic: 'kuhusu wingi wa nomino za U-ZI', hints: H('Wingi wa nomino za U-ZI haupati mi- wala ma-.', 'Sauti za mwanzo hubadilika, au u- huondolewa.') }),
-  ...trio('ngeli.uya', 'SARUFI.T6_NGELI_YA_U_YA.U_YA', UYA, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya U-YA', thinOk: false, hints: H('Ugonjwa, unyoya na uchungu ni za ngeli ya U-YA.', 'Umoja hutumia u-, na wingi hutumia ya-.') }),
+  ...trio('ngeli.uya', 'SARUFI.T6_NGELI_YA_U_YA.U_YA', closedPool(UYA), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya U-YA', thinOk: false, hints: H('Ugonjwa, unyoya na uchungu ni za ngeli ya U-YA.', 'Umoja hutumia u-, na wingi hutumia ya-.') }),
   ...trio('ngeli.uya.wingi', 'SARUFI.T6_NGELI_YA_U_YA.U_YA', UYA_PL, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'c', 'c'], tag: 'wingi', topic: 'kuhusu umoja na wingi wa nomino za U-YA', hints: H('Wingi wa nomino za U-YA huanza na ma-.', 'Umoja huanza na u-.') }),
-  ...trio('ngeli.kuku', 'SARUFI.T7_NGELI_YA_KU_KU.KU_KU', KUKU, { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya KU-KU', hints: H('Vitenzi-jina vinaanza na ku-.', 'Kitenzi hupatana na ku- kama neno linavyoanza.') }),
+  ...trio('ngeli.kuku', 'SARUFI.T7_NGELI_YA_KU_KU.KU_KU', closedPool(KUKU), { stem: PFX, gapStem: PFX_GAP, oc: ['a', 'a', 'a'], topic: 'kuhusu ngeli ya KU-KU', hints: H('Vitenzi-jina vinaanza na ku-.', 'Kitenzi hupatana na ku- kama neno linavyoanza.') }),
   ...trio('ngeli.kuku.wingi', 'SARUFI.T7_NGELI_YA_KU_KU.KU_KU', KUKU_PL, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'c', 'c'], tag: 'wingi', topic: 'kuhusu vitenzi-jina na wingi', hints: H('Vitenzi-jina havina wingi tofauti.', 'Neno hubaki vilevile.') }),
 ];
