@@ -102,6 +102,25 @@ Verdicts: docs/qa/blind-review/<subject>-g<N>.json. Sign-off sheets (Decision co
 3. Kiswahili Grade 7: all 21 find-the-mistake families built by S() (kiswahili_g7_lib.js) put the false step last every time.
 4. Maths g5c and g6d find-the-mistake families start with 'Practising "<skill name>":', added only to satisfy the quality gate (g5c_lib.js line 91, g6d_lib.js line 41).
 
+## Done 28 Nov (Maths G7-G9 and G1-G3)
+
+| Subject | Grade | Families reviewed | Keep | Fix | Drop | Wrong or non-unique key | Summary |
+|---|---|---|---|---|---|---|---|
+| Mathematics | G7 | 211 | 190 | 21 | 0 | 1 | docs/qa/blind-review-maths-g7-2026-11-28.md |
+| Mathematics | G8 (with the 2 g9.construct families tagged G8) | 178 | 164 | 14 | 0 | 0 | docs/qa/blind-review-maths-g8-2026-11-28.md |
+| Mathematics | G9 | 209 | 198 | 11 | 0 | 0 | docs/qa/blind-review-maths-g9-2026-11-28.md |
+| Mathematics | G1 | 15 | 11 | 4 | 0 | 0 | docs/qa/blind-review-maths-g1-2026-11-28.md |
+| Mathematics | G2 (g2 + g2c) | 31 | 30 | 1 | 0 | 0 | docs/qa/blind-review-maths-g2-2026-11-28.md |
+| Mathematics | G3 (g3 + g3c) | 25 | 24 | 1 | 0 | 0 | docs/qa/blind-review-maths-g3-2026-11-28.md |
+| **All** | | **669** | **617** | **52** | **0** | **1** | |
+
+Counted by the grade in each family's outcome code (the 27 Nov table counted G1-G3 as 64 and G8 as 178 a different way; every Maths family of Grades 1-3 and 7-9 is now covered). 668 of 669 fixed-seed draws, solved in Python before the key was read, agree with the key; the one that differs has a second defensible option (g7.construct.arc-reasons).
+
+**Cross-cutting, worth one fix each:**
+1. 23 Maths find-the-mistake families (14 in G7, 8 in G8, 1 in G9) keep the false step in one place in every draw. qa/builder-fixes moved the false step only in subject_kit.js, not in the Maths spot builders.
+2. Every Maths working carries its mistake into the later lines, so a later step is often false too, while several G9 questions say "One step is wrong". Ask "Which step has the first mistake?".
+3. **Regression on qa/builder-fixes (not on main):** child_text.js kidNumbers() rewrites any number with 7+ decimals, so g8c.dec.to-standard-form shows "a width of 0 m" (0.0000047 m) and g8c.dec.recurring-to-fraction shows "0.59..." for 0.59595959.... Narrow it to true binary floats before merging.
+
 ## Still to do (no blind review yet)
 
-Kiswahili G8 (155), G9 (92), G1-G3 (245); English G1-G3 (383), G7 wave (3), G8 (131), G9 (139); Mathematics G1-G3 (64), G7 (211), G8 (178), G9 (209); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). About 3,300 families.
+Kiswahili G8 (155), G9 (92), G1-G3 (245); English G1-G3 (383), G7 wave (3), G8 (131), G9 (139); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). About 3,300 families.
