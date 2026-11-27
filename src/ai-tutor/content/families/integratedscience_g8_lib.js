@@ -1,6 +1,6 @@
 // The family kit for Integrated Science Grade 8 (shared kit: subject_kit.js). sfam({ id, cs, form, rung, gen }) builds a family;
 // cs is the skill code without 'INTE.G8.'. choose, typed and spot write the gen(): see subject_kit.js.
-import { makeKit, pick, shuffle, tbl } from './subject_kit.js';
+import { makeKit, movable, pick, shuffle, tbl } from './subject_kit.js';
 import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.integratedscience.g8.js';
 import { SIGNED } from './integratedscience_g8_signed.js';
 
@@ -30,7 +30,7 @@ export const sp = (q, a, b, f, fix, mis) => {
 // T(tag, 'SUB.SKILL', ['M_CODE', ...], [hint1, hint2], directRows, storyRows, spotRows, oc?)  (19 Nov 2026, the depth-pass skills)
 // A direct or story row is [question, right, 'wrong|i', 'wrong|i', 'wrong|i', why?]: i is the index in the codes of the misconception
 // that wrong answer reveals, so every wrong option names its own. why (default: the second hint) is the reason shown.
-// A spot row is [question, true step, true step, false step, fix, i]; the false step moves place with the question.
+// A spot row is [question, true step, true step, false step, fix, i], true steps in the order of the work; the false step goes second or last.
 // oc is one outcome letter for all three families, or [direct, story, spot] letters.
 export const T = (tag, cs, codes, h, direct, story, spots, oc) => {
   const o = [].concat(oc || []);
@@ -40,15 +40,12 @@ export const T = (tag, cs, codes, h, direct, story, spots, oc) => {
     const why = w.length > 3 && !w[w.length - 1].includes('|') ? w.pop() : h[1];
     return [q, r, w.map(x => { const [t, i] = x.split('|'); return [t, code(Number(i))]; }), why];
   });
-  const spotCase = ([q, a, b, f, fix, i]) => {
-    const st = [[a, true], [b, true]];
-    st.splice([...q].reduce((x, ch) => x + ch.charCodeAt(0), 0) % 3, 0, [f, false]);
-    return [q, st, fix, code(i)];
-  };
+  // The false step goes second or last at random each draw, never first: the first step sets the scene (arrange() in subject_kit.js).
+  const spotCase = ([q, a, b, f, fix, i]) => movable([q, [[a, true], [b, true], [f, false]], fix, code(i)]);
   const hint = { h, s1: h[0] };
   return [
     fam(`${tag}.direct`, cs, 'direct', 1, choose(cases(direct), hint), ocOf(0)),
     fam(`${tag}.story`, cs, 'word', 2, choose(cases(story), hint), ocOf(1)),
     fam(`${tag}.spot`, cs, 'spot', 3, spot(spots.map(spotCase), hint), ocOf(2)),
-  ];
+  ].map(f => Object.assign(f, { builder: "T" }));
 };
