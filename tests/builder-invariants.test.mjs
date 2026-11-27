@@ -2,6 +2,7 @@
 // shared builders, not single questions (blind review, 27 Nov 2026: docs/qa/blind-review-queue-2026-11-27.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { allDraws, isTyped } from './lib/all-family-draws.mjs';
 import { splitCue, gapPlan, showCue, letterCue } from '../src/ai-tutor/content/families/gap_cue.js';
 
@@ -210,4 +211,57 @@ test('no family of any subject shows a hungry or deprived child (Whitestar audie
   const bad = [];
   for (const { f, p } of allDraws()) for (const t of childText(p)) { const w = audienceProblem(t); if (w) bad.push(`${f.id}: ${w}`); }
   assert.deepEqual(short(bad), []);
+});
+
+// 8. Typed gaps again (28 Nov 2026): the ~210 Grade 4-8 English and Grade 4-6 Kiswahili gap pools drawn as tap
+//    questions on 27 Nov were given cues ({cue}, closedPool, letterPool). A gap family may draw as a tap question only
+//    if it is listed here with its reason, so the list can only shrink.
+const TAP_ONLY_GAPS = {
+  'english4.ref.gap': 'answers are phrases with an article: a newspaper, the newspaper',
+  'english6.affix.gap': 'the gap is inside a word: a cue there would split it',
+  'english8.silent.gap': 'castle, write and knife have a silent e as well',
+  'kiswahili4.nomino.gap': 'any noun fits; the skill is telling which word is a noun',
+  'kiswahili4.vielezi.gap': 'any adverb fits (haraka, mbio, upesi)',
+  'kiswahili5.nomino.pekee.gap': 'any name fits',
+  'kiswahili5.nomino.kawaida.gap': 'any noun fits',
+  // Grades 1-3 Kiswahili (kiswahili_lower_kit.js): not yet cued
+  ...Object.fromEntries(['kiswahili1.wingi', 'kiswahili1.huyu', 'kiswahili1.wingi2', 'kiswahili1.angu', 'kiswahili1.kanusha', 'kiswahili1.hiki', 'kiswahili1.vitendo', 'kiswahili1.kinyume',
+    'kiswahili2.nafsi.kitenzi', 'kiswahili2.vifungu.milki', 'kiswahili2.huyo', 'kiswahili2.ako', 'kiswahili2.kanusha', 'kiswahili2.huu', 'kiswahili2.vielezi', 'kiswahili2.kinyume',
+    'kiswahili3.nafsi.kitenzi', 'kiswahili3.yule', 'kiswahili3.wingi4.kitenzi', 'kiswahili3.ake', 'kiswahili3.kanusha', 'kiswahili3.hili', 'kiswahili3.mahali', 'kiswahili3.kinyume'].map(k => [`${k}.gap`, 'lower kit, not yet cued'])),
+};
+const gapDraws = () => allDraws().filter(({ f, p }) => LANG.has(f.subject) && f.kind === 'type' && /___/.test(p.question));
+
+test('a type-the-gap family draws as a tap question only if it is listed with its reason (the list can only shrink)', () => {
+  const tapped = [...new Set(gapDraws().filter(({ p }) => !isTyped(p)).map(({ f }) => f.id))].sort();
+  assert.deepEqual(tapped.filter(id => !TAP_ONLY_GAPS[id]), [], 'a gap family that is not listed draws as a tap question');
+  assert.ok(tapped.length <= 31, `${tapped.length} tap-only gap families (31 on 28 Nov 2026, 212 the day before)`);
+  const stale = Object.keys(TAP_ONLY_GAPS).filter(id => !tapped.includes(id) && ALL_FAMILIES.some(f => f.id === id));
+  assert.deepEqual(stale, [], 'listed as tap only but now typed: take it off the list');
+});
+
+test('every typed gap has one accepted-answer set, no listed mistake in it, and its cue in the stem unless closed', () => {
+  const bad = [];
+  for (const { f, p } of gapDraws()) {
+    if (!isTyped(p)) continue;
+    const ok = new Set([p.answer, ...(p.accepts || [])].map(String));
+    if (!p.answer) bad.push(`${f.id}: no answer`);
+    for (const m of p.misconceptions || []) if (ok.has(String(m.when))) bad.push(`${f.id}: the mistake "${m.when}" is also accepted: ${p.question.slice(0, 70)}`);
+    if (!p.gapClosed && !/\([^()]+\)/.test(p.question)) bad.push(`${f.id}: no cue: ${p.question.slice(0, 70)}`);
+    if (!p.gapClosed && !/___ \([^()]+\)|\([^()]+\)"?$|\([^()]+\)\W*$/.test(p.question.replace(/"$/, ''))) bad.push(`${f.id}: the cue is not by the gap or at the end: ${p.question.slice(0, 70)}`);
+  }
+  assert.deepEqual(short(bad), []);
+});
+
+test('closedPool and letterPool mark a pool for every gap builder that reads it', async () => {
+  const { closedPool, letterPool } = await import('../src/ai-tutor/content/families/gap_cue.js');
+  const a = closedPool([['x ___.', 'y', ['z', 'M'], 'b']]), b = letterPool([]);
+  assert.equal(a.closed, true); assert.equal(b.letters, true);
+  for (const lib of ['eng_lib', 'english_g4_lib', 'english_g6_lib', 'english_g7_lib', 'english_g8_lib', 'kiswahili_g4_lib', 'kiswahili_g5_lib', 'kiswahili_g6_lib', 'kiswahili_lower_kit'])
+    assert.match(readFileSync(new URL(`../src/ai-tutor/content/families/${lib}.js`, import.meta.url), 'utf8'), /closed: closed \|\| pool\.closed, letters: letters \|\| pool\.letters/, lib);
+});
+
+import { asQuestion } from '../src/ai-tutor/content/families/core.js';
+test('"Do not ..." keeps its full stop; "Do you ..." becomes a question', () => {
+  assert.equal(asQuestion('Be careful. Do not hurt yourselves.'), 'Be careful. Do not hurt yourselves.');
+  assert.equal(asQuestion('Do you like tea.'), 'Do you like tea?');
 });
