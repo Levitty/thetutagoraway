@@ -73,7 +73,7 @@ const INTEGERS = [
         { text: `${x} ${Q < 0 ? '−' : '+'} ${Math.abs(Q)} = ${fm(V)}`, ok: V === x + Q },
       ];
       const fix = { product: 'A negative number times a positive number is negative, so the product in Step 1 is negative.', rewrite: 'Subtracting a negative number is the same as adding its positive. The sign in Step 2 should change to plus.', arith: `In Step 3 the sum ${x} ${Q < 0 ? '−' : '+'} ${Math.abs(Q)} was worked out the wrong way round.` }[type];
-      return { question: `${who.name} worked out ${x} − (−${y}) × ${z}. Which step has the mistake?`, working, mis: { product: 'M_NEG_TIMES_POS_POSITIVE', rewrite: 'M_MINUS_NEGATIVE_STAYS_MINUS', arith: 'SLIP' }[type], fix,
+      return { question: `${who.name} worked out ${x} − (−${y}) × ${z}. Which step has the first mistake?`, working, mis: { product: 'M_NEG_TIMES_POS_POSITIVE', rewrite: 'M_MINUS_NEGATIVE_STAYS_MINUS', arith: 'SLIP' }[type], fix,
         steps: [`Multiply first: (−${y}) × ${z} = −${y * z}.`, `${x} − (−${y * z}) = ${x} + ${y * z}.`, `${x} + ${y * z} = ${x + y * z}.`] };
     } }),
   fam({ id: 'g9.int.why-order', skill: 'G9_INTEGERS_COMBINED', outcome: 'MATH.G9.NUMBER.INTEGERS.b', cskill: 'MATH.G9.NUMBER.INTEGERS.INT_ORDER_OF_OPERATIONS', rung: 2, form: 'why',
@@ -127,7 +127,7 @@ const CUBES = [
         { text: `So (−${n})³ = ${fm(v2)}`, ok: v2 === v2 },
       ];
       const fix = { 'sq-sign': 'A negative number times a negative number is positive, so Step 1 should be positive.', 'sign-slip': 'A positive number times a negative number is negative, so Step 2 should be negative.', arith: `Step 1 added ${n} and ${n}. Squaring means multiplying the number by itself.` }[type];
-      return { question: `Below is ${who.name}'s working for (−${n})³. One step is wrong. Which one?`, working, mis: { 'sq-sign': 'M_NEGATIVE_CUBE_POSITIVE', 'sign-slip': 'M_NEGATIVE_CUBE_POSITIVE', arith: 'M_SQUARE_AS_DOUBLE' }[type], fix,
+      return { question: `Below is ${who.name}'s working for (−${n})³. Which step has the first mistake?`, working, mis: { 'sq-sign': 'M_NEGATIVE_CUBE_POSITIVE', 'sign-slip': 'M_NEGATIVE_CUBE_POSITIVE', arith: 'M_SQUARE_AS_DOUBLE' }[type], fix,
         steps: [`(−${n}) × (−${n}) = ${n * n}.`, `${n * n} × (−${n}) = −${n ** 3}.`, `So (−${n})³ = −${n ** 3}.`] };
     } }),
   fam({ id: 'g9.cubes.steps-decimal', skill: 'G8_CUBES_CUBE_ROOTS', outcome: 'MATH.G9.NUMBER.CUBES_AND_CUBE_ROOTS.a', cskill: 'MATH.G9.NUMBER.CUBES_AND_CUBE_ROOTS.CUBE_BY_MULTIPLICATION', rung: 2, form: 'steps',
@@ -412,7 +412,7 @@ const LOGS = [
         { text: `= ${m}`, ok: m === Math.round(Math.log10(X1)) },
       ];
       const fix = type === 'slip' ? `In Step 2, ${commas(a)} ${plus ? '×' : '÷'} ${commas(b)} is ${commas(X)}, not ${commas(X1)}.` : `In Step 3, log ${commas(X1)} is the power of 10 that gives ${commas(X1)}, which is ${k}, not ${commas(m)}.`;
-      return { question: `${who.name} simplified log ${commas(a)} ${op} log ${commas(b)} without a calculator. One step is wrong. Which one?`, working, mis: type === 'slip' ? 'SLIP' : 'M_LOG_AS_TENTH', fix,
+      return { question: `${who.name} simplified log ${commas(a)} ${op} log ${commas(b)} without a calculator. Which step has the first mistake?`, working, mis: type === 'slip' ? 'SLIP' : 'M_LOG_AS_TENTH', fix,
         steps: [`log ${commas(a)} ${op} log ${commas(b)} = log ${commas(X)}.`, `${commas(X)} = 10^${k}, so log ${commas(X)} = ${k}.`] };
     } }),
   fam({ id: 'g9.log.table-pattern', skill: 'G10_LOGARITHMS_INTRO', outcome: 'MATH.G9.NUMBER.INDICES_AND_LOGARITHMS.d', cskill: 'MATH.G9.NUMBER.INDICES_AND_LOGARITHMS.LOG_POWERS_OF_10', misMapped: false, reveals: ['M_LOG_SIGN_DROPPED', 'M_LOG_ZEROS_ONLY', 'M_LOG_DIGIT_COUNT', 'M_LOG_TIMES_TEN'], rung: 2, form: 'table', allowNegative: true,
@@ -735,7 +735,7 @@ const MATRICES = [
         { text: `The columns of A equal the rows of B, so A + B can be found`, ok: r === r2 && c === c2 },
       ];
       const fix = type === 'count' ? 'Two matrices can be added only if they have the same order. The same number of elements is not enough.' : 'Equal columns and rows is the rule for multiplying matrices. To add matrices, the orders must be the same.';
-      return { question: `${who.name} says matrix A (order ${ord(r, c)}) and matrix B (order ${ord(r2, c2)}) can be added. Here is ${who.her} reasoning. One step is wrong. Which one?`, working, mis: type === 'count' ? 'M_ELEMENT_COUNT_ENOUGH' : 'M_MULTIPLY_RULE_FOR_ADD', fix,
+      return { question: `${who.name} says matrix A (order ${ord(r, c)}) and matrix B (order ${ord(r2, c2)}) can be added. Here is ${who.her} reasoning. Which step has the first mistake?`, working, mis: type === 'count' ? 'M_ELEMENT_COUNT_ENOUGH' : 'M_MULTIPLY_RULE_FOR_ADD', fix,
         steps: [`The orders ${ord(r, c)} and ${ord(r2, c2)} are different.`, 'So A and B cannot be added.'] };
     } }),
   fam({ id: 'g9.mat.spot-subtract', skill: 'G11_MATRICES_OPS', outcome: 'MATH.G9.ALGEBR.MATRICES.e', cskill: 'MATH.G9.ALGEBR.MATRICES.MATRIX_ADD_SUBTRACT', rung: 2, form: 'spot',
@@ -756,7 +756,7 @@ const MATRICES = [
       }
       const fix = type === 'neg' ? 'Subtracting a negative number is the same as adding. The step with the negative number was worked out as a plain subtraction.' : 'In subtraction the order matters. The element of the second matrix is taken away from the element of the first.';
       const R = A.map((row, i) => row.map((x, j) => x - B[i][j]));
-      return { question: `${who.name} worked out ${mat(A)} − ${mat(B)} one element at a time. One step is wrong. Which one?`, working, mis: type === 'neg' ? 'M_MINUS_NEGATIVE_ELEMENT' : 'M_SUBTRACT_ORDER_SWAPPED', fix,
+      return { question: `${who.name} worked out ${mat(A)} − ${mat(B)} one element at a time. Which step has the first mistake?`, working, mis: type === 'neg' ? 'M_MINUS_NEGATIVE_ELEMENT' : 'M_SUBTRACT_ORDER_SWAPPED', fix,
         steps: [`The answer is ${mat(R)}.`, 'Subtract each element of the second matrix from the matching element of the first.'] };
     } }),
   fam({ id: 'g9.mat.solve-unknown', skill: 'G11_MATRICES_OPS', outcome: 'MATH.G9.ALGEBR.MATRICES.e', cskill: 'MATH.G9.ALGEBR.MATRICES.MATRIX_UNKNOWN_ELEMENTS', rung: 3, form: 'direct',
@@ -825,7 +825,7 @@ const LINES = [
         { text: `Gradient = ${type === 'multiply' ? `${fm(s1)} × ${fm(s2)}` : `${fm(s1)} ÷ ${fm(s2)}`} = ${fm(g)}`, ok: g === s1 / s2 },
       ];
       const fix = { 'dy-sign': `The change in y is y₂ − y₁ = ${y2} − ${br(y1)}. Step 1 took them the wrong way round.`, 'dx-sign': `The change in x is x₂ − x₁ = ${x2} − ${br(x1)}. Step 2 took them the wrong way round.`, multiply: 'Gradient is the change in y divided by the change in x. Step 3 multiplied.' }[type];
-      return { question: `${who.name} found the gradient of the line through (${x1}, ${y1}) and (${x2}, ${y2}). One step is wrong. Which one?`, working, mis: type === 'multiply' ? 'M_CHANGES_MULTIPLIED' : 'M_SUBTRACTION_ORDER_MIXED', fix,
+      return { question: `${who.name} found the gradient of the line through (${x1}, ${y1}) and (${x2}, ${y2}). Which step has the first mistake?`, working, mis: type === 'multiply' ? 'M_CHANGES_MULTIPLIED' : 'M_SUBTRACTION_ORDER_MIXED', fix,
         steps: [`Change in y: ${y2} − ${br(y1)} = ${fm(dy)}.`, `Change in x: ${x2} − ${br(x1)} = ${dx}. Gradient = ${fm(dy)} ÷ ${dx} = ${fm(m)}.`] };
     } }),
   fam({ id: 'g9.line.steps-two-points', skill: 'G8_EQUATION_OF_LINE', outcome: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.c', cskill: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.EQUATION_TWO_POINTS', rung: 2, form: 'steps',
@@ -884,7 +884,7 @@ const LINES = [
       ];
       const fix = { add: 'To find c, take m × x away from y. Step 2 added them.', sign: 'In Step 3, the value of c from Step 2 was written with the wrong sign in the equation.', product: 'm × x means multiply. Step 1 added instead.' }[type];
       const c = y1 - m * x1;
-      return { question: `${who.name} found the equation of the line through (${x1}, ${y1}) with gradient ${m}. One step is wrong. Which one?`, working, mis: { add: 'M_C_BY_ADDING', sign: 'M_C_SIGN_CHANGED', product: 'M_MX_AS_SUM_D' }[type], fix,
+      return { question: `${who.name} found the equation of the line through (${x1}, ${y1}) with gradient ${m}. Which step has the first mistake?`, working, mis: { add: 'M_C_BY_ADDING', sign: 'M_C_SIGN_CHANGED', product: 'M_MX_AS_SUM_D' }[type], fix,
         steps: [`m × x = ${br(m)} × ${x1} = ${fm(m * x1)}.`, `c = ${y1} − (${fm(m * x1)}) = ${fm(c)}, so the equation is ${eq(m, c)}.`] };
     } }),
   fam({ id: 'g9.line.steps-rearrange', skill: 'G8_EQUATION_OF_LINE', outcome: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.e', cskill: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.REARRANGE_Y_MX_C', rung: 2, form: 'steps',
@@ -912,7 +912,7 @@ const LINES = [
         { text: `m = ${fm(g)} and c = ${fm(ic)}`, ok: g === M2 && ic === C2 },
       ];
       const fix = { sign: `Adding ${a}x to both sides leaves the ${k} unchanged. Step 1 changed its sign.`, half: `In Step 2 every term must be divided by ${b}, including the constant.`, read: 'In y = mx + c, m is the number multiplying x and c is the constant. Step 3 swapped them.' }[type];
-      return { question: `${who.name} wants to write ${b}y − ${a}x = ${k} in the form y = mx + c. One step is wrong. Which one?`, working, mis: { sign: 'M_CONSTANT_SIGN_CHANGED', half: 'M_NOT_ALL_DIVIDED', read: 'M_M_C_READ_SWAPPED' }[type], fix,
+      return { question: `${who.name} wants to write ${b}y − ${a}x = ${k} in the form y = mx + c. Which step has the first mistake?`, working, mis: { sign: 'M_CONSTANT_SIGN_CHANGED', half: 'M_NOT_ALL_DIVIDED', read: 'M_M_C_READ_SWAPPED' }[type], fix,
         steps: [`${b}y = ${a}x + ${k}.`, `y = ${u}x + ${v}.`, `So m = ${u} and c = ${v}.`] };
     } }),
   fam({ id: 'g9.line.steps-intercepts', skill: 'G8_EQUATION_OF_LINE', outcome: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.g', cskill: 'MATH.G9.ALGEBR.EQUATIONS_OF_A_STRAIGHT_.INTERCEPTS', rung: 3, form: 'steps',
@@ -971,7 +971,7 @@ const INEQ = [
         { text: `The ${small ? 'largest' : 'smallest'} whole number that works is ${fm(N)}`, ok: N === good },
       ];
       const fix = { noflip: 'Dividing both sides of an inequality by a negative number reverses the sign. Step 2 kept it the same.', edge: `In Step 3, the sign in x ${sign2} ${fm(shownV)} ${sign2 === '<' || sign2 === '>' ? 'does not include' : 'includes'} ${fm(shownV)} itself, which changes the whole number that works.`, subtract: `Taking ${c} from both sides gives ${k} − ${c} on the right. Step 1 added instead.` }[type];
-      return { question: `Solve ${c} − ${m}x ${sign} ${k}. ${who.name} worked as shown below. One step is wrong. Which one?`, working, mis: { noflip: 'M_NO_FLIP_NEGATIVE', edge: 'M_BOUNDARY_INCLUDED_WRONG', subtract: 'M_CONSTANT_ADDED_NOT_SUBTRACTED' }[type], fix,
+      return { question: `Solve ${c} − ${m}x ${sign} ${k}. ${who.name} worked as shown below. Which step has the first mistake?`, working, mis: { noflip: 'M_NO_FLIP_NEGATIVE', edge: 'M_BOUNDARY_INCLUDED_WRONG', subtract: 'M_CONSTANT_ADDED_NOT_SUBTRACTED' }[type], fix,
         steps: [`Take ${c} from both sides: −${m}x ${sign} ${fm(r)}.`, `Divide by −${m} and reverse the sign: x ${FLIP[sign]} ${fm(r / -m)}.`] };
     } }),
   fam({ id: 'g9.ineq.why-reverse', skill: 'G8_INEQUALITIES', outcome: 'MATH.G9.ALGEBR.LINEAR_INEQUALITIES.a', cskill: 'MATH.G9.ALGEBR.LINEAR_INEQUALITIES.SOLVE_ONE_UNKNOWN', rung: 2, form: 'why',

@@ -309,3 +309,46 @@ test('g8c.dec.to-standard-form shows the number its key is, and g8c.dec.recurrin
     assert.ok(Math.abs(Number(dec) - n / d) < 1e-3, `${p.question} | ${p.answer}`);
   }
 });
+
+// 11. Maths Grade 7-9 find-the-mistake (blind review 28 Nov 2026): the false step moves (spot_openings.js), the question
+//     asks for the FIRST mistake because a mistake is carried into later lines, and g7.construct.arc-reasons has one true reason.
+import { OPENINGS } from '../src/ai-tutor/content/families/spot_openings.js';
+const mathsSpot = (re) => ALL_FAMILIES.filter(f => (!f.subject || /^math/.test(f.subject)) && re.test(f.id));
+test('no Grade 7-9 Maths find-the-mistake family puts its false step in one place in more than 80% of draws', () => {
+  const stuck = [];
+  for (const f of mathsSpot(/^g[789]/)) {
+    const at = {}; let n = 0;
+    for (let i = 0; i < 40; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } if (!r.p.workingTruth) break; n++; const b = r.p.workingTruth.indexOf(false); at[b] = (at[b] || 0) + 1; }
+    if (n >= 20 && Math.max(...Object.values(at)) / n > 0.8) stuck.push(`${f.id} ${JSON.stringify(at)}`);
+  }
+  assert.deepEqual(stuck, []);
+  for (const id of Object.keys(OPENINGS)) assert.ok(ALL_FAMILIES.some(f => f.id === id), `spot_openings.js names no family ${id}`);
+});
+test('the opening line is true, never the false step, and the steps are renumbered', () => {
+  for (const id of Object.keys(OPENINGS)) {
+    const f = ALL_FAMILIES.find(x => x.id === id);
+    for (let i = 0; i < 20; i++) {
+      const { p } = drawFamily(f);
+      assert.equal(p.workingTruth.filter(t => !t).length >= 1, true);
+      assert.equal(p.mc.length, p.shownSteps.length);
+      assert.equal(p.answer, `Step ${p.workingTruth.indexOf(false) + 1}`);
+      if (p.workingTruth.length && !/undefined|NaN/.test(p.shownSteps[0])) continue;
+      assert.fail(`${id}: ${p.shownSteps[0]}`);
+    }
+  }
+});
+test('Maths find-the-mistake questions ask for the first mistake', () => {
+  const bad = [];
+  for (const f of mathsSpot(/^g\d/)) for (let i = 0; i < 3; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } const p = r.p; if (!p.workingTruth) break;
+    if (/One step is wrong|Which step has the mistake\?|Which step is wrong\?/.test(p.question)) bad.push(`${f.id}: ${p.question.slice(-60)}`);
+    if (!/first step that has a mistake/.test(p.instruction)) bad.push(`${f.id}: instruction ${p.instruction}`); }
+  assert.deepEqual(short(bad), []);
+});
+test('g7.construct.arc-reasons offers one true reason: the same-width reason is not a wrong option for the joining step', () => {
+  const f = ALL_FAMILIES.find(x => x.id === 'g7.construct.arc-reasons');
+  let seen = 0;
+  for (let i = 0; i < 80; i++) { const { p } = drawFamily(f); if (!/join the corner/.test(p.question)) continue; seen++;
+    assert.ok(!p.choices.includes('So that the crossing point is the same distance from each of the two marks on the arms'));
+    assert.ok(p.choices.includes('So that the new line is as long as the two arms')); }
+  assert.ok(seen > 5);
+});

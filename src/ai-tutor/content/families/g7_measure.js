@@ -170,7 +170,7 @@ export const FAMILIES = [
     draw: () => ({ n: pick([1.5, 2.5, 3.5, 4.5, 6, 7.5, 8]), p: person() }),
     make: ({ n, p }) => {
       const m = round(n * 100, 3), bad = round(m * 10, 3), good = round(m * 100, 3);
-      return { question: `${p.name} changes ${n} Hm to centimetres, in two stages. Which step has the mistake?`,
+      return { question: `${p.name} changes ${n} Hm to centimetres, in two stages. Which step has the first mistake?`,
         working: [
           { text: `1 Hm = 100 m, so ${n} Hm = ${commas(m)} m`, ok: n * 100 === m },
           { text: `1 m = 100 cm, so ${commas(m)} m = ${commas(bad)} cm`, ok: bad === good },
@@ -320,7 +320,7 @@ export const FAMILIES = [
     draw: () => ({ n: pick([2, 3, 4, 2.5, 3.5, 4.5, 6]), p: person() }),
     make: ({ n, p }) => {
       const sq = 100 * 100, bad = 100;
-      return { question: `${p.name} changes ${n} m² to cm². Which step has the mistake?`,
+      return { question: `${p.name} changes ${n} m² to cm². Which step has the first mistake?`,
         working: [
           { text: '1 m = 100 cm', ok: true },
           { text: `1 m² = 100 cm²`, ok: bad === sq },
@@ -377,7 +377,7 @@ export const FAMILIES = [
     draw: () => { const a = randInt(6, 20), b = randInt(6, 20), h = randInt(3, 12) * 2; return a !== b ? { a, b, h, p: person() } : null; },
     make: ({ a, b, h, p }) => {
       const s = a + b, m = s * h, bad = m * 2, good = m / 2;
-      return { question: `${p.name} finds the area of a trapezium. The parallel sides are ${a} cm and ${b} cm long, and the height is ${h} cm. Which step has the mistake?`,
+      return { question: `${p.name} finds the area of a trapezium. The parallel sides are ${a} cm and ${b} cm long, and the height is ${h} cm. Which step has the first mistake?`,
         working: [
           { text: `Sum of parallel sides = ${a} + ${b} = ${s}`, ok: a + b === s },
           { text: `${s} × ${h} = ${m}`, ok: s * h === m },
@@ -522,7 +522,7 @@ export const FAMILIES = [
     draw: () => ({ n: pick([2, 3, 4, 2.5, 3.5, 5]), p: person() }),
     make: ({ n, p }) => {
       const bad = 300, good = 100 * 100 * 100;
-      return { question: `${p.name} changes ${n} m³ to cm³. Which step has the mistake?`,
+      return { question: `${p.name} changes ${n} m³ to cm³. Which step has the first mistake?`,
         working: [
           { text: '1 m = 100 cm', ok: true },
           { text: '1 m³ = 100 + 100 + 100 = 300 cm³', ok: bad === good },
@@ -726,7 +726,7 @@ export const FAMILIES = [
     make: ({ v, m, p }) => {
       const d = (v * m) / 60, bad = m / 100, good = m / 60;
       const shown = round(d / bad, 2);
-      return { question: `${p.name} rides a bicycle ${d} km in ${m} minutes. ${p.She} works out the speed in km/h. Which step has the mistake?`,
+      return { question: `${p.name} rides a bicycle ${d} km in ${m} minutes. ${p.She} works out the speed in km/h. Which step has the first mistake?`,
         working: [
           { text: 'Speed = distance ÷ time', ok: true },
           { text: `${m} minutes = ${m} ÷ 100 = ${bad} hours`, ok: round(bad, 4) === round(good, 4) },
@@ -831,7 +831,7 @@ export const FAMILIES = [
     draw: () => ({ c: randInt(10, 38), p: person() }),
     make: ({ c, p }) => {
       const bad = c - 273, good = c + 273;
-      return { question: `${p.name} changes ${c} °C to kelvin. Which step has the mistake?`,
+      return { question: `${p.name} changes ${c} °C to kelvin. Which step has the first mistake?`,
         working: [
           { text: 'Kelvin = Celsius − 273', ok: '−' === '+' },
           { text: `Kelvin = ${c} − 273 = ${bad}`, ok: bad === c - 273 },
@@ -900,7 +900,7 @@ export const FAMILIES = [
   fam({ id: 'g7.money.spot-percent-profit', skill: 'G7_MONEY', outcome: 'MATH.G7.MEASUR.MONEY.b', cskill: 'MATH.G7.MEASUR.MONEY.PERCENT_PROFIT_LOSS', rung: 3, form: 'spot',
     draw: () => { const c = pick([400, 500, 800, 1000, 1200, 2000]), pc = pick([10, 20, 25, 40, 50]); return { c, pc, pr: (c * pc) / 100, p: person() }; },
     make: ({ c, pc, pr, p }) => ({
-      question: `${p.name} found the percentage profit on a ${pick(['jacket', 'kettle', 'blanket'])} that was bought for ${sh(c)} and sold for ${sh(c + pr)}. The working is below. Which step is wrong?`,
+      question: `${p.name} found the percentage profit on a ${pick(['jacket', 'kettle', 'blanket'])} that was bought for ${sh(c)} and sold for ${sh(c + pr)}. The working is below. Which step has the first mistake?`,
       working: [
         { text: `Profit = ${c + pr} − ${c} = ${pr}`, ok: c + pr - c === pr },
         { text: `Profit ÷ buying price = ${pr} ÷ ${c} = ${pc / 100}`, ok: round(pr / c, 4) === pc / 100 },
@@ -965,7 +965,7 @@ export const FAMILIES = [
     draw: () => { const r = pick([3, 4, 5, 6, 8]), S = pick([120000, 240000, 300000, 450000]); return { r, S, p: person() }; },
     make: ({ r, S, p }) => {
       const bad = r / 10, good = r / 100;
-      return { question: `A land agent earns ${r}% commission on sales of ${sh(S)}. ${p.name} works out the commission. Which step has the mistake?`,
+      return { question: `A land agent earns ${r}% commission on sales of ${sh(S)}. ${p.name} works out the commission. Which step has the first mistake?`,
         working: [
           { text: 'Commission = rate × value of sales', ok: true },
           { text: `${r}% as a decimal = ${bad}`, ok: bad === good },

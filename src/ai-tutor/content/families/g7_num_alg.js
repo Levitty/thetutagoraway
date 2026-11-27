@@ -59,7 +59,7 @@ export const FAMILIES = [
     draw: () => ({ A: randInt(101, 899), B: randInt(11, 99), bug: pick([1, 2]), p: person() }),
     make: ({ A, B, bug, p }) => {
       const sa = bug === 1 ? A * 100 : A * 1000, sb = bug === 2 ? B * 10 : B, tot = sa + sb;
-      return { question: `${p.name} reads a number written in words: "${words(A)} thousand and ${words(B)}". ${p.She} writes it in figures. Which step has the mistake?`,
+      return { question: `${p.name} reads a number written in words: "${words(A)} thousand and ${words(B)}". ${p.She} writes it in figures. Which step has the first mistake?`,
         working: [
           { text: `${words(A)} thousand is ${commas(sa)}.`, ok: sa === A * 1000 },
           { text: `${words(B)} is ${sb}.`, ok: sb === B },
@@ -136,7 +136,7 @@ export const FAMILIES = [
     make: ({ fm, g, s, bags, per, bug, p }) => {
       const t1 = bags * per, t2 = t1 - g;
       const s2 = bug === 'A' ? t1 + g : t2, s3 = bug === 'B' ? s2 * fm : s2 / fm;
-      return { question: `${p.name} has ${bags} bags with ${per} mangoes in each bag. ${p.She} gives away ${g} mangoes and shares the rest equally among ${fm} families. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `${p.name} has ${bags} bags with ${per} mangoes in each bag. ${p.She} gives away ${g} mangoes and shares the rest equally among ${fm} families. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `Mangoes in all: ${bags} × ${per} = ${t1}.`, ok: t1 === bags * per },
           { text: `Take away the ${g} given away: ${t1} ${bug === 'A' ? '+' : '−'} ${g} = ${s2}.`, ok: s2 === t1 - g },
@@ -220,7 +220,7 @@ export const FAMILIES = [
     },
     make: ({ ds, N, p }) => {
       const [a, b, c, d] = ds, s1 = a + c, s2 = b + d, tot = s1 + s2, diff = Math.abs(s1 - s2), yes = tot % 11 === 0;
-      return { question: `${p.name} tests whether ${commas(N)} is divisible by 11. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `${p.name} tests whether ${commas(N)} is divisible by 11. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `Add the digits in places 1 and 3: ${a} + ${c} = ${s1}.`, ok: true },
           { text: `Add the digits in places 2 and 4: ${b} + ${d} = ${s2}.`, ok: true },
@@ -257,7 +257,7 @@ export const FAMILIES = [
       const m = 9 * r, N = 4 * m;
       const f3 = bug === 'composite' ? [r, 9] : [3, r], claim = f3.every(isPrime);
       const prod = f3.reduce((x, y) => x * y, 1);
-      return { question: `${p.name} writes ${N} as a product of prime factors. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `${p.name} writes ${N} as a product of prime factors. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `${N} = 2 × ${N / 2}.`, ok: true },
           { text: `${N / 2} = 2 × ${m}.`, ok: 2 * m === N / 2 },
@@ -608,7 +608,7 @@ export const FAMILIES = [
     make: ({ dp, a, p }) => {
       const x = round(a / 10 ** dp, 3), shownDp = dp, num = a * a, shown = round(num / 10 ** shownDp, 6);
       const fmt = (v) => String(round(v, 6));
-      return { question: `${p.name} works out the square of ${fmt(x)}. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `${p.name} works out the square of ${fmt(x)}. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `Ignore the point: ${a} × ${a} = ${num}.`, ok: num === a * a },
           { text: `${fmt(x)} has ${dp} decimal place${dp > 1 ? 's' : ''}, so its square has ${shownDp} decimal place${shownDp > 1 ? 's' : ''}.`, ok: shownDp === 2 * dp },
@@ -707,7 +707,7 @@ export const FAMILIES = [
       const s = a + b;
       const step3 = bug === 'unlike' ? `= 2 × ${s + 1}x.` : `= 2 × (x + ${s}).`;
       const step4 = bug === 'unlike' ? `= ${2 * (s + 1)}x.` : `= 2x + ${s}.`;
-      return { question: `A rectangular plot has a length of (x + ${a}) m and a width of ${b} m. A fence goes all the way round it. ${p.name} writes an expression for the length of the fence. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `A rectangular plot has a length of (x + ${a}) m and a width of ${b} m. A fence goes all the way round it. ${p.name} writes an expression for the length of the fence. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: 'Fence = 2 × (length + width).', ok: true },
           { text: `= 2 × (x + ${a} + ${b}).`, ok: true },
@@ -757,7 +757,7 @@ export const FAMILIES = [
     draw: () => { const n0 = randInt(5, 30); return { n0, S: 3 * n0 + 3, bug: pick(['divide', 'move']), p: person() }; },
     make: ({ n0, S, bug, p }) => {
       const k2 = 3, r3 = bug === 'move' ? S + 3 : S - k2, n4 = bug === 'divide' ? r3 * 3 : r3 / 3;
-      return { question: `The sum of three consecutive whole numbers is ${S}. ${p.name} takes n as the smallest number, forms an equation and solves it. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `The sum of three consecutive whole numbers is ${S}. ${p.name} takes n as the smallest number, forms an equation and solves it. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: 'The numbers are n, n + 1 and n + 2.', ok: true },
           { text: 'Add them: n + (n + 1) + (n + 2) = 3n + 3.', ok: true },
@@ -784,7 +784,7 @@ export const FAMILIES = [
     draw: () => { const dd = pick([2, 3, 4]), q = randInt(1, 4), u = randInt(1, 3), x0 = randInt(2 * u + 1, 2 * u + 8); return { p: q + dd, q, c: dd * u, d: dd * (x0 - u), dd, x0, bug: pick(['sign', 'divide']), who: person() }; },
     make: ({ p, q, c, d, dd, x0, bug, who }) => {
       const s2 = bug === 'sign' ? d - c : d + c, s3 = bug === 'divide' ? s2 * dd : s2 / dd;
-      return { question: `${who.name} solves the equation ${p}x − ${c} = ${q === 1 ? '' : q}x + ${d}. Here is ${who.her} working. Which step has the mistake?`,
+      return { question: `${who.name} solves the equation ${p}x − ${c} = ${q === 1 ? '' : q}x + ${d}. Here is ${who.her} working. Which step has the first mistake?`,
         working: [
           { text: `Take away ${q === 1 ? '' : q}x from both sides: ${dd}x − ${c} = ${d}.`, ok: true },
           { text: `Add ${c} to both sides: ${dd}x = ${d} ${bug === 'sign' ? '−' : '+'} ${c} = ${s2}.`, ok: s2 === d + c },
@@ -876,7 +876,7 @@ export const FAMILIES = [
     draw: () => { const T = pick([120, 150, 200, 240]), c = randInt(31, 99); return { T, c, bug: pick(['symbol', 'subtract']), p: person() }; },
     make: ({ T, c, bug, p }) => {
       const left = bug === 'subtract' ? T + c : T - c, sym = bug === 'symbol' ? '≥' : '≤';
-      return { question: `A hall has ${T} seats and ${c} are taken. At most n more people can sit down. ${p.name} writes an inequality for n. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `A hall has ${T} seats and ${c} are taken. At most n more people can sit down. ${p.name} writes an inequality for n. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `Seats left: ${T} − ${c} = ${left}.`, ok: left === T - c },
           { text: `The new people, n, can fill up to the seats left, but not more than that.`, ok: true },
@@ -1009,7 +1009,7 @@ export const FAMILIES = [
       const ints = []; for (let k = Math.floor(L); k <= H; k++) if (k > L && k <= H) ints.push(k);
       const shown = bug === 'list' ? [t, ...Array.from({ length: h - t }, (_, i) => t + 1 + i)] : ints;
       const trueInts = Array.from({ length: h - t }, (_, i) => t + 1 + i);
-      return { question: `${p.name} solves the compound inequality ${lo} < ${a}x + ${c} ≤ ${hi} and lists the whole numbers that fit. Here is ${p.her} working. Which step has the mistake?`,
+      return { question: `${p.name} solves the compound inequality ${lo} < ${a}x + ${c} ≤ ${hi} and lists the whole numbers that fit. Here is ${p.her} working. Which step has the first mistake?`,
         working: [
           { text: `Take away ${c} from all three parts: ${slo} < ${a}x ≤ ${shi}.`, ok: slo === lo - c },
           { text: `Divide all three parts by ${a}: ${L} < x ≤ ${H}.`, ok: L === slo / a && H === shi / a },

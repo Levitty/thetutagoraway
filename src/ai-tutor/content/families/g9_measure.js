@@ -54,7 +54,7 @@ export const FAMILIES = [
     make: ({ s, a, kind, who }) => {
       const n = kind === 'count' ? 6 : 5, f = kind === 'half' ? 1 : 0.5;
       const tri = round(f * s * a, 2), total = round(n * tri, 2);
-      return { question: `${who.name} cuts a regular pentagon into triangles from its centre. A side is ${s} cm and each triangle is ${a} cm high. Here is the working for the area of the pentagon. Which step has the mistake?`,
+      return { question: `${who.name} cuts a regular pentagon into triangles from its centre. A side is ${s} cm and each triangle is ${a} cm high. Here is the working for the area of the pentagon. Which step has the first mistake?`,
         working: [
           { text: `A regular pentagon is split into ${n} equal triangles.`, ok: n === 5 },
           { text: f === 0.5 ? `Area of one triangle = ½ × ${s} × ${a}` : `Area of one triangle = ${s} × ${a}`, ok: f === 0.5 },
@@ -129,7 +129,7 @@ export const FAMILIES = [
     make: ({ b, h, l, kind, who }) => {
       const used = kind === 'vertical' ? h : l, nf = kind === 'faces' ? 3 : 4;
       const face = (b * used) / 2, fs = nf * face, base = kind === 'base' ? 2 * b : b * b, tot = fs + base;
-      return { question: `${who.name} covers a closed pyramid with card. The base is a square of ${b} cm. The pyramid stands ${h} cm tall and each sloping face is ${l} cm from the edge of the base to the top. The working for the card needed is shown. Which step has the mistake?`,
+      return { question: `${who.name} covers a closed pyramid with card. The base is a square of ${b} cm. The pyramid stands ${h} cm tall and each sloping face is ${l} cm from the edge of the base to the top. The working for the card needed is shown. Which step has the first mistake?`,
         working: [
           { text: `Area of one triangular face = ½ × ${b} × ${used} = ${T(face)} cm²`, ok: used === l },
           { text: `${nf} faces = ${nf} × ${T(face)} = ${T(fs)} cm²`, ok: nf === 4 },
@@ -285,7 +285,7 @@ export const FAMILIES = [
     make: ({ b, h, L, kind, who }) => {
       const area = kind === 'half' ? b * h : (b * h) / 2;
       const vol = kind === 'times' ? area + L : area * L, lit = kind === 'litres' ? vol / 100 : vol / 1000;
-      return { question: `${who.name} is asked how many litres a water tank holds. It is a prism ${L} cm long. Each end is a triangle with a base of ${b} cm and a height of ${h} cm. The working is shown. Which step has the mistake?`,
+      return { question: `${who.name} is asked how many litres a water tank holds. It is a prism ${L} cm long. Each end is a triangle with a base of ${b} cm and a height of ${h} cm. The working is shown. Which step has the first mistake?`,
         working: [
           { text: kind === 'half' ? `Area of the end = ${b} × ${h} = ${T(area)} cm²` : `Area of the end = ½ × ${b} × ${h} = ${T(area)} cm²`, ok: area === (b * h) / 2 },
           { text: kind === 'times' ? `Volume = ${T(area)} + ${L} = ${T(vol)} cm³` : `Volume = ${T(area)} × ${L} = ${T(vol)} cm³`, ok: vol === area * L },
@@ -591,7 +591,7 @@ export const FAMILIES = [
     draw: () => { const [a, b, D] = pick(ROADS); const v1 = pick([40, 50, 80, 100]), v2 = pick([40, 50, 80, 100]); if (v1 === v2 || !dp(D / v1, 2) || !dp(D / v2, 2)) return null; return { a, b, D, v1, v2, kind: pick(['once', 'speeds']), who: person() }; },
     make: ({ a, b, D, v1, v2, kind, who }) => {
       const Tt = round(D / v1 + D / v2, 3), dist = kind === 'once' ? D : 2 * D, shown = kind === 'speeds' ? (v1 + v2) / 2 : round(dist / Tt, 1);
-      return { question: `${who.name} drives from ${a} to ${b} at ${v1} km/h. ${who.She} drives back along the same road at ${v2} km/h. The road is ${D} km long. The working for the average speed of the whole trip is shown. Which step has the mistake?`,
+      return { question: `${who.name} drives from ${a} to ${b} at ${v1} km/h. ${who.She} drives back along the same road at ${v2} km/h. The road is ${D} km long. The working for the average speed of the whole trip is shown. Which step has the first mistake?`,
         working: [
           { text: kind === 'once' ? `Distance there and back = ${D} km` : `Distance there and back = 2 × ${D} = ${dist} km`, ok: dist === 2 * D },
           { text: `Time = ${D} ÷ ${v1} + ${D} ÷ ${v2} = ${T(round(D / v1, 3))} + ${T(round(D / v2, 3))} = ${T(Tt)} hours`, ok: true },
@@ -734,7 +734,7 @@ export const FAMILIES = [
       const a = base[1], b = Math.abs(other[1]), trueDiff = a + b, shownDiff = kind === 'hemisphere' ? b - a : trueDiff;
       const mins = kind === 'perdeg' ? shownDiff : 4 * shownDiff, h = Math.floor(mins / 60), m = mins % 60;
       const behind = kind !== 'direction', t = behind ? 720 - mins : 720 + mins;
-      return { question: `It is 12:00 noon local time in ${base[0]}, on longitude ${base[1]}°E. ${who.name} works out the local time in ${other[0]}, on longitude ${b}°W. The working is shown. Which step has the mistake?`,
+      return { question: `It is 12:00 noon local time in ${base[0]}, on longitude ${base[1]}°E. ${who.name} works out the local time in ${other[0]}, on longitude ${b}°W. The working is shown. Which step has the first mistake?`,
         working: [
           { text: kind === 'hemisphere' ? `${base[0]} is east and ${other[0]} is west of 0°, so the difference in longitude is ${b} − ${a} = ${shownDiff}°` : `${base[0]} is east and ${other[0]} is west of 0°, so the difference in longitude is ${a} + ${b} = ${shownDiff}°`, ok: shownDiff === trueDiff },
           { text: kind === 'perdeg' ? `Time difference = ${shownDiff} × 1 = ${mins} minutes` : `Time difference = ${shownDiff} × 4 = ${mins} minutes`, ok: mins === shownDiff * 4 },
@@ -878,7 +878,7 @@ export const FAMILIES = [
     draw: () => { const V = pick([20000, 40000, 50000, 80000]), du = pick([10, 25]), ex = pick([10, 20]), kind = pick(['excise', 'vat']); const D = (V * du) / 100, E = ((V + D) * ex) / 100; return Number.isInteger(E) && Number.isInteger(((V + D + E) * 16) / 100) && Number.isInteger((V * ex) / 100) ? { V, du, ex, kind, D, who: person() } : null; },
     make: ({ V, du, ex, kind, D, who }) => {
       const E = kind === 'excise' ? (V * ex) / 100 : ((V + D) * ex) / 100, Vt = kind === 'vat' ? (V * 16) / 100 : ((V + D + E) * 16) / 100, tot = V + D + E + Vt;
-      return { question: `${who.name} works out the taxes on an imported machine with a customs value of ${sh(V)}. The rules: import duty is ${du}% of the customs value. Excise duty is ${ex}% of the customs value plus the import duty. VAT is 16% of everything so far, with the excise duty included. Which step has the mistake?`,
+      return { question: `${who.name} works out the taxes on an imported machine with a customs value of ${sh(V)}. The rules: import duty is ${du}% of the customs value. Excise duty is ${ex}% of the customs value plus the import duty. VAT is 16% of everything so far, with the excise duty included. Which step has the first mistake?`,
         working: [
           { text: `Import duty = ${du}% of ${commas(V)} = ${commas(D)}`, ok: D === (V * du) / 100 },
           { text: kind === 'excise' ? `Excise duty = ${ex}% of ${commas(V)} = ${commas(E)}` : `Excise duty = ${ex}% of ${commas(V + D)} = ${commas(E)}`, ok: E === ((V + D) * ex) / 100 },

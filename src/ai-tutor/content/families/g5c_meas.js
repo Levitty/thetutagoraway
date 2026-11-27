@@ -181,7 +181,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.masc.gram.spot', cs: `${M}MASS.MASS_GRAMME_RECOGNISE`, form: 'spot', rung: 3,
     gen: () => {
       const n = pick([250, 500, 100]), p = person();
-      return { question: `A packet of tea leaves is labelled ${n} g. ${p.name} describes it. Which step has the mistake?`,
+      return { question: `A packet of tea leaves is labelled ${n} g. ${p.name} describes it. Which step has the first mistake?`,
         working: [{ text: 'Step 1: The label has a number and a unit.', ok: true }, { text: `Step 2: The unit g is kilogrammes, so the packet has a mass of ${n} kg.`, ok: false }, { text: `Step 3: A ${n} kg packet is a very heavy tea packet.`, ok: true }],
         fix: `g stands for grammes, not kilogrammes. The packet is ${n} g, a small light packet.`, mis: 'M_G_KG_SYMBOL_SWAP', hints: ['Does a tea packet really weigh that much?'], steps: [`${n} g.`] };
     } }),
@@ -337,7 +337,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.timc.read.spot', cs: `${M}TIME.READ_SECONDS_ANALOGUE`, form: 'spot', rung: 3,
     gen: () => {
       const n = randInt(2, 10), k = randInt(1, 4), p = person();
-      return { question: `${p.name} reads the second hand, which is ${k} small marks past the ${n}. Which step has the mistake?`,
+      return { question: `${p.name} reads the second hand, which is ${k} small marks past the ${n}. Which step has the first mistake?`,
         working: [{ text: `Step 1: The hand is past the ${n}.`, ok: true }, { text: `Step 2: Add ${k} to ${n}, as the marks are worth 1 each. ${n} + ${k} = ${n + k}.`, ok: false }, { text: `Step 3: The clock shows ${n + k} seconds.`, ok: true }],
         fix: `The ${n} stands for ${n * 5} seconds. Add the ${k} marks to that: ${n * 5 + k} seconds.`, mis: 'M_SMALL_MARKS_ADDED_TO_NUMERAL', hints: ['What does the numeral on the second hand stand for?'], steps: [`${n * 5 + k} seconds.`] };
     } }),
@@ -405,7 +405,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.arec.cover.spot', cs: `${M}AREA.AREA_COVER_AND_COUNT`, form: 'spot', rung: 3,
     gen: () => {
       const l = randInt(4, 7), w = randInt(3, 5), p = person();
-      return { question: `${p.name} counts the squares in a ${l} by ${w} rectangle on 1 cm grid paper. Which step has the mistake?`,
+      return { question: `${p.name} counts the squares in a ${l} by ${w} rectangle on 1 cm grid paper. Which step has the first mistake?`,
         working: [{ text: `Step 1: The rectangle is ${l} squares long and ${w} squares wide.`, ok: true }, { text: `Step 2: Count only the squares along the edge: 2 × ${l} + 2 × ${w} − 4 = ${2 * l + 2 * w - 4}.`, ok: false }, { text: `Step 3: The area is ${2 * l + 2 * w - 4} cm².`, ok: true }],
         fix: `All the squares must be counted, inside and edge: ${l} × ${w} = ${l * w} cm².`, mis: 'M_COUNT_BORDER_ONLY', hints: ['Do the inside squares count?'], steps: [`${l * w} cm².`] };
     } }),
@@ -587,7 +587,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.volc.calc.spot', cs: `${M}VOLUME.CUBOID_VOLUME_CALC`, form: 'spot', rung: 3,
     gen: () => {
       const l = randInt(5, 9), w = randInt(3, 6), h = randInt(2, 5), p = person();
-      return { question: `${p.name} works out the volume of a cuboid ${l} cm long, ${w} cm wide and ${h} cm high. Which step has the mistake?`,
+      return { question: `${p.name} works out the volume of a cuboid ${l} cm long, ${w} cm wide and ${h} cm high. Which step has the first mistake?`,
         working: [{ text: `Step 1: Volume uses length, width and height.`, ok: true }, { text: `Step 2: Add them: ${l} + ${w} + ${h} = ${l + w + h}.`, ok: false }, { text: `Step 3: The volume is ${l + w + h} cm³.`, ok: true }],
         fix: `Multiply the three: ${l} × ${w} × ${h} = ${l * w * h} cm³.`, mis: 'M_ADD_DIMENSIONS', hints: ['Do we add or multiply for volume?'], steps: [`${l * w * h} cm³.`] };
     } }),

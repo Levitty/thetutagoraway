@@ -121,7 +121,7 @@ export const FAMILIES = [
       const c1 = m === 0 ? c / 2 : c, f = m === 1 ? k : 1 / k;
       const a3 = m === 1 ? c1 * k : c1 / k;
       return {
-        question: `${p.name} cuts a slice from a round cake of radius ${r} cm. The slice has an angle of ${th}° at its point. ${p.She} works out the length of the curved crust, using π = 22/7. Which step has the mistake?`,
+        question: `${p.name} cuts a slice from a round cake of radius ${r} cm. The slice has an angle of ${th}° at its point. ${p.She} works out the length of the curved crust, using π = 22/7. Which step has the first mistake?`,
         working: [
           { text: m === 0 ? `Circumference = 22/7 × ${r} = ${c1} cm` : `Circumference = 2 × 22/7 × ${r} = ${c1} cm`, ok: c1 === c },
           { text: m === 1 ? `Fraction of the circle: 360 ÷ ${th} = ${k}` : `Fraction of the circle: ${th} ÷ 360 = 1/${k}`, ok: f === 1 / k },
@@ -300,7 +300,7 @@ export const FAMILIES = [
       const shown = faces.map(([a, b], i) => (i === m ? a * b : 2 * a * b));
       const total = shown[0] + shown[1] + shown[2];
       return {
-        question: `${p.name} wraps a gift in paper with no overlap. The gift is a box shaped like a cuboid, ${l} cm by ${w} cm by ${h} cm. ${p.She} works out how much paper covers the box. Which step has the mistake?`,
+        question: `${p.name} wraps a gift in paper with no overlap. The gift is a box shaped like a cuboid, ${l} cm by ${w} cm by ${h} cm. ${p.She} works out how much paper covers the box. Which step has the first mistake?`,
         working: [
           ...faces.map(([a, b, name], i) => ({ text: i === m ? `${name}: ${a} × ${b} = ${a * b} cm²` : `${name}: 2 × ${a} × ${b} = ${2 * a * b} cm²`, ok: shown[i] === 2 * a * b })),
           { text: `Total: ${shown[0]} + ${shown[1]} + ${shown[2]} = ${total} cm²`, ok: shown[0] + shown[1] + shown[2] === total },
@@ -375,7 +375,7 @@ export const FAMILIES = [
     make: ({ b, h, s, L, m, p }) => {
       const tri = m === 0 ? b * h : (b * h) / 2, two = 2 * tri, rectLen = m === 1 ? b + h : b + h + s, rect = rectLen * L, tot = two + rect;
       return {
-        question: `${p.name} finds the total surface area of a closed triangular prism. The ends are right-angled triangles with sides ${b} cm, ${h} cm and ${s} cm. The prism is ${L} cm long. Which step has the mistake?`,
+        question: `${p.name} finds the total surface area of a closed triangular prism. The ends are right-angled triangles with sides ${b} cm, ${h} cm and ${s} cm. The prism is ${L} cm long. Which step has the first mistake?`,
         working: [
           { text: m === 0 ? `One triangle: ${b} × ${h} = ${tri} cm²` : `One triangle: 1/2 × ${b} × ${h} = ${tri} cm²`, ok: tri === (b * h) / 2 },
           { text: `Two triangles: 2 × ${tri} = ${two} cm²`, ok: two === 2 * tri },
@@ -691,7 +691,7 @@ export const FAMILIES = [
       const mx = m * x, y = mx - c;
       const s2 = k === 0 ? -mx : mx, s3 = s2 - c;
       return {
-        question: `${p.name} completes a table of values for the line y = ${m}x − ${c}. ${p.She} works out y when x = ${x}. Which step has the mistake?`,
+        question: `${p.name} completes a table of values for the line y = ${m}x − ${c}. ${p.She} works out y when x = ${x}. Which step has the first mistake?`,
         working: [
           { text: `Put x = ${x} into the equation: y = ${m} × (${x}) − ${c}`, ok: true },
           { text: `${m} × (${x}) = ${s2}`, ok: s2 === mx },
@@ -842,7 +842,7 @@ export const FAMILIES = [
     make: ({ m, k, p }) => {
       const cm = k === 0 ? m * 10 : m * 100, ratio = k === 1 ? `${m * 100} : 1` : `1 : ${cm}`;
       return {
-        question: `A plan of the school field says: "1 cm represents ${m} m". ${p.name} wants to write this scale as a ratio, 1 : n, and does it in steps. Which step has the mistake?`,
+        question: `A plan of the school field says: "1 cm represents ${m} m". ${p.name} wants to write this scale as a ratio, 1 : n, and does it in steps. Which step has the first mistake?`,
         working: [
           { text: `1 cm on the drawing stands for ${m} m on the ground`, ok: true },
           { text: `${m} m = ${m} × ${k === 0 ? 10 : 100} = ${cm} cm`, ok: k !== 0 },

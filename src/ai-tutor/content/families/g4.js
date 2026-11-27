@@ -100,7 +100,7 @@ export const FAMILIES = [
       const claimBig = kind === 'rule' ? !(u >= 5) : u >= 5;
       const shownResult = kind === 'rule' ? (claimBig ? up : down) : down;
       return {
-        question: `${p.name} rounded ${n} to the nearest ten. Which step has the mistake?`,
+        question: `${p.name} rounded ${n} to the nearest ten. Which step has the first mistake?`,
         working: [
           { text: `Look at the ones digit of ${n}. It is ${u}.`, ok: n % 10 === u },
           { text: `${u} is ${claimBig ? '5 or more' : 'less than 5'}.`, ok: claimBig === (u >= 5) },
@@ -369,7 +369,7 @@ export const FAMILIES = [
     make: ({ d, q, n, kind, off, slip, p }) => {
       const q2 = kind === 'div' ? q + off : q, prod = kind === 'times' ? q * d + slip : q2 * d;
       return {
-        question: `${p.name} divides ${n} by ${d}. Then ${p.she} checks the answer with multiplication. Which step has the mistake?`,
+        question: `${p.name} divides ${n} by ${d}. Then ${p.she} checks the answer with multiplication. Which step has the first mistake?`,
         working: [
           { text: `${n} ÷ ${d} = ${q2}`, ok: q2 * d === n },
           { text: `Check: ${q2} × ${d} = ${prod}`, ok: prod === q2 * d },
@@ -497,7 +497,7 @@ export const FAMILIES = [
     make: ({ d, q, r, n, kind, p, off }) => {
       const rs = kind === 'rem' ? r + off : r, den = kind === 'write' ? n : d;
       return {
-        question: `${p.name} writes ${n}/${d} as a mixed number. Which step has the mistake?`,
+        question: `${p.name} writes ${n}/${d} as a mixed number. Which step has the first mistake?`,
         working: [
           { text: `${d} goes into ${n} ${q} times, because ${d} × ${q} = ${d * q}.`, ok: d * q <= n && d * (q + 1) > n },
           { text: `${n} − ${d * q} = ${rs}`, ok: rs === n - d * q },
@@ -600,7 +600,7 @@ export const FAMILIES = [
     make: ({ a, b, c, v, kind, p }) => {
       const s1 = kind === 'add' ? a + b + 1 : a + b, s2 = kind === 'sub' ? s1 - c + 1 : s1 - c;
       return {
-        question: `${p.name} simplifies ${a}${v} + ${b}${v} − ${c}${v}. Which step has the mistake?`,
+        question: `${p.name} simplifies ${a}${v} + ${b}${v} − ${c}${v}. Which step has the first mistake?`,
         working: [
           { text: `All the parts are lots of ${v}, so work with the numbers in front.`, ok: true },
           { text: `${a}${v} + ${b}${v} = ${s1}${v}`, ok: s1 === a + b },
@@ -859,7 +859,7 @@ export const FAMILIES = [
     make: ({ a, b, kind, slip, p }) => {
       const x = kind === 'a' ? f10(a) : r10(a), y = kind === 'b' ? f10(b) : r10(b), s = kind === 'sum' ? x + y + slip : x + y;
       return {
-        question: `${p.name} estimates ${a} + ${b} by rounding each number to the nearest ten. Which step has the mistake?`,
+        question: `${p.name} estimates ${a} + ${b} by rounding each number to the nearest ten. Which step has the first mistake?`,
         working: [
           { text: `${a} is about ${x}.`, ok: x === r10(a) },
           { text: `${b} is about ${y}.`, ok: y === r10(b) },
@@ -877,7 +877,7 @@ export const FAMILIES = [
     make: ({ a, b, kind, p }) => {
       const per = kind === 'rule' ? 10 : 100, x = a * per, t = kind === 'add' ? x + b + 10 : x + b;
       return {
-        question: `${p.name} has ${sh(a)} and ${b} cents. ${p.She} changes it all to cents. Which step has the mistake?`,
+        question: `${p.name} has ${sh(a)} and ${b} cents. ${p.She} changes it all to cents. Which step has the first mistake?`,
         working: [
           { text: `1 shilling is ${per} cents.`, ok: per === 100 },
           { text: `${a} shillings = ${a} × ${per} = ${x} cents.`, ok: x === a * per },

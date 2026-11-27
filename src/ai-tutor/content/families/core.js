@@ -30,6 +30,7 @@
 // ============================================================================
 
 import { accepts, hintLadder, stepText } from '../schema.js';
+import { withOpening } from './spot_openings.js';
 import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
 import { kidNumbers, unitWords } from './child_text.js';
 import { fitProblem } from './feedback_fit.js';
@@ -119,6 +120,7 @@ function buildProblem(def, d) {
       solution: { ...base.solution, answer: last.answer } };
   }
   if (m.working) {
+    m.working = withOpening(def.id, d, m.working);   // the false step moves (spot_openings.js)
     // The frame speaks the family's language: a Kiswahili family (lang: 'sw', or subject 'kiswahili') says "Hatua".
     const sw = def.lang === 'sw' || def.subject === 'kiswahili';
     const word = sw ? 'Hatua' : 'Step';
@@ -126,7 +128,7 @@ function buildProblem(def, d) {
     const bad = m.working.findIndex(s => !s.ok);
     const L = sw
       ? { instruction: 'Hatua moja ina kosa. Itafute.', right: l => `${l} ni sahihi. Endelea kukagua hatua zinazofuata.`, later: l => `${l} inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.` }
-      : { instruction: 'One step has a mistake. Find it.', right: l => `${l} is right. Keep checking the steps after it.`, later: l => `${l} follows on correctly from the step before it. The mistake happens earlier.` };
+      : { instruction: isMaths(def) ? 'Find the first step that has a mistake. A mistake can make later steps wrong too.' : 'One step has a mistake. Find it.', right: l => `${l} is right. Keep checking the steps after it.`, later: l => `${l} follows on correctly from the step before it. The mistake happens earlier.` };
     return { ...base, ...(sw ? { lang: 'sw' } : {}), type: 'spot-mistake', instruction: L.instruction,
       shownSteps: m.working.map(s => s.text), mc: labels, answer: labels[bad],
       accepts: [labels[bad], `${bad + 1}`, `${word.toLowerCase()}${bad + 1}`, `step${bad + 1}`], explain: m.fix,

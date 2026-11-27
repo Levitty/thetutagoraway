@@ -67,7 +67,7 @@ export const FAMILIES = [
     gen: () => {
       const g = pick([6, 9, 12]), [sn, sd] = pick([[2, 3], [1, 2], [3, 4]]), n = sn * g, d = sd * g, p = person();
       const half = g % 2 === 0 ? 2 : 3;
-      return { question: `${p.name} simplifies ${fr(n, d)}. Which step has the mistake?`,
+      return { question: `${p.name} simplifies ${fr(n, d)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${n} and ${d} are both divisible by ${half}.`, ok: true }, { text: `Step 2: ${n} ÷ ${half} = ${n / half} and ${d} ÷ ${half} = ${d / half}.`, ok: true }, { text: `Step 3: The fraction is now in its simplest form: ${fr(n / half, d / half)}.`, ok: false }],
         fix: `${n / half} and ${d / half} both still divide by ${g / half}. The simplest form is ${fr(sn, sd)}.`, mis: 'M_SIMPLIFY_STOPS_EARLY', hints: ['Check if anything still divides both numbers.'], steps: [`Simplest form: ${fr(sn, sd)}.`] };
     } }),
@@ -146,7 +146,7 @@ export const FAMILIES = [
     gen: () => {
       const [x, y] = pick([[[2, 3], [3, 4]], [[3, 4], [4, 5]], [[5, 6], [6, 7]]]), p = person();
       const l = x[1] * y[1], vx = x[0] * y[1], vy = y[0] * x[1];
-      return { question: `${p.name} says ${fr(...x)} = ${fr(...y)} because each is one part short of a whole. Which step has the mistake?`,
+      return { question: `${p.name} says ${fr(...x)} = ${fr(...y)} because each is one part short of a whole. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${fr(...x)} is 1 part short of a whole, and so is ${fr(...y)}.`, ok: true }, { text: 'Step 2: The missing parts are the same size, so the fractions are equal.', ok: false }, { text: `Step 3: So ${fr(...x)} = ${fr(...y)}.`, ok: true }],
         fix: `The missing parts are different sizes. In ${l}ths, ${fr(vx, l)} < ${fr(vy, l)}, so ${fr(...x)} < ${fr(...y)}.`, mis: 'M_COMPARE_GAP_THINKING', hints: ['Rename both with the same bottom number.'], steps: [`${fr(...x)} = ${fr(vx, l)}, ${fr(...y)} = ${fr(vy, l)}.`] };
     } }),
@@ -183,7 +183,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.fra.ord.out', cs: `${F}ORDER_FRACTIONS`, form: 'spot', rung: 3,
     gen: () => {
       const set = [[5, 12], [2, 3], [3, 4]], p = person();
-      return { question: `${p.name} arranges 2/3, 3/4 and 5/12 in increasing order. Which step has the mistake?`,
+      return { question: `${p.name} arranges 2/3, 3/4 and 5/12 in increasing order. Which step has the first mistake?`,
         working: [{ text: 'Step 1: Look at the numerators 2, 3 and 5.', ok: false }, { text: 'Step 2: Put the smallest numerator first: 2/3, 3/4, 5/12.', ok: true }, { text: 'Step 3: This is the increasing order.', ok: true }],
         fix: 'Compare after renaming to the same denominator: 8/12, 9/12, 5/12. The increasing order is 5/12, 2/3, 3/4.', mis: 'M_ORDER_BY_NUMERATOR', hints: ['Are the pieces the same size in each fraction?'], steps: ['Rename as twelfths: 5/12, 8/12, 9/12.', 'Order: 5/12, 2/3, 3/4.'] };
     } }),
@@ -212,7 +212,7 @@ export const FAMILIES = [
     gen: () => {
       const d = randInt(5, 12), a = randInt(1, d - 3), b = randInt(1, d - a - 1), p = person();
       if (a + b >= d) return null;
-      return { question: `${p.name} works out ${fr(a, d)} + ${fr(b, d)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${fr(a, d)} + ${fr(b, d)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: The bottom numbers are the same: ${d} and ${d}.`, ok: true }, { text: `Step 2: Add the tops, ${a} + ${b} = ${a + b}, and add the bottoms, ${d} + ${d} = ${2 * d}.`, ok: false }, { text: `Step 3: The answer is ${fr(a + b, 2 * d)}.`, ok: true }],
         fix: `The pieces stay the same size, so the bottom number stays ${d}. The answer is ${fr(a + b, d)}.`, mis: 'M_ADD_DENOMINATORS', hints: ['Does the size of the pieces change when you add?'], steps: [`${fr(a, d)} + ${fr(b, d)} = ${fr(a + b, d)}.`] };
     } }),
@@ -266,7 +266,7 @@ export const FAMILIES = [
     gen: () => {
       const [d1, d2] = pick(pairs), n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1), k = d2 / d1, p = person();
       if (n1 * k + n2 >= d2 || d2 - d1 === 0) return null;
-      return { question: `${p.name} works out ${fr(n1, d1)} + ${fr(n2, d2)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${fr(n1, d1)} + ${fr(n2, d2)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Rename ${fr(n1, d1)} to ${d2}ths by adding ${d2 - d1} to the top and bottom: ${fr(n1 + d2 - d1, d2)}.`, ok: false }, { text: `Step 2: Add: ${fr(n1 + d2 - d1, d2)} + ${fr(n2, d2)} = ${fr(n1 + d2 - d1 + n2, d2)}.`, ok: true }, { text: `Step 3: The sum is ${fr(n1 + d2 - d1 + n2, d2)}.`, ok: true }],
         fix: `Renaming means multiplying the top and bottom by ${k}: ${fr(n1, d1)} = ${fr(n1 * k, d2)}. The sum is ${fr(n1 * k + n2, d2)}.`, mis: 'M_RENAME_ADDITIVE', hints: ['Is your renamed fraction the same amount as the original?'], steps: [`${fr(n1 * k + n2, d2)}.`] };
     } }),
@@ -292,7 +292,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.fra.subr.spot', cs: `${F}SUBTRACT_ONE_RENAMING`, form: 'spot', rung: 3,
     gen: () => {
       const [d1, d2] = pick([[2, 4], [3, 6], [4, 8], [2, 6], [3, 12], [4, 12]]), n1 = randInt(1, d1 - 1), k = d2 / d1, n2 = randInt(1, n1 * k - 1), p = person();
-      return { question: `${p.name} works out ${fr(n1, d1)} − ${fr(n2, d2)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${fr(n1, d1)} − ${fr(n2, d2)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Rename only the bottom number of ${fr(n1, d1)} to ${d2}, keeping the top: ${fr(n1, d2)}.`, ok: false }, { text: `Step 2: Subtract: ${fr(n1, d2)} − ${fr(n2, d2)} = ${fr(Math.abs(n1 - n2), d2)}.`, ok: true }, { text: `Step 3: The answer is ${fr(Math.abs(n1 - n2), d2)}.`, ok: true }],
         fix: `Renaming changes the top as well: ${fr(n1, d1)} = ${fr(n1 * k, d2)}. The answer is ${fr(n1 * k - n2, d2)}.`, mis: 'M_RENAME_SUB_DENOMINATOR_ONLY', hints: ['Is the renamed fraction the same amount as the original?'], steps: [`${fr(n1 * k, d2)} − ${fr(n2, d2)} = ${fr(n1 * k - n2, d2)}.`] };
     } }),
@@ -380,7 +380,7 @@ export const FAMILIES = [
     gen: () => {
       const a = pick([0.3, 0.4, 0.5, 0.6]), b = dp(a - 0.2 + randInt(1, 9) / 1000 + 0.05), p = person();
       if (!(a > b)) return null;
-      return { question: `${p.name} says ${b} is greater than ${a}. Which step has the mistake?`,
+      return { question: `${p.name} says ${b} is greater than ${a}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${b} has three digits after the point and ${a} has one.`, ok: true }, { text: `Step 2: More digits after the point means a larger number.`, ok: false }, { text: `Step 3: So ${b} is greater than ${a}.`, ok: true }],
         fix: `Compare tenths first. ${a} = ${a.toFixed(3)} is greater than ${b.toFixed(3)}. The number of digits does not decide.`, mis: 'M_LONGER_IS_LARGER', hints: ['Write both with three decimal places.'], steps: [`${a.toFixed(3)} > ${b.toFixed(3)}.`] };
     } }),
@@ -437,7 +437,7 @@ export const FAMILIES = [
       const a = dp(randInt(11, 99) / 10), b = dp(randInt(11, 99) / 10), p = person();
       if (Math.round(a * 10) % 10 + Math.round(b * 10) % 10 < 10) return null;
       const sep = `${Math.floor(a) + Math.floor(b)}.${Math.round(a * 10) % 10 + Math.round(b * 10) % 10}`;
-      return { question: `${p.name} works out ${a} + ${b}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${a} + ${b}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Add the whole numbers: ${Math.floor(a)} + ${Math.floor(b)} = ${Math.floor(a) + Math.floor(b)}.`, ok: true }, { text: `Step 2: Add the tenths as a separate whole number: ${Math.round(a * 10) % 10} + ${Math.round(b * 10) % 10} = ${Math.round(a * 10) % 10 + Math.round(b * 10) % 10}. Write it after the point.`, ok: false }, { text: `Step 3: The sum is ${sep}.`, ok: true }],
         fix: `More than 9 tenths must be regrouped into ones. The sum is ${dp(a + b)}.`, mis: 'M_ADD_PARTS_SEPARATELY', hints: ['What do 10 tenths make?'], steps: [`${a} + ${b} = ${dp(a + b)}.`] };
     } }),
@@ -494,7 +494,7 @@ export const FAMILIES = [
     gen: () => {
       const a = dp(randInt(500, 900) / 100), b = dp(randInt(200, 499) / 100), p = person();
       if (places(a) !== 2 || places(b) !== 2 || subCols(a, b, 2) === dp(a - b)) return null;
-      return { question: `${p.name} works out ${a.toFixed(2)} − ${b.toFixed(2)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${a.toFixed(2)} − ${b.toFixed(2)}. Which step has the first mistake?`,
         working: [{ text: 'Step 1: Line up the decimal points.', ok: true }, { text: 'Step 2: In each column, subtract the smaller digit from the bigger one.', ok: false }, { text: `Step 3: The difference is ${subCols(a, b, 2).toFixed(2)}.`, ok: true }],
         fix: `When the top digit is smaller, exchange 1 tenth for 10 hundredths. The difference is ${dp(a - b).toFixed(2)}.`, mis: 'M_SMALLER_FROM_LARGER', hints: ['Check by adding the difference to the number taken away.'], steps: [`${dp(a - b).toFixed(2)}.`] };
     } }),
@@ -546,7 +546,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.dec.k.spot', cs: `${DC}DEC_MULT_1000`, form: 'spot', rung: 3,
     gen: () => {
       const x = pick([2.45, 3.2, 0.375, 1.8]), p = person(), t = dp(x * 1000);
-      return { question: `${p.name} works out ${x} × 1000. Which step has the mistake?`,
+      return { question: `${p.name} works out ${x} × 1000. Which step has the first mistake?`,
         working: [{ text: 'Step 1: Multiplying by 1000 makes the number bigger.', ok: true }, { text: `Step 2: Write three zeros on the end of ${x}.`, ok: false }, { text: `Step 3: The answer is ${x}000.`, ok: true }],
         fix: `Move each digit three places to the left. The answer is ${commas(t)}.`, mis: 'M_ANNEX_ZEROS', hints: ['Is 2.45000 any bigger than 2.45?'], steps: [`${x} × 1000 = ${commas(t)}.`] };
     } }),
