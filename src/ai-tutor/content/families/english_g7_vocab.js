@@ -8,6 +8,7 @@
 // Sound items depend on the accent a class is taught in; each is for a Kenyan English teacher to confirm.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters } from './english_g7_lib.js';
+import { letterPool, closedPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const GH = ['Read the sentence slowly, one word at a time.', 'Check your word by reading the sentence aloud.'];
@@ -173,12 +174,12 @@ const IN_CLARIFY = [
 ];
 // ---------------------------------------------------------------- views and opinions
 const OP_GAP = [
-  I('In my ___, football is the best game.', 'opinion|view', w('M7_OP_PHRASE', 'fact', 'rule', 'answer'), 'In my opinion shows that it is a view, not a fact.'),
-  I('As I ___ it, the exam was fair.', 'see', w('M7_OP_PHRASE', 'sees', 'seen', 'seeing'), 'As I see it is an expression that shows a view.'),
+  I('In my ___, football is the best game. {!}', 'opinion|view|view', w('M7_OP_PHRASE', 'fact', 'rule', 'answer'), 'In my opinion shows that it is a view, not a fact.'),
+  I('As I ___ it, the exam was fair. {!}', 'see', w('M7_OP_PHRASE', 'sees', 'seen', 'seeing'), 'As I see it is an expression that shows a view.'),
   I('I ___ that school uniform is a good idea.', 'believe|think|feel', w('M7_OP_PHRASE', 'am believe', 'believes', 'believing'), 'I believe that shows a view.'),
-  I('I see your point, ___ I think differently.', 'but|yet', w('M7_OP_PHRASE', 'because', 'so', 'or'), 'But shows that you disagree politely.'),
+  I('I see your point, ___ I think differently. {but, so}', 'but|yet', w('M7_OP_PHRASE', 'because', 'so', 'or'), 'But shows that you disagree politely.'),
   I('I ___ with you because the road is unsafe.', 'agree', w('M7_OP_PHRASE', 'agreeing', 'agrees', 'am agree'), 'I agree with you shows that you share the view.'),
-  I('I am sorry, but I ___ with that idea.', 'disagree', w('M7_OP_PHRASE', 'disagreeing', 'disagrees', 'am disagree'), 'I disagree with shows a polite difference of view.'),
+  I('I am sorry, but I ___ with that idea. {!}', 'disagree', w('M7_OP_PHRASE', 'disagreeing', 'disagrees', 'am disagree'), 'I disagree with shows a polite difference of view.'),
 ];
 const OP_FACT = [
   I('Which sentence gives an opinion.', 'In my opinion, football is the best sport.', w('M7_OP_FACT', 'Kenya has 47 counties.', 'Nairobi is the capital of Kenya.', 'Water boils at 100 degrees Celsius.'), 'In my opinion shows a view. The others are facts that can be checked.'),
@@ -464,7 +465,7 @@ export const FAMILIES = [
   C('report.part', 'choose-part', 'LISTEN.T15.ORAL_REPORT', OR_PART, { hints: H('A report begins with a greeting, gives the facts, and ends with a closing.', 'Facts, not opinions, belong in a report.'), oc: 'a' }),
   C('report.openclose', 'choose-opening-or-closing', 'LISTEN.T15.ORAL_REPORT', OR_OPEN, { hints: H('An opening greets and says what the report is about.', 'A closing says the report is complete and thanks the listeners.'), oc: 'a', rung: 2 }),
   C('report.tense', 'choose-sentence', 'LISTEN.T15.ORAL_REPORT', OR_TENSE, { stem: 'Which sentence is correct in an oral report on an event that has finished.', hints: H('An event that has finished is reported in the past tense.', 'Look at the verb: opened, won, planted.'), oc: 'a', rung: 2 }),
-  ...P('travel', 'LISTEN.T13.TRAVEL_WORDS', TRAVEL, { hints: H('Is a person, a place, an amount or a thing needed?', 'A conductor is a person. A terminus is a place. A fare is an amount of money.'), topic: 'about land travel', oc: ['c', 'c', 'c'], thinOk: true }),
+  ...P('travel', 'LISTEN.T13.TRAVEL_WORDS', letterPool(TRAVEL), { hints: H('Is a person, a place, an amount or a thing needed?', 'A conductor is a person. A terminus is a place. A fare is an amount of money.'), topic: 'about land travel', oc: ['c', 'c', 'c'], thinOk: true }),
   C('text.purpose', 'choose-for-purpose', 'READIN.T1_EXT.SUITABLE_TEXT', ST_PURPOSE, { hints: H('Ask: what do I want to do with this text?', 'Choose by the topic and the purpose, not by the cover or the thickness.'), oc: 'a' }),
   C('text.kind', 'fiction-or-nonfiction', 'READIN.T1_EXT.SUITABLE_TEXT', ST_KIND, { hints: H('Fiction is made up. Non-fiction gives facts about real things.', 'A news report and an encyclopedia are non-fiction.'), oc: 'a', rung: 2 }),
   C('text.relevant', 'judge-relevance', 'READIN.T1_EXT.SUITABLE_TEXT', ST_RELEVANT, { hints: H('Is the text about my topic?', 'A text on a different topic is not relevant, however good it is.'), oc: 'a', rung: 2 }),
@@ -476,7 +477,7 @@ export const FAMILIES = [
   C('info.kind', 'information-or-meaning', 'READIN.T3_READING.INFO_OR_MEANING', IO_KIND, { hints: H('Reading for information is looking for facts. Reading for meaning is understanding and enjoying.', 'A timetable gives information. A story gives meaning.'), oc: 'a' }),
   C('info.task', 'choose-way-to-read', 'READIN.T3_READING.INFO_OR_MEANING', IO_TASK, { hints: H('For one fact, scan quickly for it.', 'To understand, read slowly and think.'), oc: 'a', rung: 2 }),
   C('style.kind', 'simile-or-metaphor', 'READIN.T14_FEATURES.STYLE', STY_KIND, { hints: H('A simile uses like or as. A metaphor says one thing is another.', 'Dialogue is the words characters speak.'), oc: 'a' }),
-  ...P('style', 'READIN.T14_FEATURES.STYLE', STY_GAP, { hints: H('A simile uses as ... as or like.', 'Say the whole simile aloud.'), topic: 'with similes', oc: ['b', 'b', 'b'] }),
+  ...P('style', 'READIN.T14_FEATURES.STYLE', closedPool(STY_GAP), { hints: H('A simile uses as ... as or like.', 'Say the whole simile aloud.'), topic: 'with similes', oc: ['b', 'b', 'b'] }),
   C('style.meaning', 'choose-meaning', 'READIN.T14_FEATURES.STYLE', STY_MEAN, { hints: H('A metaphor does not mean the words literally.', 'Ask what the two things have in common.'), oc: 'a', rung: 2 }),
   C('visual.need', 'choose-visual', 'READIN.T7_INDEPENDENT.VISUALS', V_NEED, { hints: H('A bar graph compares amounts, a pie chart shows parts of a whole, a map shows places.', 'A timeline shows events in order and a table lists facts in rows and columns.'), oc: 'a' }),
   C('visual.key', 'read-title-and-key', 'READIN.T7_INDEPENDENT.VISUALS', V_KEY, { hints: H('Read the title, the headings and the key before the figures.', 'They tell you what the figures mean.'), oc: 'a', rung: 2 }),

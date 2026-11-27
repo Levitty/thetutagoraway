@@ -7,6 +7,7 @@
 // teacher with the composition rubric (see the non-question outcomes list); these families test the knowledge.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters, mc, feedbackOf, shuffle, pick, randInt } from './english_g7_lib.js';
+import { letterPool, closedPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const SENT = 'Which sentence is correct.';
@@ -223,13 +224,13 @@ const SYN_KIND = [
 ];
 // ---------------------------------------------------------------- numbers in words
 const NW = [
-  I('Write 40 in words: ___.', 'forty', w('M7_NW_FORTY', 'fourty', 'forthy', 'fortty'), 'Forty has no u, although four and fourteen have.'),
-  I('Write 14 in words: ___.', 'fourteen', w('M7_NW_FORTY', 'forteen', 'fourten', 'fourtene'), 'Fourteen is four + teen, and it has a u.'),
-  I('Write 90 in words: ___.', 'ninety', w('M7_NW_SPELL_NUMBER', 'ninty', 'nintey', 'ninetty'), 'Ninety is nine + ty, and the e stays.'),
+  I('Write 40 in words: ___. {!}', 'forty', w('M7_NW_FORTY', 'fourty', 'forthy', 'fortty'), 'Forty has no u, although four and fourteen have.'),
+  I('Write 14 in words: ___. {!}', 'fourteen', w('M7_NW_FORTY', 'forteen', 'fourten', 'fourtene'), 'Fourteen is four + teen, and it has a u.'),
+  I('Write 90 in words: ___. {!}', 'ninety', w('M7_NW_SPELL_NUMBER', 'ninty', 'nintey', 'ninetty'), 'Ninety is nine + ty, and the e stays.'),
   I('Our sports day is on the 22___ of May. (the ending)', 'nd', w('M7_NW_ORDINAL', 'th', 'st', 'rd'), 'Ordinals ending in 2 take nd: 22nd.'),
-  I('Write 45 in words: ___.', 'forty-five', [['forty five', 'M7_NW_HYPHEN'], ['fourty-five', 'M7_NW_FORTY'], ['fortyfive', 'M7_NW_HYPHEN']], 'Numbers from 21 to 99 are written with a hyphen: forty-five.'),
+  I('Write 45 in words: ___. {!}', 'forty-five', [['forty five', 'M7_NW_HYPHEN'], ['fourty-five', 'M7_NW_FORTY'], ['fortyfive', 'M7_NW_HYPHEN']], 'Numbers from 21 to 99 are written with a hyphen: forty-five.'),
   I('Wanjiru finished in ___ place. (8th)', 'eighth', w('M7_NW_EIGHTH', 'eigth', 'eightth', 'eight'), 'Eighth is eight + th, with one t joined.'),
-  I('Write 21st in words: ___.', 'twenty-first', [['twenty first', 'M7_NW_HYPHEN'], ['twentyfirst', 'M7_NW_HYPHEN'], ['twenty-oneth', 'M7_NW_ORDINAL']], 'The ordinal of 21 is twenty-first, with a hyphen.'),
+  I('Write 21st in words: ___. {!}', 'twenty-first', [['twenty first', 'M7_NW_HYPHEN'], ['twentyfirst', 'M7_NW_HYPHEN'], ['twenty-oneth', 'M7_NW_ORDINAL']], 'The ordinal of 21 is twenty-first, with a hyphen.'),
   I('My sister is in her ___ year at school. (9th)', 'ninth', w('M7_NW_EIGHTH', 'nineth', 'ninnth', 'nine'), 'Ninth has no e: nine loses its e.'),
 ];
 const NW_SENT = [
@@ -365,7 +366,7 @@ export const FAMILIES = [
   C('flet.closing', 'choose-closing', 'WRITIN.T5.FRIENDLY_LETTER', FL_CLOSE, { hints: H('A friendly letter ends warmly.', 'Yours faithfully and Yours sincerely are for formal letters.'), oc: 'a' }),
   SP('flet.closing', 'WRITIN.T5.FRIENDLY_LETTER', FL_CLOSE, { topic: 'in the closings of four friendly letters', hints: H('A friendly closing is warm: Your friend, Your loving cousin.', 'Yours faithfully and Yours sincerely are formal.'), oc: 'a' }),
   C('flet.part', 'choose-part', 'WRITIN.T5.FRIENDLY_LETTER', FL_PART, { hints: H('Order of a friendly letter: address and date, greeting, body, closing, name.', 'A friendly letter has no subject line and no receiver\'s address at the top.'), oc: 'a', rung: 2 }),
-  ...P('misspelt', 'WRITIN.T6.MISSPELT_WORDS', MS, { hints: H('Break the word into parts and say each part.', 'Check the double letters, the ie or ei and the silent letters.'), topic: 'with spelling', oc: ['a', 'b', 'b'], thinOk: true }),
+  ...P('misspelt', 'WRITIN.T6.MISSPELT_WORDS', letterPool(MS), { hints: H('Break the word into parts and say each part.', 'Check the double letters, the ie or ei and the silent letters.'), topic: 'with spelling', oc: ['a', 'b', 'b'], thinOk: true }),
   C('process.step', 'choose-step', 'WRITIN.T7.WRITING_PROCESS', WP, { hints: H('The steps are planning, drafting, revising, editing and publishing.', 'Revising is about ideas; editing is about spelling and punctuation.'), oc: 'a' }),
   eng({ id: 'english7.process.order', kind: 'order-steps', cs: 'WRITIN.T7.WRITING_PROCESS', oc: 'a', form: 'steps', rung: 2, gen: orderGen(WP_ORDER, { intro: 'These four steps of the writing process are mixed up. Which list shows the right order.', codes: ['M7_WP_EDIT_FIRST', 'M7_WP_REVISE_EDIT'], hints: ['Plan first, then draft, then improve, then correct and share.', 'You cannot edit what you have not written yet.'] }) }),
   C('narrfeat.feature', 'choose-feature', 'WRITIN.T9.NARRATIVE_FEATURES', NF, { hints: H('A narrative has a title, characters, a setting, a problem, events in order and an ending.', 'Setting means where and when. Characters are the people.'), oc: 'a' }),
@@ -373,7 +374,7 @@ export const FAMILIES = [
   C('lists.heading', 'choose-heading', 'WRITIN.T10.LIST_GROUPING', LG_HEAD, { hints: H('Ask: what is this item used for?', 'Group items of the same kind: food, clothes, tools, stationery.'), oc: 'a' }),
   C('lists.odd', 'find-odd-item', 'WRITIN.T10.LIST_GROUPING', LG_ODD, { hints: H('Find what three of the items have in common.', 'The odd one is of a different kind.'), oc: 'a', rung: 2 }),
   C('lists.event', 'choose-list', 'WRITIN.T10.LIST_GROUPING', LG_EVENT, { hints: H('Think about what the event needs.', 'A shopping list says what to buy and how much.'), oc: 'a', rung: 2 }),
-  ...P('synonym', 'WRITIN.T11.SYNONYMS_ANTONYMS', SYN, { hints: H('A synonym means the same. An antonym means the opposite.', 'Check which one the question asks for, and what the word means in the sentence.'), topic: 'with synonyms and antonyms', oc: ['a', 'b', 'b'], thinOk: true }),
+  ...P('synonym', 'WRITIN.T11.SYNONYMS_ANTONYMS', letterPool(SYN), { hints: H('A synonym means the same. An antonym means the opposite.', 'Check which one the question asks for, and what the word means in the sentence.'), topic: 'with synonyms and antonyms', oc: ['a', 'b', 'b'], thinOk: true }),
   C('antonym.prefix', 'choose-opposite', 'WRITIN.T11.SYNONYMS_ANTONYMS', SYN_PREFIX, { stem: 'Choose the word that completes the sentence correctly.', hints: H('Many opposites are made with a prefix, but the prefix must fit the word.', 'Say the word aloud. Does it sound like a real word?'), oc: 'b', rung: 2 }),
   C('synonym.kind', 'synonym-or-antonym', 'WRITIN.T11.SYNONYMS_ANTONYMS', SYN_KIND, { hints: H('Synonyms mean the same. Antonyms mean the opposite.', 'Say both words and ask: can one replace the other?'), oc: 'a' }),
   ...P('numword', 'WRITIN.T11.NUMBER_WORDS', NW, { hints: H('Say the number slowly and spell each part.', 'Numbers from 21 to 99 take a hyphen. Ordinals: 1st, 2nd, 3rd, then th.'), topic: 'with numbers', oc: ['a', 'b', 'b'], thinOk: true }),
@@ -381,7 +382,7 @@ export const FAMILIES = [
   C('dialogue.format', 'choose-format', 'WRITIN.T12.DIALOGUE_FORMAT', DF, { hints: H('In a play-style dialogue each line begins with the speaker\'s name and a colon.', 'Actions go in brackets. Each turn is on a new line.'), oc: 'a' }),
   C('dialogue.line', 'choose-line', 'WRITIN.T12.DIALOGUE_FORMAT', DF_LINE, { hints: H('The name comes first, then any action in brackets, then a colon and the words.', 'Quotation marks are not put round a whole line of a script.'), oc: 'a', rung: 2 }),
   C('idiom.meaning', 'choose-meaning', 'WRITIN.T13.IDIOMS', ID_MEAN, { hints: H('An idiom does not mean what its words say.', 'Think of the situation where the idiom is used.'), oc: 'a' }),
-  ...P('idiom', 'WRITIN.T13.IDIOMS', ID_SIT, { hints: H('The words of an idiom are fixed.', 'Say the whole idiom and check each word.'), topic: 'with idioms', oc: ['a', 'a', 'a'], thinOk: true }),
+  ...P('idiom', 'WRITIN.T13.IDIOMS', closedPool(ID_SIT), { hints: H('The words of an idiom are fixed.', 'Say the whole idiom and check each word.'), topic: 'with idioms', oc: ['a', 'a', 'a'], thinOk: true }),
   C('descr.kind', 'description-or-narrative', 'WRITIN.T14.DESCRIPTIVE_FEATURES', DW_KIND, { stem: 'Choose.', hints: H('A description shows what something is like, using the senses.', 'A narrative tells events. A fact or a rule is not a description.'), oc: 'a' }),
   C('descr.detail', 'choose-detail', 'WRITIN.T14.DESCRIPTIVE_FEATURES', DW_BEST, { hints: H('Exact words let the reader see, hear and smell.', 'Words such as nice, good and bad are too vague.'), oc: 'a', rung: 2 }),
   C('descr.order', 'choose-order', 'WRITIN.T14.DESCRIPTIVE_FEATURES', DW_ORDER, { hints: H('A description follows a clear order: top to bottom, near to far, or in time.', 'Picture yourself moving in the order of the description.'), oc: 'a', rung: 2 }),

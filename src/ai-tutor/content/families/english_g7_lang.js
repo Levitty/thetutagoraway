@@ -6,6 +6,7 @@
 // Kenyan English teacher signs them off. See docs/qa/english-g7-review-2026-11-13.md.
 // ============================================================================
 import { eng, choose, gap, spot, outcomeLetters } from './english_g7_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const SENT = 'Which sentence is correct.';
@@ -58,15 +59,15 @@ const NT_CAP = [
 ];
 // ---------------------------------------------------------------- count and non-count nouns
 const CN = [
-  I('There were too ___ people at the gate.', 'many|few', w('M7_CN_MUCH_MANY', 'much', 'a little', 'little'), 'People can be counted, so many.'),
-  I('Please add a ___ sugar to my tea.', 'little', [...w('M7_CN_FEW_LITTLE', 'few'), ...w('M7_CN_MUCH_MANY', 'many', 'much')], 'Sugar cannot be counted, so a little.'),
+  I('There were too ___ people at the gate. {many, much}', 'many|few', w('M7_CN_MUCH_MANY', 'much', 'a little', 'little'), 'People can be counted, so many.'),
+  I('Please add a ___ sugar to my tea. {!}', 'little', [...w('M7_CN_FEW_LITTLE', 'few'), ...w('M7_CN_MUCH_MANY', 'many', 'much')], 'Sugar cannot be counted, so a little.'),
   I('Wanjiru gave me some good ___ about my homework.', 'advice|guidance|feedback', [['advices', 'M7_CN_PLURAL_NONCOUNT'], ['an advice', 'M7_CN_A_NONCOUNT'], ['advises', 'M7_CN_PLURAL_NONCOUNT']], 'Advice is not counted and has no plural.'),
   I('We bought new ___ for the classroom.', 'furniture|equipment', [['furnitures', 'M7_CN_PLURAL_NONCOUNT'], ['a furniture', 'M7_CN_A_NONCOUNT'], ['furnishes', 'M7_CN_PLURAL_NONCOUNT']], 'Furniture is not counted and has no plural. We say a piece of furniture.'),
-  I('How ___ water do you drink each day?', 'much', [...w('M7_CN_MUCH_MANY', 'many'), ...w('M7_CN_FEW_LITTLE', 'few', 'several')], 'Water cannot be counted, so how much.'),
-  I('Only a ___ learners passed the quiz.', 'few', [...w('M7_CN_FEW_LITTLE', 'little'), ...w('M7_CN_MUCH_MANY', 'much', 'less')], 'Learners can be counted, so a few.'),
+  I('How ___ water do you drink each day? {many, much}', 'much', [...w('M7_CN_MUCH_MANY', 'many'), ...w('M7_CN_FEW_LITTLE', 'few', 'several')], 'Water cannot be counted, so how much.'),
+  I('Only a ___ learners passed the quiz. {!}', 'few', [...w('M7_CN_FEW_LITTLE', 'little'), ...w('M7_CN_MUCH_MANY', 'much', 'less')], 'Learners can be counted, so a few.'),
   I('The passengers carried heavy ___ onto the bus. (bags and suitcases)', 'luggage|baggage', w('M7_CN_PLURAL_NONCOUNT', 'luggages', 'baggages', 'lugages'), 'Luggage is not counted and has no plural.'),
   I('She asked the shopkeeper for some ___.', 'rice|sugar|flour|salt|maize|milk', [['a rice', 'M7_CN_A_NONCOUNT'], ['one rice', 'M7_CN_A_NONCOUNT'], ['rices', 'M7_CN_PLURAL_NONCOUNT']], 'Rice is not counted grain by grain. We say some rice or a bag of rice.'),
-  I('The boys ate a ___ mandazis at break.', 'few', [...w('M7_CN_FEW_LITTLE', 'little'), ...w('M7_CN_MUCH_MANY', 'much', 'less')], 'Mandazis can be counted, so a few.'),
+  I('The boys ate a ___ mandazis at break. {!}', 'few', [...w('M7_CN_FEW_LITTLE', 'little'), ...w('M7_CN_MUCH_MANY', 'much', 'less')], 'Mandazis can be counted, so a few.'),
 ];
 const CN_ID = [
   I('Which of these is a non-count noun.', 'water', w('M7_CN_COUNT_KIND', 'chair', 'book', 'goat'), 'We cannot say one water, two waters. We can say one chair.'),
@@ -228,25 +229,25 @@ const PP_SENT = [
 // ---------------------------------------------------------------- possessives
 const POS = [
   I('The dog wagged ___ tail. (the dog)', 'its', [['it\'s', 'M7_PO_ITS_ITS'], ['its\'', 'M7_PO_ITS_ITS'], ['it', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'Belonging has no apostrophe: its tail. It\'s means it is.'),
-  I('This book belongs to her. This book is ___.', 'hers', [['her\'s', 'M7_PO_APOSTROPHE_PRONOUN'], ['her', 'M7_PO_MINE_MY'], ['she', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'A possessive pronoun that stands alone never takes an apostrophe: hers.'),
-  I('Is this your pencil? Yes, it is ___.', 'mine', [['my', 'M7_PO_MINE_MY'], ['me', 'M7_PO_SUBJECT_FOR_POSSESSIVE'], ['I', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'When no noun follows, use mine.'),
-  I('The boys left ___ bags in the classroom.', 'their', [['they', 'M7_PO_SUBJECT_FOR_POSSESSIVE'], ['there', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_MINE_MY']], 'Their shows belonging before a noun.'),
-  I('The girls took ___ lunch to the field.', 'their', [['there', 'M7_PO_THEIR_THERE'], ['they\'re', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_MINE_MY']], 'Their shows that the lunch belongs to them.'),
-  I('Those shoes belong to you. They are ___.', 'yours', [['your\'s', 'M7_PO_APOSTROPHE_PRONOUN'], ['your', 'M7_PO_MINE_MY'], ['you', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'Yours stands alone and never takes an apostrophe.'),
+  I('This book belongs to her. This book is ___. {she}', 'hers', [['her\'s', 'M7_PO_APOSTROPHE_PRONOUN'], ['her', 'M7_PO_MINE_MY'], ['she', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'A possessive pronoun that stands alone never takes an apostrophe: hers.'),
+  I('Is this your pencil? Yes, it is ___. {I}', 'mine', [['my', 'M7_PO_MINE_MY'], ['me', 'M7_PO_SUBJECT_FOR_POSSESSIVE'], ['I', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'When no noun follows, use mine.'),
+  I('The boys left ___ bags in the classroom. {they}', 'their', [['they', 'M7_PO_SUBJECT_FOR_POSSESSIVE'], ['there', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_MINE_MY']], 'Their shows belonging before a noun.'),
+  I('The girls took ___ lunch to the field. {they}', 'their', [['there', 'M7_PO_THEIR_THERE'], ['they\'re', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_MINE_MY']], 'Their shows that the lunch belongs to them.'),
+  I('Those shoes belong to you. They are ___. {you}', 'yours', [['your\'s', 'M7_PO_APOSTROPHE_PRONOUN'], ['your', 'M7_PO_MINE_MY'], ['you', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'Yours stands alone and never takes an apostrophe.'),
   I('We cleaned ___ classroom on Friday. (we)', 'our', [['ours', 'M7_PO_MINE_MY'], ['we', 'M7_PO_SUBJECT_FOR_POSSESSIVE'], ['us', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'Our comes before a noun.'),
-  I('The teachers said ___ going to be late.', 'they\'re', [['their', 'M7_PO_THEIR_THERE'], ['there', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_THEIR_THERE']], 'They\'re is short for they are: they are going to be late.'),
+  I('The teachers said ___ going to be late. {short form of they are}', 'they\'re', [['their', 'M7_PO_THEIR_THERE'], ['there', 'M7_PO_THEIR_THERE'], ['theirs', 'M7_PO_THEIR_THERE']], 'They\'re is short for they are: they are going to be late.'),
   I('Our classroom is blue. The one next door is ___. (they)', 'theirs', [['their\'s', 'M7_PO_APOSTROPHE_PRONOUN'], ['their', 'M7_PO_MINE_MY'], ['they', 'M7_PO_SUBJECT_FOR_POSSESSIVE']], 'Theirs stands alone and never takes an apostrophe.'),
 ];
 // ---------------------------------------------------------------- prepositions
 const PRE = [
-  I('The meeting starts ___ Monday.', 'on', [['at', 'M7_PR_AT_ON_IN_TIME'], ['in', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use on with days: on Monday.'),
-  I('We are going ___ the market.', 'to|towards', [['in', 'M7_PR_TO_IN_PLACE'], ['at', 'M7_PR_TO_IN_PLACE'], ['on', 'M7_PR_TO_IN_PLACE']], 'To shows the direction of a movement: going to the market.'),
-  I('We walked ___ the bridge to reach the other side.', 'across|over', [['at', 'M7_PR_TO_IN_PLACE'], ['among', 'M7_PR_TO_IN_PLACE'], ['since', 'M7_PR_TO_IN_PLACE']], 'Across shows a movement from one side to the other.'),
-  I('Please wait for me ___ the bus stop.', 'at|near|by', [['on', 'M7_PR_ON_AT_PLACE'], ['in', 'M7_PR_ON_AT_PLACE'], ['to', 'M7_PR_ON_AT_PLACE']], 'At shows a point where we wait: at the bus stop.'),
-  I('The school opens ___ eight o\'clock.', 'at', [['on', 'M7_PR_AT_ON_IN_TIME'], ['in', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use at with clock times: at eight o\'clock.'),
-  I('Our class goes to the library ___ the afternoon.', 'in', [['on', 'M7_PR_AT_ON_IN_TIME'], ['at', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use in with parts of the day: in the afternoon.'),
-  I('My birthday is ___ March.', 'in', [['on', 'M7_PR_AT_ON_IN_TIME'], ['at', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use in with months: in March.'),
-  I('The bird flew ___ the open window.', 'through|past|into', [['among', 'M7_PR_TO_IN_PLACE'], ['on', 'M7_PR_TO_IN_PLACE'], ['since', 'M7_PR_TO_IN_PLACE']], 'Through shows a movement from one side of the window to the other.'),
+  I('The meeting starts ___ Monday. {at, in, on}', 'on', [['at', 'M7_PR_AT_ON_IN_TIME'], ['in', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use on with days: on Monday.'),
+  I('We are going ___ the market. {at, to}', 'to|towards', [['in', 'M7_PR_TO_IN_PLACE'], ['at', 'M7_PR_TO_IN_PLACE'], ['on', 'M7_PR_TO_IN_PLACE']], 'To shows the direction of a movement: going to the market.'),
+  I('We walked ___ the bridge to reach the other side. {across, at}', 'across|over', [['at', 'M7_PR_TO_IN_PLACE'], ['among', 'M7_PR_TO_IN_PLACE'], ['since', 'M7_PR_TO_IN_PLACE']], 'Across shows a movement from one side to the other.'),
+  I('Please wait for me ___ the bus stop. {at, in, on}', 'at|near|by', [['on', 'M7_PR_ON_AT_PLACE'], ['in', 'M7_PR_ON_AT_PLACE'], ['to', 'M7_PR_ON_AT_PLACE']], 'At shows a point where we wait: at the bus stop.'),
+  I('The school opens ___ eight o\'clock. {at, in, on}', 'at', [['on', 'M7_PR_AT_ON_IN_TIME'], ['in', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use at with clock times: at eight o\'clock.'),
+  I('Our class goes to the library ___ the afternoon. {at, in, on}', 'in', [['on', 'M7_PR_AT_ON_IN_TIME'], ['at', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use in with parts of the day: in the afternoon.'),
+  I('My birthday is ___ March. {at, in, on}', 'in', [['on', 'M7_PR_AT_ON_IN_TIME'], ['at', 'M7_PR_AT_ON_IN_TIME'], ['to', 'M7_PR_AT_ON_IN_TIME']], 'Use in with months: in March.'),
+  I('The bird flew ___ the open window. {on, through}', 'through|past|into', [['among', 'M7_PR_TO_IN_PLACE'], ['on', 'M7_PR_TO_IN_PLACE'], ['since', 'M7_PR_TO_IN_PLACE']], 'Through shows a movement from one side of the window to the other.'),
 ];
 const PRE_KIND = [
   I('In "The cat is under the table", what does under show.', 'place', [['time', 'M7_PR_KIND'], ['direction', 'M7_PR_KIND'], ['reason', 'M7_PR_KIND']], 'Under shows where the cat is, so it is a preposition of place.'),
@@ -258,14 +259,14 @@ const PRE_KIND = [
 ];
 // ---------------------------------------------------------------- and, but, or
 const CB = [
-  I('I wanted to buy a book, ___ I had no money.', 'but', [['and', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['so', 'M7_CB_AND_BUT']], 'The two ideas pull against each other, so but.'),
-  I('Do you want to travel by bus ___ by train?', 'or', [['and', 'M7_CB_OR_AND'], ['but', 'M7_CB_OR_AND'], ['so', 'M7_CB_OR_AND']], 'A choice between two things is joined by or.'),
-  I('Atieno washed the plates ___ dried them.', 'and', [['but', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['nor', 'M7_CB_OR_AND']], 'Two actions that go together are joined by and.'),
-  I('She is poor ___ she is honest.', 'but', [['but and', 'M7_CB_BUT_AND_DOUBLE'], ['and but', 'M7_CB_BUT_AND_DOUBLE'], ['or', 'M7_CB_OR_AND']], 'One joining word is enough. But shows the contrast between poor and honest.'),
-  I('You must choose one: red ___ blue.', 'or', [['and', 'M7_CB_OR_AND'], ['but', 'M7_CB_OR_AND'], ['so', 'M7_CB_OR_AND']], 'Choose one of two things: or.'),
-  I('Ouma likes football ___ his brother likes it too.', 'and', [['but', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['nor', 'M7_CB_OR_AND']], 'Both like football, so the ideas are added with and.'),
-  I('The soup was cold, ___ Wanjiru was very hungry, so she drank it.', 'but', [['but and', 'M7_CB_BUT_AND_DOUBLE'], ['and but', 'M7_CB_BUT_AND_DOUBLE'], ['or', 'M7_CB_OR_AND']], 'Use only one joining word. But shows the contrast between cold and hungry.'),
-  I('He tried hard, ___ he did not win the race.', 'but|yet', [['and', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['so', 'M7_CB_AND_BUT']], 'Trying hard and not winning pull against each other, so but.'),
+  I('I wanted to buy a book, ___ I had no money. {but, so}', 'but', [['and', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['so', 'M7_CB_AND_BUT']], 'The two ideas pull against each other, so but.'),
+  I('Do you want to travel by bus ___ by train? {and, or}', 'or', [['and', 'M7_CB_OR_AND'], ['but', 'M7_CB_OR_AND'], ['so', 'M7_CB_OR_AND']], 'A choice between two things is joined by or.'),
+  I('Atieno washed the plates ___ dried them. {and, or}', 'and', [['but', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['nor', 'M7_CB_OR_AND']], 'Two actions that go together are joined by and.'),
+  I('The bag is small ___ it is heavy. {but, or}', 'but', [['but and', 'M7_CB_BUT_AND_DOUBLE'], ['and but', 'M7_CB_BUT_AND_DOUBLE'], ['or', 'M7_CB_OR_AND']], 'One joining word is enough. But shows the contrast between small and heavy.'),
+  I('You must choose one: red ___ blue. {and, or}', 'or', [['and', 'M7_CB_OR_AND'], ['but', 'M7_CB_OR_AND'], ['so', 'M7_CB_OR_AND']], 'Choose one of two things: or.'),
+  I('Ouma likes football ___ his brother likes it too. {and, but}', 'and', [['but', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['nor', 'M7_CB_OR_AND']], 'Both like football, so the ideas are added with and.'),
+  I('The soup was cold, ___ Wanjiru was very hungry, so she drank it. {but, or}', 'but', [['but and', 'M7_CB_BUT_AND_DOUBLE'], ['and but', 'M7_CB_BUT_AND_DOUBLE'], ['or', 'M7_CB_OR_AND']], 'Use only one joining word. But shows the contrast between cold and hungry.'),
+  I('He tried hard, ___ he did not win the race. {but, so}', 'but|yet', [['and', 'M7_CB_AND_BUT'], ['or', 'M7_CB_OR_AND'], ['so', 'M7_CB_AND_BUT']], 'Trying hard and not winning pull against each other, so but.'),
 ];
 const CB_SENT = [
   I('', 'It was late, so we went home.', [['It was late, we went home.', 'M7_CB_COMMA_JOIN'], ['It was late so and we went home.', 'M7_CB_BUT_AND_DOUBLE']], 'Two complete sentences need a joining word, not a comma alone.'),
@@ -277,15 +278,15 @@ const CB_SENT = [
 ];
 // ---------------------------------------------------------------- articles
 const ART = [
-  I('There was ___ egg on the table.', 'an', [['a', 'M7_AR_A_BEFORE_VOWEL'], ['many', 'M7_AR_WRONG_WORD'], ['these', 'M7_AR_WRONG_WORD']], 'Egg starts with a vowel sound, so an.'),
-  I('Our teacher stayed for ___ hour after school.', 'an', [['a', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'Hour starts with a vowel sound (the h is silent), so an.'),
-  I('My aunt is ___ nurse at the hospital.', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['nothing', 'M7_AR_NO_ARTICLE'], ['many', 'M7_AR_WRONG_WORD']], 'Nurse starts with a consonant sound, so a.'),
-  I('The sun rises in ___ east.', 'the', [['a', 'M7_AR_THE_GENERAL'], ['an', 'M7_AR_THE_GENERAL'], ['these', 'M7_AR_WRONG_WORD']], 'There is only one east, so the.'),
-  I('A boy found a purse. ___ boy gave it to the teacher.', 'The', [['A', 'M7_AR_FIRST_MENTION'], ['An', 'M7_AR_A_AN_SOUND'], ['Many', 'M7_AR_WRONG_WORD']], 'The boy is the one already mentioned, so the.'),
-  I('Kamau wants to be ___ engineer.', 'an', [['a', 'M7_AR_A_AN_SOUND'], ['nothing', 'M7_AR_NO_ARTICLE'], ['many', 'M7_AR_WRONG_WORD']], 'Engineer starts with a vowel sound, so an.'),
-  I('She bought ___ umbrella because it was raining.', 'an', [['a', 'M7_AR_A_BEFORE_VOWEL'], ['many', 'M7_AR_WRONG_WORD'], ['these', 'M7_AR_WRONG_WORD']], 'Umbrella starts with a vowel sound, so an.'),
-  I('We went to ___ university in Nairobi.', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'University starts with a y sound, a consonant sound, so a.'),
-  I('He gave me ___ useful book.', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'Useful starts with a y sound, a consonant sound, so a.'),
+  I('There was ___ egg on the table. {a, an, the}', 'an', [['a', 'M7_AR_A_BEFORE_VOWEL'], ['many', 'M7_AR_WRONG_WORD'], ['these', 'M7_AR_WRONG_WORD']], 'Egg starts with a vowel sound, so an.'),
+  I('Our teacher stayed for ___ hour after school. {a, an, the}', 'an', [['a', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'Hour starts with a vowel sound (the h is silent), so an.'),
+  I('My aunt is ___ nurse at the hospital. {a, an, the}', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['nothing', 'M7_AR_NO_ARTICLE'], ['many', 'M7_AR_WRONG_WORD']], 'Nurse starts with a consonant sound, so a.'),
+  I('The sun rises in ___ east. {a, an, the}', 'the', [['a', 'M7_AR_THE_GENERAL'], ['an', 'M7_AR_THE_GENERAL'], ['these', 'M7_AR_WRONG_WORD']], 'There is only one east, so the.'),
+  I('A boy found a purse. ___ boy gave it to the teacher. {A, An, The}', 'The', [['A', 'M7_AR_FIRST_MENTION'], ['An', 'M7_AR_A_AN_SOUND'], ['Many', 'M7_AR_WRONG_WORD']], 'The boy is the one already mentioned, so the.'),
+  I('Kamau wants to be ___ engineer. {a, an, the}', 'an', [['a', 'M7_AR_A_AN_SOUND'], ['nothing', 'M7_AR_NO_ARTICLE'], ['many', 'M7_AR_WRONG_WORD']], 'Engineer starts with a vowel sound, so an.'),
+  I('She bought ___ umbrella because it was raining. {a, an, the}', 'an', [['a', 'M7_AR_A_BEFORE_VOWEL'], ['many', 'M7_AR_WRONG_WORD'], ['these', 'M7_AR_WRONG_WORD']], 'Umbrella starts with a vowel sound, so an.'),
+  I('We went to ___ university in Nairobi. {a, an, the}', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'University starts with a y sound, a consonant sound, so a.'),
+  I('He gave me ___ useful book. {a, an, the}', 'a', [['an', 'M7_AR_A_AN_SOUND'], ['these', 'M7_AR_WRONG_WORD'], ['many', 'M7_AR_WRONG_WORD']], 'Useful starts with a y sound, a consonant sound, so a.'),
 ];
 // ---------------------------------------------------------------- forming adjectives
 const AFM = [
@@ -301,16 +302,16 @@ const AFM = [
 ];
 // ---------------------------------------------------------------- phrasal verbs with put, come, give
 const PCG = [
-  I('The firefighters ___ the fire in the market.', 'put out', [['put off', 'M7_PV_PUT_OFF_OUT'], ['put on', 'M7_PV_PUT_OFF_OUT'], ['put up', 'M7_PV_PUT_OFF_OUT']], 'Put out means to stop a fire burning.'),
-  I('It was cold, so Baraka ___ his jacket.', 'put on|wore', [['put out', 'M7_PV_LITERAL_PUT'], ['put off', 'M7_PV_LITERAL_PUT'], ['gave away', 'M7_PV_GIVE_UP_IN']], 'Put on means to wear.'),
-  I('The team was losing, but they refused to ___.', 'give up|quit', [['give away', 'M7_PV_GIVE_UP_IN'], ['put off', 'M7_PV_PUT_OFF_OUT'], ['come across', 'M7_PV_COME_ACROSS']], 'Give up means to stop trying.'),
-  I('While cleaning, Ouma ___ an old photograph.', 'came across|found', [['came out', 'M7_PV_COME_ACROSS'], ['came up', 'M7_PV_COME_ACROSS'], ['came over', 'M7_PV_COME_ACROSS']], 'Came across means found by chance.'),
-  I('The class tried to ___ a good name for the club.', 'come up with|think of', [['come out', 'M7_PV_WRONG_PARTICLE'], ['come in for', 'M7_PV_WRONG_PARTICLE'], ['come off with', 'M7_PV_WRONG_PARTICLE']], 'Come up with a name means to think of one.'),
+  I('The firefighters ___ the fire in the market. {put}', 'put out', [['put off', 'M7_PV_PUT_OFF_OUT'], ['put on', 'M7_PV_PUT_OFF_OUT'], ['put up', 'M7_PV_PUT_OFF_OUT']], 'Put out means to stop a fire burning.'),
+  I('It was cold, so Baraka ___ his jacket. {put}', 'put on|wore', [['put out', 'M7_PV_LITERAL_PUT'], ['put off', 'M7_PV_LITERAL_PUT'], ['gave away', 'M7_PV_GIVE_UP_IN']], 'Put on means to wear.'),
+  I('The team was losing, but they refused to ___. {give}', 'give up|quit|give in', [['give away', 'M7_PV_GIVE_UP_IN'], ['put off', 'M7_PV_PUT_OFF_OUT'], ['come across', 'M7_PV_COME_ACROSS']], 'Give up means to stop trying.'),
+  I('While cleaning, Ouma ___ an old photograph. {come}', 'came across|found|came upon', [['came out', 'M7_PV_COME_ACROSS'], ['came up', 'M7_PV_COME_ACROSS'], ['came over', 'M7_PV_COME_ACROSS']], 'Came across means found by chance.'),
+  I('The class tried to ___ a good name for the club. {come}', 'come up with|think of', [['come out', 'M7_PV_WRONG_PARTICLE'], ['come in for', 'M7_PV_WRONG_PARTICLE'], ['come off with', 'M7_PV_WRONG_PARTICLE']], 'Come up with a name means to think of one.'),
   I('Our father asked us to ___ the football match until Sunday. (delay it)', 'put off|postpone', [['put out', 'M7_PV_PUT_OFF_OUT'], ['put on', 'M7_PV_PUT_OFF_OUT'], ['put in', 'M7_PV_PUT_OFF_OUT']], 'Put off means to delay.'),
-  I('The child kept asking, so his mother finally ___ and bought the sweets.', 'gave in|agreed', [['gave away', 'M7_PV_GIVE_UP_IN'], ['gave out', 'M7_PV_GIVE_UP_IN'], ['gave off', 'M7_PV_GIVE_UP_IN']], 'Gave in means agreed after refusing for a while.'),
-  I('The rich man decided to ___ his old clothes to the poor.', 'give away|donate', [['give up', 'M7_PV_GIVE_UP_IN'], ['give in', 'M7_PV_GIVE_UP_IN'], ['give off', 'M7_PV_GIVE_UP_IN']], 'Give away means to give for nothing.'),
-  I('She was so tired that she had to ___ the race.', 'give up|quit', [['give out', 'M7_PV_GIVE_UP_IN'], ['give off', 'M7_PV_GIVE_UP_IN'], ['put off', 'M7_PV_PUT_OFF_OUT']], 'Give up the race means to stop running it.'),
-  I('Wanjiru ___ a brilliant idea for the school play.', 'came up with|thought of', [['came up', 'M7_PV_WRONG_PARTICLE'], ['came off with', 'M7_PV_WRONG_PARTICLE'], ['came in with', 'M7_PV_WRONG_PARTICLE']], 'Came up with an idea means thought of one.'),
+  I('The child kept asking, so his mother finally ___ and bought the sweets. {give}', 'gave in|agreed', [['gave away', 'M7_PV_GIVE_UP_IN'], ['gave out', 'M7_PV_GIVE_UP_IN'], ['gave off', 'M7_PV_GIVE_UP_IN']], 'Gave in means agreed after refusing for a while.'),
+  I('The rich man decided to ___ his old clothes to the poor. {give}', 'give away|donate', [['give up', 'M7_PV_GIVE_UP_IN'], ['give in', 'M7_PV_GIVE_UP_IN'], ['give off', 'M7_PV_GIVE_UP_IN']], 'Give away means to give for nothing.'),
+  I('She was so tired that she had to ___ the race. {give}', 'give up|quit', [['give out', 'M7_PV_GIVE_UP_IN'], ['give off', 'M7_PV_GIVE_UP_IN'], ['put off', 'M7_PV_PUT_OFF_OUT']], 'Give up the race means to stop running it.'),
+  I('Wanjiru ___ a brilliant idea for the school play. {come}', 'came up with|thought of', [['came up', 'M7_PV_WRONG_PARTICLE'], ['came off with', 'M7_PV_WRONG_PARTICLE'], ['came in with', 'M7_PV_WRONG_PARTICLE']], 'Came up with an idea means thought of one.'),
 ];
 const PCG_MEAN = [
   I('In "The firefighters put out the fire", what does put out mean.', 'stopped it burning', [['delayed it', 'M7_PV_PUT_OFF_OUT'], ['wore it', 'M7_PV_LITERAL_PUT'], ['lit it', 'M7_PV_PUT_OFF_OUT']], 'Put out means to stop a fire.'),
@@ -340,16 +341,16 @@ const SSR = [
 ];
 // ---------------------------------------------------------------- subject-verb agreement
 const SVA = [
-  I('The basket of mangoes ___ heavy.', 'is', [['are', 'M7_SVA_NEAR_NOUN'], ['were', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the basket, one thing, so is.'),
-  I('The boys ___ in the field.', 'play', [['plays', 'M7_SVA_PLURAL'], ['playing', 'M7_SVA_PLURAL'], ['is play', 'M7_SVA_PLURAL']], 'The boys is plural, so the verb is plural: play.'),
-  I('My sister ___ music.', 'likes', [['like', 'M7_SVA_SINGULAR'], ['liking', 'M7_SVA_SINGULAR'], ['are like', 'M7_SVA_SINGULAR']], 'My sister is one person, so likes.'),
-  I('Juma and Otieno ___ good friends.', 'are', [['is', 'M7_SVA_AND_SUBJECT'], ['am', 'M7_SVA_AND_SUBJECT'], ['was', 'M7_SVA_AND_SUBJECT']], 'Two people joined by and are plural, so are.'),
-  I('Everyone ___ ready for the trip.', 'is', [['are', 'M7_SVA_EVERYONE'], ['were', 'M7_SVA_EVERYONE'], ['am', 'M7_SVA_EVERYONE']], 'Everyone takes a singular verb: everyone is.'),
-  I('There ___ four chairs in the room.', 'are', [['is', 'M7_SVA_THERE_IS'], ['was', 'M7_SVA_THERE_IS'], ['am', 'M7_SVA_THERE_IS']], 'The verb agrees with four chairs, which is plural: there are.'),
-  I('The teacher with her learners ___ to the museum every year. (go)', 'goes', [['go', 'M7_SVA_NEAR_NOUN'], ['going', 'M7_SVA_NEAR_NOUN'], ['gone', 'M7_SVA_NEAR_NOUN']], 'The subject is the teacher, one person, so goes.'),
-  I('Each of the girls ___ a bottle of water.', 'has', [['have', 'M7_SVA_EVERYONE'], ['are having', 'M7_SVA_EVERYONE'], ['having', 'M7_SVA_EVERYONE']], 'Each is singular, so has.'),
-  I('The children in the hall ___ singing.', 'are', [['is', 'M7_SVA_NEAR_NOUN'], ['was', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the children, which is plural, so are.'),
-  I('The price of the tomatoes ___ high this week.', 'is', [['are', 'M7_SVA_NEAR_NOUN'], ['were', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the price, one thing, so is.'),
+  I('The basket of mangoes ___ heavy. {be}', 'is|was', [['are', 'M7_SVA_NEAR_NOUN'], ['were', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the basket, one thing, so is.'),
+  I('The boys ___ in the field. {play}', 'play|played', [['plays', 'M7_SVA_PLURAL'], ['playing', 'M7_SVA_PLURAL'], ['is play', 'M7_SVA_PLURAL']], 'The boys is plural, so the verb is plural: play.'),
+  I('My sister ___ music. {like}', 'likes|liked', [['like', 'M7_SVA_SINGULAR'], ['liking', 'M7_SVA_SINGULAR'], ['are like', 'M7_SVA_SINGULAR']], 'My sister is one person, so likes.'),
+  I('Juma and Otieno ___ good friends. {be}', 'are|were', [['is', 'M7_SVA_AND_SUBJECT'], ['am', 'M7_SVA_AND_SUBJECT'], ['was', 'M7_SVA_AND_SUBJECT']], 'Two people joined by and are plural, so are.'),
+  I('Everyone ___ ready for the trip. {be}', 'is|was', [['are', 'M7_SVA_EVERYONE'], ['were', 'M7_SVA_EVERYONE'], ['am', 'M7_SVA_EVERYONE']], 'Everyone takes a singular verb: everyone is.'),
+  I('There ___ four chairs in the room. {be}', 'are|were', [['is', 'M7_SVA_THERE_IS'], ['was', 'M7_SVA_THERE_IS'], ['am', 'M7_SVA_THERE_IS']], 'The verb agrees with four chairs, which is plural: there are.'),
+  I('The teacher with her learners ___ to the museum every year. (go)', 'goes|went', [['go', 'M7_SVA_NEAR_NOUN'], ['going', 'M7_SVA_NEAR_NOUN'], ['gone', 'M7_SVA_NEAR_NOUN']], 'The subject is the teacher, one person, so goes.'),
+  I('Each of the girls ___ a bottle of water. {have}', 'has|had', [['have', 'M7_SVA_EVERYONE'], ['are having', 'M7_SVA_EVERYONE'], ['having', 'M7_SVA_EVERYONE']], 'Each is singular, so has.'),
+  I('The children in the hall ___ singing. {be}', 'are|were', [['is', 'M7_SVA_NEAR_NOUN'], ['was', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the children, which is plural, so are.'),
+  I('The price of the tomatoes ___ high this week. {be}', 'is|was', [['are', 'M7_SVA_NEAR_NOUN'], ['were', 'M7_SVA_NEAR_NOUN'], ['am', 'M7_SVA_NEAR_NOUN']], 'The subject is the price, one thing, so is.'),
 ];
 const SVF = [
   I('Which word is the subject of "The farmer sells vegetables".', 'farmer', w('M7_SVA_FIND_SUBJECT', 'sells', 'vegetables', 'the'), 'The subject is who does the action: the farmer.'),
@@ -361,14 +362,14 @@ const SVF = [
 ];
 // ---------------------------------------------------------------- affirmative and negative sentences
 const NGP = [
-  I('I do not have ___ pen.', 'a|any', [['no', 'M7_NG_DOUBLE'], ['none', 'M7_NG_DOUBLE'], ['nothing', 'M7_NG_DOUBLE']], 'Do not already says no. Say I do not have a pen.'),
-  I('She ___ like beans.', 'doesn\'t|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['aren\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not: she does not like beans.'),
+  I('I do not have ___ pen. {a, an}', 'a|any', [['no', 'M7_NG_DOUBLE'], ['none', 'M7_NG_DOUBLE'], ['nothing', 'M7_NG_DOUBLE']], 'Do not already says no. Say I do not have a pen.'),
+  I('She ___ like beans. {don\'t, doesn\'t}', 'doesn\'t|does not|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['aren\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not: she does not like beans.'),
   I('He did not ___ to school yesterday. (go)', 'go', [['went', 'M7_NG_DID_PAST'], ['goes', 'M7_NG_DID_PAST'], ['going', 'M7_NG_DID_PAST']], 'After did not use the plain verb: did not go.'),
-  I('I am ___ tired.', 'not', [['no', 'M7_NG_NO_NOT'], ['none', 'M7_NG_NO_NOT'], ['nor', 'M7_NG_NO_NOT']], 'Not goes with am and with an adjective: I am not tired.'),
-  I('We have ___ time to waste.', 'no', [['not', 'M7_NG_NO_NOT'], ['none', 'M7_NG_NO_NOT'], ['nothing', 'M7_NG_NO_NOT']], 'No goes before a noun: no time.'),
+  I('I am ___ tired. {no, not}', 'not', [['no', 'M7_NG_NO_NOT'], ['none', 'M7_NG_NO_NOT'], ['nor', 'M7_NG_NO_NOT']], 'Not goes with am and with an adjective: I am not tired.'),
+  I('We have ___ time to waste. {!}', 'no', [['not', 'M7_NG_NO_NOT'], ['none', 'M7_NG_NO_NOT'], ['nothing', 'M7_NG_NO_NOT']], 'No goes before a noun: no time.'),
   I('My brother did not ___ his lunch. (eat)', 'eat', [['ate', 'M7_NG_DID_PAST'], ['eaten', 'M7_NG_DID_PAST'], ['eating', 'M7_NG_DID_PAST']], 'After did not use the plain verb: did not eat.'),
-  I('Peter ___ play football on Sundays.', 'doesn\'t|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD'], ['aren\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not.'),
-  I('Our mother ___ drink tea.', 'doesn\'t|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD'], ['hasn\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not: our mother does not drink tea.'),
+  I('Peter ___ play football on Sundays. {don\'t, doesn\'t}', 'doesn\'t|does not|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD'], ['aren\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not.'),
+  I('Our mother ___ drink tea. {don\'t, doesn\'t}', 'doesn\'t|does not|does not', [['don\'t', 'M7_NG_DONT_THIRD'], ['isn\'t', 'M7_NG_DONT_THIRD'], ['hasn\'t', 'M7_NG_DONT_THIRD']], 'One person takes does not: our mother does not drink tea.'),
 ];
 const NGW = [
   I('Which sentence puts not in the right place.', 'She is not here.', [['She not is here.', 'M7_NG_NOT_PLACE'], ['She is here not.', 'M7_NG_NOT_PLACE'], ['Not she is here.', 'M7_NG_NOT_PLACE']], 'Not comes after is, are, was, were, can or will.'),
@@ -389,7 +390,7 @@ const NGS = [
 const H = (a, b) => [a, b];
 export const FAMILIES = [
   // nouns
-  ...P('coll', 'GRAMMA.T1.NOUN_TYPES', COLL, { hints: H('Each kind of group has its own word.', 'Think of how you say it: a swarm of bees, a herd of cattle.'), topic: 'about groups', oc: ['b', 'b', 'a'], rungs: [1, 2, 3] }),
+  ...P('coll', 'GRAMMA.T1.NOUN_TYPES', letterPool(COLL), { hints: H('Each kind of group has its own word.', 'Think of how you say it: a swarm of bees, a herd of cattle.'), topic: 'about groups', oc: ['b', 'b', 'a'], rungs: [1, 2, 3] }),
   C('nountype.kind', 'choose-kind', 'GRAMMA.T1.NOUN_TYPES', NT_ID, { hints: H('A proper noun names one particular person, place or day.', 'You cannot touch an abstract noun. A collective noun names a group.'), oc: 'a' }),
   C('nountype.capital', 'choose-capital', 'GRAMMA.T1.NOUN_TYPES', NT_CAP, { stem: SENT, hints: H('Names of particular people, places, days and months take a capital letter.', 'A common noun takes a capital only at the start of a sentence.'), oc: 'a', rung: 2 }),
   ...P('count', 'GRAMMA.T2.COUNT_NONCOUNT', CN, { hints: H('Can you count it: one, two, three? Many and a few go with things we count.', 'Much and a little go with things we cannot count, such as water and sugar.'), topic: 'about amounts', oc: ['a', 'b', 'b'] }),
