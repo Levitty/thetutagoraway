@@ -393,3 +393,16 @@ test('in every Grade 7-9 subject-kit family a wrong answer\'s library line share
   for (let i = 0; i < 40; i++) { const { p } = drawFamily(vn); if (p.answer !== 'huyu') continue;
     for (const m of p.misconceptions) assert.ok(!/Sisi ni nafsi/.test(m.feedback), m.feedback); }
 });
+
+// 14. Kiswahili G8-G9 reading: a skill about one kind of text draws only that kind (persuasion, debate, instructions).
+test('Kiswahili Grade 8 and 9 persuasion, debate and instructions families draw only texts of their kind, in both halves', async () => {
+  for (const g of [8, 9]) {
+    const { PASSAGES, LISTENS } = await import(`../src/ai-tutor/content/families/kiswahili_g${g}_passages.js`);
+    const kindOf = new Map([...PASSAGES, ...(LISTENS || [])].map(p => [p.title, p.kind]));
+    for (const [tag, kind] of [['ushawishi', 'ushawishi'], ['mjadala', 'mjadala'], ['maagizo', 'maagizo']]) for (const half of ['a', 'b']) {
+      const f = ALL_FAMILIES.find(x => x.id === `kiswahili${g}.read.${tag}.${half}`);
+      if (!f) continue;
+      for (let i = 0; i < 25; i++) { const d = f.draw(); if (!d) continue; const t = (d.listening || d.passage).title; assert.equal(kindOf.get(t), kind, `${f.id}: ${t}`); }
+    }
+  }
+});
