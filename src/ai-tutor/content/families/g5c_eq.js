@@ -28,7 +28,7 @@ export const FAMILIES = [
       const options = mc(`${l} + ${a} = ${b}`, [
         [`${l} - ${a} = ${b}`, `${p.She} was given more, so the number went up. That is adding ${a}, not taking it away.`, 'M_OPERATION_OPPOSITE_TO_STORY'],
         [`${a} + ${b} = ${l}`, `This adds the two numbers in the story. But ${b} is what ${p.she} has at the end, after the ${a} were added to ${l}.`, 'M_KEYWORD_MORE_MEANS_ADD'],
-        [`${l} = ${b - a}`, `That is the answer worked out. The question asks for the equation that tells the story: start, then the change, then the end.`, 'M_WRITES_ANSWER_NOT_EQUATION']]);
+        [`${l} = ${b} + ${a}`, `That works out a number instead of telling the story, and the number is wrong: ${l} plus ${a} makes ${b}, so ${l} is less than ${b}. The question asks for the equation: start, then the change, then the end.`, 'M_WRITES_ANSWER_NOT_EQUATION']]);
       return { question: `${p.name} had some ${thing}. ${p.She} was given ${a} more and now has ${b}. Let ${l} be the number ${p.she} had at first. Which equation tells this story?`, options, instruction: 'Choose the equation.',
         hints: [`Tell the story in order: what ${p.she} had, what happened, what ${p.she} has now.`, `What ${p.she} had, plus ${a}, is the same as ${b}.`], steps: [`Start with ${l}. ${p.She} was given ${a} more: ${l} + ${a}.`, `Now ${p.she} has ${b}, so ${l} + ${a} = ${b}.`] };
     } }),
@@ -66,7 +66,7 @@ export const FAMILIES = [
       const l = L(), a = randInt(2, 9) * 10, b = randInt(10, 40) * 10, c = b - a, p = person();
       if (c <= 0) return null;
       const right = `${l} − ${a} = ${c}`;
-      const options = mc(right, [[`${a} − ${l} = ${c}`, `This takes the amount ${p.she} had away from ${a}. ${p.She} started with ${l} and then spent ${a}, so ${l} comes first.`, 'M_SUBTRACTION_ORDER_REVERSED'], [`${l} = ${b}`, 'This is only an answer, and it is not the right one. The question asks for an equation that shows what happened: start, spend, left.', 'M_WRITES_ANSWER_NOT_EQUATION'], [`${l} + ${a} = ${c}`, `${p.She} spent money, so ${p.her} money went down. A plus sign would mean ${p.she} was given more.`, 'M_OPERATION_OPPOSITE_TO_STORY']]);
+      const options = mc(right, [[`${a} − ${l} = ${c}`, `This takes the amount ${p.she} had away from ${a}. ${p.She} started with ${l} and then spent ${a}, so ${l} comes first.`, 'M_SUBTRACTION_ORDER_REVERSED'], [`${l} = ${c}`, `This writes a number, not the story, and sh ${c} is what was left after spending, not what ${p.she} had at the start. The question asks for an equation that shows what happened: start, spend, left.`, 'M_WRITES_ANSWER_NOT_EQUATION'], [`${l} + ${a} = ${c}`, `${p.She} spent money, so ${p.her} money went down. A plus sign would mean ${p.she} was given more.`, 'M_OPERATION_OPPOSITE_TO_STORY']]);
       return { question: `${p.name} had some shillings. ${p.She} spent sh ${a} on bus fares and was left with sh ${c}. Let ${l} be the number of shillings ${p.she} had. Which equation fits?`, options, instruction: 'Choose the equation.',
         hints: ['What did she start with? What happened next?', 'Write the start first, then take away what she spent.'], steps: [`Start ${l}, spent ${a}, left ${c}.`, `${l} − ${a} = ${c}.`] };
     } }),
@@ -74,7 +74,7 @@ export const FAMILIES = [
     gen: () => {
       const a = randInt(3, 9), b = randInt(15, 30), l = pick(['a', 'e']), [p, q] = [person(), person()], thing = pick(['eggs', 'mangoes', 'exercise books', 'bananas']);
       if (p.name === q.name) return null;
-      const options = mc(`${l} + ${a} = ${b}`, [[`${b} + ${a} = ${l}`, `${p.name} has more than ${q.name}, so ${q.name} has fewer. Adding ${a} to ${b} gives a number bigger than ${p.name}'s.`, 'M_KEYWORD_MORE_MEANS_ADD'], [`${l} − ${a} = ${b}`, `This says ${q.name} has ${b} after giving up ${a}, which makes ${q.name} the one with more. It is the wrong way round.`, 'M_OPERATION_OPPOSITE_TO_STORY'], [`${l} = ${b} − ${a}`, `This already works out the answer. The question asks for an equation that shows the story: ${q.name}'s ${thing} plus ${a} make ${p.name}'s.`, 'M_WRITES_ANSWER_NOT_EQUATION']]);
+      const options = mc(`${l} + ${a} = ${b}`, [[`${b} + ${a} = ${l}`, `${p.name} has more than ${q.name}, so ${q.name} has fewer. Adding ${a} to ${b} gives a number bigger than ${p.name}'s.`, 'M_KEYWORD_MORE_MEANS_ADD'], [`${l} − ${a} = ${b}`, `This says ${q.name} has ${b} after giving up ${a}, which makes ${q.name} the one with more. It is the wrong way round.`, 'M_OPERATION_OPPOSITE_TO_STORY'], [`${l} = ${b} + ${a}`, `This works out a number instead of showing the story, and adding makes ${q.name}'s number bigger than ${p.name}'s. The question asks for an equation that shows the story: ${q.name}'s ${thing} plus ${a} make ${p.name}'s.`, 'M_WRITES_ANSWER_NOT_EQUATION']]);
       return { question: `${p.name} has ${b} ${thing}. That is ${a} more than ${q.name} has. Let ${l} be the number of ${thing} ${q.name} has. Which equation shows this?`, options, instruction: 'Choose the equation.',
         hints: ['Draw two bars: one for each child.', `Which child has fewer? What must be added to that child's ${thing} to match the other?`], steps: [`${q.name}'s ${thing} plus ${a} more make ${p.name}'s ${b}.`, `${l} + ${a} = ${b}.`] };
     } }),
@@ -82,8 +82,8 @@ export const FAMILIES = [
     gen: () => {
       const l = pick(['p', 'n']), a = randInt(5, 15), t = a + randInt(8, 30), p = person();
       return { question: `A matatu had some passengers. At Kisumu ${a} more got in, making ${t}. Let ${l} be the number at first. ${p.name} forms the equation. Which step has the mistake?`,
-        working: [{ text: `Step 1: Start with ${l} passengers.`, ok: true }, { text: `Step 2: ${a} got in, so add ${a}.`, ok: true }, { text: `Step 3: Write ${l} = ${t - a}.`, ok: false }],
-        fix: `The question asks to form an equation, not to solve it. The equation is ${l} + ${a} = ${t}.`, mis: 'M_WRITES_ANSWER_NOT_EQUATION', hints: ['Is this an equation that shows the story?'], steps: [`${l} + ${a} = ${t}.`] };
+        working: [{ text: `Step 1: Start with ${l} passengers.`, ok: true }, { text: `Step 2: ${a} got in, so add ${a}.`, ok: true }, { text: `Step 3: Write ${l} − ${a} = ${t}.`, ok: false }],
+        fix: `Step 2 says add ${a}, but Step 3 takes ${a} away. ${a} more got in, so the number went up: ${l} + ${a} = ${t}.`, mis: 'M_OPERATION_OPPOSITE_TO_STORY', hints: ['Is this an equation that shows the story?'], steps: [`${l} + ${a} = ${t}.`] };
     } }),
 
   // ---------------------------------------------------------------- EQ_FORM_MUL_DIV
@@ -91,14 +91,14 @@ export const FAMILIES = [
     gen: () => {
       const k = randInt(3, 6), c = randInt(3, 9), g = k * c, p = person(), [big, small] = pick([['goats', 'cows'], ['hens', 'ducks'], ['sheep', 'goats']]), l = L();
       if (big === 'goats' && small === 'goats') return null;
-      const options = mc(`${k}${l} = ${g}`, [[`${l} = ${k} × ${g}`, `${p.name} has more ${big} than ${small}, so the ${big} are the bigger number: ${big} = ${k} × ${small}. This makes the ${small} the bigger number.`, 'M_TIMES_AS_MANY_REVERSED'], [`${l} = ${g} ÷ ${k}`, `This already works out the answer. The question asks for an equation that shows the story: ${k} times the ${small} is the ${big}.`, 'M_WRITES_ANSWER_NOT_EQUATION'], [`${k} + ${l} = ${g}`, `Times as many means multiply. ${k} times as many is ${k} × ${l}, not ${k} + ${l}.`, 'M_REPEATED_COST_AS_ADD']]);
+      const options = mc(`${k}${l} = ${g}`, [[`${l} = ${k} × ${g}`, `${p.name} has more ${big} than ${small}, so the ${big} are the bigger number: ${big} = ${k} × ${small}. This makes the ${small} the bigger number.`, 'M_TIMES_AS_MANY_REVERSED'], [`${l} ÷ ${k} = ${g}`, `Dividing the ${small} by ${k} would make fewer, not more. The ${big} are ${k} times the ${small}: ${k} × ${l} = ${g}.`, 'M_OPERATION_OPPOSITE_TO_STORY'], [`${k} + ${l} = ${g}`, `Times as many means multiply. ${k} times as many is ${k} × ${l}, not ${k} + ${l}.`, 'M_REPEATED_COST_AS_ADD']]);
       return { question: `${p.name} keeps ${k} times as many ${big} as ${small}. ${p.She} has ${g} ${big}. Let ${l} be the number of ${small}. Which equation fits?`, options, instruction: 'Choose the equation.',
         hints: [`Which is more, the ${small} or the ${big}?`, `The ${big} are the ${small} times ${k}.`], steps: [`${big} = ${k} × ${small}, so ${k}${l} = ${g}.`, `${l} = ${c}.`] };
     } }),
   fam({ id: 'g5c.eq.fmul.share', cs: `${Q}EQ_FORM_MUL_DIV`, form: 'why', rung: 2,
     gen: () => {
       const k = randInt(3, 6), each = randInt(4, 9), p = person();
-      const options = mc(`x ÷ ${k} = ${each}`, [[`${k} ÷ x = ${each}`, 'The oranges that are shared come first in a division. The number of oranges is the unknown x.', 'M_SHARING_ORDER_REVERSED'], [`x × ${k} = ${each}`, `Sharing among ${k} children cuts x into ${k} parts. Multiplying would make it bigger, not shared out.`, 'M_OPERATION_OPPOSITE_TO_STORY'], [`x = ${each} × ${k}`, 'This already works out the answer. The question asks for an equation that shows the story: x shared among the children gives each one their share.', 'M_WRITES_ANSWER_NOT_EQUATION']]);
+      const options = mc(`x ÷ ${k} = ${each}`, [[`${k} ÷ x = ${each}`, 'The oranges that are shared come first in a division. The number of oranges is the unknown x.', 'M_SHARING_ORDER_REVERSED'], [`x × ${k} = ${each}`, `Sharing among ${k} children cuts x into ${k} parts. Multiplying would make it bigger, not shared out.`, 'M_OPERATION_OPPOSITE_TO_STORY'], [`x = ${each} ÷ ${k}`, `This works out a number instead of showing the story, and dividing ${each} by ${k} does not give the oranges before sharing. The question asks for an equation that shows the story: x shared among the children gives each one their share.`, 'M_WRITES_ANSWER_NOT_EQUATION']]);
       return { question: `${p.name} bought x oranges and shared them equally among ${k} children. Each child got ${each}. Which equation fits the story?`, options, instruction: 'Choose the equation.',
         hints: ['Which number is shared out: the oranges or the children?', 'The thing shared goes first in a division.'], steps: [`x oranges shared among ${k}: x ÷ ${k}.`, `Each gets ${each}: x ÷ ${k} = ${each}.`] };
     } }),
