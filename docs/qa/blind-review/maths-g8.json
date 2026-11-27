@@ -21,7 +21,10 @@
   },
   {
    "id": "g8.scale.ratio-map",
-   "verdict": "keep"
+   "verdict": "fix",
+   "reason": "Part 1 asks \"How many cm of real distance does 1 cm on the map stand for?\": the unit symbol stands as a word.",
+   "fix": "\"How many centimetres of real distance does 1 cm on the map stand for?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
   },
   {
    "id": "g8.graphs.table-complete",
