@@ -1,0 +1,905 @@
+{
+ "subject": "maths",
+ "grade": 7,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, a wrong option that is a true equation (equation_check.js from qa/builder-fixes), computer floats, unit symbols used as words, the Whitestar audience rule and where the false step sits; no author notes read first; no paid calls)",
+ "scope": "All 211 Grade 7 Mathematics families (g7.*, none had a blind review). Families are judged as they are on main; where qa/builder-fixes already mends the problem the note says \"fixed by builder-fixes\".",
+ "notes": [
+  "Keys: all 211 fixed-seed draws were solved independently and 210 agreed with the key; the one that differed (g7.construct.arc-reasons) has two defensible options. No draw in 40 per family had a wrong option equal in value to the key or a wrong option that is a true equation.",
+  "The main template problem: 14 of the 21 find-the-mistake families put the false step in the same place in all 40 draws (g7.factors.prime-factor-spot always Step 3, g7.sq.decimal-spot always Step 2, and so on). qa/builder-fixes moved the false step only in subject_kit.js, not in the Maths builders, so these are still open there.",
+  "Three families show a unit symbol as a word (\"1/2 of a kg\", \"How many kg of tomatoes\") and one shows a computer float in the working; all four are fixed by builder-fixes (child_text.js).",
+  "Contexts are Kenyan and fit a fee-paying school (matatus, KPLC tokens, mobile money with a note that the price list is an example, county budgets, shambas). No hungry or deprived child anywhere."
+ ],
+ "families": [
+  {
+   "id": "g7.temp.mountain-nairobi",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.temp.kelvin-drop",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.temp.order-scales",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.bar-read",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.line-rise",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.construct.halving",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.construct.how-to",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.place-chart",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.words-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.words-cheque",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.round-report",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.prime-jerseys",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.matatu-takings",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.mangoes-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.hall-rows",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.odd-term-out",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.rule-fourth-term",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.sticks-rule",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.div-baskets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.eleven-spot",
+   "verdict": "fix",
+   "reason": "The number is never divisible by 11, so adding the two sums instead of taking the difference never changes the conclusion, and when the second sum is 0 (3,050: 8 + 0 = 8) the mistake does not even change the number; a child sees a correct final line. Also: The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw half the numbers divisible by 11 (e.g. 2,904: 2 + 0 = 2, 9 + 4 = 13, difference 11) so the wrong \"combine by adding\" leads to a wrong conclusion, and never draw an even-place sum of 0. Write Step 3 as \"Add the two sums: 2 + 13 = 15\" and Step 4 as \"15 is not 0 or a multiple of 11, so 2,904 is not divisible by 11.\" Also: Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.factors.div-six-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.prime-factor-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.factors.not-prime-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.gcd-rope",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.hcf-gift-boxes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.lcm-matatus",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.lcm-product-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.factors.lcm-three-bells",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.compare-books",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.one-piece-short",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.recip-cups",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.recip-mixed-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.div-operation",
+   "verdict": "fix",
+   "reason": "Some draws say \"Each bag needs 1/2 of a kg\"; the unit symbol stands as a word.",
+   "fix": "\"Each bag needs 1/2 of a kilogram.\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g7.frac.div-tank-buckets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.mul-land",
+   "verdict": "fix",
+   "reason": "One draw in 40 shows the working \"2/3 of 40 = 26.666666666666668 acres\", a computer float.",
+   "fix": "Draw land sizes that are multiples of 3 (and of 12 for the second step), or write \"26 2/3 acres\".",
+   "note": "fixed by builder-fixes (child_text.js writes 26 2/3)"
+  },
+  {
+   "id": "g7.frac.seq-tank",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.seq-fill-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.frac.seq-rule",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.read-chart",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.how-many-hundredths",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.price-per-kg",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.garden-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.ribbon-bows",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.beans-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.garden-double",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.decimal-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.sq.fraction-options",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.plot-side",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.between-roots",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.root-of-sum-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.sq.root-table-sides",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.expr.vendor-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.expr.three-ages",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.expr.perimeter-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.simplify.triangle-plot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.form-books",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.consecutive-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.solve-from-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.both-sides-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.apply-ages",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.parking-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.mango-boxes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.symbol-notice",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.true-statement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.form-pickup",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.seats-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.most-books",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.circle-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.match-line",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.which-in-shade",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-swim",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-line",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-fridge",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-list",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-rides",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-solve-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.ineq.compound-or-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.name-hypotenuse",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.which-triangle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.spot-missing-side",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.gate-brace",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.shortcut-path",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.pole-wire",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.pyth.why-345",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.length.convert-story",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.length.table-compare",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.length.why-divide",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.length.spot-hm-cm",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.length.rope-left",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.length.fence-posts-line",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.perim.l-shape",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.perim.longest-fence",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.perim.fence-posts-round",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.circ.wheel-distance",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.circ.find-diameter",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.circ.why-double",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.circ.table-pattern",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.circ.running-track",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.acres-to-m2",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.hectares-field",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.spot-m2-cm2",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.area.table-total-ha",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.parallelogram-slant",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.trapezium-shamba",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.trapezium-missing",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.spot-trapezium",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.area.why-height",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.tiles-floor",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.circle-diameter",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.semicircle-window",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.from-circumference",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.why-radius-double",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.path-around",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.l-floor-cost",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.rect-and-semicircle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.area.pond-path-ring",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.why-million",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.spot-m3-cm3",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.vol.blocks-in-cubic-metre",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.cube-edges",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.cylinder-diameter",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.drum-litres",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.cylinder-height",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.tank-litres",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.jerricans-fill-tank",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.days-of-water",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.cups-from-can",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.seconds-to-hm",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.timetable-moving",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.timetable-speed",
+   "verdict": "fix",
+   "reason": "When the minutes do not make a short decimal the working says \"56 minutes = 0.9333 hours\" and \"Speed = 140 ÷ 0.9333 = 150 km/h\", which is not exact; a child who follows it gets 150.005.",
+   "fix": "Write the time as a fraction of an hour: \"Time = 56 minutes = 56/60 hours. Speed = 140 ÷ 56/60 = 140 × 60 ÷ 56 = 150 km/h.\""
+  },
+  {
+   "id": "g7.speed.laps-km",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.walk-to-school-week",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.hours-and-minutes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.minutes-for-trip",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.spot-minutes-hours",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.speed.average-two-legs",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.ms-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.kmh-to-ms-animal",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.why-divide-60",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.speed.fastest-mixed-units",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.temp.word-from-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.temp.rise-then-fall",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.temp.spot-kelvin-minus",
+   "verdict": "fix",
+   "reason": "The false step is Step 1 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.temp.daily-range-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.profit-tomatoes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.loss-fault",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.cement-transport",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.percent-profit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.spot-percent-profit",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.money.table-best-percent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.reverse-discount",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.why-two-discounts",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.commission-above-target",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.spot-commission-decimal",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.money.electricity-bill",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.water-bill-bands",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.shop-bill-change",
+   "verdict": "fix",
+   "reason": "The receipt shows the item \"milk milk\" (g7_measure.js: \"litre of milk\".replace(\"litre of \", \"milk \")).",
+   "fix": "Item cells: \"sugar (kg)\", \"bread (loaf)\", \"milk (litre)\", \"rice (kg)\", i.e. replace \"litre of \" with \"\" and add the unit in brackets."
+  },
+  {
+   "id": "g7.money.kplc-tokens",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.parcels-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.parcel-per-100g",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.mobile-two-sends",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.money.mobile-withdraw-left",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.point-cake",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.line-algebra",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.opposite-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.transversal-reason",
+   "verdict": "fix",
+   "reason": "In the co-interior and alternate draws the question never says where the given angle is (\"on the same side of the transversal as the 52° angle\"), so without a diagram a child cannot tell co-interior from corresponding; the key depends on the 52° angle also lying between the parallel lines.",
+   "fix": "\"Line AB is parallel to line CD. The transversal EF crosses both. The 52° angle is between the parallel lines, at AB, to the right of EF. Angle x is between the parallel lines, at CD, to the right of EF. What is angle x, and what is the reason?\" (and \"to the left of EF\" for the alternate draw)."
+  },
+  {
+   "id": "g7.angles.gate-brace",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.spot-cointerior",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.gable-isosceles",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.triangle-algebra",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.exterior-triangle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.quad-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.parallelogram-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.parallelogram-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.rhombus-diagonal",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.polygon-sum-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.exterior-sides",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.hexagon-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.polygon-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.construct.spot-plan",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.construct.arc-reasons",
+   "verdict": "fix",
+   "reason": "The family asks why for one step of bisecting an angle and offers the reasons for the other steps as wrong options. For the \"join the corner to the crossing point\" step, the same-width reason (\"the crossing point is the same distance from each of the two marks on the arms\") is also a true reason, since it is what puts the crossing point on the bisector; the feedback calls it \"a reason for a different step\", which a child cannot see. The other three steps are fair.",
+   "fix": "When the step asked is \"join the corner to the crossing point\", leave out the same-width reason and use a false one instead, e.g. \"So that the new line is as long as the two arms\".",
+   "key": "wrong"
+  },
+  {
+   "id": "g7.construct.triangle-possible",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.freq-items-total",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.tally-fruit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.freq-percent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.freq-missing-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.scale-choose",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.pictograph-compare",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.symbol-choose",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.bar-top-two",
+   "verdict": "fix",
+   "reason": "Some draws ask \"How many kg of tomatoes were there ...\"; the unit symbol stands as a word.",
+   "fix": "\"How many kilograms of tomatoes were there on the two busiest days together?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g7.data.pie-missing-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.pie-percent-read",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.pie-totals-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.line-biggest-rise",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.line-halfway",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.which-graph-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.travel-stages-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.travel-spot-average",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.data.travel-meet",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.tiles-row",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.point-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g7.dec.share-litres",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.dec.how-many-packets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.money-left",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.eq.balance-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.box-carton",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.vol.find-height",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.cheque-digit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.whole.round-county-budget",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.road-crossing",
+   "verdict": "keep"
+  },
+  {
+   "id": "g7.angles.parallel-reason",
+   "verdict": "keep"
+  }
+ ]
+}
