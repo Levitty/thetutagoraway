@@ -1201,7 +1201,7 @@
   "example": {
    "question": "Which line shows that she is kind?",
    "wrong_answer": "She lived in a village.",
-   "correct_answer": "She gave her lunch to a hungry boy."
+   "correct_answer": "She helped a new boy find his classroom."
   },
   "cause": "Common error of Kenyan learners of English.",
   "reveals": "Offer \"She lived in a village.\" next to the right answer in a new sentence and ask again.",

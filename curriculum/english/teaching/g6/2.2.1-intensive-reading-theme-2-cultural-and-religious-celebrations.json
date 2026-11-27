@@ -466,11 +466,11 @@
    "board": [
     {
      "beat": "write",
-     "do": "Write: She gave her lunch to a hungry boy."
+     "do": "Write: She helped a new boy find his classroom."
     },
     {
      "beat": "point",
-     "do": "Point at gave.",
+     "do": "Point at helped.",
      "say": "What is she like?"
     },
     {

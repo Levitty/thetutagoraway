@@ -5,7 +5,8 @@
 // Hunger and poverty as a curriculum topic (causes of poverty, Jesus feeding the crowd, a hungry hare in a story) are
 // not this: the lint looks for a child at school, or a child's own family, in want.
 // Used by scripts/lib/item-precheck.mjs (a hard check: the quality gate and the subject checks refuse it) and
-// tests/builder-invariants.test.mjs (every family of every subject).
+// tests/builder-invariants.test.mjs (every family of every subject, and since 28 Nov 2026 every curriculum map and
+// teaching pack: curriculum/**.json and engine/data/curriculum/*.json).
 // ============================================================================
 const CHILD = '(?:classmate|learner|pupil|friend|child|children|boy|girl|student|deskmate)s?';
 const RULES = [

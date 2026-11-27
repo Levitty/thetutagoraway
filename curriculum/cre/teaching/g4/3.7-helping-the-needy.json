@@ -25,7 +25,7 @@
     "Help out of love, not for praise."
    ],
    "contexts": [
-    "a classmate with no lunch",
+    "a new classmate sitting alone",
     "an old neighbour carrying water",
     "a children's home visit"
    ],
@@ -36,7 +36,7 @@
     },
     {
      "beat": "point",
-     "do": "Point at the picture of a child with no lunch.",
+     "do": "Point at the picture of a new classmate sitting alone.",
      "say": "How can you help even without money?"
     },
     {

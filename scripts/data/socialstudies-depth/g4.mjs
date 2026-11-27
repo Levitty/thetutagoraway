@@ -423,7 +423,7 @@ export const SUBS = [
         ['Names a child right.', 'Name one right of a child.', 'any of: education, food, shelter, protection, health care, play'],
         ['story cards of safe and unsafe situations', 'a rights chart', 'a list of trusted adults in school'],
         ['Read the situation.', 'Ask whether a child\'s right is being broken.', 'Name the form of abuse if it is.', 'Name who the child can tell.'],
-        ['a girl kept home to sell at the market every school day', 'a boy working long hours in a quarry', 'a child left alone without food'],
+        ['a girl kept home to sell at the market every school day', 'a boy working long hours in a quarry', 'a young child left alone at home all day'],
         [['write', 'Write two sentences: "Ali helps wash the dishes." and "Ali breaks stones at a quarry all day instead of going to school."'], ['point', 'Point at each sentence.', 'Which is child labour?'], ['pause', 'Wait for the second and the reason.'], ['write', 'Write "light chore" and "child labour".']],
         [['A girl of 13 is married off. Which form of abuse is this?', 'early marriage', 'names a form'], ['Is helping to sweep the house child labour?', 'No: it is a light chore', 'chores are not labour']]),
       CR_CAUSES: pk('The child gives causes of child abuse (poverty, ignorance, harmful customs, greed, drugs and alcohol) and says it is never the child\'s fault.',

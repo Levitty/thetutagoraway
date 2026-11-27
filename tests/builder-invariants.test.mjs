@@ -265,3 +265,20 @@ test('"Do not ..." keeps its full stop; "Do you ..." becomes a question', () => 
   assert.equal(asQuestion('Be careful. Do not hurt yourselves.'), 'Be careful. Do not hurt yourselves.');
   assert.equal(asQuestion('Do you like tea.'), 'Do you like tea?');
 });
+
+// 9. The audience rule holds in what a teacher reads too: every curriculum map and teaching pack (curriculum/**.json,
+//    engine/data/curriculum/*.json). A teacher showing "a classmate with no lunch" to a Whitestar class breaks it as much
+//    as a question does.
+import { readdirSync, statSync } from 'node:fs';
+test('no curriculum map or teaching pack shows a hungry or deprived child (Whitestar audience rule)', () => {
+  const root = new URL('../', import.meta.url).pathname;
+  const walk = (d) => readdirSync(d).flatMap(n => { const p = `${d}/${n}`; return statSync(p).isDirectory() ? walk(p) : p.endsWith('.json') ? [p] : []; });
+  const strings = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out); return out; };
+  const files = [...walk(`${root}curriculum`), ...walk(`${root}engine/data/curriculum`)];
+  assert.ok(files.some(f => f.includes('/teaching/')) && files.length > 100, 'the curriculum files were not found');
+  const bad = [];
+  for (const f of files) for (const s of strings(JSON.parse(readFileSync(f, 'utf8')))) { const w = audienceProblem(s); if (w) bad.push(`${f.slice(root.length)}: ${w}`); }
+  assert.deepEqual(short(bad), []);
+  for (const t of ['Point at the picture of a child with no lunch.', 'Write: She gave her lunch to a hungry boy.']) assert.ok(audienceProblem(t), t);
+  assert.equal(audienceProblem('He was as hungry as a wolf.'), null);
+});

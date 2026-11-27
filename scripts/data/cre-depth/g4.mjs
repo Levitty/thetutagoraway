@@ -251,8 +251,8 @@ export const DEPTH = {
       ['Knows the Good Samaritan helped a stranger.', 'Who stopped to help the hurt man?', 'The Samaritan'],
       ['a ladder of help: notice, care, act', 'pictures of ways to help', 'Matthew 5:42 written large'],
       ['Notice who is in need.', 'Think how you can help.', 'Help now, with what you have.', 'Help out of love, not for praise.'],
-      ['a classmate with no lunch', 'an old neighbour carrying water', 'a children\'s home visit'],
-      B('Write Matthew 5:42: "Give to the one who asks you".', 'Point at the picture of a child with no lunch.', 'How can you help even without money?', 'Wait for the child to name a way.', 'List the ways on the board.'),
+      ['a new classmate sitting alone', 'an old neighbour carrying water', 'a children\'s home visit'],
+      B('Write Matthew 5:42: "Give to the one who asks you".', 'Point at the picture of a new classmate sitting alone.', 'How can you help even without money?', 'Wait for the child to name a way.', 'List the ways on the board.'),
       [['Can a child without money help a needy person?', 'Yes: share food, carry a load, visit', 'ways'], ['Why does a Christian help the needy?', 'Out of love for God and others', 'reason']]),
   },
   COIN: {
