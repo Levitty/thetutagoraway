@@ -1,0 +1,848 @@
+{
+ "subject": "english",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every row of english_g9_a.js, _b.js and _c.js, the four prose texts, two poems, two play scenes and three listening scripts of english_g9_passages.js read and answered before the key; every family drawn 60 times on main with the feedback a child reads; British English and Kenyan context checked; no paid calls). A Kenyan English teacher must still confirm",
+ "scope": "All 139 Grade 9 English families (none had a blind review), as they are on main.",
+ "notes": [
+  "Worst problem: english_g9_passages.js has about 17 keys cut off mid-phrase (\"The writer suggests.\", \"a deep hole drilled\", \"People are discussing whether.\") or reduced to one detail for a \"best summary\". 18 reading families draw them; a child can find the key as the shortest option. Each family is marked wrong-key; one list of corrected keys fixes all.",
+  "Other wrong or non-unique keys: \"a little of milk\"; \"decider\", \"teaching\", \"children\" offered as wrong nouns; \"who\" for a dog.",
+  "Same builder flaw as Kiswahili Grades 8 and 9, not fixed by builder-fixes: S() shows each direct and story wrong answer another row's library line (44 families).",
+  "Fixed by builder-fixes: the 22 S() find-the-mistake families put the false step last every time; marked and kept. The 7 spot families in english_g9_c.js already move the false step.",
+  "Audience: a poverty costume (\"torn, faded kanga ... poverty and hardship\"), \"torn clothes, empty pots\", and \"I am hungry\" in reported speech; rewritten."
+ ],
+ "families": [
+  {
+   "id": "english9.gn.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "note": "\"waiter\" is now often used for anyone; \"server\" is the safer key, so kept."
+  },
+  {
+   "id": "english9.gn.story",
+   "verdict": "fix",
+   "reason": "\"A school wants a word for the person who keeps order. Which fits both sexes?\" keyed \"police officer\": a school does not keep order with police officers, so the stem misleads. Also: Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "\"The county wants a word for a person who keeps law and order. Which fits both sexes?\" Also: In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.gn.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.qt.direct",
+   "verdict": "fix",
+   "reason": "\"There is a ___ of milk in the cup.\" is keyed \"little\", which makes \"a little of milk\": not English. The other options make it worse, so no option is right. Also: Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "\"Which is correct? There is a ___ milk in the cup.\" (little; wrong few, many, couple). Also: In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.qt.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "note": "\"It has ___ water.\" keyed \"much\" is stiff in a positive sentence (\"a lot of\" is usual); acceptable in school grammar."
+  },
+  {
+   "id": "english9.qt.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.wq.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.wq.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.wq.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.md.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.md.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.md.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.pf.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pf.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pf.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.pa.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pa.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pa.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.pe.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pe.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pe.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.ao.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ao.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ao.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.la.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.la.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.la.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.ad.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ad.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ad.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.sg.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.sg.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.sg.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.rp.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.rp.story",
+   "verdict": "fix",
+   "reason": "\"Which sentence is correct?\" keys \"The dog that barked ran away.\" with \"The dog who barked ran away.\" as wrong, but \"who\" for an animal is accepted in modern English, and \"which\" (not offered) is right too. Also: Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "Replace the wrong option \"The dog who barked ran away.\" with \"The dog what barked ran away.\" Also: In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.rp.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.cp.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.cp.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.cp.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.co.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.co.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.co.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.ne.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ne.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ne.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.dn.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.dn.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.dn.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.nf.direct",
+   "verdict": "fix",
+   "reason": "\"The noun from decide is...\" offers \"decider\", which is also a noun (the deciding game); \"The noun from teach is...\" offers \"teaching\", also a noun; \"The noun formed from child is...\" offers \"children\", a noun. Without a sentence each has two right answers. Also: Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "Put each in a sentence as the story rows do: \"The school made a ___ about uniforms. (decide)\" (decision); \"Her ___ was spent in a village. (child)\" (childhood); \"The ___ marked the books. (teach)\" (teacher), and keep \"decider\", \"children\", \"teaching\" out of those options. Also: In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.nf.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.nf.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.ab.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ab.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ab.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.pv.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pv.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.pv.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.sc.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.sc.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.sc.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.di.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9).",
+   "note": "\"She said that she is ill.\" and \"He said that he likes tea.\" are wrong options; both are acceptable in modern English when the fact is still true. School grammar teaches the backshift; teacher to confirm."
+  },
+  {
+   "id": "english9.di.story",
+   "verdict": "fix",
+   "reason": "\"Amina said, \\\"I am hungry.\\\"\" puts a hungry child on screen (Whitestar audience rule). Also: Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "\"Amina said, \\\"I am ready.\\\"\" with key \"Amina said that she was ready.\" and wrongs to match. Also: In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.di.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.ei.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ei.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in english_g9_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, the worked example of one row (a child who picks \"little\" in \"There are ___ chairs\" reads \"Use much with non-count nouns such as water.\"). Not fixed by builder-fixes. The question and key are sound.",
+   "fix": "In S() (english_g9_lib.js) stop adding the M_EN9_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"The answer is \\\"<right>\\\", not \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer so the line and the evidence fit. One change fixes every S() direct and story family (the same S() as Kiswahili Grades 8 and 9)."
+  },
+  {
+   "id": "english9.ei.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Step 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "english9.read.predict.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.predict.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.keyevents.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.keyevents.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.questions.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.questions.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.relate.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.relate.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.context.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.context.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.connect.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.connect.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.clues.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.clues.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.images.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.images.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.summary.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.summary.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.fluency.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.fluency.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.pstyle.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.pstyle.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.ppov.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.ppov.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.ppersona.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.ppersona.b",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.sequence.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.sequence.b",
+   "verdict": "fix",
+   "reason": "\"The Lost Phone\" theme row 1 is keyed \"a small mistake\", which is an event, not a theme (the scene shows forgiveness and family warmth); the other options are clearly wrong, so the key still stands. Part of the cut-off keys in english_g9_passages.js.",
+   "fix": "play-phone theme 1 key \"a small mistake forgiven with love and laughter\" (or \"forgiveness in a loving family\")."
+  },
+  {
+   "id": "english9.read.characters.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.characters.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.themes.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.themes.b",
+   "verdict": "fix",
+   "reason": "\"The Lost Phone\" theme row 1 is keyed \"a small mistake\", which is an event, not a theme (the scene shows forgiveness and family warmth); the other options are clearly wrong, so the key still stands. Part of the cut-off keys in english_g9_passages.js.",
+   "fix": "play-phone theme 1 key \"a small mistake forgiven with love and laughter\" (or \"forgiveness in a loving family\")."
+  },
+  {
+   "id": "english9.read.relationship.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.relationship.b",
+   "verdict": "fix",
+   "reason": "\"The Lost Phone\" theme row 1 is keyed \"a small mistake\", which is an event, not a theme (the scene shows forgiveness and family warmth); the other options are clearly wrong, so the key still stands. Part of the cut-off keys in english_g9_passages.js.",
+   "fix": "play-phone theme 1 key \"a small mistake forgiven with love and laughter\" (or \"forgiveness in a loving family\")."
+  },
+  {
+   "id": "english9.read.lessons.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.lessons.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.traits.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.traits.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.structure.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.structure.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.read.lmain.a",
+   "verdict": "fix",
+   "reason": "Keys cut off mid-phrase in english_g9_passages.js, so the right option is a fragment or only part of the answer and is often the shortest option (a child can answer by length): \"how the school could collect\", \"The writer suggests.\", \"a small sign showing\", \"a deep hole drilled\", \"She helps neighbours send.\", \"Mama Njoki uses a phone.\", \"\\\"You are late.\", \"People are discussing whether.\", \"wide paths, a roof\", \"the cattle, the children\"; and \"best summary\" keys that give one detail (\"Parents want phones for safety.\", \"Wangari missed the last bus.\").",
+   "fix": "english_g9_passages.js keys: phones predict 1 \"how the school could collect and keep the phones safely each day\"; phones summary 1 \"Parents want phones for safety and teachers say they disturb lessons, so the writer suggests handing them in at the gate.\"; phones summary 2 \"The writer suggests that learners hand in their phones at the gate.\"; village-shop main 1 \"Mama Njoki's shop has grown because she uses a phone for money services and records.\"; village-shop summary 2 \"She helps neighbours send and receive money by phone.\"; last-bus ctx 2 \"a small sign worn to show that someone belongs to a group\"; last-bus summary 1 \"Wangari missed the last bus, a kind old woman gave her a bed, and she decided to help strangers one day.\"; last-bus image 2 \"\\\"You are late, my child,\\\" she said gently.\"; debate ctx 2 \"a deep hole drilled in the ground to reach water\"; debate main 1 \"A shy boy prepares well, speaks in a debate and finds his voice.\"; debate summary 1 \"Quiet Baraka volunteers for a debate, speaks well with facts and wins the hall's applause.\"; poem-river persona 2 \"the cattle, the children and the old women\"; play-phone theme 1 \"a small mistake forgiven with love and laughter\"; old-market main 1 \"People are discussing whether to keep the old market or build a new one.\"; old-market detail 2 \"wide paths, a roof and clean water\"; read-daily main 1 \"Every learner should read for at least twenty minutes a day.\"; old-market effect 2 wrong \"It is too small a price.\" -> \"It sells too few goods.\". Then check that the key is not always the shortest option.",
+   "key": "wrong"
+  },
+  {
+   "id": "english9.read.lmain.b",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Only \"Plastic Bags and Our Town\"; main key \"Plastic bags block drains.\" is thin but true."
+  },
+  {
+   "id": "english9.euph.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.euph.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.euph.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.short.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.short.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.short.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.research.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.research.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.playstyle.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.playstyle.story",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Row 5 is a play on early marriage; literary and fine for Grade 9, teacher to confirm."
+  },
+  {
+   "id": "english9.negotiate.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.negotiate.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.negotiate.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.interpret.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.interpret.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.process.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.process.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.process.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.props.direct",
+   "verdict": "fix",
+   "reason": "\"A torn, faded kanga worn by the mother in a play creates which mood?\" keyed \"a feeling of poverty and hardship\": a poverty example, against the Whitestar audience rule.",
+   "fix": "\"A black kanga and a dim lamp in a scene after a funeral create which mood?\" key \"a feeling of sorrow and loss\", wrong \"a feeling of joy and celebration\", \"a feeling of wealth\", \"a feeling that the play is set in the future\"."
+  },
+  {
+   "id": "english9.props.story",
+   "verdict": "fix",
+   "reason": "The wrong option \"torn clothes, empty pots and a dim lamp\" is a poverty picture (Whitestar audience rule).",
+   "fix": "\"dark clothes, a silent room and a dim lamp\"."
+  },
+  {
+   "id": "english9.fiction.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.fiction.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.idiom.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.idiom.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.idiom.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.tags.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.tags.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.tags.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.skimscan.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.skimscan.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english9.skimscan.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
