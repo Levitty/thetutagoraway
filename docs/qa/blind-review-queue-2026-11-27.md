@@ -80,5 +80,26 @@ Mathematics G4 "before" is the 127 g4c.* families (13 Nov). The other 61 G4 fami
 
 ## Done tonight
 
-(updated as each subject-grade is committed)
+| Subject | Grade | Families reviewed | Keep | Fix | Drop | Wrong or non-unique key | Summary |
+|---|---|---|---|---|---|---|---|
+| Mathematics | G4 (older g4.*) | 61 | 55 | 6 | 0 | 0 | docs/qa/blind-review-maths-g4-2026-11-27.md |
+| Mathematics | G5 | 572 | 503 | 69 | 0 | 8 | docs/qa/blind-review-maths-g5-2026-11-27.md |
+| Mathematics | G6 | 181 | 168 | 13 | 0 | 2 | docs/qa/blind-review-maths-g6-2026-11-27.md |
+| English | G4 (19 Nov wave) | 14 | 8 | 6 | 0 | 0 | docs/qa/blind-review-english-g4-2026-11-27.md |
+| English | G5 | 114 | 72 | 42 | 0 | 26 | docs/qa/blind-review-english-g5-2026-11-27.md |
+| English | G6 (added after 13 Nov) | 13 | 9 | 4 | 0 | 0 | docs/qa/blind-review-english-g6-2026-11-27.md |
+| Kiswahili | G4 (19 Nov wave) | 38 | 28 | 10 | 0 | 0 | docs/qa/blind-review-kiswahili-g4-2026-11-27.md |
+| Kiswahili | G5 (19 Nov wave) | 46 | 36 | 10 | 0 | 0 | docs/qa/blind-review-kiswahili-g5-2026-11-27.md |
+| Kiswahili | G6 | 188 | 148 | 40 | 0 | 23 | docs/qa/blind-review-kiswahili-g6-2026-11-27.md |
+| **All** | | **1,227** | **1,027** | **200** | **0** | **59** | |
 
+Verdicts: docs/qa/blind-review/<subject>-g<N>.json. Sign-off sheets (Decision column empty): docs/qa/blind-review/<subject>-g<N>-sign-off.xlsx. Rebuild a summary with `node scripts/build-blind-review.mjs <subject> <grade>`.
+
+**Cross-cutting, worth one fix each:**
+1. Type-the-gap families (English and Kiswahili, every grade) give no cue, so a correct typed answer is often marked wrong. 21 of 24 in English G5 and 14 of 38 in Kiswahili G6. The same builders (eng_lib.js, english_g*_lib.js, kiswahili_g*_lib.js `gap`) serve about 250 English and many Kiswahili gap families, including those blind-reviewed on 13 Nov; recheck them for this.
+2. Kiswahili misconception-library lines carry a fixed example word (koti/goti, fua/vua, kivuli, tahadhari), so wrong-option feedback names words that are not in the question (G4, G5, G6).
+3. Maths g5c and g6d find-the-mistake families start with \'Practising "<skill name>":\', added only to satisfy the quality gate (g5c_lib.js line 91, g6d_lib.js line 41).
+
+## Still to do (no blind review yet)
+
+Kiswahili G7 (151), G8 (155), G9 (92), G1-G3 (245); English G1-G3 (383), G7 wave (3), G8 (131), G9 (139); Mathematics G1-G3 (64), G7 (211), G8 (178), G9 (209); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). About 3,450 families.
