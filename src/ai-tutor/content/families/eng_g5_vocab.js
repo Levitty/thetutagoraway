@@ -5,6 +5,7 @@
 // The alphabetical-order and guide-word families compute their key from the draw.
 // ============================================================================
 import { eng, choose, gap, spot, mc, feedbackOf, shuffle, pick, randInt, outcomeLetters } from './eng_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const L = (label, arr) => { arr.label = label; return arr; };
@@ -163,8 +164,8 @@ const moodEvidence = (cskill) => {
 };
 
 export const FAMILIES = [
-  ...trio('rights', 'LISTEN.T1.THEME_WORDS', RIGHTS, { topic: 'about children\'s rights and responsibilities', hints: ['Read the whole sentence and say what the gap must mean.', 'One word is about what you are given and another is about what you must do.'] }),
-  ...trio('road', 'LISTEN.T4.ROAD_SAFETY_WORDS', ROAD, { topic: 'about road safety', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about who uses the road and what keeps them safe.'] }),
+  ...trio('rights', 'LISTEN.T1.THEME_WORDS', letterPool(RIGHTS), { topic: 'about children\'s rights and responsibilities', hints: ['Read the whole sentence and say what the gap must mean.', 'One word is about what you are given and another is about what you must do.'] }),
+  ...trio('road', 'LISTEN.T4.ROAD_SAFETY_WORDS', letterPool(ROAD), { topic: 'about road safety', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about who uses the road and what keeps them safe.'] }),
   eng({ id: 'eng5.polite.choose', cs: 'LISTEN.T3.POLITE_EXPRESSIONS', oc: 'a', form: 'direct', rung: 1, gen: choose(POL, { stem: '', hints: ['Think about how you would like to be spoken to.', 'A polite request starts with may I, could I or could you, and says please.'] }) }),
   eng({ id: 'eng5.polite.spot', cs: 'LISTEN.T3.POLITE_EXPRESSIONS', oc: 'd', form: 'spot', rung: 3, gen: spot(POL, { topic: 'about what to say in four different situations', hints: ['Read what each situation needs: a request, thanks, sorry or a reply.', 'A command or a short grunt is not polite.'] }) }),
   eng({ id: 'eng5.proverb.meaning', kind: 'choose-meaning', cs: 'LISTEN.T8.PROVERBS', oc: 'a', form: 'direct', rung: 2, gen: choose(PROV_MEANING, { stem: '', hints: ['A proverb has a lesson hidden in it. Ask what it teaches people.', 'The lesson is not about the animals or objects in the words.'] }) }),
