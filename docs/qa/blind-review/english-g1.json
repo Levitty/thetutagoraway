@@ -1,0 +1,595 @@
+{
+ "subject": "english",
+ "grade": 1,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every item of every pool in english_g1_a.js, _b.js and _c.js read and answered before the key; each wrong option tried as possible good English; every typed item checked for a second right answer; 80 draws per family rendered with the wrong-answer feedback a child reads; reading level, picture and listening dependence, Kenyan context, British English and the Whitestar audience rule checked; no paid calls). A Kenyan lower-primary English teacher must still confirm.",
+ "scope": "All 104 Grade 1 English families (none had a blind review). Every family is read aloud to a six-year-old, three options each.",
+ "notes": [
+  "The worst problem is the wrong-answer feedback, not the keys. The kit (english_lower_kit.js) shows the library line from curriculum/english/g1.json, and most lines carry the example of the one item they were written for, without quote marks, so the builder-fixes fit check (feedback_fit.js, quoted words only) does not catch them. A child who taps 'outside' on a dry day reads 'Rain: stay inside.'; 'Them are my eyes' gets 'Those cows.'; every home-language option gets 'In English: chief.'; a wrong 'go' gets 'Yesterday: add -ed. Go becomes went.'. 41 of the 104 families show at least one such line. The fix is one rewrite per library code (a line with no example word), listed under each family; then they can be kept.",
+  "The three Spell-it typed families with no cue in the sentence (spell-cvc, b-d-letters, fill-gaps) accepted only the author's word for open gaps ('The ___ is big.', 'I have a red ___.'). Fixed by builder-fixes: a typed gap with no cue now shows the word's letters, jumbled.",
+  "The in-text lead 'Read this sentence, then find the answer in it:' is put before every 'Read:' item, but in predict, feelings and word-meaning items the answer is not in the sentence. Use 'Read this sentence:' there.",
+  "Keys are sound: two gaps admit a second right word (theme-words 'I eat my food with my sister', place-words 'climbed down the tree'), one name carries the tested vowel (Neema), and statement punctuation items treat '!' as wrong where 'I can swim!' is good English. Nothing breaks the Whitestar audience rule except one surprise item that assumes the tap is usually dry."
+ ],
+ "families": [
+  {
+   "id": "english1.letters-a-h.choose",
+   "verdict": "fix",
+   "reason": "A wrong tap on 'see, its name' (the c item) reads 'The name is bee; the sound is a short /b/, as in ball.', the line written for b.",
+   "fix": "Library line LH_NAME_FOR_SOUND: 'A letter has a name and a sound. Say the sound, short and clean.'"
+  },
+  {
+   "id": "english1.letters-a-h.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.greetings.choose",
+   "verdict": "fix",
+   "reason": "'You meet the head teacher.' gives no time of day and keys 'Good morning, madam.', so a child who thinks of an afternoon or a male head teacher is marked against a guess.",
+   "fix": "'You meet the head teacher, Mrs Wanjiku, in the morning. What do you say?' (key 'Good morning, madam.')"
+  },
+  {
+   "id": "english1.greetings.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-i-p.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-i-p.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.letters-q-z.choose",
+   "verdict": "fix",
+   "reason": "The t item's wrong options read 'The sound is short: /v/, as in van.' (QZ_NAME_FOR_SOUND names v); 'd, as in dog' is tagged as a letter-name mistake.",
+   "fix": "Library line QZ_NAME_FOR_SOUND: 'Say the sound, not the letter name.' Retag ['d, as in dog'] on the t item to QZ_V_B's sound-swap code or replace it with ['tee, its name'] only plus ['p, as in pen', ...] tagged as a sound swap."
+  },
+  {
+   "id": "english1.letters-q-z.text",
+   "verdict": "fix",
+   "reason": "The yam item's wrong options read 'The sound is short: /v/, as in van.'.",
+   "fix": "Library line QZ_NAME_FOR_SOUND: 'Say the sound, not the letter name.'"
+  },
+  {
+   "id": "english1.sounds-s-l-i-p.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-s-l-i-p.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-f-n-h-o.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-f-n-h-o.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-b-r-u-g.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-b-r-u-g.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-k-d-w.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-k-d-w.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.theme-words.choose",
+   "verdict": "fix",
+   "reason": "Every home-language option ('macho', 'masikio', 'bomba') reads 'In English: chief.'; 'three' for one and one reads 'What do we do with it? See: eyes.'.",
+   "fix": "Library lines TW_HOME_WORD: 'That is a Kiswahili word. Choose the English word.' TW_SAME_GROUP: 'That word is close, but it does not fit. Read the sentence again.'"
+  },
+  {
+   "id": "english1.theme-words.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'I ___ my food with my sister.' keyed 'share', but the option 'eat' makes a true, good sentence too; home-language options read 'In English: chief.'.",
+   "fix": "'I ___ my food with my sister. I give her half.' (key share; options share / chair / eat). Library lines as theme-words.choose."
+  },
+  {
+   "id": "english1.sounds-k-y-l-s.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sounds-k-y-l-s.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.vowel-sounds.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.vowel-sounds.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sh-ch-th.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.sh-ch-th.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.e-ee-air.choose",
+   "verdict": "fix",
+   "reason": "The chair item's wrong options read 'Air starts with e: chair, hair.', which is not true and not a help.",
+   "fix": "Library line EA_HAIR_HEAR: 'Chair and hair rhyme: air. Hear and here say eer.'"
+  },
+  {
+   "id": "english1.e-ee-air.text",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'Lee met Neema.' asks for the sound in 'bed': a Kenyan child says Ne-e-ma with the e of bed, so 'Neema' is also right.",
+   "fix": "'Read: \"Lee met Pete.\" Which word has the sound in \"bed\"?' (key met; options met / Lee / Pete)"
+  },
+  {
+   "id": "english1.oo-ay.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.oo-ay.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.j-s-ng.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.j-s-ng.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.l-s-r.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.l-s-r.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.be.choose",
+   "verdict": "fix",
+   "reason": "Every dropped-verb option ('He my friend.') reads 'I am Juma.' first, also for Baraka, Amina and the teacher.",
+   "fix": "Library line BE_DROP: 'Add am, is or are.'"
+  },
+  {
+   "id": "english1.be.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.subject-pronouns.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.subject-pronouns.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.do-does.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.do-does.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.have-has.choose",
+   "verdict": "fix",
+   "reason": "Every 'is with' option reads 'Juma has a pencil.', a sentence from another item.",
+   "fix": "Library line HH_WITH: 'We say has or have, not is with.'"
+  },
+  {
+   "id": "english1.have-has.gap",
+   "verdict": "fix",
+   "reason": "As have-has.choose: 'Juma has a pencil.' is shown for the cat, Amina and 'You ___ a red bag.'.",
+   "fix": "Library line HH_WITH: 'We say has or have, not is with.'"
+  },
+  {
+   "id": "english1.object-pronouns.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.object-pronouns.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.plurals.choose",
+   "verdict": "fix",
+   "reason": "A bare 'box', 'bus' or 'dish' reads 'Two cups: keep the -s.', but these words take -es.",
+   "fix": "Library line PL_NUMBER_NO_S: 'More than one: add -s or -es.'"
+  },
+  {
+   "id": "english1.plurals.gap",
+   "verdict": "fix",
+   "reason": "As plurals.choose: 'Two cups: keep the -s.' for boxes, buses and dishes.",
+   "fix": "Library line PL_NUMBER_NO_S: 'More than one: add -s or -es.'"
+  },
+  {
+   "id": "english1.present-simple.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.present-simple.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.present-continuous.choose",
+   "verdict": "fix",
+   "reason": "Wrong options read lines from other items: 'Is + -ing: is cooking.' for the dog, 'Run, running.' for dancing and digging, 'I am writing.' for 'It am raining.'.",
+   "fix": "Library lines PC_NO_ING: 'Add -ing after am, is or are.' PC_SPELL: 'Check the spelling of the -ing word.' PC_WRONG_BE: 'I am, he or she is, we and they are.'"
+  },
+  {
+   "id": "english1.present-continuous.gap",
+   "verdict": "fix",
+   "reason": "As present-continuous.choose ('I am writing. The dog goes with is.').",
+   "fix": "Library lines as english1.present-continuous.choose."
+  },
+  {
+   "id": "english1.past-ed.choose",
+   "verdict": "fix",
+   "reason": "'We did went' reads 'Just washed.'; 'Amina did cleaned' reads 'Just washed.' too.",
+   "fix": "Library line PA_DID_ED: 'No did here: just one past word.'"
+  },
+  {
+   "id": "english1.past-ed.gap",
+   "verdict": "fix",
+   "reason": "A wrong 'go' reads 'Yesterday: add -ed. Go becomes went.' (go never takes -ed); 'did rained' reads 'Just washed.'.",
+   "fix": "Library lines PA_NO_ED: 'It happened before: use the past word.' PA_DID_ED: 'No did here: just one past word.'"
+  },
+  {
+   "id": "english1.this-that.choose",
+   "verdict": "fix",
+   "reason": "'Them are my eyes' reads 'Those cows. ... near: these.', which names a far word for a near thing.",
+   "fix": "Library line DM_THEM: 'Point with this, that, these or those, not them.'"
+  },
+  {
+   "id": "english1.this-that.gap",
+   "verdict": "fix",
+   "reason": "'Them are my shoes' reads 'Those cows. Many shoes, near: these.', which contradicts itself.",
+   "fix": "Library line DM_THEM: 'Point with this, that, these or those, not them.'"
+  },
+  {
+   "id": "english1.nouns.choose",
+   "verdict": "fix",
+   "reason": "Every doing-word option reads 'Can you touch it? Ball.', also when the item asks for a person or a place.",
+   "fix": "Library line NN_ACTION: 'That is a doing word. A naming word names a person, a thing or a place.'"
+  },
+  {
+   "id": "english1.nouns.gap",
+   "verdict": "fix",
+   "reason": "As nouns.choose ('Can you touch it? Ball. Kisumu is a special name.').",
+   "fix": "Library line NN_ACTION as english1.nouns.choose."
+  },
+  {
+   "id": "english1.prepositions.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.prepositions.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'Stand ___ the line, at the back.' keyed 'behind', but 'in the line' (option 'in') is good English; 'The sky is blue and dry' is odd, and its wrong 'inside' reads 'Rain: stay inside.'.",
+   "fix": "'Juma is first in the line. Stand ___ him.' (key behind; options behind / under / in) and 'The sun is out and it is dry. Let us play ___.' Library line PP_IN_INSIDE: 'Think about the weather: inside or outside?'"
+  },
+  {
+   "id": "english1.adjectives.choose",
+   "verdict": "fix",
+   "reason": "The mouse item's wrong 'big' reads 'Think of the elephant: big.'; doing-word options all read '... like: tall.'.",
+   "fix": "Library lines AJ_OPPOSITE: 'That is the opposite. Think about the thing in the sentence.' AJ_ACTION: 'That is a doing word. A describing word tells what something is like.'"
+  },
+  {
+   "id": "english1.adjectives.gap",
+   "verdict": "fix",
+   "reason": "'short' for the giraffe, 'cold' for the sun and 'dirty' for the market all read 'Think of the elephant: big.'.",
+   "fix": "Library lines as english1.adjectives.choose."
+  },
+  {
+   "id": "english1.possessives.choose",
+   "verdict": "fix",
+   "reason": "'That is they goat.' reads 'Their house.'; 'Amina has she book.' and 'Otieno lost he pen.' read 'Before a noun: my.'.",
+   "fix": "Library lines PO_THEY: 'Something of theirs: their.' PO_ME: 'Before a thing that belongs: my, his, her, its.'"
+  },
+  {
+   "id": "english1.possessives.gap",
+   "verdict": "fix",
+   "reason": "As possessives.choose ('Their house. It belongs to the dog: its.').",
+   "fix": "Library lines as english1.possessives.choose."
+  },
+  {
+   "id": "english1.yes-no.choose",
+   "verdict": "fix",
+   "reason": "A bare 'Yes.' to 'Will you come?' or 'May I go out?' reads 'Yes, I can. No, I cannot.', the wrong helper.",
+   "fix": "Library line YN_ONE_WORD: 'Say yes or no with the helping word from the question.'"
+  },
+  {
+   "id": "english1.yes-no.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.place-words.choose",
+   "verdict": "fix",
+   "reason": "Wrong 'down' and 'inside' read 'Climb up.' and 'In the shed: inside.' on items about a field and a ball.",
+   "fix": "Library lines AP_UP_DOWN: 'Up goes to the sky; down goes to the ground.' AP_INSIDE_OUTSIDE: 'In a room or shed is inside; in the open is outside.' AP_NEAR_FAR: 'A long way is far; a short way is near.'"
+  },
+  {
+   "id": "english1.place-words.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'The cat climbed ___ the tree.' keyed 'up', but 'down' is good English too; a wrong 'up' for 'The ball fell ___' reads 'Climb up. Falling goes down.'.",
+   "fix": "'The cat climbed ___ to the top of the tree.' (key up). Library lines as english1.place-words.choose."
+  },
+  {
+   "id": "english1.surprise-words.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.surprise-words.gap",
+   "verdict": "fix",
+   "reason": "'The tap has water today!' tells a child the tap is usually dry (Whitestar audience rule).",
+   "fix": "'\"___ The new swing is ready!\" said Juma.' (key Oh!; options Oh! / Ouch! / Alas!)"
+  },
+  {
+   "id": "english1.reading-posture.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.reading-posture.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.writing-posture.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.writing-posture.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.capital-small.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.capital-small.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.formed-letters.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.formed-letters.text",
+   "verdict": "fix",
+   "reason": "The backwards J and the tall a read 'S starts at the top like a c.', the line written for s.",
+   "fix": "Library line FL_BACKWARDS: 'Turn it round: a letter must face the right way.'"
+  },
+  {
+   "id": "english1.letter-in-word.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.letter-in-word.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.build-words.choose",
+   "verdict": "fix",
+   "reason": "The m _ t item's 'no letter' reads 'Every word needs a vowel: m-e-t.', and met is the wrong word there; the b _ d item's 'a' reads 'Mat: mouth wide, a.'.",
+   "fix": "Library lines BW_NO_VOWEL: 'Every word needs a vowel: a, e, i, o or u.' BW_A_E: 'Say it slowly and listen to the middle sound.' BW_EXTRA: 'One letter for each sound, no extra letters.'"
+  },
+  {
+   "id": "english1.build-words.gap",
+   "verdict": "fix",
+   "reason": "As build-words.choose ('Every word needs a vowel: m-e-t.' for hen, cup and sun; 'Mat: mouth wide, a.' for bag).",
+   "fix": "Library lines as english1.build-words.choose."
+  },
+  {
+   "id": "english1.build-words.type",
+   "verdict": "fix",
+   "reason": "Key and cue are sound (the letters are in brackets). The wrong-answer lines are as build-words.choose.",
+   "fix": "Library lines as english1.build-words.choose."
+  },
+  {
+   "id": "english1.letter-sound.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.letter-sound.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.spell-cvc.choose",
+   "verdict": "fix",
+   "reason": "'The mat by the door' keyed 'rug' calls a doormat a rug; wrong spellings read 'Bag: mouth wide.' for bed and rug and 'Dog stops at g.' for nut.",
+   "fix": "'Which is the right spelling of the soft mat on the floor?' (key rug). Library lines SV_A_E: 'Say it slowly and listen to the middle sound.' SV_END_VOWEL: 'The word stops at its last sound. No extra i.' SV_NO_VOWEL: 'One letter for each sound, and a vowel in the middle.'"
+  },
+  {
+   "id": "english1.spell-cvc.gap",
+   "verdict": "fix",
+   "reason": "As spell-cvc.choose ('Bag: mouth wide. Hen: h-e-n.').",
+   "fix": "Library lines as english1.spell-cvc.choose."
+  },
+  {
+   "id": "english1.spell-cvc.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'I carry a ___ to school.' (bag, book, pen), 'I sit at my ___.' (desk, table) and 'A ___ lays eggs.' (hen, bird) take more than one right word. Wrong-answer lines as spell-cvc.choose.",
+   "fix": "Show the word's letters, jumbled, after the gap: 'I carry a ___ (g, a, b) to school.'; library lines as english1.spell-cvc.choose.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english1.b-d-letters.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.b-d-letters.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.b-d-letters.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'I have a red ___.' (bag, pen, cup) and 'The fish is in the ___.' (net, water, river) take more than one right word.",
+   "fix": "Show the word's letters, jumbled, after the gap: 'The fish is in the ___ (t, e, n).'",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english1.capitals-stop.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.capitals-stop.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.question-mark.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'I can swim' and 'My name is Ali' key the full stop, but '!' (an option) is also good English for a telling sentence said with feeling.",
+   "fix": "Give the telling items the options . / ? / , (comma), so only the full stop is right: 'Which mark goes at the end? \"I can swim\"' (key .; options . / ? / ,)."
+  },
+  {
+   "id": "english1.question-mark.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.predict.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.predict.text",
+   "verdict": "fix",
+   "reason": "The lead says 'Read this sentence, then find the answer in it:', but what happens next is never in the sentence; wrong options read 'Look at the title and picture.' where there is neither.",
+   "fix": "Lead for this family: 'Read this sentence:'. Library line PR_NO_CLUE: 'Use a clue from the words to guess.'"
+  },
+  {
+   "id": "english1.answer-questions.choose",
+   "verdict": "fix",
+   "reason": "For the happy items, 'It does not say.' reads 'Crying shows sad.'; 'Kip' for a feeling reads 'Where wants a place.'.",
+   "fix": "Library lines AQ_NOT_SAID: 'It does say: look at what the person did.' AQ_WRONG_WORD: 'Look at the question word: who, what, where or how.' AQ_YES: 'This is not a yes or no question.'"
+  },
+  {
+   "id": "english1.answer-questions.text",
+   "verdict": "fix",
+   "reason": "As answer-questions.choose ('Juma laughed.' + 'It does not say.' reads 'Crying shows sad.'; 'Who is at the market?' + 'the market' reads 'Where wants a place.'); the lead says the answer is in the sentence, but a feeling is not.",
+   "fix": "Library lines as english1.answer-questions.choose; lead for this family: 'Read this sentence:'."
+  },
+  {
+   "id": "english1.picture-talk.choose",
+   "verdict": "fix",
+   "reason": "Wrong options read 'Look at her face.' for a market and a cooking mother's pot; 'soko' reads 'In English: a market.' (right only for that item).",
+   "fix": "Library lines PT_WRONG_ACTION: 'Look again: what is the person doing?' PT_HOME_WORD: 'That is a Kiswahili word. Say it in English.'"
+  },
+  {
+   "id": "english1.picture-talk.text",
+   "verdict": "fix",
+   "reason": "'mbwa' reads 'In English: a market.'; the man reading reads 'Look at her face.'.",
+   "fix": "Library lines as english1.picture-talk.choose."
+  },
+  {
+   "id": "english1.fill-gaps.choose",
+   "verdict": "fix",
+   "reason": "Every sound-alike option reads 'Read it: do you drink from a cap?', also for the river, the bird and the bed.",
+   "fix": "Library line FG_SOUND_ALIKE: 'It sounds close, but read the sentence with it: does it make sense?'"
+  },
+  {
+   "id": "english1.fill-gaps.gap",
+   "verdict": "fix",
+   "reason": "As fill-gaps.choose ('do you drink from a cap?' for 'We live in ___ together.').",
+   "fix": "Library line FG_SOUND_ALIKE as english1.fill-gaps.choose."
+  },
+  {
+   "id": "english1.fill-gaps.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The ___ is big.', 'I have a ___.' and 'We ___ to school.' take many right words. Wrong-answer lines as fill-gaps.choose.",
+   "fix": "Show the word's letters, jumbled, after the gap: 'The ___ (o, g, d) is big.'; library line FG_SOUND_ALIKE as english1.fill-gaps.choose.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english1.word-context.choose",
+   "verdict": "fix",
+   "reason": "'to look' for the sea reads 'Which meaning fits the cave?'.",
+   "fix": "Library line WC_USUAL_MEANING: 'That is another meaning. Which meaning fits this sentence?'"
+  },
+  {
+   "id": "english1.word-context.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but the meaning of 'cot' or 'jug' is not; 'a pot for pouring' is not what a jug is.",
+   "fix": "Lead for this family: 'Read this sentence:'. Jug item key: 'a jar with a handle, for pouring'."
+  },
+  {
+   "id": "english1.word-order.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english1.word-order.text",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
