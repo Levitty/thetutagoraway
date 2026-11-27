@@ -6,6 +6,7 @@
 // Off for children (reviewed:false) until a Kenyan English teacher signs them off. See docs/qa/english-g4-2026-11-12.md.
 // ============================================================================
 import { eng, choose, gap, spot, mc, feedbackOf, shuffle, pick, randInt, outcomeLetters } from './english_g4_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const id = (k, s) => `english4.${k}.${s}`;
@@ -174,14 +175,14 @@ const MEANING = [
 ];
 
 export const FAMILIES = [
-  ...trio('firstaid', 'LISTEN.T4.FIRST_AID_WORDS', FIRSTAID, { topic: 'about first aid', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about the injury or the help it needs.'] }),
-  ...trio('nutrition', 'LISTEN.T5.NUTRITION_WORDS', NUTRITION, { topic: 'about food and nutrition', hints: THEME_HINTS }),
-  ...trio('internet', 'LISTEN.T6.INTERNET_WORDS', INTERNET, { topic: 'about the internet and email', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about safe habits online and the parts of an email.'] }),
-  ...trio('farm', 'LISTEN.T8.FARM_WORDS', FARM, { topic: 'about the farm', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about the steps of farming: plough, plant, weed, harvest.'] }),
-  ...trio('hygiene', 'LISTEN.T10.HYGIENE_WORDS', HYGIENE, { topic: 'about hygiene and sanitation', hints: THEME_HINTS }),
-  ...trio('money', 'LISTEN.T13.MONEY_WORDS', MONEY, { topic: 'about money', hints: ['Read the whole sentence and say what the gap must mean.', 'Earn and save are not the same. Borrow and lend are opposites.'] }),
-  ...trio('sports', 'LISTEN.T11.SPORTS_WORDS', SPORTS, { topic: 'about sports and games', hints: THEME_HINTS }),
-  ...trio('environment', 'LISTEN.T12.ENVIRONMENT_WORDS', ENVIRONMENT, { topic: 'about the environment', hints: THEME_HINTS }),
+  ...trio('firstaid', 'LISTEN.T4.FIRST_AID_WORDS', letterPool(FIRSTAID), { topic: 'about first aid', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about the injury or the help it needs.'] }),
+  ...trio('nutrition', 'LISTEN.T5.NUTRITION_WORDS', letterPool(NUTRITION), { topic: 'about food and nutrition', hints: THEME_HINTS }),
+  ...trio('internet', 'LISTEN.T6.INTERNET_WORDS', letterPool(INTERNET), { topic: 'about the internet and email', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about safe habits online and the parts of an email.'] }),
+  ...trio('farm', 'LISTEN.T8.FARM_WORDS', letterPool(FARM), { topic: 'about the farm', hints: ['Read the whole sentence and say what the gap must mean.', 'Think about the steps of farming: plough, plant, weed, harvest.'] }),
+  ...trio('hygiene', 'LISTEN.T10.HYGIENE_WORDS', letterPool(HYGIENE), { topic: 'about hygiene and sanitation', hints: THEME_HINTS }),
+  ...trio('money', 'LISTEN.T13.MONEY_WORDS', letterPool(MONEY), { topic: 'about money', hints: ['Read the whole sentence and say what the gap must mean.', 'Earn and save are not the same. Borrow and lend are opposites.'] }),
+  ...trio('sports', 'LISTEN.T11.SPORTS_WORDS', letterPool(SPORTS), { topic: 'about sports and games', hints: THEME_HINTS }),
+  ...trio('environment', 'LISTEN.T12.ENVIRONMENT_WORDS', letterPool(ENVIRONMENT), { topic: 'about the environment', hints: THEME_HINTS }),
   eng({ id: id('polite', 'choose'), cs: 'LISTEN.T3.POLITE_WORDS', oc: 'b', form: 'direct', rung: 1, gen: choose(POLITE, { stem: '', hints: ['Think about how you would like to be spoken to.', 'A polite request starts with May I or Could you, and says please.'] }) }),
   eng({ id: id('polite', 'spot'), cs: 'LISTEN.T3.POLITE_WORDS', oc: 'd', form: 'spot', rung: 3, gen: spot(POLITE, { topic: 'about what to say in four different situations', hints: ['Read what each situation needs: a request, thanks, sorry or a reply.', 'A command or a short grunt is not polite.'] }) }),
   eng({ id: id('silent', 'choose'), cs: 'LISTEN.T13.SILENT_LETTERS', oc: 'b', form: 'direct', rung: 1, gen: choose(SILENT, { stem: 'Choose the letter that completes the sentence.', hints: ['Say the word aloud and listen for each letter.', 'The silent letter is written but not said.'] }) }),

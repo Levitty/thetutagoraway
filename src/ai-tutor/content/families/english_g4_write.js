@@ -7,6 +7,7 @@
 // teacher signs them off. See docs/qa/english-g4-2026-11-12.md.
 // ============================================================================
 import { eng, choose, gap, spot, mc, feedbackOf, shuffle, pick, randInt, outcomeLetters } from './english_g4_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const WORD = 'Choose the word that completes the sentence correctly.';
 const SENT = 'Which sentence is correct.';
@@ -193,8 +194,8 @@ export const FAMILIES = [
   ...duo('cap', 'WRITIN.T7.CAPITALS_FULL_STOPS', CAP, { sentences: true, topic: 'with capital letters and full stops', hints: ['Look at the first letter of the sentence, the names and the word I.', 'Only the first word, names and I take a capital. A sentence that tells something ends with a full stop.'] }),
   ...duo('comma', 'WRITIN.T9.COMMAS', COM, { sentences: true, topic: 'with commas', hints: ['Look for a list: commas go between the items.', 'A comma is not a breath mark: never split who from what they did.'] }),
   ...duo('qmark', 'WRITIN.T9.QUESTION_MARKS', QMK, { sentences: true, topic: 'with question marks and full stops', hints: ['Is the sentence asking something? Then a question mark.', 'A sentence that tells something ends with a full stop, even if it has a word like where in it.'] }),
-  ...trio('spell', 'WRITIN.T11.MISSPELT_WORDS', MISSPELT, { stem: 'Choose the correct spelling to complete the sentence.', topic: 'with words that are often spelt wrongly', hints: ['Say the word slowly in parts and picture the whole word.', 'Learn the tricky part: ie, the middle letters, the double letters.'] }),
-  ...trio('dbl', 'WRITIN.T13.DOUBLE_CONSONANTS', DBL, { stem: 'Choose the correct spelling to complete the sentence.', topic: 'with words that have double letters', hints: ['Say the word slowly in parts and listen for a sound that needs two letters.', 'Think of other words you know that have double letters.'] }),
+  ...trio('spell', 'WRITIN.T11.MISSPELT_WORDS', letterPool(MISSPELT), { stem: 'Choose the correct spelling to complete the sentence.', topic: 'with words that are often spelt wrongly', hints: ['Say the word slowly in parts and picture the whole word.', 'Learn the tricky part: ie, the middle letters, the double letters.'] }),
+  ...trio('dbl', 'WRITIN.T13.DOUBLE_CONSONANTS', letterPool(DBL), { stem: 'Choose the correct spelling to complete the sentence.', topic: 'with words that have double letters', hints: ['Say the word slowly in parts and listen for a sound that needs two letters.', 'Think of other words you know that have double letters.'] }),
   ...duo('form', 'WRITIN.T1.FORM_INFORMATION', FORM, { stem: '', topic: 'about what to write in a form', hints: ['Read the name of the box first.', 'Write only what the box asks for.'] }),
   ...duo('letter', 'WRITIN.T4.LETTER_PARTS', LETTER, { stem: '', topic: 'about the parts of a friendly letter', hints: ['The greeting comes first, the closing last.', 'A comma follows the greeting and the closing.'] }),
   eng({ id: id('letter', 'order'), kind: 'choose-order', cs: 'WRITIN.T4.LETTER_PARTS', oc: 'a', form: 'steps', rung: 2, gen: letterOrder }),

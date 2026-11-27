@@ -32,14 +32,14 @@ const sentenceChoose = (key, cs, pool, { stem = SENT, hints, rung = 2 }) => eng(
 
 // ---------------------------------------------------------------- articles
 const ART = [
-  ['Mama gave me ___ apple. The apple was sweet.', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Apple starts with a vowel sound and has not been mentioned before: an apple.'],
-  ['Kamau bought ___ book. The book was about lions.', 'a', ['an', 'M_ART_AN_BEFORE_CONSONANT'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Book starts with a consonant sound and is mentioned for the first time: a book.'],
-  ['There is only one sun. We feel the heat of ___ sun.', 'the', ['a', 'M_ART_A_FOR_KNOWN'], ['an', 'M_ART_AN_BEFORE_CONSONANT'], 'There is only one sun, so we use the.'],
-  ['We waited for ___ hour at the clinic.', 'an', ['a', 'M_ART_SOUND_NOT_LETTER'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Hour starts with the vowel sound "ow" because the h is silent: an hour.'],
-  ['Tabitha has ___ uniform. The uniform is new.', 'a', ['an', 'M_ART_SOUND_NOT_LETTER'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Uniform starts with the consonant sound "yoo": a uniform.'],
-  ['Please close ___ door. It is open.', 'the', ['a', 'M_ART_A_FOR_KNOWN'], ['an', 'M_ART_AN_BEFORE_CONSONANT'], 'Both people know which door, so we use the.'],
-  ['Njeri wants to be ___ engineer.', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Engineer starts with a vowel sound: an engineer.'],
-  ['Is there ___ egg in the basket?', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Egg starts with a vowel sound, and it is a new thing: an egg.'],
+  ['Mama gave me ___ apple. The apple was sweet. {a, an, the}', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Apple starts with a vowel sound and has not been mentioned before: an apple.'],
+  ['Kamau bought ___ book. The book was about lions. {a, an, the}', 'a', ['an', 'M_ART_AN_BEFORE_CONSONANT'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Book starts with a consonant sound and is mentioned for the first time: a book.'],
+  ['There is only one sun. We feel the heat of ___ sun. {a, an, the}', 'the', ['a', 'M_ART_A_FOR_KNOWN'], ['an', 'M_ART_AN_BEFORE_CONSONANT'], 'There is only one sun, so we use the.'],
+  ['We waited for ___ hour at the clinic. {a, an, the}', 'an', ['a', 'M_ART_SOUND_NOT_LETTER'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Hour starts with the vowel sound "ow" because the h is silent: an hour.'],
+  ['Tabitha has ___ uniform. The uniform is new. {a, an, the}', 'a', ['an', 'M_ART_SOUND_NOT_LETTER'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Uniform starts with the consonant sound "yoo": a uniform.'],
+  ['Please close ___ door. It is open. {a, an, the}', 'the', ['a', 'M_ART_A_FOR_KNOWN'], ['an', 'M_ART_AN_BEFORE_CONSONANT'], 'Both people know which door, so we use the.'],
+  ['Njeri wants to be ___ engineer. {a, an, the}', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Engineer starts with a vowel sound: an engineer.'],
+  ['Is there ___ egg in the basket? {a, an, the}', 'an', ['a', 'M_ART_A_BEFORE_VOWEL'], ['the', 'M_ART_THE_FIRST_MENTION'], 'Egg starts with a vowel sound, and it is a new thing: an egg.'],
 ];
 const ART_SENT = [
   ['', 'Kamau has a new bicycle.', ['Kamau has new bicycle.', 'M_ART_OMITTED'], ['Kamau has an new bicycle.', 'M_ART_AN_BEFORE_CONSONANT'], 'A singular thing you can count needs a, an or the before it: a new bicycle.'],
@@ -83,14 +83,14 @@ const POLITE = [
 ];
 // ---------------------------------------------------------------- pronouns
 const PRO = [
-  ['Mum gave the book to ___.', 'me', ['I', 'M_PRO_SUBJECT_AS_OBJECT'], ['we', 'M_PRO_SUBJECT_AS_OBJECT'], 'After a small word like to, use the object form: me.'],
-  ['Wanjiru and ___ went to the market.', 'I', ['me', 'M_PRO_OBJECT_AS_SUBJECT'], ['us', 'M_PRO_OBJECT_AS_SUBJECT'], 'Before the verb, use the subject form: Wanjiru and I went.'],
+  ['Mum gave the book to ___. {I, me}', 'me', ['I', 'M_PRO_SUBJECT_AS_OBJECT'], ['we', 'M_PRO_SUBJECT_AS_OBJECT'], 'After a small word like to, use the object form: me.'],
+  ['Wanjiru and ___ went to the market. {I, me}', 'I', ['me', 'M_PRO_OBJECT_AS_SUBJECT'], ['us', 'M_PRO_OBJECT_AS_SUBJECT'], 'Before the verb, use the subject form: Wanjiru and I went.'],
   ['The teacher thanked ___ for the gift. (the children)', 'them', ['they', 'M_PRO_SUBJECT_AS_OBJECT'], ['we', 'M_PRO_SUBJECT_AS_OBJECT'], 'After the verb, use the object form: them.'],
-  ['Juma is a boy. ___ is nine years old.', 'He', ['She', 'M_PRO_GENDER'], ['Him', 'M_PRO_OBJECT_AS_SUBJECT'], 'A boy is he.'],
-  ['Akinyi is my sister. ___ is eleven.', 'She', ['He', 'M_PRO_GENDER'], ['Her', 'M_PRO_OBJECT_AS_SUBJECT'], 'A girl is she.'],
-  ['Amina said, "Please help ___."', 'me', ['I', 'M_PRO_SUBJECT_AS_OBJECT'], ['we', 'M_PRO_SUBJECT_AS_OBJECT'], 'After the verb help, use the object form: me.'],
-  ['Mrs Otieno is kind. We like ___ very much.', 'her', ['she', 'M_PRO_SUBJECT_AS_OBJECT'], ['he', 'M_PRO_GENDER'], 'After the verb like, use the object form: her.'],
-  ['Baraka and Otieno are my cousins. ___ live in Kisumu.', 'They', ['Them', 'M_PRO_OBJECT_AS_SUBJECT'], ['Us', 'M_PRO_OBJECT_AS_SUBJECT'], 'Before the verb, use the subject form: they.'],
+  ['Juma is a boy. ___ is nine years old. {he, him}', 'He', ['She', 'M_PRO_GENDER'], ['Him', 'M_PRO_OBJECT_AS_SUBJECT'], 'A boy is he.'],
+  ['Akinyi is my sister. ___ is eleven. {she, her}', 'She', ['He', 'M_PRO_GENDER'], ['Her', 'M_PRO_OBJECT_AS_SUBJECT'], 'A girl is she.'],
+  ['Amina said, "Please help ___." {I, me}', 'me', ['I', 'M_PRO_SUBJECT_AS_OBJECT'], ['we', 'M_PRO_SUBJECT_AS_OBJECT'], 'After the verb help, use the object form: me.'],
+  ['Mrs Otieno is kind. We like ___ very much. {she, her}', 'her', ['she', 'M_PRO_SUBJECT_AS_OBJECT'], ['he', 'M_PRO_GENDER'], 'After the verb like, use the object form: her.'],
+  ['Baraka and Otieno are my cousins. ___ live in Kisumu. {they, them}', 'They', ['Them', 'M_PRO_OBJECT_AS_SUBJECT'], ['Us', 'M_PRO_OBJECT_AS_SUBJECT'], 'Before the verb, use the subject form: they.'],
 ];
 const PRO_SENT = [
   ['', 'Wanjiru is tall.', ['Wanjiru she is tall.', 'M_PRO_NOUN_AND_PRONOUN'], ['Wanjiru her is tall.', 'M_PRO_OBJECT_AS_SUBJECT'], 'Say the name or the pronoun, not both.'],
@@ -101,14 +101,14 @@ const PRO_SENT = [
   ['', 'Akinyi is my sister. She is nine.', ['Akinyi is my sister. He is nine.', 'M_PRO_GENDER'], ['Akinyi is my sister. Him is nine.', 'M_PRO_OBJECT_AS_SUBJECT'], 'A girl is she.'],
 ];
 const POSS = [
-  ['This bag belongs to me. It is ___.', 'mine', ['my', 'M_POS_DETERMINER_FOR_PRONOUN'], ['your', 'M_POS_WRONG_PERSON'], 'Nothing follows the gap, so we use mine.'],
-  ['That is not my pen. It is ___, Wafula.', 'yours', ['your', 'M_POS_DETERMINER_FOR_PRONOUN'], ["your's", 'M_POS_APOSTROPHE'], 'Wafula is spoken to, and nothing follows: yours.'],
-  ['The red house belongs to her. The red house is ___.', 'hers', ['her', 'M_POS_DETERMINER_FOR_PRONOUN'], ["her's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: hers, with no apostrophe.'],
-  ['We own this farm. The farm is ___.', 'ours', ['our', 'M_POS_DETERMINER_FOR_PRONOUN'], ["our's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: ours.'],
-  ['The shoes belong to them. They are ___.', 'theirs', ['their', 'M_POS_DETERMINER_FOR_PRONOUN'], ["their's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: theirs.'],
-  ['Please take ___ seat, Amina.', 'your', ['yours', 'M_POS_PRONOUN_BEFORE_NOUN'], ["your's", 'M_POS_APOSTROPHE'], 'A noun (seat) follows the gap, so we use your.'],
-  ['Wanjiru lost ___ pencil.', 'her', ['hers', 'M_POS_PRONOUN_BEFORE_NOUN'], ["her's", 'M_POS_APOSTROPHE'], 'A noun (pencil) follows the gap, so we use her.'],
-  ['This lunch box is ___, not yours.', 'mine', ['my', 'M_POS_DETERMINER_FOR_PRONOUN'], ['your', 'M_POS_WRONG_PERSON'], 'Nothing follows the gap, and the owner is the speaker: mine.'],
+  ['This bag belongs to me. It is ___. {I}', 'mine', ['my', 'M_POS_DETERMINER_FOR_PRONOUN'], ['your', 'M_POS_WRONG_PERSON'], 'Nothing follows the gap, so we use mine.'],
+  ['That is not my pen. It is ___, Wafula. {you}', 'yours', ['your', 'M_POS_DETERMINER_FOR_PRONOUN'], ["your's", 'M_POS_APOSTROPHE'], 'Wafula is spoken to, and nothing follows: yours.'],
+  ['The red house belongs to her. The red house is ___. {she}', 'hers', ['her', 'M_POS_DETERMINER_FOR_PRONOUN'], ["her's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: hers, with no apostrophe.'],
+  ['We own this farm. The farm is ___. {we}', 'ours', ['our', 'M_POS_DETERMINER_FOR_PRONOUN'], ["our's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: ours.'],
+  ['The shoes belong to them. They are ___. {they}', 'theirs', ['their', 'M_POS_DETERMINER_FOR_PRONOUN'], ["their's", 'M_POS_APOSTROPHE'], 'Nothing follows the gap: theirs.'],
+  ['Please take ___ seat, Amina. {you}', 'your', ['yours', 'M_POS_PRONOUN_BEFORE_NOUN'], ["your's", 'M_POS_APOSTROPHE'], 'A noun (seat) follows the gap, so we use your.'],
+  ['Wanjiru lost ___ pencil. {she}', 'her', ['hers', 'M_POS_PRONOUN_BEFORE_NOUN'], ["her's", 'M_POS_APOSTROPHE'], 'A noun (pencil) follows the gap, so we use her.'],
+  ['This lunch box is ___, not yours. {I}', 'mine', ['my', 'M_POS_DETERMINER_FOR_PRONOUN'], ['your', 'M_POS_WRONG_PERSON'], 'Nothing follows the gap, and the owner is the speaker: mine.'],
 ];
 // ---------------------------------------------------------------- adjectives
 const ADJ = [
@@ -122,46 +122,46 @@ const ADJ = [
   L('Adjective in "Achieng wore a yellow dress."', ['Which word in the sentence "Achieng wore a yellow dress." is an adjective.', 'yellow', ['dress', 'M_ADJ_NOUN_AS_ADJ'], ['wore', 'M_ADJ_VERB_AS_ADJ'], ['a', 'M_ADJ_ARTICLE_AS_ADJ'], 'Yellow tells more about the dress.']),
 ];
 const ORD = [
-  ['She sat on a ___ stool.', 'big round', ['round big', 'M_ADO_SHAPE_BEFORE_SIZE'], ['stool big round', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a big round stool.'],
-  ['Wafula kicked a ___ ball.', 'small round', ['round small', 'M_ADO_SHAPE_BEFORE_SIZE'], ['ball small round', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a small round ball.'],
-  ['Mama bought a ___ table.', 'large square', ['square large', 'M_ADO_SHAPE_BEFORE_SIZE'], ['table large square', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a large square table.'],
-  ['The goat ate a ___ stick.', 'long thin', ['thin long', 'M_ADO_SHAPE_BEFORE_SIZE'], ['stick long thin', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a long thin stick.'],
-  ['Amina has a ___.', 'big ball', ['ball big', 'M_ADO_AFTER_NOUN'], ['ball and big', 'M_ADO_AFTER_NOUN'], 'The adjective comes before the noun: a big ball.'],
-  ['We live in a ___.', 'small house', ['house small', 'M_ADO_AFTER_NOUN'], ['house and small', 'M_ADO_AFTER_NOUN'], 'The adjective comes before the noun: a small house.'],
-  ['Baraka kicked a ___.', 'big round ball', ['ball big round', 'M_ADO_AFTER_NOUN'], ['round big ball', 'M_ADO_SHAPE_BEFORE_SIZE'], 'Size, then shape, then the noun: a big round ball.'],
-  ['The hall has a ___ roof.', 'huge flat', ['flat huge', 'M_ADO_SHAPE_BEFORE_SIZE'], ['roof huge flat', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a huge flat roof.'],
+  ['She sat on a ___ stool. {round, big}', 'big round', ['round big', 'M_ADO_SHAPE_BEFORE_SIZE'], ['stool big round', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a big round stool.'],
+  ['Wafula kicked a ___ ball. {round, small}', 'small round', ['round small', 'M_ADO_SHAPE_BEFORE_SIZE'], ['ball small round', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a small round ball.'],
+  ['Mama bought a ___ table. {square, large}', 'large square', ['square large', 'M_ADO_SHAPE_BEFORE_SIZE'], ['table large square', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a large square table.'],
+  ['The goat ate a ___ stick. {thin, long}', 'long thin', ['thin long', 'M_ADO_SHAPE_BEFORE_SIZE'], ['stick long thin', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a long thin stick.'],
+  ['Amina has a ___. {ball, big}', 'big ball', ['ball big', 'M_ADO_AFTER_NOUN'], ['ball and big', 'M_ADO_AFTER_NOUN'], 'The adjective comes before the noun: a big ball.'],
+  ['We live in a ___. {house, small}', 'small house', ['house small', 'M_ADO_AFTER_NOUN'], ['house and small', 'M_ADO_AFTER_NOUN'], 'The adjective comes before the noun: a small house.'],
+  ['Baraka kicked a ___. {ball, round, big}', 'big round ball', ['ball big round', 'M_ADO_AFTER_NOUN'], ['round big ball', 'M_ADO_SHAPE_BEFORE_SIZE'], 'Size, then shape, then the noun: a big round ball.'],
+  ['The hall has a ___ roof. {flat, huge}', 'huge flat', ['flat huge', 'M_ADO_SHAPE_BEFORE_SIZE'], ['roof huge flat', 'M_ADO_AFTER_NOUN'], 'Size comes before shape: a huge flat roof.'],
 ];
 // ---------------------------------------------------------------- quantifiers
 const CNT = [
-  ['There are not ___ chairs in the hall.', 'many', ['much', 'M_QUA_MUCH_COUNT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Chairs can be counted: many.'],
-  ['There is not ___ water in the tank.', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Water cannot be counted: much.'],
-  ['We have ___ sugar left. We must buy more.', 'little', ['few', 'M_QUA_FEW_UNCOUNT'], ['many', 'M_QUA_MANY_UNCOUNT'], 'Sugar cannot be counted, and there is hardly any: little.'],
-  ['Only ___ pupils came to school today. It rained heavily.', 'few', ['little', 'M_QUA_FEW_UNCOUNT'], ['much', 'M_QUA_MUCH_COUNT'], 'Pupils can be counted, and there were hardly any: few.'],
-  ['How ___ eggs do you need?', 'many', ['much', 'M_QUA_MUCH_COUNT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Eggs can be counted: how many.'],
-  ['How ___ milk is in the jug?', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Milk cannot be counted: how much.'],
-  ['She has ___ friends at the new school.', 'many', ['much', 'M_QUA_MUCH_IN_STATEMENT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Friends can be counted: many.'],
-  ['He did not drink ___ tea.', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Tea cannot be counted: much.'],
+  ['There are not ___ chairs in the hall. {many, much}', 'many', ['much', 'M_QUA_MUCH_COUNT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Chairs can be counted: many.'],
+  ['There is not ___ water in the tank. {many, much}', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Water cannot be counted: much.'],
+  ['We have ___ sugar left. We must buy more. {few, little}', 'little|a little', ['few', 'M_QUA_FEW_UNCOUNT'], ['many', 'M_QUA_MANY_UNCOUNT'], 'Sugar cannot be counted, and there is hardly any: little.'],
+  ['Only ___ pupils came to school today. It rained heavily. {few, little}', 'few|a few', ['little', 'M_QUA_FEW_UNCOUNT'], ['much', 'M_QUA_MUCH_COUNT'], 'Pupils can be counted, and there were hardly any: few.'],
+  ['How ___ eggs do you need? {many, much}', 'many', ['much', 'M_QUA_MUCH_COUNT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Eggs can be counted: how many.'],
+  ['How ___ milk is in the jug? {many, much}', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Milk cannot be counted: how much.'],
+  ['She has ___ friends at the new school. {many, much}', 'many', ['much', 'M_QUA_MUCH_IN_STATEMENT'], ['little', 'M_QUA_FEW_UNCOUNT'], 'Friends can be counted: many.'],
+  ['He did not drink ___ tea. {many, much}', 'much', ['many', 'M_QUA_MANY_UNCOUNT'], ['few', 'M_QUA_FEW_UNCOUNT'], 'Tea cannot be counted: much.'],
 ];
 const SOM = [
-  ['I have ___ sugar in my tea.', 'some', ['any', 'M_QSA_ANY_STATEMENT'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'A positive sentence uses some: some sugar.'],
-  ['I do not have ___ money.', 'any', ['some', 'M_QSA_SOME_NEGATIVE'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'After not we use any.'],
+  ['I have ___ sugar in my tea. {some, any}', 'some', ['any', 'M_QSA_ANY_STATEMENT'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'A positive sentence uses some: some sugar.'],
+  ['I do not have ___ money. {some, any}', 'any', ['some', 'M_QSA_SOME_NEGATIVE'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'After not we use any.'],
   ['Is there ___ water in the jug?', 'any', ['some', 'M_QSA_SOME_NEGATIVE'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'A question uses any.'],
-  ['We have ___ for everyone.', 'enough food', ['food enough', 'M_QSA_ENOUGH_AFTER'], ['foods enough', 'M_QSA_ENOUGH_AFTER'], 'Enough comes before the noun: enough food.'],
-  ['There are ___ mangoes on the tree.', 'a lot of', ['a lot', 'M_QSA_A_LOT_NOUN'], ['lot of', 'M_QSA_A_LOT_NOUN'], 'A lot needs of before the noun: a lot of mangoes.'],
-  ['She has ___ books at home.', 'a lot of', ['a lot', 'M_QSA_A_LOT_NOUN'], ['lot of', 'M_QSA_A_LOT_NOUN'], 'A lot needs of before the noun: a lot of books.'],
-  ['Please give me ___ water.', 'some', ['any', 'M_QSA_ANY_STATEMENT'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'A polite request in a positive sentence uses some: some water.'],
-  ['There was not ___ time left.', 'any', ['some', 'M_QSA_SOME_NEGATIVE'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'After not we use any.'],
+  ['We have ___ for everyone. {food, enough}', 'enough food', ['food enough', 'M_QSA_ENOUGH_AFTER'], ['foods enough', 'M_QSA_ENOUGH_AFTER'], 'Enough comes before the noun: enough food.'],
+  ['There are ___ mangoes on the tree. {of, lot, a}', 'a lot of', ['a lot', 'M_QSA_A_LOT_NOUN'], ['lot of', 'M_QSA_A_LOT_NOUN'], 'A lot needs of before the noun: a lot of mangoes.'],
+  ['She has ___ books at home. {of, lot, a}', 'a lot of', ['a lot', 'M_QSA_A_LOT_NOUN'], ['lot of', 'M_QSA_A_LOT_NOUN'], 'A lot needs of before the noun: a lot of books.'],
+  ['Please give me ___ water. {some, any}', 'some', ['any', 'M_QSA_ANY_STATEMENT'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'A polite request in a positive sentence uses some: some water.'],
+  ['There was not ___ time left. {some, any}', 'any', ['some', 'M_QSA_SOME_NEGATIVE'], ['a lot', 'M_QSA_A_LOT_NOUN'], 'After not we use any.'],
 ];
 // ---------------------------------------------------------------- tenses
 const PRP = [
-  ['She ___ reading a story now.', 'is', ['are', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'She is one person: is.'],
-  ['The children ___ playing football.', 'are', ['is', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'Children is plural: are.'],
-  ['I ___ writing a letter.', 'am', ['is', 'M_PRP_WRONG_BE'], ['are', 'M_PRP_WRONG_BE'], 'I goes with am.'],
-  ['He is ___ his lunch.', 'eating', ['eat', 'M_PRP_NO_ING'], ['eats', 'M_PRP_NO_ING'], 'After is the verb ends in -ing: eating.'],
-  ['My mother is ___ a cake.', 'making', ['makeing', 'M_PRP_ING_SPELLING'], ['make', 'M_PRP_NO_ING'], 'Drop the silent e before -ing: making.'],
-  ['The boy is ___ in the river.', 'swimming', ['swiming', 'M_PRP_ING_SPELLING'], ['swim', 'M_PRP_NO_ING'], 'Double the last letter before -ing: swimming.'],
-  ['Listen! The baby ___ crying.', 'is', ['are', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'The baby is one person: is.'],
-  ['We are ___ for the bus.', 'waiting', ['wait', 'M_PRP_NO_ING'], ['waitting', 'M_PRP_ING_SPELLING'], 'After are the verb ends in -ing: waiting.'],
+  ['She ___ reading a story now. {be}', 'is', ['are', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'She is one person: is.'],
+  ['The children ___ playing football. {be}', 'are', ['is', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'Children is plural: are.'],
+  ['I ___ writing a letter. {be}', 'am', ['is', 'M_PRP_WRONG_BE'], ['are', 'M_PRP_WRONG_BE'], 'I goes with am.'],
+  ['He is ___ his lunch. {eat}', 'eating', ['eat', 'M_PRP_NO_ING'], ['eats', 'M_PRP_NO_ING'], 'After is the verb ends in -ing: eating.'],
+  ['My mother is ___ a cake. {make}', 'making', ['makeing', 'M_PRP_ING_SPELLING'], ['make', 'M_PRP_NO_ING'], 'Drop the silent e before -ing: making.'],
+  ['The boy is ___ in the river. {swim}', 'swimming', ['swiming', 'M_PRP_ING_SPELLING'], ['swim', 'M_PRP_NO_ING'], 'Double the last letter before -ing: swimming.'],
+  ['Listen! The baby ___ crying. {be}', 'is', ['are', 'M_PRP_WRONG_BE'], ['am', 'M_PRP_WRONG_BE'], 'The baby is one person: is.'],
+  ['We are ___ for the bus. {wait}', 'waiting', ['wait', 'M_PRP_NO_ING'], ['waitting', 'M_PRP_ING_SPELLING'], 'After are the verb ends in -ing: waiting.'],
 ];
 const PRP_SENT = [
   ['', 'She is reading now.', ['She reading now.', 'M_PRP_NO_BE'], ['She are reading now.', 'M_PRP_WRONG_BE'], 'An action now needs is, am or are.'],
@@ -172,24 +172,24 @@ const PRP_SENT = [
   ['', 'Wanjiru is washing clothes.', ['Wanjiru washing clothes.', 'M_PRP_NO_BE'], ['Wanjiru am washing clothes.', 'M_PRP_WRONG_BE'], 'One girl: is.'],
 ];
 const PAP = [
-  ['When I arrived, Mum ___ cooking.', 'was', ['is', 'M_PAP_PRESENT_FOR_PAST'], ['were', 'M_PAP_WAS_WERE'], 'It happened in the past and Mum is one person: was.'],
-  ['The boys ___ running when it began to rain.', 'were', ['was', 'M_PAP_WAS_WERE'], ['are', 'M_PAP_PRESENT_FOR_PAST'], 'Boys is plural and the time is past: were.'],
-  ['He was ___ his lunch when the bell rang.', 'eating', ['ate', 'M_PAP_PAST_FORM'], ['eat', 'M_PAP_NO_ING'], 'After was the verb ends in -ing: eating.'],
-  ['They were ___ football at five o\'clock.', 'playing', ['played', 'M_PAP_PAST_FORM'], ['play', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: playing.'],
-  ['I ___ sleeping when you called.', 'was', ['were', 'M_PAP_WAS_WERE'], ['am', 'M_PAP_PRESENT_FOR_PAST'], 'I goes with was.'],
-  ['We were ___ to the radio all evening.', 'listening', ['listened', 'M_PAP_PAST_FORM'], ['listen', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: listening.'],
-  ['Wanjiru ___ washing clothes at six yesterday.', 'was', ['were', 'M_PAP_WAS_WERE'], ['is', 'M_PAP_PRESENT_FOR_PAST'], 'Wanjiru is one girl and it was yesterday: was.'],
-  ['The birds were ___ in the tree.', 'singing', ['sang', 'M_PAP_PAST_FORM'], ['sing', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: singing.'],
+  ['When I arrived, Mum ___ cooking. {be}', 'was', ['is', 'M_PAP_PRESENT_FOR_PAST'], ['were', 'M_PAP_WAS_WERE'], 'It happened in the past and Mum is one person: was.'],
+  ['The boys ___ running when it began to rain. {be}', 'were', ['was', 'M_PAP_WAS_WERE'], ['are', 'M_PAP_PRESENT_FOR_PAST'], 'Boys is plural and the time is past: were.'],
+  ['He was ___ his lunch when the bell rang. {eat}', 'eating', ['ate', 'M_PAP_PAST_FORM'], ['eat', 'M_PAP_NO_ING'], 'After was the verb ends in -ing: eating.'],
+  ['They were ___ football at five o\'clock. {play}', 'playing', ['played', 'M_PAP_PAST_FORM'], ['play', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: playing.'],
+  ['I ___ sleeping when you called. {be}', 'was', ['were', 'M_PAP_WAS_WERE'], ['am', 'M_PAP_PRESENT_FOR_PAST'], 'I goes with was.'],
+  ['We were ___ to the radio all evening. {listen}', 'listening', ['listened', 'M_PAP_PAST_FORM'], ['listen', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: listening.'],
+  ['Wanjiru ___ washing clothes at six yesterday. {be}', 'was', ['were', 'M_PAP_WAS_WERE'], ['is', 'M_PAP_PRESENT_FOR_PAST'], 'Wanjiru is one girl and it was yesterday: was.'],
+  ['The birds were ___ in the tree. {sing}', 'singing', ['sang', 'M_PAP_PAST_FORM'], ['sing', 'M_PAP_NO_ING'], 'After were the verb ends in -ing: singing.'],
 ];
 const SPA = [
-  ['Yesterday I ___ to the market.', 'went', ['go', 'M_SPA_BASE_FOR_PAST'], ['goed', 'M_SPA_ED_ON_IRREGULAR'], 'Yesterday is in the past, and go changes to went.'],
-  ['Last night she ___ rice for supper.', 'ate', ['eat', 'M_SPA_BASE_FOR_PAST'], ['eated', 'M_SPA_ED_ON_IRREGULAR'], 'Last night is in the past, and eat changes to ate.'],
-  ['Did you ___ the film?', 'see', ['saw', 'M_SPA_DID_PLUS_PAST'], ['seen', 'M_SPA_DID_PLUS_PAST'], 'After did the verb stays plain: see.'],
-  ['Cows ___ grass every day.', 'eat', ['ate', 'M_SPA_PAST_FOR_HABIT'], ['eaten', 'M_SPA_PAST_FOR_HABIT'], 'Something that always happens uses the present: eat.'],
-  ['Last week we ___ our grandmother.', 'visited', ['visit', 'M_SPA_BASE_FOR_PAST'], ['visiting', 'M_SPA_BASE_FOR_PAST'], 'Last week is in the past: visited.'],
-  ['On Monday he ___ me a letter.', 'wrote', ['write', 'M_SPA_BASE_FOR_PAST'], ['writed', 'M_SPA_ED_ON_IRREGULAR'], 'It happened on Monday, and write changes to wrote.'],
-  ['Did he ___ the ball?', 'kick', ['kicked', 'M_SPA_DID_PLUS_PAST'], ['kicks', 'M_SPA_DID_PLUS_PAST'], 'After did the verb stays plain: kick.'],
-  ['Yesterday Amina ___ her sums before supper.', 'finished', ['finish', 'M_SPA_BASE_FOR_PAST'], ['finishing', 'M_SPA_BASE_FOR_PAST'], 'Yesterday is in the past: finished.'],
+  ['Yesterday I ___ to the market. {go}', 'went', ['go', 'M_SPA_BASE_FOR_PAST'], ['goed', 'M_SPA_ED_ON_IRREGULAR'], 'Yesterday is in the past, and go changes to went.'],
+  ['Last night she ___ rice for supper. {eat}', 'ate', ['eat', 'M_SPA_BASE_FOR_PAST'], ['eated', 'M_SPA_ED_ON_IRREGULAR'], 'Last night is in the past, and eat changes to ate.'],
+  ['Did you ___ the film? {see}', 'see', ['saw', 'M_SPA_DID_PLUS_PAST'], ['seen', 'M_SPA_DID_PLUS_PAST'], 'After did the verb stays plain: see.'],
+  ['Cows ___ grass every day. {eat}', 'eat', ['ate', 'M_SPA_PAST_FOR_HABIT'], ['eaten', 'M_SPA_PAST_FOR_HABIT'], 'Something that always happens uses the present: eat.'],
+  ['Last week we ___ our grandmother. {visit}', 'visited', ['visit', 'M_SPA_BASE_FOR_PAST'], ['visiting', 'M_SPA_BASE_FOR_PAST'], 'Last week is in the past: visited.'],
+  ['On Monday he ___ me a letter. {write}', 'wrote', ['write', 'M_SPA_BASE_FOR_PAST'], ['writed', 'M_SPA_ED_ON_IRREGULAR'], 'It happened on Monday, and write changes to wrote.'],
+  ['Did he ___ the ball? {kick}', 'kick', ['kicked', 'M_SPA_DID_PLUS_PAST'], ['kicks', 'M_SPA_DID_PLUS_PAST'], 'After did the verb stays plain: kick.'],
+  ['Yesterday Amina ___ her sums before supper. {finish}', 'finished', ['finish', 'M_SPA_BASE_FOR_PAST'], ['finishing', 'M_SPA_BASE_FOR_PAST'], 'Yesterday is in the past: finished.'],
 ];
 const CONTR = [
   ['I ___ like cold milk. (do not)', "don't", ['dont', 'M_CON_NO_APOSTROPHE'], ["do'nt", 'M_CON_WRONG_PLACE'], "The apostrophe stands where the o is missing: don't."],
@@ -202,12 +202,12 @@ const CONTR = [
   ['I ___ swim. (can not)', "can't", ['cant', 'M_CON_NO_APOSTROPHE'], ["ca'nt", 'M_CON_WRONG_PLACE'], "Can not becomes can't."],
 ];
 const NEG = [
-  ['He does not ___ meat.', 'eat', ['eats', 'M_NEG_VERB_S'], ['eating', 'M_NEG_VERB_S'], 'After does not the verb stays plain: eat.'],
-  ['She did not ___ the door.', 'open', ['opened', 'M_NEG_VERB_S'], ['opens', 'M_NEG_VERB_S'], 'After did not the verb stays plain: open.'],
-  ['They did not ___ the answer.', 'know', ['knew', 'M_NEG_VERB_S'], ['knows', 'M_NEG_VERB_S'], 'After did not the verb stays plain: know.'],
-  ['My sister does not ___ tea.', 'drink', ['drinks', 'M_NEG_VERB_S'], ['drinking', 'M_NEG_VERB_S'], 'After does not the verb stays plain: drink.'],
-  ['I do not have ___ pencil.', 'a', ['no', 'M_NEG_DOUBLE'], ['none', 'M_NEG_DOUBLE'], 'Not is the negative already, so we use a, not no.'],
-  ['There is not ___ milk.', 'any', ['no', 'M_NEG_DOUBLE'], ['none', 'M_NEG_DOUBLE'], 'Not is the negative already, so we use any, not no.'],
+  ['He does not ___ meat. {eat}', 'eat', ['eats', 'M_NEG_VERB_S'], ['eating', 'M_NEG_VERB_S'], 'After does not the verb stays plain: eat.'],
+  ['She did not ___ the door. {open}', 'open', ['opened', 'M_NEG_VERB_S'], ['opens', 'M_NEG_VERB_S'], 'After did not the verb stays plain: open.'],
+  ['They did not ___ the answer. {know}', 'know', ['knew', 'M_NEG_VERB_S'], ['knows', 'M_NEG_VERB_S'], 'After did not the verb stays plain: know.'],
+  ['My sister does not ___ tea. {drink}', 'drink', ['drinks', 'M_NEG_VERB_S'], ['drinking', 'M_NEG_VERB_S'], 'After does not the verb stays plain: drink.'],
+  ['I do not have ___ pencil. {a, an}', 'a', ['no', 'M_NEG_DOUBLE'], ['none', 'M_NEG_DOUBLE'], 'Not is the negative already, so we use a, not no.'],
+  ['There is not ___ milk. {some, any}', 'any', ['no', 'M_NEG_DOUBLE'], ['none', 'M_NEG_DOUBLE'], 'Not is the negative already, so we use any, not no.'],
 ];
 const NEG_SENT = [
   ['', 'I do not have a pen.', ['I do not have no pen.', 'M_NEG_DOUBLE'], ['I not have a pen.', 'M_NEG_NO_DO'], 'Use do not before the verb, and only one negative.'],
@@ -220,14 +220,14 @@ const NEG_SENT = [
 ];
 // ---------------------------------------------------------------- adverbs
 const ADV = [
-  ['She sings ___.', 'beautifully', ['beautiful', 'M_ADV_ADJ_FOR_ADV'], ['beautifuly', 'M_ADV_ADJ_FOR_ADV'], 'Sings is a verb, so the describing word is the adverb beautifully.'],
-  ['The bus goes very ___.', 'fast', ['fastly', 'M_ADV_FASTLY'], ['fastily', 'M_ADV_FASTLY'], 'Fast is an adverb already: goes fast.'],
-  ['He plays football ___.', 'well', ['good', 'M_ADV_GOOD_WELL'], ['goodly', 'M_ADV_GOOD_WELL'], 'Plays is a verb, so we use well, not good.'],
-  ['The tortoise walked ___ across the road.', 'slowly', ['slow', 'M_ADV_ADJ_FOR_ADV'], ['slowy', 'M_ADV_ADJ_FOR_ADV'], 'Walked is a verb, so we use the adverb slowly.'],
-  ['The girl worked ___ for her exams.', 'hard', ['hardly', 'M_ADV_FASTLY'], ['hardy', 'M_ADV_FASTLY'], 'Hard is an adverb already: worked hard. Hardly means almost not.'],
-  ['We arrived ___ for the match.', 'late', ['lately', 'M_ADV_FASTLY'], ['latly', 'M_ADV_FASTLY'], 'Late is an adverb already: arrived late.'],
-  ['Mama spoke ___ to the baby.', 'softly', ['soft', 'M_ADV_ADJ_FOR_ADV'], ['softy', 'M_ADV_ADJ_FOR_ADV'], 'Spoke is a verb, so we use the adverb softly.'],
-  ['Please write ___.', 'neatly', ['neat', 'M_ADV_ADJ_FOR_ADV'], ['neatful', 'M_ADV_ADJ_FOR_ADV'], 'Write is a verb, so we use the adverb neatly.'],
+  ['She sings ___. {beautiful}', 'beautifully', ['beautiful', 'M_ADV_ADJ_FOR_ADV'], ['beautifuly', 'M_ADV_ADJ_FOR_ADV'], 'Sings is a verb, so the describing word is the adverb beautifully.'],
+  ['The bus goes very ___. {fast}', 'fast', ['fastly', 'M_ADV_FASTLY'], ['fastily', 'M_ADV_FASTLY'], 'Fast is an adverb already: goes fast.'],
+  ['He plays football ___. {good}', 'well', ['good', 'M_ADV_GOOD_WELL'], ['goodly', 'M_ADV_GOOD_WELL'], 'Plays is a verb, so we use well, not good.'],
+  ['The tortoise walked ___ across the road. {slow}', 'slowly', ['slow', 'M_ADV_ADJ_FOR_ADV'], ['slowy', 'M_ADV_ADJ_FOR_ADV'], 'Walked is a verb, so we use the adverb slowly.'],
+  ['The girl worked ___ for her exams. {hard}', 'hard', ['hardly', 'M_ADV_FASTLY'], ['hardy', 'M_ADV_FASTLY'], 'Hard is an adverb already: worked hard. Hardly means almost not.'],
+  ['We arrived ___ for the match. {late}', 'late', ['lately', 'M_ADV_FASTLY'], ['latly', 'M_ADV_FASTLY'], 'Late is an adverb already: arrived late.'],
+  ['Mama spoke ___ to the baby. {soft}', 'softly', ['soft', 'M_ADV_ADJ_FOR_ADV'], ['softy', 'M_ADV_ADJ_FOR_ADV'], 'Spoke is a verb, so we use the adverb softly.'],
+  ['Please write ___. {neat}', 'neatly', ['neat', 'M_ADV_ADJ_FOR_ADV'], ['neatful', 'M_ADV_ADJ_FOR_ADV'], 'Write is a verb, so we use the adverb neatly.'],
 ];
 const ADV_KIND = [
   ['"We went to the lake yesterday." Which kind of adverb is yesterday.', 'time', ['manner', 'M_ADV_KIND_MIX'], ['place', 'M_ADV_KIND_MIX'], 'Yesterday tells when.'],
@@ -241,13 +241,13 @@ const ADV_KIND = [
 ];
 // ---------------------------------------------------------------- conjunctions and questions
 const CNJ = [
-  ['Ali likes tea ___ coffee. He drinks both every day.', 'and', ['but', 'M_CNJ_BUT_FOR_AND'], ['or', 'M_CNJ_OR_FOR_AND'], 'He likes both, so and joins them.'],
-  ['It was raining, ___ we stayed inside.', 'so', ['because', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'Staying inside is the result: so.'],
-  ['We stayed inside ___ it was raining.', 'because', ['so', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'The rain is the reason: because.'],
-  ['I wanted to play, ___ I was tired.', 'but', ['and', 'M_CNJ_AND_FOR_BUT'], ['or', 'M_CNJ_OR_FOR_AND'], 'The two ideas go against each other: but.'],
-  ['Mama bought rice ___ beans. She put both in the basket.', 'and', ['or', 'M_CNJ_OR_FOR_AND'], ['but', 'M_CNJ_BUT_FOR_AND'], 'She bought both: and.'],
+  ['Ali likes tea ___ coffee. He drinks both every day. {and, but, or}', 'and', ['but', 'M_CNJ_BUT_FOR_AND'], ['or', 'M_CNJ_OR_FOR_AND'], 'He likes both, so and joins them.'],
+  ['It was raining, ___ we stayed inside. {so, because}', 'so', ['because', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'Staying inside is the result: so.'],
+  ['We stayed inside ___ it was raining. {so, because}', 'because', ['so', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'The rain is the reason: because.'],
+  ['I wanted to play, ___ I was tired. {but, so}', 'but', ['and', 'M_CNJ_AND_FOR_BUT'], ['or', 'M_CNJ_OR_FOR_AND'], 'The two ideas go against each other: but.'],
+  ['Mama bought rice ___ beans. She put both in the basket. {and, but, or}', 'and', ['or', 'M_CNJ_OR_FOR_AND'], ['but', 'M_CNJ_BUT_FOR_AND'], 'She bought both: and.'],
   ['Would you like tea ___ juice?', 'or', ['and', 'M_CNJ_AND_FOR_OR'], ['but', 'M_CNJ_BUT_FOR_AND'], 'A choice between two things: or.'],
-  ['He was hungry, ___ he ate two plates of ugali.', 'so', ['because', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'Eating is the result of being hungry: so.'],
+  ['He was hungry, ___ he ate two plates of ugali. {so, because}', 'so', ['because', 'M_CNJ_BECAUSE_SO'], ['but', 'M_CNJ_BUT_FOR_AND'], 'Eating is the result of being hungry: so.'],
   ['She is small ___ strong.', 'but', ['and', 'M_CNJ_AND_FOR_BUT'], ['or', 'M_CNJ_OR_FOR_AND'], 'Small and strong go against each other: but.'],
 ];
 const CNJ_SENT = [
@@ -259,34 +259,34 @@ const CNJ_SENT = [
   ['', 'Because Amina was sick, she stayed at home.', ['Because Amina was sick, so she stayed at home.', 'M_CNJ_DOUBLE'], ['Because Amina was sick so, she stayed at home.', 'M_CNJ_DOUBLE'], 'One joining word is enough.'],
 ];
 const INT = [
-  ['___ is your teacher? Mr Otieno is my teacher.', 'Who', ['What', 'M_INT_WHO_FOR_WHAT'], ['Whose', 'M_INT_WHOSE_WHOS'], 'The answer is a person, so we ask who.'],
-  ['___ do we start? We start at nine o\'clock.', 'When', ['Where', 'M_INT_WHERE_FOR_WHEN'], ['Who', 'M_INT_WHO_FOR_WHAT'], 'The answer is a time, so we ask when.'],
-  ['___ is the market? The market is in town.', 'Where', ['When', 'M_INT_WHERE_FOR_WHEN'], ['Who', 'M_INT_WHO_FOR_WHAT'], 'The answer is a place, so we ask where.'],
-  ['___ is that? That is a hammer.', 'What', ['Who', 'M_INT_WHO_FOR_WHAT'], ['When', 'M_INT_WHERE_FOR_WHEN'], 'The answer is a thing, so we ask what.'],
+  ['___ is your teacher? Mr Otieno is my teacher. {!}', 'Who', ['What', 'M_INT_WHO_FOR_WHAT'], ['Whose', 'M_INT_WHOSE_WHOS'], 'The answer is a person, so we ask who.'],
+  ['___ do we start? We start at nine o\'clock. {!}', 'When|What time', ['Where', 'M_INT_WHERE_FOR_WHEN'], ['Who', 'M_INT_WHO_FOR_WHAT'], 'The answer is a time, so we ask when.'],
+  ['___ is the market? The market is in town. {!}', 'Where', ['When', 'M_INT_WHERE_FOR_WHEN'], ['Who', 'M_INT_WHO_FOR_WHAT'], 'The answer is a place, so we ask where.'],
+  ['___ is that? That is a hammer. {!}', 'What', ['Who', 'M_INT_WHO_FOR_WHAT'], ['When', 'M_INT_WHERE_FOR_WHEN'], 'The answer is a thing, so we ask what.'],
   ['___ bag is this? It is Amina\'s bag.', 'Whose', ["Who's", 'M_INT_WHOSE_WHOS'], ['Whos', 'M_INT_WHOSE_WHOS'], 'The answer shows who owns it, so we ask whose.'],
-  ['Where ___ you going? I am going home.', 'are', ['you are', 'M_INT_NO_INVERSION'], ['do are', 'M_INT_DO_EXTRA'], 'The helping word goes before you: Where are you going?'],
-  ['How ___ you? I am fine, thank you.', 'are', ['you are', 'M_INT_NO_INVERSION'], ['do are', 'M_INT_DO_EXTRA'], 'The helping word goes before you: How are you?'],
-  ['What ___ she doing? She is reading.', 'is', ['she is', 'M_INT_NO_INVERSION'], ['does is', 'M_INT_DO_EXTRA'], 'The helping word goes before she: What is she doing?'],
+  ['Where ___ you going? I am going home. {be}', 'are', ['you are', 'M_INT_NO_INVERSION'], ['do are', 'M_INT_DO_EXTRA'], 'The helping word goes before you: Where are you going?'],
+  ['How ___ you? I am fine, thank you. {be}', 'are', ['you are', 'M_INT_NO_INVERSION'], ['do are', 'M_INT_DO_EXTRA'], 'The helping word goes before you: How are you?'],
+  ['What ___ she doing? She is reading. {be}', 'is', ['she is', 'M_INT_NO_INVERSION'], ['does is', 'M_INT_DO_EXTRA'], 'The helping word goes before she: What is she doing?'],
 ];
 const PPF = [
-  ['I have ___ my lunch.', 'eaten', ['ate', 'M_PPF_PAST_FORM'], ['eat', 'M_PPF_BASE_VERB'], 'After have the verb is a participle: eaten.'],
-  ['She ___ finished her work.', 'has', ['have', 'M_PPF_HAS_HAVE'], ['having', 'M_PPF_HAS_HAVE'], 'She is one person: has.'],
-  ['They have ___ home.', 'gone', ['went', 'M_PPF_PAST_FORM'], ['go', 'M_PPF_BASE_VERB'], 'After have the verb is a participle: gone.'],
-  ['Wanjiru has ___ the letter.', 'written', ['wrote', 'M_PPF_PAST_FORM'], ['write', 'M_PPF_BASE_VERB'], 'After has the verb is a participle: written.'],
-  ['We ___ just arrived.', 'have', ['has', 'M_PPF_HAS_HAVE'], ['having', 'M_PPF_HAS_HAVE'], 'We goes with have.'],
-  ['Yesterday I ___ him at the market.', 'saw', ['have seen', 'M_PPF_WITH_PAST_TIME'], ['has seen', 'M_PPF_WITH_PAST_TIME'], 'Yesterday names the time, so we use the simple past: saw.'],
-  ['He has ___ the window.', 'broken', ['broke', 'M_PPF_PAST_FORM'], ['break', 'M_PPF_BASE_VERB'], 'After has the verb is a participle: broken.'],
-  ['Last week she ___ to Mombasa.', 'went', ['has gone', 'M_PPF_WITH_PAST_TIME'], ['have gone', 'M_PPF_WITH_PAST_TIME'], 'Last week names the time, so we use the simple past: went.'],
+  ['I have ___ my lunch. {eat}', 'eaten', ['ate', 'M_PPF_PAST_FORM'], ['eat', 'M_PPF_BASE_VERB'], 'After have the verb is a participle: eaten.'],
+  ['She ___ finished her work. {have}', 'has', ['have', 'M_PPF_HAS_HAVE'], ['having', 'M_PPF_HAS_HAVE'], 'She is one person: has.'],
+  ['They have ___ home. {go}', 'gone', ['went', 'M_PPF_PAST_FORM'], ['go', 'M_PPF_BASE_VERB'], 'After have the verb is a participle: gone.'],
+  ['Wanjiru has ___ the letter. {write}', 'written', ['wrote', 'M_PPF_PAST_FORM'], ['write', 'M_PPF_BASE_VERB'], 'After has the verb is a participle: written.'],
+  ['We ___ just arrived. {have}', 'have', ['has', 'M_PPF_HAS_HAVE'], ['having', 'M_PPF_HAS_HAVE'], 'We goes with have.'],
+  ['Yesterday I ___ him at the market. {see}', 'saw', ['have seen', 'M_PPF_WITH_PAST_TIME'], ['has seen', 'M_PPF_WITH_PAST_TIME'], 'Yesterday names the time, so we use the simple past: saw.'],
+  ['He has ___ the window. {break}', 'broken', ['broke', 'M_PPF_PAST_FORM'], ['break', 'M_PPF_BASE_VERB'], 'After has the verb is a participle: broken.'],
+  ['Last week she ___ to Mombasa. {go}', 'went', ['has gone', 'M_PPF_WITH_PAST_TIME'], ['have gone', 'M_PPF_WITH_PAST_TIME'], 'Last week names the time, so we use the simple past: went.'],
 ];
 const PAF = [
-  ['The bus ___ left before I arrived.', 'had', ['was', 'M_PAF_HAD_MISSING'], ['has', 'M_PAF_HAVE_FOR_HAD'], 'The bus left first, so we use had.'],
-  ['When I got home, Mum ___ cooked the supper.', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['have', 'M_PAF_HAVE_FOR_HAD'], 'Cooking came first, so we use had.'],
-  ['She had ___ her homework before supper.', 'finished', ['finish', 'M_PAF_BASE_VERB'], ['finishing', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: finished.'],
-  ['By the time we reached school, the bell ___ rung.', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['was', 'M_PAF_HAD_MISSING'], 'The bell rang first, so we use had.'],
-  ['Kamau ___ eaten when his friend came.', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['have', 'M_PAF_HAVE_FOR_HAD'], 'Eating came first, so we use had.'],
-  ['They had ___ the water before the rain came.', 'fetched', ['fetch', 'M_PAF_BASE_VERB'], ['fetching', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: fetched.'],
-  ['I ___ already seen the film before you told me.', 'had', ['have', 'M_PAF_HAVE_FOR_HAD'], ['has', 'M_PAF_HAVE_FOR_HAD'], 'Seeing the film came first, so we use had.'],
-  ['The teacher had ___ the register when the headteacher entered.', 'taken', ['take', 'M_PAF_BASE_VERB'], ['taking', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: taken.'],
+  ['The bus ___ left before I arrived. {have}', 'had', ['was', 'M_PAF_HAD_MISSING'], ['has', 'M_PAF_HAVE_FOR_HAD'], 'The bus left first, so we use had.'],
+  ['When I got home, Mum ___ cooked the supper. {have}', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['have', 'M_PAF_HAVE_FOR_HAD'], 'Cooking came first, so we use had.'],
+  ['She had ___ her homework before supper. {finish}', 'finished', ['finish', 'M_PAF_BASE_VERB'], ['finishing', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: finished.'],
+  ['By the time we reached school, the bell ___ rung. {have}', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['was', 'M_PAF_HAD_MISSING'], 'The bell rang first, so we use had.'],
+  ['Kamau ___ eaten when his friend came. {have}', 'had', ['has', 'M_PAF_HAVE_FOR_HAD'], ['have', 'M_PAF_HAVE_FOR_HAD'], 'Eating came first, so we use had.'],
+  ['They had ___ the water before the rain came. {fetch}', 'fetched', ['fetch', 'M_PAF_BASE_VERB'], ['fetching', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: fetched.'],
+  ['I ___ already seen the film before you told me. {have}', 'had', ['have', 'M_PAF_HAVE_FOR_HAD'], ['has', 'M_PAF_HAVE_FOR_HAD'], 'Seeing the film came first, so we use had.'],
+  ['The teacher had ___ the register when the headteacher entered. {take}', 'taken', ['take', 'M_PAF_BASE_VERB'], ['taking', 'M_PAF_BASE_VERB'], 'After had the verb is a participle: taken.'],
 ];
 const PAF_ORDER = [
   ['Wanjiru had left when I arrived. Which happened first.', 'Wanjiru left', ['I arrived', 'M_PAF_WRONG_ORDER'], ['They happened together', 'M_PAF_WRONG_ORDER'], 'Had marks the event that happened first.'],
@@ -297,24 +297,24 @@ const PAF_ORDER = [
 ];
 // ---------------------------------------------------------------- prepositions
 const PPOS = [
-  ['The cup is ___ the table. It is on top of it.', 'on', ['in', 'M_PRE_IN_ON'], ['under', 'M_PRE_UNDER_OVER'], 'Touching the top of something is on.'],
-  ['The coins are ___ the box. You cannot see them.', 'in', ['on', 'M_PRE_IN_ON'], ['behind', 'M_PRE_UNDER_OVER'], 'Inside something is in.'],
-  ['The cat is hiding ___ the bed, below it.', 'under', ['on', 'M_PRE_UNDER_OVER'], ['in', 'M_PRE_IN_ON'], 'Below something is under.'],
-  ['The ball is ___ the two boys.', 'between', ['among', 'M_PRE_BETWEEN_AMONG'], ['behind', 'M_PRE_UNDER_OVER'], 'Two things: between.'],
-  ['The goat is ___ the many trees.', 'among', ['between', 'M_PRE_BETWEEN_AMONG'], ['on', 'M_PRE_IN_ON'], 'More than two things: among.'],
-  ['Juma stood ___ Achieng at the end of the line. He was last.', 'behind', ['in front of', 'M_PRE_FRONT_BEHIND'], ['on', 'M_PRE_IN_ON'], 'At the back of someone is behind.'],
-  ['The teacher stood ___ the class and faced the pupils.', 'in front of', ['behind', 'M_PRE_FRONT_BEHIND'], ['between', 'M_PRE_BETWEEN_AMONG'], 'Before someone, facing them, is in front of.'],
-  ['My house is ___ the school. They share a fence.', 'next to', ['in', 'M_PRE_IN_ON'], ['under', 'M_PRE_UNDER_OVER'], 'Beside something is next to.'],
+  ['The cup is ___ the table. It is on top of it. {in, on, under}', 'on', ['in', 'M_PRE_IN_ON'], ['under', 'M_PRE_UNDER_OVER'], 'Touching the top of something is on.'],
+  ['The coins are ___ the box. You cannot see them. {in, on}', 'in', ['on', 'M_PRE_IN_ON'], ['behind', 'M_PRE_UNDER_OVER'], 'Inside something is in.'],
+  ['The cat is hiding ___ the bed, below it. {in, on, under}', 'under', ['on', 'M_PRE_UNDER_OVER'], ['in', 'M_PRE_IN_ON'], 'Below something is under.'],
+  ['The ball is ___ the two boys. {among, between}', 'between', ['among', 'M_PRE_BETWEEN_AMONG'], ['behind', 'M_PRE_UNDER_OVER'], 'Two things: between.'],
+  ['The goat is ___ the many trees. {among, between}', 'among', ['between', 'M_PRE_BETWEEN_AMONG'], ['on', 'M_PRE_IN_ON'], 'More than two things: among.'],
+  ['Juma stood ___ Achieng at the end of the line. He was last. {behind, in front of}', 'behind', ['in front of', 'M_PRE_FRONT_BEHIND'], ['on', 'M_PRE_IN_ON'], 'At the back of someone is behind.'],
+  ['The teacher stood ___ the class and faced the pupils. {behind, in front of}', 'in front of', ['behind', 'M_PRE_FRONT_BEHIND'], ['between', 'M_PRE_BETWEEN_AMONG'], 'Before someone, facing them, is in front of.'],
+  ['My house is ___ the school. They share a fence. {!}', 'next to|beside', ['in', 'M_PRE_IN_ON'], ['under', 'M_PRE_UNDER_OVER'], 'Beside something is next to.'],
 ];
 const PDIR = [
-  ['He ran ___ the room when he heard the bell.', 'into', ['to', 'M_PRD_TO_INTO'], ['at', 'M_PRD_AT_FOR_TO'], 'Going from outside to inside is into.'],
-  ['We go ___ school every morning.', 'to', ['at', 'M_PRD_AT_FOR_TO'], ['in', 'M_PRD_AT_FOR_TO'], 'After go we use to: go to school.'],
+  ['He ran ___ the room when he heard the bell. {in, into}', 'into', ['to', 'M_PRD_TO_INTO'], ['at', 'M_PRD_AT_FOR_TO'], 'Going from outside to inside is into.'],
+  ['We go ___ school every morning. {at, to}', 'to', ['at', 'M_PRD_AT_FOR_TO'], ['in', 'M_PRD_AT_FOR_TO'], 'After go we use to: go to school.'],
   ['I went ___ after school.', 'home', ['to home', 'M_PRD_TO_HOME'], ['at home', 'M_PRD_AT_FOR_TO'], 'Home needs no word before it after go.'],
-  ['The goat ran ___ the road to the other side.', 'across', ['through', 'M_PRD_THROUGH_ACROSS'], ['into', 'M_PRD_TO_INTO'], 'From one side of a flat place to the other is across.'],
-  ['The train goes ___ the tunnel and comes out the other side.', 'through', ['across', 'M_PRD_THROUGH_ACROSS'], ['into', 'M_PRD_TO_INTO'], 'In at one end and out at the other is through.'],
-  ['Mama is going ___ the market.', 'to', ['at', 'M_PRD_AT_FOR_TO'], ['in', 'M_PRD_AT_FOR_TO'], 'After going we use to: going to the market.'],
-  ['The ball rolled ___ the gate and into the road.', 'through', ['across', 'M_PRD_THROUGH_ACROSS'], ['to', 'M_PRD_TO_INTO'], 'In at one side and out at the other is through.'],
-  ['The children walked ___ the river to the bridge.', 'along', ['across', 'M_PRD_THROUGH_ACROSS'], ['through', 'M_PRD_THROUGH_ACROSS'], 'Following the line of the river is along.'],
+  ['The goat ran ___ the road to the other side. {across, along}', 'across', ['through', 'M_PRD_THROUGH_ACROSS'], ['into', 'M_PRD_TO_INTO'], 'From one side of a flat place to the other is across.'],
+  ['The train goes ___ the tunnel and comes out the other side. {across, through}', 'through', ['across', 'M_PRD_THROUGH_ACROSS'], ['into', 'M_PRD_TO_INTO'], 'In at one end and out at the other is through.'],
+  ['Mama is going ___ the market. {at, to}', 'to', ['at', 'M_PRD_AT_FOR_TO'], ['in', 'M_PRD_AT_FOR_TO'], 'After going we use to: going to the market.'],
+  ['The ball rolled ___ the gate and into the road. {across, through}', 'through', ['across', 'M_PRD_THROUGH_ACROSS'], ['to', 'M_PRD_TO_INTO'], 'In at one side and out at the other is through.'],
+  ['The children walked ___ the river to the bridge. {across, along}', 'along', ['across', 'M_PRD_THROUGH_ACROSS'], ['through', 'M_PRD_THROUGH_ACROSS'], 'Following the line of the river is along.'],
 ];
 
 export const FAMILIES = [
