@@ -1,0 +1,877 @@
+{
+ "subject": "maths",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, a wrong option that is a true equation (equation_check.js from qa/builder-fixes), computer floats, unit symbols used as words, the Whitestar audience rule and where the false step sits; no author notes read first; no paid calls)",
+ "scope": "All 209 Grade 9 Mathematics families tagged to Grade 9 outcomes (g9.*; the two g9.construct.* families tagged to Grade 8 are in the Grade 8 review). None had a blind review. Families are judged as they are on main; where qa/builder-fixes already mends the problem the note says \"fixed by builder-fixes\".",
+ "notes": [
+  "Keys: all 209 fixed-seed draws were solved independently and all 209 agreed with the key, including the table-reading trigonometry, longitude and time, layered import taxes and grouped-data medians. No draw in 40 per family had a wrong option equal in value to the key or a wrong option that is a true equation.",
+  "Grade 9 find-the-mistake families move the false step from draw to draw (only g9.mat.spot-compat keeps it last). Across Grades 7-9 every working carries the mistake forward, so a later line is often false too (\"Step 4: The cube root is 1000\"), while several Grade 9 questions say \"One step is wrong\". The marking (workingTruth) counts only the first mistake, which is fair, but the question should say so: \"Which step has the first mistake?\" (one wording change in the spot builders).",
+  "Four families show a unit symbol as a word in a part prompt (\"How many kg of spare room\", \"How many km closer\"); builder-fixes writes three of them in full but still leaves \"the maximum number of kg of rice\" in g9.ineq.budget-max.",
+  "Contexts are Kenyan and fit a fee-paying school (forex bureaus, import duty, excise and VAT, Rift Valley tremors, Limuru road signs, flights to Dubai). No hungry or deprived child anywhere. Two contexts do not fit their numbers: a boda boda doing 35 km in 5 hours, and a 90 kg packet of salt."
+ ],
+ "families": [
+  {
+   "id": "g9.approx.percent-error",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.approx.greatest-error",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.approx.estimate-product",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.approx.better-measure",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.acceleration",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.convert-kmh",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.average",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.velocity-out-back",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.velocity-direction",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.with-replacement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.without-replacement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.replace-or-not",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.int.lift-basement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.int.overdraft-shop",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.int.altitude-table",
+   "verdict": "fix",
+   "reason": "The table is \"the altitude of four places\", but one row is \"Kite in the air\", which is not a place.",
+   "fix": "Replace the row with a place, e.g. \"Top of the school water tower\" (or keep the kite and say \"four places and things\")."
+  },
+  {
+   "id": "g9.int.spot-minus-negative",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.int.why-order",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.int.steps-brackets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.spot-negative",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.steps-decimal",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.which-cube",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.table-read",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.table-scale",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.factor-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.factor-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.smallest-multiplier",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.root-table-read",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.root-table-scale",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.tank-litres",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.carton-pack",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.double-edge-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.cubes.box-edge",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.growth-power",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.zero-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.table-powers",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.find-index",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.spot-laws",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.why-add-bases",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ind.rope-pieces",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.log.spot-laws",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.log.table-pattern",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.log.tremor-scale",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.log.given-values",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.three-way-share",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.spot-two-share",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.table-share",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.chain-ratio",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.why-chain",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.machines-output",
+   "verdict": "fix",
+   "reason": "\"How many kg of maize do 5 machines grind in 3 hours?\": the unit symbol stands as a word.",
+   "fix": "\"How many kilograms of maize do 5 machines grind in 3 hours?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g9.prop.spot-compound",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prop.table-workers",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.var.table-type",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.var.steps-inverse",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.work.tap-and-leak",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.work.leftover-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.work.why-average",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.mat.table-position",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.mat.add-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.mat.compat-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.mat.spot-compat",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g9.mat.spot-subtract",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.mat.solve-unknown",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.road-percent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.roof-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.drain-negative",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.spot-gradient",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.steps-two-points",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.why-eq",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.fare-fixed-charge",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.spot-point-gradient",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.steps-rearrange",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.spot-rearrange",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.steps-intercepts",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.tank-meets-axis",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.line.why-intercept",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.spot-negative-divide",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.why-reverse",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.number-line-words",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.why-circle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.region-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.why-boundary",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.budget-max",
+   "verdict": "fix",
+   "reason": "\"Each kg of rice costs sh 150. What is the maximum number of kg of rice he can buy?\": the unit symbol stands as a word, and builder-fixes still leaves \"the maximum number of kg\" in some draws.",
+   "fix": "\"Each kilogram of rice costs sh 150. What is the greatest number of whole kilograms of rice he can buy?\"",
+   "note": "partly fixed by builder-fixes"
+  },
+  {
+   "id": "g9.ineq.at-least-tickets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.ineq.steps-pickup-load",
+   "verdict": "fix",
+   "reason": "Part 3 asks \"How many kg of spare room are left?\": the unit symbol stands as a word.",
+   "fix": "\"How many kilograms of spare room are left?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g9.area.hexagon-slab",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.pentagon-plot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.pentagon-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.centre-angle-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.prism-doorstop",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.prism-trough",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.pyramid-slant",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.pyramid-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.pyramid-roof",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.sector-light",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.sector-angle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.segment-bed",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.cone-top",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.cone-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.sphere-tank-paint",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.area.hemisphere-dome",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.prism-trough",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.prism-pool",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.prism-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.pyramid-third",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.pyramid-height",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.cone-sand",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.bucket-frustum",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.frustum-scale",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.hemisphere-bowl",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.sphere-recast",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.lorry-weighbridge",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.load-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.weight-newtons",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.weight-moon",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.find-volume",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.convert-units",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.iron-block",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.sample-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.float-sink-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.ice-volume",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.liquid-mix",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.stone-cylinder",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.stage-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.meet-on-road",
+   "verdict": "fix",
+   "reason": "Part 1 asks \"How many km closer do they get to each other every hour?\": the unit symbol stands as a word.",
+   "fix": "\"How many kilometres closer do they get to each other every hour?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g9.speed.journey-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.there-and-back-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.whole-journey-stop",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.velocity-two-legs",
+   "verdict": "fix",
+   "reason": "\"Muthoni rides a boda boda 8 km due east and then 15 km due north. The whole ride takes 5 hours\" gives 3.4 km/h, walking pace; the story does not fit the numbers.",
+   "fix": "Make it a walk: \"Muthoni walks 8 km due east and then 15 km due north. The whole walk takes 5 hours. Find the size of her average velocity for the walk, in km/h.\""
+  },
+  {
+   "id": "g9.speed.accel-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.accel-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.distance-from-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.brake-time",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.longitude-minutes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.local-time-options",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.find-longitude",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.longitude-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.speed.flight-local-arrival",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.bureau-sell",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.bureau-trip",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.rate-board",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.cross-ush",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.duty-rate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.duty-shipment",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.duty-excise-vat-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.excise-per-litre",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.excise-find-factory",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.layered-tax-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.vat-find-price",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.vat-receipt",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.vat-base-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.approx.upper-bound-area",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.approx.error-table",
+   "verdict": "fix",
+   "reason": "Masses are drawn without regard to the item (\"Packet of salt\" 90 kg, \"Tin of cooking fat\" 50 kg, \"Bag of sugar\" 2 kg measured as 1 kg), and some errors are 80-100%, which no shopkeeper's scale makes; the percentage-error idea is lost in nonsense.",
+   "fix": "Tie each mass to its item (packet of salt 1 or 2 kg, bag of sugar 2 kg, tin of cooking fat 5 or 10 kg, sack of maize 90 kg) and keep each error within 1-10% of the true mass, e.g. salt 2 kg read as 2.2 kg (10%), sugar 2 kg read as 1.9 kg (5%), maize 90 kg read as 91 kg (about 1%)."
+  },
+  {
+   "id": "g9.approx.estimate-then-check",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.money.rate-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.density.mass-volume-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.vol.sphere-double-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.parallel-table-pick",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.parallel-find-k",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.perpendicular-c",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.perpendicular-why-opposite",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.perpendicular-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.fare-rate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.tariff-fixed",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.tariff-cross",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.bearings.turn-clockwise",
+   "verdict": "fix",
+   "reason": "A person is called \"it\" (\"A hiker sets off on a bearing of 090°. It turns clockwise ... What is its new bearing?\"); the draws mix people (hiker, cyclist) with things (boat, motorbike) under one pronoun.",
+   "fix": "Use the noun again: \"A hiker sets off on a bearing of 090°. The hiker turns clockwise through 100° and goes on. What is the hiker's new bearing?\" (and the same for cyclist, boat, motorbike)."
+  },
+  {
+   "id": "g9.bearings.back-bearing-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.bearings.isosceles-legs",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.bearings.distance-from-start",
+   "verdict": "fix",
+   "reason": "\"A hiker goes 12 km on a bearing of 180°. Then it goes 16 km ...\": a person is called \"it\".",
+   "fix": "\"A hiker walks 12 km on a bearing of 180°. Then the hiker walks 16 km on a bearing of 270°. How far is the hiker from the start, in km?\""
+  },
+  {
+   "id": "g9.bearings.which-direction",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.elevation.eye-height-45",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.depression.equals-elevation-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.depression.two-canoes",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.similar.table-missing-side",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.similar.rectangles-added-length",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.similar.pole-and-tree",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.similar.missing-side-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.enlarge.then-translate",
+   "verdict": "fix",
+   "reason": "About a third of the draws say \"translated 5 units right and 1 units down\".",
+   "fix": "Write \"1 unit\" when the number is 1: \"translated 5 units right and 1 unit down\"."
+  },
+  {
+   "id": "g9.enlarge.find-centre",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.scalefactor.area-photo",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.scalefactor.volume-tank",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.scalefactor.paint-tins",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.scalefactor.doubling-box-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.scalefactor.similar-cartons-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.which-fraction",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.find-side-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.table-ladder-sine",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.table-find-angle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.table-ramp-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.building-elevation-depression",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.which-ratio-ramp",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.trig.tower-height-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.modal-class-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.modal-gap-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.mean-from-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.mean-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.mean-why-weighted",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.median-interpolate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.data.cumulative-graph-between",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.raffle-either",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.football-netball-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.way-to-school-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.neither-road-spot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.late-matatu-independent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.coin-and-spinner",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.tree-table-one-grows",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.tree-without-replacement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.least-likely-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.graphs.water-bill-line",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.prob.seeds-expected",
+   "verdict": "keep"
+  }
+ ]
+}
