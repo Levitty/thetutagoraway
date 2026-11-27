@@ -344,7 +344,7 @@ for (const entry of SUBJECT_GRADES.filter(e => e.checks === 'family')) {
     const texts = [], keys = new Set(), qs = new Set(), forms = new Set(fams.map(f => f.form));
     for (const f of fams) for (let i = 0; i < 30; i++) {
       const { p } = drawFamily(f);
-      texts.push(formText(p)); keys.add(structureOf(p).key); qs.add(p.question + JSON.stringify(p.model || ''));
+      texts.push(formText(p)); keys.add(structureOf(p).key); qs.add(p.question + JSON.stringify(p.model || '') + (p.shownSteps || []).join('|'));   // a working is part of what is asked
       for (const m of [...(p.misconceptions || []), ...[].concat(p.mis || []).map(x => ({ mis: x }))]) for (const c of [].concat(m.mis || [])) revealed.add(`${code}|${c}`);
     }
     const textForms = clusterForms(texts).length;

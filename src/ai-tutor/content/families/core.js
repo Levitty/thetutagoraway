@@ -31,6 +31,7 @@
 
 import { accepts, hintLadder, stepText } from '../schema.js';
 import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
+import { kidNumbers, unitWords } from './child_text.js';
 
 const num = (v) => Number(Number(v).toPrecision(12));
 export const fmtNum = (v) => String(num(v));
@@ -70,7 +71,10 @@ const Q_WORD = /(^|[.?!]\s+)((?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do|Does
 export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?') : t);
 
 // Turn one draw's make() output into the engine's problem object.
-export const toProblem = (def, d) => polishAll(buildProblem(def, d));
+// Numbers as a child reads them (no computer floats), and in Maths unit symbols that stand as words written out (child_text.js).
+const isMaths = (def) => !def.subject || /^math/.test(def.subject);
+const tidy = (v, f) => (typeof v === 'string' ? f(v) : Array.isArray(v) ? v.map(x => tidy(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'function' ? x : tidy(x, f)])) : v);
+export const toProblem = (def, d) => tidy(polishAll(buildProblem(def, d)), isMaths(def) ? (t) => unitWords(kidNumbers(t)) : kidNumbers);
 function buildProblem(def, d) {
   const m = def.make(d);
   const base = {

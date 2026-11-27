@@ -1,0 +1,44 @@
+// ============================================================================
+// NUMBERS AND UNITS AS A CHILD READS THEM (27 Nov 2026). Run on every string of every problem (core.js toProblem).
+// The blind review found builders printing a computed number as JavaScript writes it ("16 ÷ 3 = 5.333333333333333",
+// "x ≤ 14.333333333333334", "2 min 9.333333333333334 s") and unit symbols used as words ("a quarter of a l",
+// "How many m is that?"). Fixing each builder would leave the next one to make the same slip, so the text is tidied here.
+//   kidNumbers  a number with 7 or more decimal places is a computer float, never a decimal a lesson means (those stop
+//               at 5 places: 0.00001). It is written as the short decimal it is (0.30000000000000004 is 0.3), else as the
+//               fraction it is (5 1/3) when its denominator is 12 or less, which is exact, else rounded to 2 decimal places.
+//   unitWords   Maths only: a symbol after "a", "an", "one", "each" or "how many" is written as the word ("a litre",
+//               "how many metres"). After a number the symbol stays (3 km 26 m).
+// tests/builder-invariants.test.mjs checks every family for both.
+// ============================================================================
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const asFraction = (v) => {
+  for (let d = 2; d <= 12; d++) {
+    const n = Math.round(v * d);
+    if (Math.abs(n / d - v) < 1e-9) {
+      const sign = n < 0 ? '-' : '', a = Math.abs(n), w = Math.floor(a / d), r = a % d, g = gcd(r, d);
+      if (!r) return `${sign}${w}`;
+      return `${sign}${w ? `${w} ` : ''}${r / g}/${d / g}`;
+    }
+  }
+  return null;
+};
+export const FLOAT = /-?\d+\.\d{7,}/g;
+export const kidNumbers = (t) => t.replace(FLOAT, (s) => {
+  const v = Number(s);
+  if (!Number.isFinite(v)) return s;
+  const short = Math.round(v * 1e5) / 1e5;
+  if (Math.abs(short - v) < 1e-9) return String(short);   // 0.30000000000000004 is 0.3
+  return asFraction(v) ?? String(Math.round(v * 100) / 100);
+});
+
+const UNIT = { km: 'kilometre', m: 'metre', cm: 'centimetre', mm: 'millimetre', kg: 'kilogram', g: 'gram', l: 'litre', ml: 'millilitre', s: 'second', min: 'minute', h: 'hour', t: 'tonne' };
+const ONE = /\b(an?|one|each|An?|One|Each)\s+(km|cm|mm|kg|ml|min|m|g|l|s|h|t)\b(?![-'’²³\d/])/g;
+const MANY = /\b([Hh]ow many)\s+(km|cm|mm|kg|ml|min|m|g|l|s|h|t)\b(?![-'’²³\d/])/g;
+export const unitWords = (t) => t
+  .replace(ONE, (_, w, u) => {
+    const word = UNIT[u];
+    const art = /^an?$/i.test(w) ? (u === 'h' ? (w[0] === 'A' ? 'An' : 'an') : (w[0] === 'A' ? 'A' : 'a')) : w;
+    return `${art} ${word}`;
+  })
+  .replace(MANY, (_, w, u) => `${w} ${UNIT[u]}s`);

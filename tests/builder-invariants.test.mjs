@@ -141,3 +141,33 @@ test('in every subject-grade the false step is not in one place in more than 80%
   const fixed = Object.entries(by).filter(([, v]) => v.n >= 20 && Math.max(...Object.values(v.at)) / v.n > 0.8).map(([g]) => g);
   assert.deepEqual(fixed.filter(g => !CHAIN_GRADES.has(g)), []);
 });
+
+// 5. Templates: no prefix that exists only to pass a gate, no computer floats, no unit symbol standing as a word.
+import { kidNumbers, unitWords } from '../src/ai-tutor/content/families/child_text.js';
+import { childText } from './lib/all-family-draws.mjs';
+
+test('no question starts with a "Practising" label (it existed only to get past the gate, which now compares workings properly)', () => {
+  const bad = allDraws().filter(({ p }) => /^Practising\b/.test(p.question)).map(({ f, p }) => `${f.id}: ${p.question.slice(0, 70)}`);
+  assert.deepEqual(short(bad), []);
+});
+
+test('child_text: floats become the number a child reads; unit symbols standing as words become words', () => {
+  assert.equal(kidNumbers('16 ÷ 3 = 5.333333333333333'), '16 ÷ 3 = 5 1/3');
+  assert.equal(kidNumbers('x ≤ 14.333333333333334'), 'x ≤ 14 1/3');
+  assert.equal(kidNumbers('0.1 + 0.2 = 0.30000000000000004'), '0.1 + 0.2 = 0.3');
+  assert.equal(kidNumbers('log 0.00001 and 0.424242...'), 'log 0.00001 and 0.424242...');
+  assert.equal(unitWords('Musa uses a quarter of a km. How many m is that?'), 'Musa uses a quarter of a kilometre. How many metres is that?');
+  assert.equal(unitWords('It reads 3 km 26 m. A g/cm³ value. a t-shirt.'), 'It reads 3 km 26 m. A g/cm³ value. a t-shirt.');
+});
+
+test('no number with 7 or more decimal places (a computer float) in any text a child reads, in any family', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) for (const t of childText(p)) for (const m of t.matchAll(/\d\.\d{7,}(?!\.\.\.|…)/g)) bad.push(`${f.id}: ${t.slice(Math.max(0, m.index - 30), m.index + 25)}`);
+  assert.deepEqual(short(bad), []);
+});
+
+test('no unit symbol stands as a word ("a l", "How many m") in any Maths text a child reads', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) if (!f.subject || /^math/.test(f.subject)) for (const t of childText(p)) if (unitWords(t) !== t) bad.push(`${f.id}: ${t.slice(0, 80)}`);
+  assert.deepEqual(short(bad), []);
+});

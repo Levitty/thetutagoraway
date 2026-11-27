@@ -239,11 +239,14 @@ export function checkForms(baseForms = {}) {
   // flake). Each family is drawn DRAWS times and a pair is flagged only when most draws of the two read as the same form.
   const DRAWS = 12;
   for (const [skill, fams] of bySkill) {
-    const reps = fams.map(f => ({ f, ts: Array.from({ length: DRAWS }, () => formText(drawFamily(f).p)) }));
+    // A working to check (spot) and a question to answer are different forms whatever their words: only families that answer the
+    // same way are compared. (27 Nov 2026: g5c and g6d once prefixed every working with 'Practising "<skill>":' only to pass this.)
+    const answerWay = (p) => (p.shownSteps ? 'spot' : p.parts ? 'parts' : 'other');
+    const reps = fams.map(f => { const ps = Array.from({ length: DRAWS }, () => drawFamily(f).p); return { f, way: answerWay(ps[0]), ts: ps.map(formText) }; });
     const mostly = (as, bs) => as.filter((t, k) => sameForm(t, bs[k % bs.length])).length > DRAWS / 2;
     reps.forEach((a, i) => {
       for (let j = i + 1; j < reps.length; j++) {
-        if (mostly(a.ts, reps[j].ts)) out.push(`${a.f.id}: same form as ${reps[j].f.id}: "${a.ts[0].slice(0, 80)}"`);
+        if (a.way === reps[j].way && mostly(a.ts, reps[j].ts)) out.push(`${a.f.id}: same form as ${reps[j].f.id}: "${a.ts[0].slice(0, 80)}"`);
       }
       for (const b of baseForms[a.f.skill] || []) {
         if (a.ts.filter(t => sameForm(t, b)).length > DRAWS / 2) { out.push(`${a.f.id}: repeats a form ${a.f.skill} already has: "${b.slice(0, 80)}"`); break; }
