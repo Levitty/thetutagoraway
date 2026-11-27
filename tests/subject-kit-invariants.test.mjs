@@ -34,3 +34,15 @@ test('in every subject-kit find-the-mistake family the false step is never the f
   assert.deepEqual(short(bad), []);
   assert.deepEqual(short(fixed), []);
 });
+
+// 3. Science Grade 5 causal chains were all observation, wrong rule, conclusion: the false step was Step 2 in every draw.
+test('every Science Grade 5 find-the-mistake family puts its false step in more than one place', () => {
+  const one = [];
+  const fams = ALL_FAMILIES.filter(f => f.id.startsWith('sci5.') && f.form === 'spot');
+  assert.ok(fams.length >= 10);
+  for (const f of fams) {
+    const places = new Set(draws(f, 80).map(d => (d.working || []).findIndex(s => !s.ok)));
+    if (places.size < 2) one.push(`${f.id}: always step ${[...places][0] + 1}`);
+  }
+  assert.deepEqual(short(one), []);
+});
