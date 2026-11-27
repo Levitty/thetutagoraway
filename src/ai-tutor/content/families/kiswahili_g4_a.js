@@ -31,14 +31,14 @@ const NOM_ID = [
 
 // ---------------------------------------------------------------- vitenzi
 const VERB_GAP = [
-  ['Juma ___ mpira uwanjani.', 'anacheza', ['uwanja', 'M4_VERB_NOUN'], ['mkubwa', 'M4_VERB_ADJ'], ['kesho', 'M4_VERB_OTHER'], 'Anacheza ni kitenzi: kinaonyesha kitendo cha Juma. Uwanja ni nomino.'],
-  ['Mama ___ chakula jikoni.', 'anapika', ['jiko', 'M4_VERB_NOUN'], ['kitamu', 'M4_VERB_ADJ'], ['sasa', 'M4_VERB_OTHER'], 'Anapika ni kitenzi: kinaonyesha kitendo cha mama. Jiko ni nomino.'],
-  ['Wakulima ___ mahindi shambani.', 'wanapanda', ['shamba', 'M4_VERB_NOUN'], ['mengi', 'M4_VERB_ADJ'], ['mapema', 'M4_VERB_OTHER'], 'Wanapanda ni kitenzi: kinaonyesha kitendo cha wakulima.'],
-  ['Ndege ___ angani.', 'wanaruka', ['anga', 'M4_VERB_NOUN'], ['weusi', 'M4_VERB_ADJ'], ['juu', 'M4_VERB_OTHER'], 'Wanaruka ni kitenzi: kinaonyesha kitendo cha ndege.'],
-  ['Mimi ___ maji kila asubuhi.', 'ninakunywa', ['kikombe', 'M4_VERB_NOUN'], ['baridi', 'M4_VERB_ADJ'], ['mapema', 'M4_VERB_OTHER'], 'Ninakunywa ni kitenzi: kinaonyesha kitendo ninachofanya.'],
-  ['Baba ___ gari jana.', 'alinunua', ['duka', 'M4_VERB_NOUN'], ['jipya', 'M4_VERB_ADJ'], ['leo', 'M4_VERB_OTHER'], 'Alinunua ni kitenzi: kinaonyesha kitendo cha baba.'],
-  ['Kitenzi ni neno linaloonyesha ___.', 'kitendo', ['jina', 'M4_VERB_NOUN'], ['sifa', 'M4_VERB_ADJ'], ['mahali', 'M4_VERB_OTHER'], 'Kitenzi ni neno linaloonyesha kitendo, kama kusoma, kucheza na kupika.'],
-  ['Neno linaloonyesha kinachofanyika huitwa ___.', 'kitenzi', ['nomino', 'M4_VERB_NOUN'], ['kivumishi', 'M4_VERB_ADJ'], ['kielezi', 'M4_VERB_OTHER'], 'Kitenzi kinaonyesha kitendo. Nomino ni jina, kivumishi ni sifa.'],
+  ['Juma ___ mpira uwanjani. {-cheza, wakati uliopo}', 'anacheza', ['uwanja', 'M4_VERB_NOUN'], ['mkubwa', 'M4_VERB_ADJ'], ['kesho', 'M4_VERB_OTHER'], 'Anacheza ni kitenzi: kinaonyesha kitendo cha Juma. Uwanja ni nomino.'],
+  ['Mama ___ chakula jikoni. {-pika, wakati uliopo}', 'anapika', ['jiko', 'M4_VERB_NOUN'], ['kitamu', 'M4_VERB_ADJ'], ['sasa', 'M4_VERB_OTHER'], 'Anapika ni kitenzi: kinaonyesha kitendo cha mama. Jiko ni nomino.'],
+  ['Wakulima ___ mahindi shambani. {-panda, wakati uliopo}', 'wanapanda', ['shamba', 'M4_VERB_NOUN'], ['mengi', 'M4_VERB_ADJ'], ['mapema', 'M4_VERB_OTHER'], 'Wanapanda ni kitenzi: kinaonyesha kitendo cha wakulima.'],
+  ['Ndege ___ angani. {-ruka, wakati uliopo}', 'wanaruka', ['anga', 'M4_VERB_NOUN'], ['weusi', 'M4_VERB_ADJ'], ['juu', 'M4_VERB_OTHER'], 'Wanaruka ni kitenzi: kinaonyesha kitendo cha ndege.'],
+  ['Mimi ___ maji kila asubuhi. {-nywa, wakati uliopo}', 'ninakunywa|nakunywa', ['kikombe', 'M4_VERB_NOUN'], ['baridi', 'M4_VERB_ADJ'], ['mapema', 'M4_VERB_OTHER'], 'Ninakunywa ni kitenzi: kinaonyesha kitendo ninachofanya.'],
+  ['Baba ___ gari jana. {-nunua}', 'alinunua', ['duka', 'M4_VERB_NOUN'], ['jipya', 'M4_VERB_ADJ'], ['leo', 'M4_VERB_OTHER'], 'Alinunua ni kitenzi: kinaonyesha kitendo cha baba.'],
+  ['Kitenzi ni neno linaloonyesha ___. {!}', 'kitendo', ['jina', 'M4_VERB_NOUN'], ['sifa', 'M4_VERB_ADJ'], ['mahali', 'M4_VERB_OTHER'], 'Kitenzi ni neno linaloonyesha kitendo, kama kusoma, kucheza na kupika.'],
+  ['Neno linaloonyesha kinachofanyika huitwa ___. {!}', 'kitenzi', ['nomino', 'M4_VERB_NOUN'], ['kivumishi', 'M4_VERB_ADJ'], ['kielezi', 'M4_VERB_OTHER'], 'Kitenzi kinaonyesha kitendo. Nomino ni jina, kivumishi ni sifa.'],
 ];
 const VERB_ID = [
   ['Ni neno lipi ni kitenzi?', 'anacheza', ['mchezo', 'M4_VERB_NOUN'], ['mzuri', 'M4_VERB_ADJ'], ['kesho', 'M4_VERB_OTHER'], 'Anacheza ni kitendo. Mchezo ni nomino na mzuri ni kivumishi.'],
@@ -51,14 +51,14 @@ const VERB_ID = [
 
 // ---------------------------------------------------------------- vivumishi
 const ADJ_GAP = [
-  ['Mtoto ___ anacheza uwanjani.', 'mdogo', ['mwalimu', 'M4_ADJ_NOUN'], ['anacheza', 'M4_ADJ_VERB'], ['wadogo', 'M4_ADJ_AGREE'], 'Mdogo ni kivumishi: kinaeleza mtoto yukoje. Mtoto mmoja huenda na "mdogo".'],
-  ['Watoto ___ wanacheza uwanjani.', 'wadogo', ['walimu', 'M4_ADJ_NOUN'], ['wanaimba', 'M4_ADJ_VERB'], ['mdogo', 'M4_ADJ_AGREE'], 'Watoto ni wengi, kwa hiyo kivumishi ni "wadogo".'],
-  ['Kiti ___ kiko darasani.', 'kikubwa', ['kitabu', 'M4_ADJ_NOUN'], ['kimeanguka', 'M4_ADJ_VERB'], ['mkubwa', 'M4_ADJ_AGREE'], 'Kiti ni cha ngeli ya KI-VI, kwa hiyo kivumishi ni "kikubwa".'],
-  ['Mti ___ umeanguka shambani.', 'mrefu', ['mkulima', 'M4_ADJ_NOUN'], ['umekatwa', 'M4_ADJ_VERB'], ['virefu', 'M4_ADJ_AGREE'], 'Mti mmoja huenda na "mrefu". Kivumishi kinaeleza mti ukoje.'],
-  ['Miti ___ imeota karibu na mto.', 'mirefu', ['mito', 'M4_ADJ_NOUN'], ['imekua', 'M4_ADJ_VERB'], ['mrefu', 'M4_ADJ_AGREE'], 'Miti ni mingi, kwa hiyo kivumishi ni "mirefu".'],
-  ['Nyumba ___ ina bustani.', 'nzuri', ['bibi', 'M4_ADJ_NOUN'], ['inaonekana', 'M4_ADJ_VERB'], ['mzuri', 'M4_ADJ_AGREE'], 'Nyumba nzuri: kivumishi kinaeleza nyumba ikoje.'],
-  ['Mwalimu ___ alitufundisha jana.', 'mwema', ['mwanafunzi', 'M4_ADJ_NOUN'], ['alisoma', 'M4_ADJ_VERB'], ['wema', 'M4_ADJ_AGREE'], 'Mwalimu mmoja huenda na "mwema". Kivumishi kinaeleza mwalimu yukoje.'],
-  ['Kivumishi ni neno linaloeleza ___ ikoje.', 'nomino', ['kitenzi', 'M4_ADJ_VERB'], ['kielezi', 'M4_ADJ_AGREE'], ['kiunganishi', 'M4_ADJ_AGREE'], 'Kivumishi hueleza nomino ikoje au ni ngapi, kama "mrefu" na "nzuri".'],
+  ['Mtoto ___ anacheza uwanjani. {-dogo}', 'mdogo', ['mwalimu', 'M4_ADJ_NOUN'], ['anacheza', 'M4_ADJ_VERB'], ['wadogo', 'M4_ADJ_AGREE'], 'Mdogo ni kivumishi: kinaeleza mtoto yukoje. Mtoto mmoja huenda na "mdogo".'],
+  ['Watoto ___ wanacheza uwanjani. {-dogo}', 'wadogo', ['walimu', 'M4_ADJ_NOUN'], ['wanaimba', 'M4_ADJ_VERB'], ['mdogo', 'M4_ADJ_AGREE'], 'Watoto ni wengi, kwa hiyo kivumishi ni "wadogo".'],
+  ['Kiti ___ kiko darasani. {-kubwa}', 'kikubwa', ['kitabu', 'M4_ADJ_NOUN'], ['kimeanguka', 'M4_ADJ_VERB'], ['mkubwa', 'M4_ADJ_AGREE'], 'Kiti ni cha ngeli ya KI-VI, kwa hiyo kivumishi ni "kikubwa".'],
+  ['Mti ___ umeanguka shambani. {-refu}', 'mrefu', ['mkulima', 'M4_ADJ_NOUN'], ['umekatwa', 'M4_ADJ_VERB'], ['virefu', 'M4_ADJ_AGREE'], 'Mti mmoja huenda na "mrefu". Kivumishi kinaeleza mti ukoje.'],
+  ['Miti ___ imeota karibu na mto. {-refu}', 'mirefu', ['mito', 'M4_ADJ_NOUN'], ['imekua', 'M4_ADJ_VERB'], ['mrefu', 'M4_ADJ_AGREE'], 'Miti ni mingi, kwa hiyo kivumishi ni "mirefu".'],
+  ['Nyumba ___ ina bustani. {-zuri}', 'nzuri', ['bibi', 'M4_ADJ_NOUN'], ['inaonekana', 'M4_ADJ_VERB'], ['mzuri', 'M4_ADJ_AGREE'], 'Nyumba nzuri: kivumishi kinaeleza nyumba ikoje.'],
+  ['Mwalimu ___ alitufundisha jana. {-ema}', 'mwema', ['mwanafunzi', 'M4_ADJ_NOUN'], ['alisoma', 'M4_ADJ_VERB'], ['wema', 'M4_ADJ_AGREE'], 'Mwalimu mmoja huenda na "mwema". Kivumishi kinaeleza mwalimu yukoje.'],
+  ['Kivumishi ni neno linaloeleza ___ ikoje. {!}', 'nomino', ['kitenzi', 'M4_ADJ_VERB'], ['kielezi', 'M4_ADJ_AGREE'], ['kiunganishi', 'M4_ADJ_AGREE'], 'Kivumishi hueleza nomino ikoje au ni ngapi, kama "mrefu" na "nzuri".'],
 ];
 const ADJ_ID = [
   ['Ni neno lipi ni kivumishi: "Mtoto mdogo analia shuleni."', 'mdogo', ['Mtoto', 'M4_ADJ_NOUN'], ['analia', 'M4_ADJ_VERB'], ['shuleni', 'M4_ADJ_NOUN'], 'Mdogo linaeleza mtoto yukoje. Mtoto na shuleni ni nomino, analia ni kitenzi.'],
@@ -71,14 +71,14 @@ const ADJ_ID = [
 
 // ---------------------------------------------------------------- viwakilishi
 const PRON_GAP = [
-  ['Wanjiru ni msichana. ___ anapenda kusoma.', 'Yeye', ['Wanjiru', 'M4_PRON_NOUN'], ['Wao', 'M4_PRON_NUMBER'], ['Mimi', 'M4_PRON_PERSON'], 'Wanjiru ni mtu mmoja. "Yeye" husimama mahali pa jina lake ili tusilirudie.'],
-  ['Juma na Otieno ni marafiki. ___ wanacheza pamoja.', 'Wao', ['Juma', 'M4_PRON_NOUN'], ['Yeye', 'M4_PRON_NUMBER'], ['Sisi', 'M4_PRON_PERSON'], 'Juma na Otieno ni wawili. "Wao" huwakilisha watu wengi.'],
-  ['Mimi na wewe ni marafiki. ___ tunasoma pamoja.', 'Sisi', ['marafiki', 'M4_PRON_NOUN'], ['Wao', 'M4_PRON_PERSON'], ['Yeye', 'M4_PRON_NUMBER'], '"Sisi" ni mimi na wewe. "Wao" ni watu wengine, bila sisi.'],
-  ['Angalia, ___ ni mwalimu wetu, ameketi karibu nami.', 'Huyu', ['Mwalimu', 'M4_PRON_NOUN'], ['Yule', 'M4_PRON_DIST'], ['Hawa', 'M4_PRON_NUMBER'], 'Mwalimu ni mmoja na yuko karibu, kwa hiyo ni "huyu".'],
-  ['___ ni marafiki zangu, wamesimama karibu nami.', 'Hawa', ['Wanafunzi', 'M4_PRON_NOUN'], ['Wale', 'M4_PRON_DIST'], ['Huyu', 'M4_PRON_NUMBER'], 'Marafiki ni wengi na wako karibu, kwa hiyo ni "hawa".'],
-  ['___ anayesimama mbali kule ni baba yangu.', 'Yule', ['Baba', 'M4_PRON_NOUN'], ['Huyu', 'M4_PRON_DIST'], ['Wale', 'M4_PRON_NUMBER'], 'Baba ni mmoja na yuko mbali, kwa hiyo ni "yule".'],
-  ['___ wanaocheza mbali ni wanafunzi wetu.', 'Wale', ['Wanafunzi', 'M4_PRON_NOUN'], ['Hawa', 'M4_PRON_DIST'], ['Yule', 'M4_PRON_NUMBER'], 'Wanafunzi ni wengi na wako mbali, kwa hiyo ni "wale".'],
-  ['Kiwakilishi ni neno linalosimama mahali pa ___.', 'nomino', ['kitenzi', 'M4_PRON_NOUN'], ['kielezi', 'M4_PRON_NOUN'], ['kiunganishi', 'M4_PRON_NOUN'], 'Kiwakilishi husimama mahali pa nomino, kama "yeye" mahali pa jina la mtu.'],
+  ['Wanjiru ni msichana. ___ anapenda kusoma. {!}', 'Yeye', ['Wanjiru', 'M4_PRON_NOUN'], ['Wao', 'M4_PRON_NUMBER'], ['Mimi', 'M4_PRON_PERSON'], 'Wanjiru ni mtu mmoja. "Yeye" husimama mahali pa jina lake ili tusilirudie.'],
+  ['Juma na Otieno ni marafiki. ___ wanacheza pamoja. {!}', 'Wao', ['Juma', 'M4_PRON_NOUN'], ['Yeye', 'M4_PRON_NUMBER'], ['Sisi', 'M4_PRON_PERSON'], 'Juma na Otieno ni wawili. "Wao" huwakilisha watu wengi.'],
+  ['Mimi na wewe ni marafiki. ___ tunasoma pamoja. {!}', 'Sisi', ['marafiki', 'M4_PRON_NOUN'], ['Wao', 'M4_PRON_PERSON'], ['Yeye', 'M4_PRON_NUMBER'], '"Sisi" ni mimi na wewe. "Wao" ni watu wengine, bila sisi.'],
+  ['Angalia, ___ ni mwalimu wetu, ameketi karibu nami. {Huyu, Yule}', 'Huyu', ['Mwalimu', 'M4_PRON_NOUN'], ['Yule', 'M4_PRON_DIST'], ['Hawa', 'M4_PRON_NUMBER'], 'Mwalimu ni mmoja na yuko karibu, kwa hiyo ni "huyu".'],
+  ['___ ni marafiki zangu, wamesimama karibu nami. {Hawa, Wale}', 'Hawa', ['Wanafunzi', 'M4_PRON_NOUN'], ['Wale', 'M4_PRON_DIST'], ['Huyu', 'M4_PRON_NUMBER'], 'Marafiki ni wengi na wako karibu, kwa hiyo ni "hawa".'],
+  ['___ anayesimama mbali kule ni baba yangu. {Huyu, Yule}', 'Yule', ['Baba', 'M4_PRON_NOUN'], ['Huyu', 'M4_PRON_DIST'], ['Wale', 'M4_PRON_NUMBER'], 'Baba ni mmoja na yuko mbali, kwa hiyo ni "yule".'],
+  ['___ wanaocheza mbali ni wanafunzi wetu. {Hawa, Wale}', 'Wale', ['Wanafunzi', 'M4_PRON_NOUN'], ['Hawa', 'M4_PRON_DIST'], ['Yule', 'M4_PRON_NUMBER'], 'Wanafunzi ni wengi na wako mbali, kwa hiyo ni "wale".'],
+  ['Kiwakilishi ni neno linalosimama mahali pa ___. {!}', 'nomino', ['kitenzi', 'M4_PRON_NOUN'], ['kielezi', 'M4_PRON_NOUN'], ['kiunganishi', 'M4_PRON_NOUN'], 'Kiwakilishi husimama mahali pa nomino, kama "yeye" mahali pa jina la mtu.'],
 ];
 const PRON_ID = [
   ['Ni neno lipi ni kiwakilishi: "Otieno ni mwalimu. Yeye anafundisha darasani."', 'Yeye', ['Otieno', 'M4_PRON_NOUN'], ['mwalimu', 'M4_PRON_NOUN'], ['anafundisha', 'M4_PRON_NOUN'], '"Yeye" linasimama mahali pa Otieno. Ni kiwakilishi.'],
@@ -112,12 +112,12 @@ const ADV_TYPE = [
 
 // ---------------------------------------------------------------- viunganishi
 const CONJ = [
-  ['Juma ___ Otieno ni marafiki.', 'na', ['lakini', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], '"Na" huunganisha majina mawili: Juma na Otieno.'],
-  ['Alitaka kuogelea, ___ ziwa lilikuwa na mawimbi makali.', 'lakini', ['kwa sababu', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], '"Lakini" huonyesha kinyume: alitaka, ila ziwa lilikuwa na mawimbi.'],
-  ['Hatukucheza mpira ___ mvua ilikuwa inanyesha.', 'kwa sababu', ['ili', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], ['na', 'M4_CONJ_SWAP'], '"Kwa sababu" hutoa sababu: mvua ndiyo sababu ya kutocheza.'],
-  ['Utakunywa chai ___ maziwa?', 'au', ['ili', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['lakini', 'M4_CONJ_SWAP'], '"Au" huonyesha uchaguzi kati ya vitu viwili.'],
-  ['Mimi ni mdogo, ___ ninapenda kusoma.', 'lakini', ['kwa sababu', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], '"Lakini" huonyesha kinyume: ni mdogo, ila anapenda kusoma.'],
-  ['Mama alienda sokoni ___ anunue mboga.', 'ili', ['lakini', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], '"Ili" huonyesha kusudi: alienda sokoni kwa kusudi la kununua mboga.'],
+  ['Juma ___ Otieno ni marafiki. {au, na}', 'na', ['lakini', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], '"Na" huunganisha majina mawili: Juma na Otieno.'],
+  ['Alitaka kuogelea, ___ ziwa lilikuwa na mawimbi makali. {ili, lakini}', 'lakini', ['kwa sababu', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], '"Lakini" huonyesha kinyume: alitaka, ila ziwa lilikuwa na mawimbi.'],
+  ['Hatukucheza mpira ___ mvua ilikuwa inanyesha. {kwa sababu, lakini}', 'kwa sababu', ['ili', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], ['na', 'M4_CONJ_SWAP'], '"Kwa sababu" hutoa sababu: mvua ndiyo sababu ya kutocheza.'],
+  ['Utakunywa chai ___ maziwa? {au, lakini}', 'au', ['ili', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['lakini', 'M4_CONJ_SWAP'], '"Au" huonyesha uchaguzi kati ya vitu viwili.'],
+  ['Mimi ni mdogo, ___ ninapenda kusoma. {kwa sababu, lakini}', 'lakini', ['kwa sababu', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], ['ili', 'M4_CONJ_SWAP'], '"Lakini" huonyesha kinyume: ni mdogo, ila anapenda kusoma.'],
+  ['Mama alienda sokoni ___ anunue mboga. {ili, lakini}', 'ili', ['lakini', 'M4_CONJ_SWAP'], ['kwa sababu', 'M4_CONJ_SWAP'], ['au', 'M4_CONJ_SWAP'], '"Ili" huonyesha kusudi: alienda sokoni kwa kusudi la kununua mboga.'],
   ['Kiunganishi ni neno linalofanya nini?', 'huunganisha maneno au sentensi|huunganisha', ['hutaja kitu', 'M4_CONJ_NOT'], ['huonyesha kitendo', 'M4_CONJ_NOT'], ['huonyesha sifa', 'M4_CONJ_NOT'], 'Kiunganishi huunganisha maneno au sentensi, kama "na", "lakini" na "kwa sababu".'],
 ];
 const CONJ_ID = [
@@ -158,13 +158,13 @@ const PREP_PLACE = [
 
 // ---------------------------------------------------------------- vihisishi
 const INT_SIT = [
-  ['Mwenzako ameanguka na kuumia. Utasema ___!', 'Pole', ['Hongera', 'M4_INT_SWAP'], ['Karibu', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Pole!" husemwa kwa mtu aliyeumia au mwenye huzuni.'],
-  ['Rafiki yako amepita mtihani. Utasema ___!', 'Hongera', ['Pole', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Hongera!" husemwa kwa mtu aliyefanikiwa.'],
-  ['Umemgonga mwenzako kwa bahati mbaya. Utasema ___!', 'Samahani', ['Hongera', 'M4_INT_SWAP'], ['Karibu', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Samahani!" husemwa ukikosea au ukimkosea mtu.'],
-  ['Mgeni amefika nyumbani kwenu. Utasema ___!', 'Karibu', ['Kwaheri', 'M4_INT_SWAP'], ['Hongera', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], '"Karibu!" husemwa kumkaribisha mgeni.'],
-  ['Mgeni anaondoka nyumbani kwenu. Utasema ___!', 'Kwaheri', ['Karibu', 'M4_INT_SWAP'], ['Hongera', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], '"Kwaheri!" husemwa mtu anapoondoka.'],
+  ['Mwenzako ameanguka na kuumia. Utasema ___! {!}', 'Pole|Pole sana', ['Hongera', 'M4_INT_SWAP'], ['Karibu', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Pole!" husemwa kwa mtu aliyeumia au mwenye huzuni.'],
+  ['Rafiki yako amepita mtihani. Utasema ___! {!}', 'Hongera|Heko', ['Pole', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Hongera!" husemwa kwa mtu aliyefanikiwa.'],
+  ['Umemgonga mwenzako kwa bahati mbaya. Utasema ___! {!}', 'Samahani', ['Hongera', 'M4_INT_SWAP'], ['Karibu', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Samahani!" husemwa ukikosea au ukimkosea mtu.'],
+  ['Mgeni amefika nyumbani kwenu. Utasema ___! {!}', 'Karibu|Karibu sana', ['Kwaheri', 'M4_INT_SWAP'], ['Hongera', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], '"Karibu!" husemwa kumkaribisha mgeni.'],
+  ['Mgeni anaondoka nyumbani kwenu. Utasema ___! {!}', 'Kwaheri', ['Karibu', 'M4_INT_SWAP'], ['Hongera', 'M4_INT_SWAP'], ['Samahani', 'M4_INT_SWAP'], '"Kwaheri!" husemwa mtu anapoondoka.'],
   ['Umeona nyoka mkubwa ghafla. Utasema ___!', 'Lo', ['Hongera', 'M4_INT_SWAP'], ['Karibu', 'M4_INT_SWAP'], ['Kwaheri', 'M4_INT_SWAP'], '"Lo!" huonyesha mshangao au hofu ya ghafla.'],
-  ['Kihisishi ni neno linaloonyesha ___.', 'hisia', ['jina', 'M4_INT_NOT'], ['kitendo', 'M4_INT_NOT'], ['mahali', 'M4_INT_NOT'], 'Kihisishi kinaonyesha hisia, kama furaha, huzuni au mshangao, na huandikwa pamoja na alama ya hisi (!).'],
+  ['Kihisishi ni neno linaloonyesha ___. {!}', 'hisia', ['jina', 'M4_INT_NOT'], ['kitendo', 'M4_INT_NOT'], ['mahali', 'M4_INT_NOT'], 'Kihisishi kinaonyesha hisia, kama furaha, huzuni au mshangao, na huandikwa pamoja na alama ya hisi (!).'],
 ];
 const INT_ID = [
   ['Ni kihisishi kipi katika sentensi: "Hongera! Juma ameshinda mbio za shule."', 'Hongera', ['Juma', 'M4_INT_NOT'], ['ameshinda', 'M4_INT_NOT'], ['mbio', 'M4_INT_NOT'], '"Hongera!" kinaonyesha furaha na kina alama ya hisi. Ni kihisishi.'],

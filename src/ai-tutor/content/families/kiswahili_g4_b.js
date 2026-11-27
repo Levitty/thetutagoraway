@@ -6,6 +6,7 @@
 // the reviewer is asked for more. A native Kiswahili speaker must check every item: docs/qa/kiswahili-g4-native-check-2026-11-13.md.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g4_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 // C(prefixOfCodes, text, right, 'wrong:CODE wrong:CODE wrong:CODE', because) -> an item
@@ -148,22 +149,22 @@ const CG = 'Andika kiambishi kinachokosekana:';
 const CS = 'Chagua kiambishi kinachokosekana.';
 export const FAMILIES = [
   // ---- A-WA
-  ...trio('awa.upatanisho', 'SARUFI.T4_NGELI_YA_A_WA.A_WA', AWA, { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya A-WA', hints: H('Hesabu: mmoja au wengi?', 'Watu na wanyama wako katika ngeli moja.') }),
+  ...trio('awa.upatanisho', 'SARUFI.T4_NGELI_YA_A_WA.A_WA', closedPool(AWA), { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya A-WA', hints: H('Hesabu: mmoja au wengi?', 'Watu na wanyama wako katika ngeli moja.') }),
   ...one('awa.nomino', 'SARUFI.T4_NGELI_YA_A_WA.A_WA', AWA_ID, { stem: 'Chagua jibu sahihi.', oc: 'b', tag: 'nomino', rung: 1, hints: H('Je, ni mtu au mnyama?', 'Vitu havimo katika ngeli hii.') }),
   ...trio('awa.wingi', 'SARUFI.T4_NGELI_YA_A_WA.A_WA', AWA_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi wa nomino:', tag: 'wingi', oc: ['c', 'c', 'c'], topic: 'kuhusu wingi wa nomino za A-WA', hints: H('Nomino za watu zina wingi unaoanza na kiambishi kimoja.', 'Kiambishi cha mwanzo kinabadilika, mzizi unabaki.') }),
   // ---- U-I
-  ...trio('ui.upatanisho', 'SARUFI.T5_NGELI_YA_U_I.U_I', UI, { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya U-I', hints: H('Hesabu: kimoja au vingi?', 'Mti na mlango ni vitu, si watu.') }),
+  ...trio('ui.upatanisho', 'SARUFI.T5_NGELI_YA_U_I.U_I', closedPool(UI), { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya U-I', hints: H('Hesabu: kimoja au vingi?', 'Mti na mlango ni vitu, si watu.') }),
   ...one('ui.nomino', 'SARUFI.T5_NGELI_YA_U_I.U_I', UI_ID, { stem: 'Chagua jibu sahihi.', oc: 'b', tag: 'nomino', rung: 1, hints: H('Je, ni mtu au mnyama? Basi hayuko hapa.', 'Nomino za ngeli hii zina wingi unaoanza na mi-.') }),
   ...trio('ui.wingi', 'SARUFI.T5_NGELI_YA_U_I.U_I', UI_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi wa nomino:', tag: 'wingi', oc: ['c', 'c', 'c'], topic: 'kuhusu wingi wa nomino za U-I', hints: H('Nomino za ngeli hii hupata kiambishi kimoja katika wingi.', 'Nomino za ngeli hii hupata mi- katika wingi.') }),
   // ---- LI-YA
-  ...trio('liya.upatanisho', 'SARUFI.T6_NGELI_YA_LI_YA.LI_YA', LIYA, { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya LI-YA', hints: H('Hesabu: kimoja au vingi?', 'Wingi wa nomino hizi huanza na ma-.') }),
+  ...trio('liya.upatanisho', 'SARUFI.T6_NGELI_YA_LI_YA.LI_YA', closedPool(LIYA), { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya LI-YA', hints: H('Hesabu: kimoja au vingi?', 'Wingi wa nomino hizi huanza na ma-.') }),
   ...one('liya.nomino', 'SARUFI.T6_NGELI_YA_LI_YA.LI_YA', LIYA_ID, { stem: 'Chagua jibu sahihi.', oc: 'b', tag: 'nomino', rung: 1, hints: H('Fikiria wingi wa nomino: unaanza na ma-?', 'Nomino za ngeli nyingine zina wingi tofauti.') }),
   ...trio('liya.wingi', 'SARUFI.T6_NGELI_YA_LI_YA.LI_YA', LIYA_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi wa nomino:', tag: 'wingi', oc: ['c', 'c', 'c'], topic: 'kuhusu wingi wa nomino za LI-YA', hints: H('Wingi wa nomino hizi huanza na ma-.', 'Baadhi ya nomino zinazoanza na ji- hupoteza ji- katika wingi, nyingine hubaki nazo.') }),
   // ---- KI-VI
-  ...trio('kivi.upatanisho', 'SARUFI.T7_NGELI_YA_KI_VI.KI_VI', KIVI, { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya KI-VI', hints: H('Hesabu: kimoja au vingi?', 'Nomino hizi huanza na ki- au vi-.') }),
+  ...trio('kivi.upatanisho', 'SARUFI.T7_NGELI_YA_KI_VI.KI_VI', closedPool(KIVI), { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya KI-VI', hints: H('Hesabu: kimoja au vingi?', 'Nomino hizi huanza na ki- au vi-.') }),
   ...one('kivi.nomino', 'SARUFI.T7_NGELI_YA_KI_VI.KI_VI', KIVI_ID, { stem: 'Chagua jibu sahihi.', oc: 'b', tag: 'nomino', rung: 1, hints: H('Nomino za ngeli hii huanza na ki- na wingi wake huanza na vi-.', 'Mti, jiwe na mtoto huanza na herufi nyingine.') }),
   ...trio('kivi.wingi', 'SARUFI.T7_NGELI_YA_KI_VI.KI_VI', KIVI_PL, { stem: 'Chagua wingi sahihi.', gapStem: 'Andika wingi wa nomino:', tag: 'wingi', oc: ['c', 'c', 'c'], topic: 'kuhusu wingi wa nomino za KI-VI', hints: H('Ki- hubadilishwa na kiambishi kingine katika wingi.', 'Kiambishi hakiongezwi mbele ya kile cha kwanza: kinakibadilisha.') }),
   // ---- LI-LI
-  ...trio('lili.upatanisho', 'SARUFI.T7_NGELI_YA_LI_LI.LI_LI', LILI, { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya LI-LI', thinOk: true, hints: H('Jua na giza haviongezi kiambishi katika nomino yenyewe.', 'Soma kitenzi kinachofuata.') }),
+  ...trio('lili.upatanisho', 'SARUFI.T7_NGELI_YA_LI_LI.LI_LI', closedPool(LILI), { stem: CS, gapStem: CG, oc: ['a', 'a', 'c'], topic: 'kuhusu ngeli ya LI-LI', thinOk: true, hints: H('Jua na giza haviongezi kiambishi katika nomino yenyewe.', 'Soma kitenzi kinachofuata.') }),
   ...one('lili.nomino', 'SARUFI.T7_NGELI_YA_LI_LI.LI_LI', LILI_ID, { stem: 'Chagua jibu sahihi.', oc: 'b', tag: 'nomino', rung: 1, hints: H('Kumbuka mifano miwili ya ngeli hii.', 'Nomino za watu, vitu na miti ziko katika ngeli nyingine.') }),
 ];

@@ -9,6 +9,7 @@
 // A native Kiswahili speaker must check every passage and item: docs/qa/kiswahili-g4-native-check-2026-11-13.md.
 // ============================================================================
 import { kw, mc, feedbackOf, shuffle, pick, randInt, trio, duo, one } from './kiswahili_g4_lib.js';
+import { closedPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 
@@ -206,11 +207,11 @@ const MSA_GAP = [
   ['Mkulima huanza ___ miche asubuhi ili ikue.', 'kumwagilia', ['kumwaga', 'M4_MSA_LOOKALIKE'], ['kukata', 'M4_MSA_OPPOSITE'], ['kuchoma', 'M4_MSA_NEARBY'], 'Kumwagilia ni kuweka maji kwenye mimea.'],
 ];
 const SHA_DEF = [
-  ['Mstari mmoja wa shairi huitwa ___.', 'mshororo', ['ubeti', 'M4_SHA_UBETI_MIX'], ['aya', 'M4_SHA_PARAGRAPH'], ['kichwa', 'M4_SHA_PARAGRAPH'], 'Mshororo ni mstari mmoja wa shairi.'],
-  ['Kundi la mishororo katika shairi huitwa ___.', 'ubeti', ['mshororo', 'M4_SHA_UBETI_MIX'], ['aya', 'M4_SHA_PARAGRAPH'], ['kichwa', 'M4_SHA_PARAGRAPH'], 'Ubeti ni kundi la mishororo.'],
-  ['Maandishi yenye mishororo mifupi iliyopangwa katika beti huitwa ___.', 'shairi', ['makala', 'M4_SHA_PARAGRAPH'], ['barua', 'M4_SHA_PARAGRAPH'], ['aya', 'M4_SHA_PARAGRAPH'], 'Shairi lina mishororo mifupi iliyopangwa katika beti.'],
+  ['Mstari mmoja wa shairi huitwa ___. {!}', 'mshororo', ['ubeti', 'M4_SHA_UBETI_MIX'], ['aya', 'M4_SHA_PARAGRAPH'], ['kichwa', 'M4_SHA_PARAGRAPH'], 'Mshororo ni mstari mmoja wa shairi.'],
+  ['Kundi la mishororo katika shairi huitwa ___. {!}', 'ubeti', ['mshororo', 'M4_SHA_UBETI_MIX'], ['aya', 'M4_SHA_PARAGRAPH'], ['kichwa', 'M4_SHA_PARAGRAPH'], 'Ubeti ni kundi la mishororo.'],
+  ['Maandishi yenye mishororo mifupi iliyopangwa katika beti huitwa ___. {!}', 'shairi', ['makala', 'M4_SHA_PARAGRAPH'], ['barua', 'M4_SHA_PARAGRAPH'], ['aya', 'M4_SHA_PARAGRAPH'], 'Shairi lina mishororo mifupi iliyopangwa katika beti.'],
   ['Shairi lina vitu viwili vikuu: mishororo na ___.', 'beti', ['aya', 'M4_SHA_PARAGRAPH'], ['herufi', 'M4_SHA_PARAGRAPH'], ['sentensi', 'M4_SHA_PARAGRAPH'], 'Mishororo hupangwa katika beti.'],
-  ['Mshororo ni sehemu ya ___.', 'ubeti', ['aya', 'M4_SHA_PARAGRAPH'], ['neno', 'M4_SHA_UBETI_MIX'], ['herufi', 'M4_SHA_UBETI_MIX'], 'Mishororo kadhaa hufanya ubeti mmoja.'],
+  ['Mshororo ni sehemu ya ___. {!}', 'ubeti', ['aya', 'M4_SHA_PARAGRAPH'], ['neno', 'M4_SHA_UBETI_MIX'], ['herufi', 'M4_SHA_UBETI_MIX'], 'Mishororo kadhaa hufanya ubeti mmoja.'],
 ];
 const SHA_UMBO = [
   ['Ni maandishi yapi ni shairi?', 'Mistari mifupi iliyopangwa katika beti', ['Aya ndefu inayoendelea bila kukatika', 'M4_SHA_PARAGRAPH'], ['Mazungumzo yenye majina ya wahusika na nukta mbili', 'M4_SHA_PARAGRAPH'], ['Orodha ya vitu vya kununua', 'M4_SHA_PARAGRAPH'], 'Shairi lina mishororo mifupi iliyopangwa katika beti.'],
@@ -310,7 +311,7 @@ export const FAMILIES = [
   kw({ id: 'kiswahili4.shairi.hesabu.andika', cs: C_SHA, oc: 'c', kind: 'type-count', form: 'word', rung: 2, gen: passType('count', { kind: 'shairi', label: 'Soma shairi. Kisha andika nambari.', hints: H('Beti zimetenganishwa kwa nafasi tupu. Mshororo ni mstari mmoja.', 'Hesabu kwa makini, mmoja mmoja.') }) }),
   kw({ id: 'kiswahili4.shairi.mshororo', cs: C_SHA, oc: 'c', kind: 'choose-line', form: 'word', rung: 3, gen: passChoose('line', { kind: 'shairi', label: 'Soma shairi. Kisha chagua jibu sahihi.', hints: H('Tafuta ubeti unaotajwa, kisha mshororo unaotajwa ndani yake.', 'Hesabu mishororo kuanzia juu ya ubeti huo.') }) }),
   // ---- KAMUSI
-  ...trio('kamusi', C_KAM, KAMUSI, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['b', 'b', 'b'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
+  ...trio('kamusi', C_KAM, closedPool(KAMUSI), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['b', 'b', 'b'], thinOk: true, topic: 'kuhusu mpangilio wa maneno kwenye kamusi', hints: H('Kamusi hupanga maneno kwa mpangilio wa alfabeti.', 'Herufi za kwanza zikifanana, tazama herufi ya pili, kisha ya tatu.') }),
   ...trio('kamusi.matumizi', C_KAM, KAMUSI_USE, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], tag: 'matumizi', thinOk: true, topic: 'kuhusu kamusi', hints: H('Fikiria kitabu unachotumia kutafuta neno usilolijua.', 'Maneno hupangwa kwa utaratibu maalum.') }),
   // ---- KUSOMA KWA UFASAHA (what a fluent reader does; the reading aloud itself is for the teacher)
   ...one('ufasaha.tambua', C_UFS, UFS, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'tambua', hints: H('Msomaji mzuri husoma ili msikilizaji aelewe kila neno.', 'Alama za uakifishi zinaonyesha mahali pa kupumzika.') }),

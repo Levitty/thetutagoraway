@@ -6,6 +6,7 @@
 // A native Kiswahili speaker must check every item: docs/qa/kiswahili-g4-native-check-2026-11-13.md.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g4_lib.js';
+import { closedPool, letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 // W(pre, text, right, 'wrong:CODE ...', because): a pool item; the code is M4_<pre>_<CODE>
@@ -13,14 +14,14 @@ const W = (pre, text, right, ws, because) => [text, right, ...ws.split(' ').map(
 
 // ---------------------------------------------------------------- mnyambuliko: kutenda, kutendea, kutendwa
 const MNY = [
-  W('MNY', 'Mwalimu ___ wanafunzi barua.', 'anawaandikia', 'anaandika:NO_FOR anawaandika:NO_FOR anaandikwa:MIX', 'Barua inaandikiwa wanafunzi: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ia: anawaandikia.'),
-  W('MNY', 'Barua ___ na mwalimu.', 'imeandikwa', 'imeandika:NO_BY imeandikia:MIX', 'Barua ndiyo iliyofanyiwa kitendo. Kitenzi kinaisha -wa: imeandikwa.'),
-  W('MNY', 'Bibi ___ mjukuu wake kitabu.', 'anamsomea', 'anasoma:NO_FOR anamsoma:NO_FOR anasomwa:MIX', 'Kitabu kinasomewa mjukuu: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ea: anamsomea.'),
-  W('MNY', 'Hadithi ___ na watoto wote.', 'inasomwa', 'inasoma:NO_BY inasomea:MIX', 'Hadithi ndiyo inayofanyiwa kitendo. Kitenzi kinaisha -wa: inasomwa.'),
-  W('MNY', 'Fundi ___ Wanjiru gauni.', 'anamshonea', 'anashona:NO_FOR anamshona:NO_FOR anashonwa:MIX', 'Gauni linashonewa Wanjiru: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ea: anamshonea.'),
-  W('MNY', 'Gauni ___ na fundi.', 'limeshonwa', 'limeshona:NO_BY limeshonea:MIX', 'Gauni ndilo lililofanyiwa kitendo. Kitenzi kinaisha -wa: limeshonwa.'),
-  W('MNY', 'Shamba ___ na wakulima wote.', 'limelimwa', 'limelima:NO_BY limelimia:MIX', 'Shamba ndilo lililofanyiwa kitendo. Kitenzi kinaisha -wa: limelimwa.'),
-  W('MNY', 'Mkulima ___ mzee shamba.', 'anamlimia', 'analima:NO_FOR anamlima:NO_FOR analimwa:MIX', 'Shamba linalimiwa mzee: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ia: anamlimia.'),
+  W('MNY', 'Mwalimu ___ wanafunzi barua. {-andika, -na-}', 'anawaandikia', 'anaandika:NO_FOR anawaandika:NO_FOR anaandikwa:MIX', 'Barua inaandikiwa wanafunzi: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ia: anawaandikia.'),
+  W('MNY', 'Barua ___ na mwalimu. {-andika, -me-}', 'imeandikwa', 'imeandika:NO_BY imeandikia:MIX', 'Barua ndiyo iliyofanyiwa kitendo. Kitenzi kinaisha -wa: imeandikwa.'),
+  W('MNY', 'Bibi ___ mjukuu wake kitabu. {-soma, -na-}', 'anamsomea', 'anasoma:NO_FOR anamsoma:NO_FOR anasomwa:MIX', 'Kitabu kinasomewa mjukuu: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ea: anamsomea.'),
+  W('MNY', 'Hadithi ___ na watoto wote. {-soma, -na-}', 'inasomwa', 'inasoma:NO_BY inasomea:MIX', 'Hadithi ndiyo inayofanyiwa kitendo. Kitenzi kinaisha -wa: inasomwa.'),
+  W('MNY', 'Fundi ___ Wanjiru gauni. {-shona, -na-}', 'anamshonea', 'anashona:NO_FOR anamshona:NO_FOR anashonwa:MIX', 'Gauni linashonewa Wanjiru: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ea: anamshonea.'),
+  W('MNY', 'Gauni ___ na fundi. {-shona, -me-}', 'limeshonwa', 'limeshona:NO_BY limeshonea:MIX', 'Gauni ndilo lililofanyiwa kitendo. Kitenzi kinaisha -wa: limeshonwa.'),
+  W('MNY', 'Shamba ___ na wakulima wote. {-lima, -me-}', 'limelimwa', 'limelima:NO_BY limelimia:MIX', 'Shamba ndilo lililofanyiwa kitendo. Kitenzi kinaisha -wa: limelimwa.'),
+  W('MNY', 'Mkulima ___ mzee shamba. {-lima, -na-}', 'anamlimia', 'analima:NO_FOR anamlima:NO_FOR analimwa:MIX', 'Shamba linalimiwa mzee: kitendo kinafanyiwa mtu. Kitenzi kinaisha -ia: anamlimia.'),
 ];
 const KAULI = [
   W('MNY', 'Kitenzi "anaandika" kiko katika kauli ya ___.', 'kutenda', 'kutendea:MIX kutendwa:MIX', 'Anaandika ni kitenzi cha kawaida: kauli ya kutenda.'),
@@ -83,13 +84,13 @@ const NYA_ID = [
 
 // ---------------------------------------------------------------- ukanushaji
 const NEG_GAP = [
-  W('NEG', 'Jana Juma ___ kitabu hata kimoja.', 'hakusoma', 'hasomi:TENSE halisoma:KEEP_LI hatasoma:TENSE', 'Jana ni wakati uliopita. Kukanusha: -li- huwa -ku- na ha- huwekwa mbele: hakusoma.'),
-  W('NEG', 'Mimi ___ mpira sasa hivi.', 'sichezi', 'sinacheza:HA_ONLY sikucheza:TENSE sitacheza:TENSE', 'Sasa hivi ni wakati uliopo. Kukanusha: -na- huondolewa na kitenzi huishia -i: sichezi.'),
-  W('NEG', 'Kesho wanafunzi ___ nyimbo.', 'hawataimba', 'hawaimbi:TENSE hawakuimba:TENSE hawanaimba:HA_ONLY', 'Kesho ni wakati ujao. Kukanusha: -ta- hubaki na ha- huwekwa mbele: hawataimba.'),
-  W('NEG', 'Jana wewe ___ chakula kitamu.', 'hukupika', 'hupiki:TENSE hulipika:KEEP_LI hutapika:TENSE', 'Jana ni wakati uliopita. Kukanusha: hukupika.'),
-  W('NEG', 'Sasa mama ___ jikoni.', 'hapiki', 'hanapika:HA_ONLY hakupika:TENSE hatapika:TENSE', 'Sasa ni wakati uliopo. Kukanusha: -na- huondolewa na kitenzi huishia -i: hapiki.'),
-  W('NEG', 'Wiki ijayo sisi ___ mtihani.', 'hatutafanya', 'hatufanyi:TENSE hatukufanya:TENSE hatunafanya:HA_ONLY', 'Wiki ijayo ni wakati ujao. Kukanusha: -ta- hubaki: hatutafanya.'),
-  W('NEG', 'Jana wao ___ mbio uwanjani.', 'hawakukimbia', 'hawakimbii:TENSE hawalikimbia:KEEP_LI hawatakimbia:TENSE', 'Jana ni wakati uliopita. Kukanusha: hawakukimbia.'),
+  W('NEG', 'Jana Juma ___ kitabu hata kimoja. {alisoma}', 'hakusoma', 'hasomi:TENSE halisoma:KEEP_LI hatasoma:TENSE', 'Jana ni wakati uliopita. Kukanusha: -li- huwa -ku- na ha- huwekwa mbele: hakusoma.'),
+  W('NEG', 'Mimi ___ mpira sasa hivi. {ninacheza}', 'sichezi', 'sinacheza:HA_ONLY sikucheza:TENSE sitacheza:TENSE', 'Sasa hivi ni wakati uliopo. Kukanusha: -na- huondolewa na kitenzi huishia -i: sichezi.'),
+  W('NEG', 'Kesho wanafunzi ___ nyimbo. {wataimba}', 'hawataimba', 'hawaimbi:TENSE hawakuimba:TENSE hawanaimba:HA_ONLY', 'Kesho ni wakati ujao. Kukanusha: -ta- hubaki na ha- huwekwa mbele: hawataimba.'),
+  W('NEG', 'Jana wewe ___ chakula kitamu. {ulipika}', 'hukupika', 'hupiki:TENSE hulipika:KEEP_LI hutapika:TENSE', 'Jana ni wakati uliopita. Kukanusha: hukupika.'),
+  W('NEG', 'Sasa mama ___ jikoni. {anapika}', 'hapiki', 'hanapika:HA_ONLY hakupika:TENSE hatapika:TENSE', 'Sasa ni wakati uliopo. Kukanusha: -na- huondolewa na kitenzi huishia -i: hapiki.'),
+  W('NEG', 'Wiki ijayo sisi ___ mtihani. {tutafanya}', 'hatutafanya', 'hatufanyi:TENSE hatukufanya:TENSE hatunafanya:HA_ONLY', 'Wiki ijayo ni wakati ujao. Kukanusha: -ta- hubaki: hatutafanya.'),
+  W('NEG', 'Jana wao ___ mbio uwanjani. {walikimbia}', 'hawakukimbia', 'hawakimbii:TENSE hawalikimbia:KEEP_LI hawatakimbia:TENSE', 'Jana ni wakati uliopita. Kukanusha: hawakukimbia.'),
 ];
 const NEG_SENT = [
   W('NEG', 'Kanusha: "Mimi ninasoma."', 'Mimi sisomi.', 'Mimi_sinasoma.:HA_ONLY Mimi_sikusoma.:TENSE Mimi_sitasoma.:TENSE', 'Wakati uliopo ukikanushwa, -na- huondolewa: ninasoma-sisomi.'),
@@ -151,10 +152,10 @@ export const FAMILIES = [
   ...trio('mnyambuliko', 'SARUFI.T8_MNYAMBULIKO_WA_VITEN.MNYAMBULIKO', MNY, { stem: 'Chagua kitenzi kinachofaa.', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['d', 'd', 'd'], topic: 'kuhusu kauli za vitenzi', thinOk: true, hints: H('Jiulize: kitendo kinafanyiwa mtu, au kitu ndicho kilichofanyiwa kitendo?', 'Mwisho wa kitenzi unabadilika: -ia au -ea kwa mtu, -wa kwa kitu.') }),
   ...trio('mnyambuliko.kauli', 'SARUFI.T8_MNYAMBULIKO_WA_VITEN.MNYAMBULIKO', KAULI, { stem: 'Chagua kauli sahihi.', gapStem: 'Andika kauli:', tag: 'kauli', oc: ['b', 'c', 'c'], topic: 'kuhusu kauli za vitenzi', thinOk: true, hints: H('Tazama mwisho wa kitenzi na anayefanyiwa kitendo.', 'Kauli tatu zinatofautiana kwa mwisho wa kitenzi.') }),
   // ---- VINYUME VYA NOMINO
-  ...trio('vinyume.nomino', 'SARUFI.T9_VINYUME_VYA_NOMINO.VINYUME_NOMINO', VNOM, { stem: 'Chagua kinyume sahihi.', gapStem: 'Andika kinyume:', oc: ['c', 'c', 'c'], topic: 'kuhusu vinyume vya nomino', hints: H('Kinyume kina maana ya upande wa pili kabisa.', 'Neno lenye maana sawa si kinyume.') }),
+  ...trio('vinyume.nomino', 'SARUFI.T9_VINYUME_VYA_NOMINO.VINYUME_NOMINO', letterPool(VNOM), { stem: 'Chagua kinyume sahihi.', gapStem: 'Andika kinyume:', oc: ['c', 'c', 'c'], topic: 'kuhusu vinyume vya nomino', hints: H('Kinyume kina maana ya upande wa pili kabisa.', 'Neno lenye maana sawa si kinyume.') }),
   ...duo('vinyume.jozi', 'SARUFI.T9_VINYUME_VYA_NOMINO.VINYUME_NOMINO', VNOM_ID, { stem: 'Chagua jozi ya vinyume.', tag: 'jozi', oc: ['b', 'b'], topic: 'kuhusu vinyume vya nomino', hints: H('Jozi ya vinyume ina maneno yanayopingana kabisa.', 'Maneno yenye maana sawa, au yanayohusiana tu, si vinyume.') }),
   // ---- NYAKATI
-  ...trio('nyakati', 'SARUFI.T10_NYAKATI_NA_HALI.NYAKATI', NYA, { stem: 'Chagua kiambishi kinachofaa.', gapStem: 'Andika kiambishi cha wakati:', oc: ['a', 'a', 'c'], topic: 'kuhusu nyakati', thinOk: true, hints: H('Soma neno la wakati kwenye sentensi: jana, sasa au kesho.', 'Kiambishi cha wakati kinakaa katikati ya kitenzi.') }),
+  ...trio('nyakati', 'SARUFI.T10_NYAKATI_NA_HALI.NYAKATI', closedPool(NYA), { stem: 'Chagua kiambishi kinachofaa.', gapStem: 'Andika kiambishi cha wakati:', oc: ['a', 'a', 'c'], topic: 'kuhusu nyakati', thinOk: true, hints: H('Soma neno la wakati kwenye sentensi: jana, sasa au kesho.', 'Kiambishi cha wakati kinakaa katikati ya kitenzi.') }),
   ...trio('nyakati.kitenzi', 'SARUFI.T10_NYAKATI_NA_HALI.NYAKATI', NYA_FULL, { stem: 'Chagua kitenzi sahihi.', gapStem: 'Andika kitenzi sahihi:', tag: 'kitenzi', oc: ['c', 'c', 'c'], topic: 'kuhusu nyakati', hints: H('Soma neno la wakati na ujue anayefanya ni nani.', 'Kitenzi kina kiambishi cha mtu, cha wakati, kisha mzizi.') }),
   ...one('nyakati.tambua', 'SARUFI.T10_NYAKATI_NA_HALI.NYAKATI', NYA_ID, { stem: 'Chagua wakati sahihi.', oc: 'b', tag: 'tambua', rung: 1, hints: H('Tazama kiambishi cha wakati kilicho katikati ya kitenzi.', 'Uliopita, uliopo na ujao ni nyakati tatu.') }),
   // ---- UKANUSHAJI
@@ -162,9 +163,9 @@ export const FAMILIES = [
   ...duo('ukanushaji.sentensi', 'SARUFI.T11_UKANUSHAJI.UKANUSHAJI', NEG_SENT, { stem: 'Chagua sentensi iliyokanushwa ipasavyo.', tag: 'sentensi', oc: ['d', 'd'], topic: 'kuhusu ukanushaji', hints: H('Kanusha katika wakati ule ule wa sentensi ya kwanza.', 'Usiweke ha- mbele tu na kuacha kiambishi kama kilivyo.') }),
   ...one('ukanushaji.tambua', 'SARUFI.T11_UKANUSHAJI.UKANUSHAJI', NEG_ID, { stem: 'Chagua neno lililokanushwa.', oc: 'b', tag: 'tambua', rung: 1, hints: H('Tafuta neno lenye ha- au si- mwanzoni.', 'Neno lililokanushwa linasema kwamba kitendo hakifanyiki.') }),
   // ---- UKUBWA
-  ...trio('ukubwa', 'SARUFI.T11_UKUBWA_WA_NOMINO.UKUBWA', UKU, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno la ukubwa:', oc: ['b', 'd', 'e'], topic: 'kuhusu ukubwa wa nomino', hints: H('Ukubwa wa nomino za m- hutumia kiambishi kinachoanza na j.', 'Kitu kimoja kina umbo moja, vingi vina umbo jingine.') }),
+  ...trio('ukubwa', 'SARUFI.T11_UKUBWA_WA_NOMINO.UKUBWA', closedPool(UKU), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno la ukubwa:', oc: ['b', 'd', 'e'], topic: 'kuhusu ukubwa wa nomino', hints: H('Ukubwa wa nomino za m- hutumia kiambishi kinachoanza na j.', 'Kitu kimoja kina umbo moja, vingi vina umbo jingine.') }),
   ...one('ukubwa.tambua', 'SARUFI.T11_UKUBWA_WA_NOMINO.UKUBWA', UKU_ID, { stem: 'Chagua jibu sahihi.', oc: 'c', tag: 'tambua', rung: 1, hints: H('Kiambishi cha ukubwa huanza na j.', 'Neno la kawaida halionyeshi ukubwa.') }),
   // ---- UDOGO
-  ...trio('udogo', 'SARUFI.T11_UDOGO_WA_NOMINO.UDOGO', UDO, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno la udogo:', oc: ['b', 'd', 'e'], topic: 'kuhusu udogo wa nomino', hints: H('Udogo wa nomino za m- hutumia kiambishi kinachoanza na k.', 'Kitu kimoja kina umbo moja, vingi vina umbo jingine.') }),
+  ...trio('udogo', 'SARUFI.T11_UDOGO_WA_NOMINO.UDOGO', closedPool(UDO), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno la udogo:', oc: ['b', 'd', 'e'], topic: 'kuhusu udogo wa nomino', hints: H('Udogo wa nomino za m- hutumia kiambishi kinachoanza na k.', 'Kitu kimoja kina umbo moja, vingi vina umbo jingine.') }),
   ...one('udogo.tambua', 'SARUFI.T11_UDOGO_WA_NOMINO.UDOGO', UDO_ID, { stem: 'Chagua jibu sahihi.', oc: 'c', tag: 'tambua', rung: 1, hints: H('Kiambishi cha udogo huanza na k kwa kimoja na v kwa vingi.', 'Neno la kawaida halionyeshi udogo.') }),
 ];

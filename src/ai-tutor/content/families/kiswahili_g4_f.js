@@ -7,6 +7,7 @@
 // docs/qa/kiswahili-g4-native-check-2026-11-13.md.
 // ============================================================================
 import { trio, duo, one } from './kiswahili_g4_lib.js';
+import { letterPool } from './gap_cue.js';
 
 const H = (a, b) => [a, b];
 const W = (pre, text, right, ws, because) => [text, right, ...ws.split(' ').map(w => { const [t, c] = w.split(':'); return [t.replace(/_/g, ' '), `M4_${pre}_${c}`]; }), because];
@@ -92,15 +93,15 @@ const BARUA_FORM = [
 export const FAMILIES = [
   // ---- AINA ZA INSHA
   ...one('insha.kifungu', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', INSHA_TEXT, { stem: 'Chagua aina ya insha.', oc: 'a', tag: 'kifungu', rung: 2, hints: H('Je, kifungu kinamwelezea mtu, kinasimulia matukio, au kinaeleza jinsi ya kufanya kitu?', 'Wasifu humwelezea mtu, masimulizi husimulia kilichotokea, na maelezo hueleza jambo.') }),
-  ...trio('insha.maana', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', INSHA_DEF, { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Fikiria insha hiyo inafanya nini: kumwelezea mtu, kusimulia matukio, au kueleza jinsi ya kufanya kitu.', 'Aina tatu za insha zina majina tofauti.') }),
+  ...trio('insha.maana', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', letterPool(INSHA_DEF), { stem: 'Chagua aina sahihi ya insha.', gapStem: 'Andika aina ya insha:', oc: ['a', 'a', 'a'], thinOk: true, topic: 'kuhusu aina za insha', hints: H('Fikiria insha hiyo inafanya nini: kumwelezea mtu, kusimulia matukio, au kueleza jinsi ya kufanya kitu.', 'Aina tatu za insha zina majina tofauti.') }),
   ...trio('insha.sehemu', 'KUANDI.T1_INSHA_YA_WASIFU.AINA_ZA_INSHA', INSHA_PART, { stem: 'Chagua sehemu sahihi ya insha.', gapStem: 'Andika sehemu ya insha:', oc: ['a', 'a', 'a'], tag: 'sehemu', topic: 'kuhusu sehemu za insha', hints: H('Insha ina mwanzo, katikati na mwisho.', 'Kila sehemu ya insha ina kazi yake.') }),
   // ---- SEHEMU ZA TARAKILISHI
-  ...trio('tarakilishi.sehemu', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', TARA, { stem: 'Chagua sehemu ya tarakilishi inayokamilisha sentensi.', gapStem: 'Andika sehemu ya tarakilishi inayokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za tarakilishi', hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachoshika au unachotazama.') }),
+  ...trio('tarakilishi.sehemu', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', letterPool(TARA), { stem: 'Chagua sehemu ya tarakilishi inayokamilisha sentensi.', gapStem: 'Andika sehemu ya tarakilishi inayokosekana:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za tarakilishi', hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachoshika au unachotazama.') }),
   ...one('tarakilishi.kazi', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.SEHEMU_TARAKILISHI', TARA_FN, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'kazi', rung: 2, hints: H('Kila sehemu ya tarakilishi ina kazi yake.', 'Fikiria unachofanya unapotumia sehemu hiyo.') }),
   // ---- UAKIFISHI
   ...duo('uakifishi', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.UAKIFISHI', UAK, { stem: 'Chagua sentensi sahihi.', oc: ['d', 'd'], topic: 'kuhusu alama za uakifishi', hints: H('Angalia herufi ya kwanza ya sentensi na ya kila jina la pekee.', 'Angalia alama ya mwisho na mahali pa kupumzika katika orodha.') }),
   ...one('uakifishi.kanuni', 'KUANDI.T3_KUANDIKA_KWA_TARAKIL.UAKIFISHI', UAK_RULE, { stem: 'Chagua jibu sahihi.', oc: 'd', tag: 'kanuni', rung: 1, hints: H('Fikiria sentensi ya aina hiyo inavyoisha.', 'Kila alama ya uakifishi ina kazi yake.') }),
   // ---- BARUA YA KIRAFIKI
-  ...trio('barua', 'KUANDI.T4_BARUA_YA_KIRAFIKI.BARUA', BARUA, { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za barua ya kirafiki', hints: H('Barua ya kirafiki ina sehemu kadhaa zenye mpangilio wake.', 'Barua ya kirafiki si ya heshima rasmi.') }),
+  ...trio('barua', 'KUANDI.T4_BARUA_YA_KIRAFIKI.BARUA', letterPool(BARUA), { stem: 'Chagua neno sahihi.', gapStem: 'Andika neno sahihi:', oc: ['a', 'a', 'a'], topic: 'kuhusu sehemu za barua ya kirafiki', hints: H('Barua ya kirafiki ina sehemu kadhaa zenye mpangilio wake.', 'Barua ya kirafiki si ya heshima rasmi.') }),
   ...one('barua.rafiki', 'KUANDI.T4_BARUA_YA_KIRAFIKI.BARUA', BARUA_FORM, { stem: 'Chagua jibu sahihi.', oc: 'a', tag: 'rafiki', rung: 2, hints: H('Fikiria barua hiyo inamwandikia nani: rafiki au afisa?', 'Barua ya kirafiki hutumia maneno ya ukaribu.') }),
 ];
