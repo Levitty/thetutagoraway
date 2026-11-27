@@ -1,0 +1,310 @@
+{
+ "subject": "cre",
+ "grade": 6,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in cre_g6_a.js to _c.js was read and answered before the key; every Bible reference checked against the passage it names (NIV wording); no paid calls). A CRE teacher must still confirm.",
+ "scope": "All 58 Grade 6 CRE families (none had a blind review).",
+ "notes": [
+  "The Bible facts are right throughout (Judges 15:14-15, 2 Kings 6:1-7, Genesis 32:22-30, Mark 1:16-20, Luke 4 order of temptations, Matthew 8:5-13, Luke 8:43-48, John 11, Matthew 13:44, Luke 16:19-31, 2 Corinthians 6:5-6, Hosea 4:11, Ephesians 5:18). Kenyan facts right: marriage at 18, Childline 116, NACADA.",
+  "One wrong option a Christian family would find offensive: \"Jesus Christ, who is not living\" (the faith holds that he is risen).",
+  "Safeguarding content (early marriage, gifts for favours, drugs) always names a trusted adult or Childline 116.",
+  "Whitestar audience: the one hungry-child item (Baraka shares his lunch with a hungry child) is already rewritten on qa/builder-fixes (5e2b60e)."
+ ],
+ "families": [
+  {
+   "id": "cre6.talents.verses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.talents.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.marriage.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.marriage.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.earlymarriage.results",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.earlymarriage.values",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.rest.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.rest.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.leisure.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.leisure.values",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.inspired.verse",
+   "verdict": "keep",
+   "reason": "",
+   "note": "teacher to confirm: Moses named as an author (traditional authorship of the first five books)"
+  },
+  {
+   "id": "cre6.inspired.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.translation.reasons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.translation.advantages",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.ten.outline",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.ten.situation",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.ten.values",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.ten.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.samson.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.samson.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.elisha.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.elisha.faith",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.jacob.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.jacob.lessons",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Why was Jacob blessed?\" keys \"He held on and asked for a blessing\", but the wrong option \"He wrestled the whole night and won\" is close to Genesis 32:28 (\"you have struggled with God and with humans and have overcome\"), so a learner who knows the verse can defend it.",
+   "fix": "Wrong option: \"He let go of the man as soon as it got hard\" (key unchanged)."
+  },
+  {
+   "id": "cre6.disciples.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.disciples.today",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.temptations.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.temptations.today",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.officer.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.officer.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.bleeding.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.bleeding.help",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.lazarus.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.lazarus.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.treasure.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.treasure.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.richman.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.richman.lessons",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Baraka sees a hungry child at school and shares his lunch.\" Fixed by builder-fixes (5e2b60e).",
+   "fix": "As on qa/builder-fixes: \"Baraka gives his old storybooks to a children's home. Which lesson does he follow?\" (key unchanged: Care for the needy)."
+  },
+  {
+   "id": "cre6.creed.lines",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.creed.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.trinity.persons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.trinity.roles",
+   "verdict": "fix",
+   "reason": "The wrong option \"Jesus Christ, who is not living\" (for the helper and comforter) says Jesus is dead, which contradicts the faith being taught and would offend Christian families.",
+   "fix": "Wrong option: \"Jesus Christ only\" (key unchanged: The Holy Spirit)."
+  },
+  {
+   "id": "cre6.paul.suffering",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.paul.firm",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.unity.verses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.unity.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.friends.verses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.friends.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.body.bible",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.body.help",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.skills.causes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.skills.help",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.life.teaching",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.life.practice",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.drugs.verses",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.drugs.dangers",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.prevent.agencies",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre6.prevent.sayno",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
