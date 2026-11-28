@@ -158,13 +158,14 @@ const ONY8_W = [
 
 // ---------------------------------------------------------------- T9 juu ya, ndani ya, mbele ya
 const C_HUS = 'SARUFI.T9_YA_JUU_YA.VIHUSISHI';
+// A wrong place word: look again where this item's own thing is (the map's line spoke of a ball no item has; blind review).
 const HUS = [
-  ['Maziwa yamo ___ ya chupa.', 'ndani', ['juu', 'M3_SAR_SWAPPOS_T9'], ['mbele', 'M3_SAR_SWAPPOS_T9'], ['nje', 'M3_SAR_SWAPPOS_T9'], 'Maziwa yamejazwa katika chupa: yamo ndani ya chupa.'],
-  ['Ndege ameketi ___ ya paa la nyumba.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9'], ['chini', 'M3_SAR_SWAPPOS_T9'], ['mbele', 'M3_SAR_SWAPPOS_T9'], 'Paa ni sehemu ya juu ya nyumba. Ndege ameketi juu yake.'],
-  ['Kofia iko ___ ya kichwa cha babu.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9'], ['chini', 'M3_SAR_SWAPPOS_T9'], ['nyuma', 'M3_SAR_SWAPPOS_T9'], 'Kofia huvaliwa juu ya kichwa.'],
-  ['Mwalimu anasimama ___ ya darasa ili wanafunzi wote wamwone.', 'mbele', ['nyuma', 'M3_SAR_SWAPPOS_T9'], ['chini', 'M3_SAR_SWAPPOS_T9'], ['juu', 'M3_SAR_SWAPPOS_T9'], 'Wanafunzi humwona mwalimu akiwa mbele ya darasa.'],
-  ['Nguo zimo ___ ya sanduku lililofungwa.', 'ndani', ['juu', 'M3_SAR_SWAPPOS_T9'], ['mbele', 'M3_SAR_SWAPPOS_T9'], ['nyuma', 'M3_SAR_SWAPPOS_T9'], 'Sanduku limefungwa na nguo zimo ndani yake.'],
-  ['Sahani ziko ___ ya meza tayari kwa chakula.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9'], ['chini', 'M3_SAR_SWAPPOS_T9'], ['nyuma', 'M3_SAR_SWAPPOS_T9'], 'Tunaweka sahani juu ya meza tunapokula.'],
+  ['Maziwa yamo ___ ya chupa.', 'ndani', ['juu', 'M3_SAR_SWAPPOS_T9', 'Angalia tena maziwa yalipo.'], ['mbele', 'M3_SAR_SWAPPOS_T9', 'Angalia tena maziwa yalipo.'], ['nje', 'M3_SAR_SWAPPOS_T9', 'Angalia tena maziwa yalipo.'], 'Maziwa yamejazwa katika chupa: yamo ndani ya chupa.'],
+  ['Ndege ameketi ___ ya paa la nyumba.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9', 'Angalia tena ndege alipo.'], ['chini', 'M3_SAR_SWAPPOS_T9', 'Angalia tena ndege alipo.'], ['mbele', 'M3_SAR_SWAPPOS_T9', 'Angalia tena ndege alipo.'], 'Paa ni sehemu ya juu ya nyumba. Ndege ameketi juu yake.'],
+  ['Kofia iko ___ ya kichwa cha babu.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9', 'Angalia tena kofia ilipo.'], ['chini', 'M3_SAR_SWAPPOS_T9', 'Angalia tena kofia ilipo.'], ['nyuma', 'M3_SAR_SWAPPOS_T9', 'Angalia tena kofia ilipo.'], 'Kofia huvaliwa juu ya kichwa.'],
+  ['Mwalimu anasimama ___ ya darasa ili wanafunzi wote wamwone.', 'mbele', ['nyuma', 'M3_SAR_SWAPPOS_T9', 'Angalia tena mwalimu alipo.'], ['chini', 'M3_SAR_SWAPPOS_T9', 'Angalia tena mwalimu alipo.'], ['juu', 'M3_SAR_SWAPPOS_T9', 'Angalia tena mwalimu alipo.'], 'Wanafunzi humwona mwalimu akiwa mbele ya darasa.'],
+  ['Nguo zimo ___ ya sanduku lililofungwa.', 'ndani', ['juu', 'M3_SAR_SWAPPOS_T9', 'Angalia tena nguo zilipo.'], ['mbele', 'M3_SAR_SWAPPOS_T9', 'Angalia tena nguo zilipo.'], ['nyuma', 'M3_SAR_SWAPPOS_T9', 'Angalia tena nguo zilipo.'], 'Sanduku limefungwa na nguo zimo ndani yake.'],
+  ['Sahani ziko ___ ya meza tayari kwa chakula.', 'juu', ['ndani', 'M3_SAR_SWAPPOS_T9', 'Angalia tena sahani zilipo.'], ['chini', 'M3_SAR_SWAPPOS_T9', 'Angalia tena sahani zilipo.'], ['nyuma', 'M3_SAR_SWAPPOS_T9', 'Angalia tena sahani zilipo.'], 'Tunaweka sahani juu ya meza tunapokula.'],
 ];
 const HUS_S = [
   ['', 'Ndizi ziko juu ya meza.', ['Ndizi ziko juu meza.', 'M3_SAR_DROPYA_T9'], ['Ndizi ziko juu kwa meza.', 'M3_SAR_KWA_T9'], ['Ndizi ziko juu ya mezani.', 'M3_SAR_DOUBLENI_T9'], 'Tunasema "juu ya meza".'],

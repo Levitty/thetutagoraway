@@ -15,6 +15,7 @@ const NASAL = 'Neno hili lina sauti ya pua (m au n) mwanzoni; usiiache.';
 const VOWEL = 'Sikiliza irabu tena: usiongeze wala usipunguze irabu katika neno.';
 const NGAPOS = 'Kibainishi huwekwa pale tu sauti ng\' inaposikika, kama ng\'ombe; ngoma haina kibainishi.';
 const JOIN = 'Angalia neno moja na maneno mawili: "kwa sababu" ni maneno mawili, "barabara" ni neno moja.';
+const GUESS = 'Tabiri kwa kutumia dalili za kifungu.';
 const general = {
   M2_TAH_MT_T6: MT, M2_TAH_MT_T8: MT, M2_TAH_MT_T10: MT, M2_TAH_NASAL_T6: NASAL, M2_TAH_NASAL_T8: NASAL, M2_TAH_NASAL_T10: NASAL,
   M2_TAH_VOWEL_T6: VOWEL, M2_TAH_VOWEL_T8: VOWEL, M2_TAH_VOWEL_T10: VOWEL, M2_TAH_NGAPOS_T6: NGAPOS, M2_TAH_NGAPOS_T8: NGAPOS, M2_TAH_NGAPOS_T10: NGAPOS,
@@ -25,5 +26,7 @@ const general = {
   M2_SAR_NOUNOPP_T10: 'Kinyume cha kitendo ni kitendo kingine, si jina la mahali au la kitu.',
   M2_SAR_OPPADJ_T6: 'Soma sentensi tena na uchague neno linalolingana na maana yake.',
   M2_NAF_SPLIT_T4: 'Kitendo ni neno moja: ninakwenda, limefika, tulipanda.',
+  // no passage has a picture: predict from the text (blind reviews, Kiswahili G1-G3, 28 Nov 2026)
+  M2_UFM_GUESS_T1: GUESS, M2_UFM_GUESS_T3: GUESS, M2_UFM_GUESS_T5: GUESS, M2_UFM_GUESS_T7: GUESS, M2_UFM_GUESS_T9: GUESS,
 };
 export const { kw, feedbackOf, mc, choose, gap, spot, trio, duo, one, order, reading, readChoose, readType, outcomeLetters } = kit({ grade: 2, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general });

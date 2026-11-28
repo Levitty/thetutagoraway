@@ -110,13 +110,13 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   const spot = (pool, { topic, hints }) => (cskill) => {
     const four = shuffle(items(cskill, pool.filter(x => x.length > 2))).slice(0, 4);
     if (four.length < 4) return null;
-    const badAt = randInt(0, 3), bad = four[badAt], [wrong, code] = pick(bad.wrongs);
+    const badAt = randInt(0, 3), bad = four[badAt], [wrong, code, why] = pick(bad.wrongs);   // why: the item's own line, else the library's
     const say = (it, w) => noCue(fillIn(it.text, w));   // what a child wrote has no bracket cue in it
     const working = four.map((it, i) => ({ text: say(it, i === badAt ? wrong : it.right), ok: i !== badAt }));
     if (new Set(working.map(w => w.text)).size !== 4) return null;
     const p = person();
     return { question: `${p.name} aliandika sentensi nne ${topic}. Moja ina kosa. Ni ipi?`, working, sentences: true, mis: [code],
-      fix: `Kosa liko katika sentensi ya ${badAt + 1}. ${feedbackOf(cskill, code)} ${bad.because}`, steps: [`Sentensi sahihi ni: ${say(bad, bad.right)}`], hints };
+      fix: `Kosa liko katika sentensi ya ${badAt + 1}. ${why} ${bad.because}`, steps: [`Sentensi sahihi ni: ${say(bad, bad.right)}`], hints };
   };
   const kindOf = (name, tag) => (tag ? `${name}-${tag}` : ({ choose: 'choose', gap: 'type', spot: 'spot' })[name]);
   // The tap family and the typed family share no sentence (even and odd items of the pool), so the two never read alike.

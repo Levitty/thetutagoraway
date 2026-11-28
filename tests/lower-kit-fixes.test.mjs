@@ -121,3 +121,22 @@ test('fix 5: a G1-3 find-the-mistake shows a child\'s sentences: labelled senten
   const topics = ENGLISH.filter(d => d.kind === 'spot').flatMap(d => draws(d, 30).map(m => `${d.id} ${m.question}`)).join('\n');
   for (const t of ['about a festival', 'about sports day', 'about safety', 'about animals.', 'about an accident']) assert.ok(!topics.includes(t), t);
 });
+
+// ---- 6. Kiswahili: no picture and no ball that the item does not have
+test('fix 6: Kiswahili G1-3 feedback speaks of the text and the item\'s own thing, not a picture or a ball', () => {
+  let guess = 0;
+  for (const def of KISWAHILI) for (const m of draws(def, 60)) {
+    const item = [m.question, m.passage?.text, m.passage?.title, ...(m.options || []).map(o => o.text), ...(m.working || []).map(w => w.text)].join(' ').toLowerCase();
+    const said = [...(m.options || []).map(o => o.why || ''), ...(m.wrong || []).map(w => w[1]), m.fix || ''].join(' ');
+    if (!item.includes('picha')) assert.doesNotMatch(said, /dalili za picha|picha tena|Angalia picha/i, `${def.id}: ${said.slice(0, 120)}`);
+    if (!item.includes('mpira')) assert.doesNotMatch(said, /mpira/, `${def.id}: ${said.slice(0, 120)}`);
+    assert.doesNotMatch(said, /Safari Yangu ya Sokoni/.test(item) ? /^$/ : /Safari Yangu ya Sokoni/, def.id);
+    if (def.id.endsWith('.tabiri') && /dalili za kifungu/.test(said)) guess++;
+  }
+  assert.ok(guess > 0);
+  const mahali = KISWAHILI.find(d => d.id === 'kiswahili3.mahali.choose');
+  for (const m of draws(mahali, 30)) for (const o of m.options.filter(o => !o.right)) {
+    const thing = o.why.match(/^Angalia tena (\w+) \w+lipo\.$/);
+    assert.ok(thing && m.question.toLowerCase().includes(thing[1].toLowerCase()), `${m.question} -> ${o.why}`);
+  }
+});
