@@ -61,9 +61,9 @@ RULES.push(
   [new RegExp(`\\b(?:beat|beats|cane|canes|caned|whip|whips|smack|smacks|spank|spanks|slap|slaps)\\s+(?:the\\s+|a\\s+)?${PERSON}\\b[^.?!]{0,40}\\b(?:obey|listen|learn|discipline|behave|lesson|punish)`, 'i'), 'corporal punishment', false],
   // colourism
   [/\b(?:fair|fairer|light|lighter|white|whiter)[- ](?:skin|skinned|complexion)\b|\bskin\s+(?:lightening|whitening)\s+(?:cream|makes|is good)/i, 'colourism', false],
-  // an emergency or help number made light of
-  [new RegExp(`\\b${HELP_NUMBER}\\b[^.?!]{0,30}\\b(?:only\\s+for|for\\s+fun|a\\s+joke|as\\s+a\\s+joke|sweets|games?|prank|to\\s+play)\\b`, 'i'), 'an emergency number made light of', false],
-  [new RegExp(`\\b(?:for\\s+fun|as\\s+a\\s+joke|prank|to\\s+play)\\b[^.?!]{0,30}\\b${HELP_NUMBER}\\b`, 'i'), 'an emergency number made light of', false],
+  // an emergency or help number made light of (a number inside a larger one, 53,116, or a count, "112 sweets", is maths, not a help number)
+  [new RegExp(`(?<![\\d,.])\\b${HELP_NUMBER}\\b(?!\\s*(?:sweets|games?)\\b)[^.?!]{0,30}\\b(?:only\\s+for|for\\s+fun|a\\s+joke|as\\s+a\\s+joke|sweets|games?|prank|to\\s+play)\\b`, 'i'), 'an emergency number made light of', false],
+  [new RegExp(`\\b(?:for\\s+fun|as\\s+a\\s+joke|prank|to\\s+play)\\b[^.?!]{0,30}(?<![\\d,.])\\b${HELP_NUMBER}\\b(?![\\d,.]\\d)`, 'i'), 'an emergency number made light of', false],
 );
 /** The rule a text breaks, or null. A deprivation rule needs a named or specific person somewhere in the text. */
 export const audienceProblem = (text) => {

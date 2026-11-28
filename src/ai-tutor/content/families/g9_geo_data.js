@@ -370,9 +370,9 @@ export const FAMILIES = [
         w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `The large triangle is ${A} − ${a} = ${diff} cm longer.`, ok: false }, { text: `So x = ${b} + ${diff}.`, ok: true }, { text: `x = ${b + diff} cm`, ok: true }];
       } else if (kind === 'flip') {
         const f = round(a / A, 3);
-        w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `Scale factor = ${a} ÷ ${A} = ${f}.`, ok: near(f, k, 1e-3) }, { text: `x = ${b} × ${f}.`, ok: true }, { text: `x = ${round(b * f, 2)} cm`, ok: true }];
+        w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `The side x matches ${b}.`, ok: true }, { text: `Scale factor = ${a} ÷ ${A} = ${f}.`, ok: near(f, k, 1e-3) }, { text: `x = ${b} × ${f}.`, ok: true }, { text: `x = ${round(b * f, 2)} cm`, ok: true }];
       } else {
-        w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `Scale factor = ${A} ÷ ${a} = ${k}.`, ok: true }, { text: `x = ${b} ÷ ${k}.`, ok: false }, { text: `x = ${round(b / k, 2)} cm`, ok: true }];
+        w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `The side x matches ${b}.`, ok: true }, { text: `Scale factor = ${A} ÷ ${a} = ${k}.`, ok: true }, { text: `x = ${b} ÷ ${k}.`, ok: false }, { text: `x = ${round(b / k, 2)} cm`, ok: true }];
       }
       const fixes = { add: 'Similar triangles are enlarged by multiplying, not by adding the same length to every side.', flip: 'The scale factor was found the wrong way up. It is the large side ÷ the small side.', div: 'The scale factor is a multiplier for going to the large triangle. Multiply, do not divide.' };
       return { question: `Mutua finds the missing side x of two similar triangles. In the small triangle two sides are ${a} cm and ${b} cm. In the large triangle, the side that matches ${a} cm is ${A} cm, and x matches ${b} cm. Which step has the first mistake?`,

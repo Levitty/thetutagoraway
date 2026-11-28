@@ -117,7 +117,7 @@ function cubeTable(t, fn) {
 
 const CUBES = [
   fam({ id: 'g9.cubes.spot-negative', skill: 'G8_CUBES_CUBE_ROOTS', outcome: 'MATH.G9.NUMBER.CUBES_AND_CUBE_ROOTS.a', cskill: 'MATH.G9.NUMBER.CUBES_AND_CUBE_ROOTS.CUBE_BY_MULTIPLICATION', rung: 2, form: 'spot',
-    draw: () => { const n = randInt(2, 7), type = pick(['sq-sign', 'sign-slip', 'arith']); return type === 'arith' && n === 2 ? null : { n, type, who: person() }; },
+    draw: () => { const n = randInt(2, 7), type = pick(['sq-sign', 'sign-slip', 'sign-slip', 'arith']); return type === 'arith' && n === 2 ? null : { n, type, who: person() }; },
     make: ({ n, type, who }) => {
       const v1 = type === 'sq-sign' ? -n * n : type === 'arith' ? 2 * n : n * n;
       const v2 = type === 'sign-slip' ? n ** 3 : v1 * -n;

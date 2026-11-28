@@ -64,6 +64,8 @@ test('the safeguarding lint flags a person shown in want or harmed, and leaves c
     assert.ok(audienceProblem(t), t);
   for (const t of ['Ali beats the ox so it ploughs faster. Is this caring?', 'Beat the eggs until they are fluffy.', 'The eggs are beaten.',
     'Her heart is beating fast.', 'The beating of drums', 'Dial 999 in an emergency.', 'Jesus fed the hungry crowd.',
+    // Maths counts that happen to contain a help number (precheck false positives, merge of 28 Nov)
+    'She has 4 packets and 12 loose sweets, 112 sweets in all.', 'There are 53,116 sweets to share between 2 children.', 'Is 60,911 sweets an even number?',
     'A girl is beaten badly at home. Which right is broken?', 'Elias says a hard caning is good discipline. Which step has the mistake?',
     'He had no money and could not pay for his needs', 'Take waste to the dump or collection point.',
     // curriculum facts about causes and effects (Social Studies, Agriculture), animal stories and similes (builder-fixes review)

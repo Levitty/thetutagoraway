@@ -12,7 +12,7 @@ import { checkTextAnswer } from '../../src/ai-tutor/answerCheckText.js';
 import { textOf, senseFlags } from '../../engine/scripts/content_measures.mjs';
 import { audienceProblem } from './audience-lint.mjs';
 
-export const CHECKS = ['key', 'distractors', 'reading', 'ambiguity', 'units'];
+export const CHECKS = ['key', 'distractors', 'reading', 'ambiguity', 'units', 'audience'];
 
 // English problems (marker: 'text') are marked by answerCheckText.js: the Maths marker ignores articles, punctuation and word order.
 const marks = (x, p) => (p.marker === 'text' ? checkTextAnswer(x, p) : checkAnswerMatch(x, p));

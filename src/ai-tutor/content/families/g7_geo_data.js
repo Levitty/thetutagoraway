@@ -115,7 +115,7 @@ export const FAMILIES = [
 
   fam({ id: 'g7.angles.spot-cointerior', skill: 'G7_ANGLES', outcome: 'MATH.G7.GEOMET.ANGLES.c', cskill: 'MATH.G7.GEOMET.ANGLES.TRANSVERSAL_ANGLE_PAIRS', rung: 3, form: 'spot',
     draw: () => {
-      const a = pick([52, 58, 64, 68, 72, 76, 82]); const kind = pick(['rule', 'rule', 'arith']);
+      const a = pick([52, 58, 64, 68, 72, 76, 82]); const kind = pick(['rule', 'arith']);
       const R = kind === 'rule' ? pick([360, 90]) : 180;
       const slip = pick([10, -10, 20]);
       const v = kind === 'rule' ? R - a : 180 - a + slip;
