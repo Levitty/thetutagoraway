@@ -84,3 +84,21 @@ test('fix 3: the Kiswahili frames with one right answer are typed gaps, marked c
     }
   }
 });
+
+// ---- 4. The in-text lead says "find the answer in it" only when the answer is written there
+test('fix 4: the English G1-3 reading lead fits the question (predictions, feelings, meanings are not in the sentence)', () => {
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let find = 0, plain = 0;
+  for (const def of ENGLISH.filter(d => d.kind === 'in-text')) for (const m of draws(def, 60)) {
+    const lead = m.question.match(/^Read (this sentence|these sentences)(, then find the answer in (it|them))?: "([^"]*)"/);
+    if (!lead) continue;
+    const right = m.options.find(o => o.right).text.replace(/[.!?]+$/, '');
+    const inIt = new RegExp(`(^|[^A-Za-z'])${esc(right)}([^A-Za-z']|$)`, 'i').test(lead[4]);
+    if (lead[2]) { find++; assert.ok(inIt, `${def.id}: says the answer is in the text, but "${right}" is not: ${m.question}`); }
+    else { plain++; assert.ok(!inIt, `${def.id}: ${m.question}`); }
+  }
+  assert.ok(find > 100 && plain > 100, `${find} find, ${plain} plain`);
+  // the review's cases
+  const q = (id) => draws(ENGLISH.find(d => d.id === id), 40).map(m => m.question);
+  for (const id of ['english1.predict.text', 'english1.word-context.text']) assert.ok(q(id).every(t => !/find the answer/.test(t)), id);
+});

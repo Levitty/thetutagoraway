@@ -62,10 +62,19 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const steps = (it) => [it.because, `The answer is "${it.right}".`];
 
   // a tap question: up to three options
-  // lead: words put before a question that starts "Read:" (the in-text family reads a sentence first, then asks)
+  // lead: the in-text family puts a lead before a question that starts "Read:" (it reads a sentence first, then asks).
+  // "then find the answer in it" only when the answer is written there: a prediction, a feeling, a word's meaning or a
+  // lesson is not, so those read "Read this sentence:" (blind reviews, English G1-G3, 28 Nov 2026).
+  const readLead = (text, right) => {
+    const said = (text.match(/^Read: "([^"]*)"/) || [, ''])[1];
+    const many = said.split(/(?<=[.!?])\s+(?=\S)/).length > 1;
+    const word = String(right).trim().replace(/[.!?]+$/, '');
+    const inIt = word && new RegExp(`(^|[^A-Za-z'])${esc(word)}([^A-Za-z']|$)`, 'i').test(said);
+    return `Read ${many ? 'these sentences' : 'this sentence'}${inIt ? `, then find the answer in ${many ? 'them' : 'it'}` : ''}:`;
+  };
   const choose = (pool, { stem, hints, lead }) => (cskill) => {
     const it = pick(pool.map(x => parse(cskill, x)));
-    if (lead && it.text.startsWith('Read: ')) it.text = `${lead} ${it.text.slice(6)}`;
+    if (lead && it.text.startsWith('Read: ')) it.text = `${readLead(it.text, it.right)} ${it.text.slice(6)}`;
     const options = choices(it.right, shuffle(it.wrongs).slice(0, 2));
     if (!options) return null;
     return { question: blankOf(it.text) ? `${stem} "${it.text}"` : it.text, options, instruction: 'Choose the best answer.', hints, steps: steps(it) };
@@ -111,7 +120,7 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
     const out = [];
     let oi = 0;
     if (ask) out.push(fam(id('choose'), cskill, 'choose', 'direct', 1, choose(ask, { stem, hints: h }), oi++));
-    if (text) out.push(fam(id('text'), cskill, 'in-text', 'word', 2, choose(text, { stem, hints: h, lead: 'Read this sentence, then find the answer in it:' }), oi++));
+    if (text) out.push(fam(id('text'), cskill, 'in-text', 'word', 2, choose(text, { stem, hints: h, lead: true }), oi++));
     if (gap) {
       out.push(fam(id('gap'), cskill, 'gap-choose', 'direct', ask ? 2 : 1, choose(gap, { stem, hints: h }), oi++));
       if (withTyped) out.push(fam(id('type'), cskill, 'type', 'direct', 2, typed(gap, { hints: h }), oi++, { thinOk: true }));
