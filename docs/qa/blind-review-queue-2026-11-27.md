@@ -102,6 +102,26 @@ Verdicts: docs/qa/blind-review/<subject>-g<N>.json. Sign-off sheets (Decision co
 3. Kiswahili Grade 7: all 21 find-the-mistake families built by S() (kiswahili_g7_lib.js) put the false step last every time.
 4. Maths g5c and g6d find-the-mistake families start with 'Practising "<skill name>":', added only to satisfy the quality gate (g5c_lib.js line 91, g6d_lib.js line 41).
 
+## Done 28 Nov (branch qa/blind-review-nov28-lang)
+
+| Subject | Grade | Families reviewed | Keep | Fix | Drop | Wrong or non-unique key | Already fixed by qa/builder-fixes | Summary |
+|---|---|---|---|---|---|---|---|---|
+| Kiswahili | G8 | 155 | 97 | 58 | 0 | 3 | 26 | docs/qa/blind-review-kiswahili-g8-2026-11-28.md |
+| Kiswahili | G9 | 92 | 39 | 53 | 0 | 6 | 21 | docs/qa/blind-review-kiswahili-g9-2026-11-28.md |
+| English | G7 (19 Nov wave) | 3 | 0 | 3 | 0 | 0 | 0 | docs/qa/blind-review-english-g7-2026-11-28.md |
+| English | G8 | 131 | 105 | 26 | 0 | 8 | 16 | docs/qa/blind-review-english-g8-2026-11-28.md |
+| English | G9 | 139 | 72 | 67 | 0 | 21 | 22 | docs/qa/blind-review-english-g9-2026-11-28.md |
+| **All** | | **520** | **313** | **207** | **0** | **38** | **85** | |
+
+A family marked "fixed by builder-fixes" is kept: its only finding goes away when qa/builder-fixes is merged (S() false step always last; uncued typed gaps; library lines naming other items).
+
+**Cross-cutting, worth one fix each (28 Nov):**
+1. S() in kiswahili_g8_lib.js, kiswahili_g9_lib.js and english_g9_lib.js codes every direct and story wrong answer by its column and shows that code's library line, which is the worked example of one row. A child who picks "yule" for "huyu" reads "Sisi ni nafsi ya kwanza wingi."; the misconception evidence is filed under the wrong code too. 130 families. Not fixed by builder-fixes (no quoted word for feedback_fit.js). The Grade 7 S() kits in other subjects likely share it; not checked.
+2. core.js asQuestion() adds "?" only after ".", "?" or "!", not after a closing quotation mark, so English items written '... "Homework does not help anyone." Which is the polite way to disagree.' end with a full stop (English G8 a.js 9 families, English G7 wave 2).
+3. english_g9_passages.js: about 17 keys cut off mid-phrase ("The writer suggests.", "a deep hole drilled", "People are discussing whether."), drawn by 18 reading families.
+4. R() in kiswahili_g8_reading.js and kiswahili_g9_reading.js splits texts by position, not kind, so one family of each of the persuasion, debate and instructions skills never sees a text of that kind.
+5. Whitestar audience: the English G8 passage "The Boy Who Sold Mandazi" (a boy pays his exam fees by hawking, then a bursary) is in all nine story "a" families; plus a handful of hungry or poverty lines in all five grades, each rewritten in its family.
+
 ## Still to do (no blind review yet)
 
-Kiswahili G8 (155), G9 (92), G1-G3 (245); English G1-G3 (383), G7 wave (3), G8 (131), G9 (139); Mathematics G1-G3 (64), G7 (211), G8 (178), G9 (209); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). About 3,300 families.
+Kiswahili G1-G3 (245); English G1-G3 (383); Mathematics G1-G3 (64), G7 (211), G8 (178), G9 (209); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). About 2,800 families (Kiswahili G8-G9 and English G7 wave, G8, G9 were done on 28 Nov).

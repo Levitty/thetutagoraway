@@ -68,6 +68,8 @@ P(`| Fix (corrected text below) | ${by('fix').length} |`);
 P(`| Drop | ${by('drop').length} |`);
 P(`| **Reviewed** | **${fams.length}** |`);
 P();
+const bf = fams.filter(x => x.builder === 'fixed');
+if (bf.length) { P(`Fixed by the qa/builder-fixes branch once it is merged (no change to the family itself): **${bf.length}** of the families above, marked "fixed by builder-fixes" below.`); P(); }
 P(`Wrong or non-unique keys found: **${wrongKey.length}**.`);
 P();
 const section = (title, rows, intro) => {
@@ -103,6 +105,6 @@ const md = resolve(root, `docs/qa/blind-review-${subject}-g${grade}-${data.date}
 writeFileSync(md, out.join('\n'));
 
 const rows = [['Family', 'Grade', 'Subject', 'Blind verdict', 'Key check', 'Blind reason', 'Corrected text', 'Decision', 'Comment', 'Reviewer', 'Date']];
-for (const v of fams) rows.push([v.id, `Grade ${grade}`, name, v.verdict, v.key === 'wrong' ? 'WRONG' : 'right', v.reason || '', v.fix || '', '', '', '', '']);
+for (const v of fams) rows.push([v.id, `Grade ${grade}`, name, v.verdict, v.key === 'wrong' ? 'WRONG' : 'right', [v.builder === 'fixed' ? `(fixed by builder-fixes) ${v.note || ''}`.trim() : '', v.reason || ''].filter(Boolean).join(' '), v.fix || '', '', '', '', '']);
 writeFileSync(resolve(root, `docs/qa/blind-review/${subject}-g${grade}-sign-off.xlsx`), writeXlsx(rows, { lists: { 7: ['OK', 'Change', 'Drop'] }, widths: [34, 9, 12, 10, 9, 50, 60, 10, 30, 12, 11] }));
 console.log(`${name} G${grade}: ${fams.length} families (keep ${by('keep').length}, fix ${by('fix').length}, drop ${by('drop').length}, wrong keys ${wrongKey.length}) -> ${md.replace(root + '/', '')}`);

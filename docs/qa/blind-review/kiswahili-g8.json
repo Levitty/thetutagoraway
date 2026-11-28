@@ -1,0 +1,913 @@
+{
+ "subject": "kiswahili",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every row of kiswahili_g8_a.js, _b.js, _c.js, every case of the shared kiswahili_q_kit.js builders they call, all four reading passages and three listening scripts of kiswahili_g8_passages.js read and answered before the key; every family drawn 80 times on main with the feedback a child reads, and the S() and feedback families drawn again on qa/builder-fixes; Kiswahili sanifu and ngeli agreement checked; no paid calls). A native Kiswahili teacher must still confirm",
+ "scope": "All 155 Grade 8 Kiswahili families (none had a blind review), as they are on main.",
+ "notes": [
+  "Wrong keys: the I-ZI ngeli families treat \"ndege\" (bird) as I-ZI (\"Ndege zinaruka\"), but by agreement a bird is A-WA (\"ndege wanaruka\"); the direct, story and spot families each carry it, so one wrong option is right and one false step is true.",
+  "Not fixed by builder-fixes, one change: S() in kiswahili_g8_lib.js codes every direct and story wrong answer by its column and shows that code's library line, which is one row's worked example. So in 42 families a child who picks the wrong answer reads a sentence about another word, and the misconception evidence is filed under the wrong code. Each of those families is marked fix for this alone unless it has an item finding too.",
+  "Fixed by builder-fixes: the 21 S() find-the-mistake families put the false step last every time and repeat step 1 before the question; the matamshi and hadithi library lines carry English glosses and words from other items. These are marked \"fixed by builder-fixes\" and kept.",
+  "Reading: R() in kiswahili_g8_reading.js splits texts by position, not kind, so the persuasion, debate and instructions skills each get one family that never sees a text of that kind.",
+  "Whitestar audience: three items lean on hunger or loss (food aid for a village, \"Sikula chochote tangu asubuhi\", a hut swept away); rewritten. Kept with a teacher note: the generous tortoise who feeds hungry animals, parents quarrelling, fees as a barrier.",
+  "Sanifu: \"gari la ghali\" in a tongue twister; the hali/wakati label in mt.direct; viwakilishi vs vivumishi vimilikishi contradict between vm and vk."
+ ],
+ "families": [
+  {
+   "id": "kiswahili8.vn.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vn.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vn.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.vu.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vu.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family.",
+   "note": "\"Nini kiko mezani?\" is colloquial; \"Kipi kiko mezani?\" or \"Kuna nini mezani?\" is more natural. Teacher to confirm."
+  },
+  {
+   "id": "kiswahili8.vu.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.vm.direct",
+   "verdict": "fix",
+   "reason": "Viwakilishi family, but \"Kamilisha: kitabu ___ (changu/wangu)\" and \"nyumba ___ (yake/chake)\" use the possessive after a noun, which is a kivumishi kimilikishi; the vivumishi family kiswahili8.vk calls \"changu\" in \"kitabu changu\" a kivumishi. A teacher will see the two contradict. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "Rows 3 and 4 as pronouns: \"Vitabu vyako ni vipya; ___ ni vya zamani. Chagua kiwakilishi kimilikishi.\" key \"vyangu\", wrong \"changu\", \"wangu\", \"zangu\"; \"Nyumba yetu ni ndogo; ___ ni kubwa.\" key \"yao\", wrong \"chao\", \"wao\", \"lao\". Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vm.story",
+   "verdict": "fix",
+   "reason": "Same mix-up: \"Kitabu ___.\" and \"Kikombe ___.\" keyed \"changu\"/\"chetu\" are vivumishi vimilikishi after a noun, not viwakilishi; row 5 repeats a direct row. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "\"Achieng anaonyesha vitabu viwili: \\\"Hiki ni chako, ___ ni kile.\\\" Chagua kiwakilishi kimilikishi.\" key \"changu\", wrong \"mwenyewe\", \"wenyewe\", \"nani\"; \"Watoto wanaonyesha kikombe chao: \\\"___ ni kikubwa kuliko chenu.\\\"\" key \"Chetu\", wrong \"Mwenyewe\", \"Wenyewe\", \"Changu\"; replace row 5 with \"Juma anasema kalamu yake imepotea: \\\"___ imepotea, nipe yako.\\\"\" key \"Yangu\", wrong \"Mwenyewe\", \"Changu\", \"Wangu\". Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vm.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.mt.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family.",
+   "note": "\"Katika \\\"Alifika\\\", ni hali gani?\" is keyed with a wakati (\"wakati uliopita rahisi\"); \"ni wakati gani?\" reads better."
+  },
+  {
+   "id": "kiswahili8.mt.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.mt.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.tw.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.tw.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.tw.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.vv.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vv.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vv.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.vk.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vk.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vk.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.mm.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.mm.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.mm.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.hr.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.hr.story",
+   "verdict": "fix",
+   "reason": "\"Mwalimu anaandika neno kwa upande mwingine wa bahari\" reads as writing on the other side of the sea; \"Hodi___ Chagua alama ya kawaida\" is vague. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "\"Mwalimu anaandika neno lenye maana ya upande wa pili wa bahari. Ni lipi sahihi?\" and \"Mgeni anagonga mlango na kuita. Atasema \\\"Hodi___\\\" Chagua alama inayofaa.\" Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.hr.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.gi.direct",
+   "verdict": "fix",
+   "reason": "\"Ndege\" (a bird) is animate and takes A-WA agreement: \"Ndege wanaruka\" is good Kiswahili, so the wrong option \"Ndege wanaruka\" is right and the key \"Ndege zinaruka\" is right only for aeroplanes. The hint also lists ndege among I-ZI nouns. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "Replace the ndege row: \"Chagua sentensi sahihi ya wingi kuhusu kalamu.\" key \"Kalamu zimepotea.\", wrong \"Kalamu imepotea.\", \"Kalamu wamepotea.\", \"Kalamu yamepotea.\"; hint h[1] \"Nyumba, meza na kalamu ni za I-ZI.\" Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family.",
+   "key": "wrong"
+  },
+  {
+   "id": "kiswahili8.gi.story",
+   "verdict": "fix",
+   "reason": "Key \"ndege\" for \"Ni neno lipi ni la ngeli ya I-ZI?\" is wrong under upatanisho (ndege the bird is A-WA). Also \"Nyumba ___ nzuri.\" keyed \"i\" and \"zi\" (\"Nyumba i nzuri\", \"Nyumba zi nzuri\") is not standard: the copula is \"ni\"; and \"Meza ___ vunjika\", \"Barua ___ fika\" leave out the tense, so \"zi\"/\"i\" make \"zi vunjika\", \"i fika\". Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "Rows: \"Nyumba ___napendeza. Chagua kiambishi cha upatanisho kwa umoja.\" (i); \"Nyumba ___napendeza. Chagua kiambishi cha upatanisho kwa wingi.\" (zi); \"Ni neno lipi ni la ngeli ya I-ZI?\" key \"barua\", wrong \"mtoto\", \"kitabu\", \"jicho\"; \"Meza ___mevunjika. Chagua kiambishi kwa wingi.\" (zi); \"Barua ___mefika. Chagua kiambishi kwa umoja.\" (i). Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family.",
+   "key": "wrong"
+  },
+  {
+   "id": "kiswahili8.gi.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Row 3 marks \"Kwa hiyo ni ya A-WA\" as the false step for \"Ndege huruka\", but a bird is A-WA by agreement (ndege wanaruka): the step marked false is true. (Step position and stem prefix are fixed by builder-fixes.)",
+   "fix": "Row 3: \"Hatua 1: Kalamu hutumika kuandika.\" \"Hatua 2: Ni nomino ya I-ZI.\" \"Hatua 3: Kwa hiyo ni ya A-WA.\" fix \"Kalamu ni ya I-ZI.\""
+  },
+  {
+   "id": "kiswahili8.gu.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.gu.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.gu.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.bh.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.bh.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.bh.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.ba.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ba.story",
+   "verdict": "fix",
+   "reason": "\"Kijiji kinaomba msaada wa chakula kwa kamishna\" is a food-aid (hunger) example, against the Whitestar audience rule. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "\"Klabu ya mazingira ya shule inaomba miche ya miti kutoka kwa Afisa wa Misitu. Ni salamu ipi inafaa?\" key \"Mheshimiwa Afisa,\", wrong \"Mpendwa rafiki,\", \"Habari yako rafiki,\", \"Mambo vipi Afisa,\"; in row 2 \"jina la kamishna\" becomes \"jina la afisa\". Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ba.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.vt.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vt.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.vt.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.kt.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.kt.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.kt.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.sc.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.sc.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.sc.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.ut.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ut.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ut.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.ud.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ud.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ud.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.ut2.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ut2.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.ut2.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.bp.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.bp.story",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.bp.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.uf.direct",
+   "verdict": "fix",
+   "reason": "Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.uf.story",
+   "verdict": "fix",
+   "reason": "\"Ni sentensi ipi ni ufupisho wa aya kuhusu maji?\" gives no aya, so it cannot be summarised (the key is a guess at a general truth); rows 1 and 4 state the habari kuu in the question. Also: Wrong-answer feedback names another item: S() in kiswahili_g8_lib.js codes each wrong answer by its column, not by what it reveals, and adds that code's library line, which is the worked example of one row (a child who picks \"yule\" for \"huyu\" reads \"Sisi ni nafsi ya kwanza wingi.\"). Not fixed by builder-fixes (no quoted word for feedback_fit.js to catch). The question and key are sound.",
+   "fix": "Row 5: \"Aya: \\\"Watu hunywa maji kila siku. Mimea huhitaji maji ili ikue. Wanyama nao hufa bila maji.\\\" Ni sentensi ipi ni ufupisho wa aya hii?\" key \"Viumbe vyote huhitaji maji ili kuishi.\", wrong \"Watu hunywa maji kila siku.\", \"Mimea pekee huhitaji maji.\", \"Maji yalimwagika jana.\"; row 1: \"Aya: \\\"Mvua ikinyesha, mahindi hukua haraka. Maharagwe huchanua. Mashamba hujaa majani mabichi.\\\" Habari kuu ni ipi?\" key \"mvua ina faida kwa mazao\". Also: In S() (kiswahili_g8_lib.js) stop adding the M_KS8_ library line to a direct or story wrong answer: show the family reason (h[1]) plus one line built from the row (\"Jibu ni \\\"<right>\\\", si \\\"<wrong>\\\".\"), or let each row name the code of each wrong answer ([wrong, code]) so the line and the evidence fit. One change fixes every S() direct and story family."
+  },
+  {
+   "id": "kiswahili8.uf.spot",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: S() put the false step last (Hatua 3) in every draw and the stem repeated step 1 before the question; movable sp() in qa/builder-fixes moves the false step and drops the prefix."
+  },
+  {
+   "id": "kiswahili8.read.habari.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.habari.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.matukio.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.matukio.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.utabiri.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.utabiri.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.msamiati.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.msamiati.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ufahamu5.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ufahamu5.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ushawishi.a",
+   "verdict": "fix",
+   "reason": "RS_USHAWISHI (reading persuasive text) draws only \"Kituo Safi cha Kitale\" (a narrative) and \"Akiba: Nyumbani au Benki?\" (a debate); no question asks about persuasion. The persuasive text \"Usisahau Stakabadhi\" goes only to ushawishi.b.",
+   "fix": "In R() pick texts by kind for this skill (kind \"ushawishi\" for both halves, split by question type), or write a second persuasive text for half a."
+  },
+  {
+   "id": "kiswahili8.read.ushawishi.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.mjadala.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.mjadala.b",
+   "verdict": "fix",
+   "reason": "RS_MJADALA (reading a debate) draws only \"Dozi ya Mwisho\" and \"Usisahau Stakabadhi\"; the debate text \"Akiba: Nyumbani au Benki?\" goes only to mjadala.a.",
+   "fix": "In R() pick texts by kind for this skill (kind \"mjadala\"), or write a second debate text for half b."
+  },
+  {
+   "id": "kiswahili8.read.ujumbe.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ujumbe.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ufupisho.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.ufupisho.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.sikiujumbe.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.sikiujumbe.b",
+   "verdict": "fix",
+   "reason": "The listening text \"Usalama Jikoni\" ctx row \"Neno \\\"alimzuia\\\" lina maana gani?\" is keyed \"alimzuia asifanye jambo hatari\": the key repeats the word it defines. The \"kwa bahati nzuri\" row has two near-identical wrongs (\"kwa makusudi\" and \"kwa makusudi na mapema\").",
+   "fix": "kiswahili8_passages.js, jiko ctx: key \"alimshika na kumkataza asiguse sufuria\"; second row wrong 4 \"jambo lilitokea kwa sababu ya hasira\"."
+  },
+  {
+   "id": "kiswahili8.read.sikihabari.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.sikihabari.b",
+   "verdict": "fix",
+   "reason": "The listening text \"Usalama Jikoni\" ctx row \"Neno \\\"alimzuia\\\" lina maana gani?\" is keyed \"alimzuia asifanye jambo hatari\": the key repeats the word it defines. The \"kwa bahati nzuri\" row has two near-identical wrongs (\"kwa makusudi\" and \"kwa makusudi na mapema\").",
+   "fix": "kiswahili8_passages.js, jiko ctx: key \"alimshika na kumkataza asiguse sufuria\"; second row wrong 4 \"jambo lilitokea kwa sababu ya hasira\"."
+  },
+  {
+   "id": "kiswahili8.read.maagizo.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.read.maagizo.b",
+   "verdict": "fix",
+   "reason": "A \"kusikiliza maagizo\" family whose only text is \"Usalama Jikoni\", a story with a warning, not a set of instructions (R() splits the three listening texts by position, so maagizo.b never gets the maagizo text). Its ctx row also defines \"alimzuia\" with \"alimzuia\".",
+   "fix": "In R() (kiswahili_g8_reading.js) let LS_MAAGIZO draw only texts of kind \"maagizo\", or add a second maagizo script (for example \\\"Maagizo ya Kuzima Moto Jikoni\\\": kwanza zima jiko, pili funika sufuria kwa mfuniko, tatu usimwage maji kwenye mafuta yanayowaka, mwisho piga simu 999); and kiswahili8_passages.js, jiko ctx: key \"alimshika na kumkataza asiguse sufuria\"; second row wrong 4 \"jambo lilitokea kwa sababu ya hasira\"."
+  },
+  {
+   "id": "kiswahili8.mahojiano.kujibu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.mahojiano.kujibu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.matamshi.ghg.choose",
+   "verdict": "fix",
+   "reason": "The tongue twister \"Ghafla Ghalib aliona gari la ghali ghalani.\" has \"gari la ghali\", which is not standard (\"ghali\" takes no agreement: \"gari ghali\"). The library lines with English glosses (\"a language\", \"not a Kiswahili word\") are fixed by builder-fixes.",
+   "fix": "\"Ghafla Ghalib aliona gari ghali ghalani.\"",
+   "note": "fixed by builder-fixes: the M8_MAT_ lines that carry English glosses and other words are cut by feedback_fit.js."
+  },
+  {
+   "id": "kiswahili8.matamshi.ghg.spot",
+   "verdict": "fix",
+   "reason": "The same twister (\"gari la ghali\") is shown as a right answer in the working.",
+   "fix": "\"Ghafla Ghalib aliona gari ghali ghalani.\""
+  },
+  {
+   "id": "kiswahili8.matamshi.chsh.choose",
+   "verdict": "fix",
+   "reason": "\"Sikula ___ tangu asubuhi.\" (I have not eaten anything since morning) is a hungry-child line, against the Whitestar audience rule. Library lines with English glosses (\"lying on one's back\", \"a shawl\") are fixed by builder-fixes.",
+   "fix": "\"Sikununua ___ sokoni leo.\" (chochote)",
+   "note": "fixed by builder-fixes: the M8_MAT_ lines with English glosses are cut by feedback_fit.js."
+  },
+  {
+   "id": "kiswahili8.matamshi.chsh.spot",
+   "verdict": "fix",
+   "reason": "Same \"Sikula ___ tangu asubuhi.\" item appears in the working.",
+   "fix": "\"Sikununua ___ sokoni leo.\" (chochote)"
+  },
+  {
+   "id": "kiswahili8.hadithi.mighani.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.hadithi.mighani.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hadithi.hurafa.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.hadithi.hurafa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hadithi.visasili.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.hadithi.visasili.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hadithi.wahusika.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "The Mzee Busara fable has animals \"wenye njaa\"; it is about generosity among animals, not a hungry child, so kept; teacher to confirm against the audience rule."
+  },
+  {
+   "id": "kiswahili8.hadithi.wahusika.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hadithi.lugha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hadithi.lugha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.husishi.upweke.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.husishi.upweke.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.husishi.familia.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Row 1 (a friend says his parents quarrel at home) is sensitive; fine for usikilizaji husishi, but a teacher should confirm."
+  },
+  {
+   "id": "kiswahili8.husishi.familia.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.papo.kwahapo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.papo.kwahapo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.vidokezo.hoja.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "\"karo isiwe kizuizi\" and \"bila kujali hali ya wazazi wake\" lean towards fees as a barrier; acceptable as a rights topic, teacher to confirm for Whitestar."
+  },
+  {
+   "id": "kiswahili8.vidokezo.hoja.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.sauti.mitaro.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.sauti.mitaro.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.sauti.lishe.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.sauti.lishe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.matini.haki.choose",
+   "verdict": "keep",
+   "reason": "",
+   "builder": "fixed",
+   "note": "fixed by builder-fixes: a library line quoting a word from another item (\"Paukwa!\", \"Fumo Liyongo\", \"rasilimali\", \"dhuluma\") is cut by feedback_fit.js when it does not fit."
+  },
+  {
+   "id": "kiswahili8.matini.haki.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.ufupisho.kifungu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.ufupisho.kifungu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.utanzu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.utanzu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.maudhui.choose",
+   "verdict": "fix",
+   "reason": "The invented summary says only that Mzee Tamaa cuts the forest \"kwa faida yake\"; nothing in it is ufisadi (corruption), yet the key for maudhui (\"uharibifu wa mazingira na ufisadi\") and dhamira (\"... kupinga ufisadi\") needs it.",
+   "fix": "TAMTHILIA in kiswahili_g8_c.js: \"Tamthilia fupi \\\"Kilio cha Msitu\\\": Mzee Tamaa, kwa hongo aliyopewa na wafanyabiashara wa mbao, anakata msitu wa kijiji; Bi. Zuhura anaongoza wanakijiji kuzuia malori ya mbao, na msitu unalindwa.\""
+  },
+  {
+   "id": "kiswahili8.tamthilia.maudhui.spot",
+   "verdict": "fix",
+   "reason": "The invented summary says only that Mzee Tamaa cuts the forest \"kwa faida yake\"; nothing in it is ufisadi (corruption), yet the key for maudhui (\"uharibifu wa mazingira na ufisadi\") and dhamira (\"... kupinga ufisadi\") needs it.",
+   "fix": "TAMTHILIA in kiswahili_g8_c.js: \"Tamthilia fupi \\\"Kilio cha Msitu\\\": Mzee Tamaa, kwa hongo aliyopewa na wafanyabiashara wa mbao, anakata msitu wa kijiji; Bi. Zuhura anaongoza wanakijiji kuzuia malori ya mbao, na msitu unalindwa.\""
+  },
+  {
+   "id": "kiswahili8.tamthilia.mandhari.choose",
+   "verdict": "fix",
+   "reason": "\"Mandhari ya kampeni za uchaguzi yana umuhimu gani?\" is keyed \"yanaeleza kwa nini viongozi walinyamaza mbele ya Mzee Tamaa\", but the PLOTI summary never mentions viongozi, so the key cannot be read from the text.",
+   "fix": "PLOTI: \"Tamthilia fupi: wakati wa kampeni za uchaguzi katika kijiji cha Msitu Mweusi, Mzee Tamaa anaanza kukata msitu; viongozi wanaotaka kura na fedha zake wanakaa kimya; Bi. Zuhura anawaamsha wanakijiji; wanazuia malori ya mbao; msitu unalindwa.\""
+  },
+  {
+   "id": "kiswahili8.tamthilia.mandhari.spot",
+   "verdict": "fix",
+   "reason": "\"Mandhari ya kampeni za uchaguzi yana umuhimu gani?\" is keyed \"yanaeleza kwa nini viongozi walinyamaza mbele ya Mzee Tamaa\", but the PLOTI summary never mentions viongozi, so the key cannot be read from the text.",
+   "fix": "PLOTI: \"Tamthilia fupi: wakati wa kampeni za uchaguzi katika kijiji cha Msitu Mweusi, Mzee Tamaa anaanza kukata msitu; viongozi wanaotaka kura na fedha zake wanakaa kimya; Bi. Zuhura anawaamsha wanakijiji; wanazuia malori ya mbao; msitu unalindwa.\""
+  },
+  {
+   "id": "kiswahili8.tamthilia.wahusika.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.wahusika.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.mbinu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.tamthilia.mbinu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.barua.shukrani.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.barua.shukrani.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.barua.msaada.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "refLong says \"shule yetu haina vitabu vya kutosha\"; standard KCSE letter topic, kept."
+  },
+  {
+   "id": "kiswahili8.barua.msaada.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.kubuni.wazokuu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.kubuni.wazokuu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.kubuni.mbinu.choose",
+   "verdict": "fix",
+   "reason": "\"Machozi yalinitiririka nilipoona kibanda chetu kikisombwa na maji\" (our hut swept away) is a poverty and loss image, against the Whitestar audience rule.",
+   "fix": "\"Machozi yalinitiririka nilipoona bustani ya maua ya mama ikisombwa na maji.\""
+  },
+  {
+   "id": "kiswahili8.kubuni.mbinu.spot",
+   "verdict": "fix",
+   "reason": "Same \"kibanda chetu kikisombwa\" sentence can appear in the working.",
+   "fix": "\"Machozi yalinitiririka nilipoona bustani ya maua ya mama ikisombwa na maji.\""
+  },
+  {
+   "id": "kiswahili8.kubuni.aya.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.kubuni.aya.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.mdokezo.insha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.mdokezo.insha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.tamathali.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.tamathali.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.vipengele.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.vipengele.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.mahali.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelezo.mahali.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelekezo.kupika.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelekezo.kupika.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelekezo.simu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.maelekezo.simu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hotuba.maji.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.hotuba.maji.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.baruapepe.ofisi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili8.baruapepe.ofisi.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
