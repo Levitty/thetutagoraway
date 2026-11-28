@@ -1,0 +1,801 @@
+{
+ "subject": "kiswahili",
+ "grade": 7,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every direct and story row in kiswahili_g7_a.js to _c.js, every pool in kiswahili_g7_d.js and the first passages of kiswahili_g7_passages.js read and answered before the key; spot keys drawn and counted; no paid calls). A native Kiswahili teacher must still confirm.",
+ "scope": "All 151 Grade 7 Kiswahili families (none had a blind review). The reading families on kiswahili_g7_passages.js were checked on two of the eight passages only.",
+ "notes": [
+  "No wrong single key was found in the direct and story rows, but two have a second right option (vishirikishi \"ni/si\"; an ufupisho question with no paragraph).",
+  "All 21 find-the-mistake families built by S() put the false step last, every time: a child can answer by position. One change in kiswahili_g7_lib.js fixes all of them.",
+  "The novela, nyimbo, insha and barua pools (kiswahili_g7_d.js) are rich and in good standard Kiswahili; the one factual slip is a made-up methali."
+ ],
+ "families": [
+  {
+   "id": "kiswahili7.np.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.np.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.np.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.nm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nm.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.nw.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nw.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nw.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.ny.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ny.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ny.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.nk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nk.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nk.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.vv.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.vv.story",
+   "verdict": "fix",
+   "reason": "\"Nilikuwa nikilima. Kitenzi kikuu ni kipi?\" offers both \"nilikuwa\" and \"Nilikuwa\" as options: the same word twice.",
+   "fix": "Replace \"Nilikuwa\" with \"hakuna\"."
+  },
+  {
+   "id": "kiswahili7.vv.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.vs.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.vs.story",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Kamilisha: Juma ___ mwanafunzi mzuri.\" is keyed \"ni\", but \"si\" (Juma is not a good pupil) is also good Kiswahili.",
+   "fix": "\"Kamilisha: Juma ___ mwanafunzi mzuri; anafaulu na ana adabu.\" (key ni)."
+  },
+  {
+   "id": "kiswahili7.vs.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.ga.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ga.story",
+   "verdict": "fix",
+   "reason": "Several frames already carry the full verb, so the keyed prefix makes no sentence: \"Mwalimu ___ anafundisha\" (a + anafundisha), \"Miti ___ imekatwa\", \"Kikombe ___ kimevunjika\", \"Jino ___ linauma\"; and \"Mlima ___ mrefu\" with \"u\" is not standard Kiswahili.",
+   "fix": "Blank the prefix inside the verb, as Grade 6 does: \"Mwalimu ___nafundisha\" (a), \"Miti ___mekatwa\" (i), \"Kikombe ___mevunjika\" (ki), \"Jino ___nauma\" (li), \"Mlima ___meporomoka\" (u)."
+  },
+  {
+   "id": "kiswahili7.ga.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.gk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.gk.story",
+   "verdict": "fix",
+   "reason": "Several frames already carry the full verb, so the keyed prefix makes no sentence: \"Mwalimu ___ anafundisha\" (a + anafundisha), \"Miti ___ imekatwa\", \"Kikombe ___ kimevunjika\", \"Jino ___ linauma\"; and \"Mlima ___ mrefu\" with \"u\" is not standard Kiswahili.",
+   "fix": "Blank the prefix inside the verb, as Grade 6 does: \"Mwalimu ___nafundisha\" (a), \"Miti ___mekatwa\" (i), \"Kikombe ___mevunjika\" (ki), \"Jino ___nauma\" (li), \"Mlima ___meporomoka\" (u)."
+  },
+  {
+   "id": "kiswahili7.gk.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.vn.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.vn.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.vn.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.ka.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ka.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ka.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.st.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.st.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.st.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.uk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.uk.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.uk.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.ub.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ub.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ub.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.us.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.us.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.us.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.hk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.hk.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.hk.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.kk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kk.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kk.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.bm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.bm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.bm.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.bs.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.bs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.bs.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.fa.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.fa.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.fa.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.uf.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.uf.story",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Ni sentensi ipi ni ufupisho wa aya kuhusu mvua?\" gives no aya, so any of the four could summarise some paragraph about rain.",
+   "fix": "Give the paragraph first (\"Aya: Mvua ikinyesha kwa wakati, wakulima hupanda na kuvuna mazao mengi. ...\") and then ask for its summary."
+  },
+  {
+   "id": "kiswahili7.uf.spot",
+   "verdict": "fix",
+   "reason": "Built by S() in kiswahili_g7_lib.js, so the false step is always Hatua 3 (a child can learn the position, not the grammar), and the stem repeats step 1 before the question (\"Hatua 1: ... Ni hatua ipi ina kosa?\").",
+   "fix": "In S(), shuffle which of the three steps is false (write each row with the false step at a chosen place and keep the working in a sensible order), and drop the `${a} ` prefix from the question so it reads \"Ni hatua ipi ina kosa ...?\"."
+  },
+  {
+   "id": "kiswahili7.read.habari.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.habari.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.matukio.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.matukio.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.utabiri.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.utabiri.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.msamiati.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.msamiati.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ufahamu5.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ufahamu5.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ushawishi.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ushawishi.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.mjadala.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.mjadala.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ufupisho.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ufupisho.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ujumbe.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.ujumbe.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.masuala.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.masuala.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.hoja.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.hoja.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.habarisikiza.a",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.read.habarisikiza.b",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.mazungumzo.kujibu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.mazungumzo.kujibu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matamshi.dhth.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matamshi.dhth.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matamshi.dnd.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matamshi.dnd.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maamkuzi.jamii.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maamkuzi.jamii.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kupasha.habari.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kupasha.habari.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ishara.vitendo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.ishara.vitendo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.bembelezi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.bembelezi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.kazi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.kazi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.wahusika.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.wahusika.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.nyimbo.lugha.choose",
+   "verdict": "fix",
+   "reason": "\"Senti senti hujaza kibubu\" is taught as a methali, but it is a made-up saying; the real methali is \"Haba na haba hujaza kibaba\".",
+   "fix": "Use \"Haba na haba hujaza kibaba\" (takriri of \"haba\" and a methali)."
+  },
+  {
+   "id": "kiswahili7.nyimbo.lugha.spot",
+   "verdict": "fix",
+   "reason": "\"Senti senti hujaza kibubu\" is taught as a methali, but it is a made-up saying; the real methali is \"Haba na haba hujaza kibaba\".",
+   "fix": "Use \"Haba na haba hujaza kibaba\" (takriri of \"haba\" and a methali)."
+  },
+  {
+   "id": "kiswahili7.matini.lishe.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matini.lishe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matini.majukumu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.matini.majukumu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.sauti.maliasili.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.sauti.maliasili.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.sauti.usafi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.sauti.usafi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.utanzu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.utanzu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.maudhui.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.maudhui.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.mandhari.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.mandhari.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.wahusika.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.wahusika.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.mbinu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.novela.mbinu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.barua.mwaliko.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.barua.mwaliko.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.barua.msamaha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.barua.msamaha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.vidokezo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.vidokezo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.lugha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.lugha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.picha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.picha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.aya.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.kubuni.aya.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.msamiati.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.msamiati.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.mpangilio.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.mpangilio.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.sifamtu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelezo.sifamtu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelekezo.unyanyasaji.choose",
+   "verdict": "keep",
+   "note": "child-safety essay (reporting abuse, Childline 116): a teacher and the school counsellor should read it before it goes on.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelekezo.unyanyasaji.spot",
+   "verdict": "keep",
+   "note": "child-safety essay (reporting abuse, Childline 116): a teacher and the school counsellor should read it before it goes on.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelekezo.akiba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.maelekezo.akiba.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.hotuba.chanjo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.hotuba.chanjo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.baruapepe.rafiki.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili7.baruapepe.rafiki.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

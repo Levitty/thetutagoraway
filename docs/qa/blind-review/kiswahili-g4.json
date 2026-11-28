@@ -1,0 +1,215 @@
+{
+ "subject": "kiswahili",
+ "grade": 4,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every pool item in kiswahili_g4_g.js read and answered before its key, and every wrong option drawn with the feedback a child would read; Kiswahili sanifu and noun-class agreement checked; no paid calls). A native Kiswahili teacher must still confirm, as the file header says.",
+ "scope": "The 38 families of the 19 Nov questions wave (kiswahili_g4_g.js: matamshi, masimulizi, kusoma kwa sauti, kusoma kidijitali, matini, tarakilishi, insha za wasifu, maelezo na masimulizi, barua ya kirafiki). The other 195 Grade 4 Kiswahili families had their blind review on 13 Nov (docs/qa/review-kiswahili-g4-2026-11-13.md).",
+ "notes": [
+  "No keyed answer was wrong. The fixes are all feedback: some library misconception lines carry a concrete example from a different item (koti/goti, tamu/damu, rangi/langi, kivuli, lishe), so a child who picks a wrong option is told about words that are not in the question. The fix belongs in the misconception library, once, not in each family.",
+  "Online-safety items (do not give your name, school or a parent's number; do not click a prize pop-up) are good and child-appropriate."
+ ],
+ "families": [
+  {
+   "id": "kiswahili4.matamshi.pbtdkgchj.choose",
+   "verdict": "fix",
+   "reason": "The feedback for every wrong spelling (\"japati\", \"kitapu\", \"jempe\") and for \"nguo nzito ya kuvaa juu\" is a fixed library line about another pair, partly in English: \"Neno lenye maana ya 'a coat' ni 'koti'. 'goti' lina maana ya 'a knee'.\" or \"Sikiliza tena: 'tamu' ina sauti /t/.\" A child is told about the wrong words.",
+   "fix": "Make the library lines for these misconceptions general and in Kiswahili only, for example: \"Sauti moja ikibadilika, neno hubadilika. Neno sahihi ni '{neno}'; kila sauti huandikwa kwa herufi yake.\" (curriculum/kiswahili/g4.json, the MATAMSHI misconceptions)."
+  },
+  {
+   "id": "kiswahili4.matamshi.pbtdkgchj.spot",
+   "verdict": "fix",
+   "reason": "The feedback for every wrong spelling (\"japati\", \"kitapu\", \"jempe\") and for \"nguo nzito ya kuvaa juu\" is a fixed library line about another pair, partly in English: \"Neno lenye maana ya 'a coat' ni 'koti'. 'goti' lina maana ya 'a knee'.\" or \"Sikiliza tena: 'tamu' ina sauti /t/.\" A child is told about the wrong words.",
+   "fix": "Make the library lines for these misconceptions general and in Kiswahili only, for example: \"Sauti moja ikibadilika, neno hubadilika. Neno sahihi ni '{neno}'; kila sauti huandikwa kwa herufi yake.\" (curriculum/kiswahili/g4.json, the MATAMSHI misconceptions)."
+  },
+  {
+   "id": "kiswahili4.masimulizi.sikiliza.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.sikiliza.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.sauti.sare.choose",
+   "verdict": "fix",
+   "reason": "The feedback for the wrong pronunciations \"swe-da\", \"swe-tha\" (and \"pe-nki\", \"be-ngi\") is the library line \"Tamka 'rangi' kama lilivyoandikwa; 'langi' ni neno jingine\", about a word that is not in the question.",
+   "fix": "Make that library line general: \"Tamka kila sauti kama ilivyoandikwa; sauti moja ikibadilika neno hubadilika.\" Also reword \"Ni usomaji upi ni wa ufasaha\" as \"Ni usomaji upi ulio wa ufasaha\"."
+  },
+  {
+   "id": "kiswahili4.sauti.sare.spot",
+   "verdict": "fix",
+   "reason": "The feedback for the wrong pronunciations \"swe-da\", \"swe-tha\" (and \"pe-nki\", \"be-ngi\") is the library line \"Tamka 'rangi' kama lilivyoandikwa; 'langi' ni neno jingine\", about a word that is not in the question.",
+   "fix": "Make that library line general: \"Tamka kila sauti kama ilivyoandikwa; sauti moja ikibadilika neno hubadilika.\" Also reword \"Ni usomaji upi ni wa ufasaha\" as \"Ni usomaji upi ulio wa ufasaha\"."
+  },
+  {
+   "id": "kiswahili4.sauti.mahindi.choose",
+   "verdict": "fix",
+   "reason": "The feedback for the wrong pronunciations \"swe-da\", \"swe-tha\" (and \"pe-nki\", \"be-ngi\") is the library line \"Tamka 'rangi' kama lilivyoandikwa; 'langi' ni neno jingine\", about a word that is not in the question.",
+   "fix": "Make that library line general: \"Tamka kila sauti kama ilivyoandikwa; sauti moja ikibadilika neno hubadilika.\" Also reword \"Ni usomaji upi ni wa ufasaha\" as \"Ni usomaji upi ulio wa ufasaha\"."
+  },
+  {
+   "id": "kiswahili4.sauti.mahindi.spot",
+   "verdict": "fix",
+   "reason": "The feedback for the wrong pronunciations \"swe-da\", \"swe-tha\" (and \"pe-nki\", \"be-ngi\") is the library line \"Tamka 'rangi' kama lilivyoandikwa; 'langi' ni neno jingine\", about a word that is not in the question.",
+   "fix": "Make that library line general: \"Tamka kila sauti kama ilivyoandikwa; sauti moja ikibadilika neno hubadilika.\" Also reword \"Ni usomaji upi ni wa ufasaha\" as \"Ni usomaji upi ulio wa ufasaha\"."
+  },
+  {
+   "id": "kiswahili4.kidijitali.dira.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.kidijitali.dira.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.kidijitali.usalama.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.kidijitali.usalama.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.matini.mimea.choose",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings (\"bichi lisiloiva\", \"ulichana nywele\", \"aina ya tunda\") is a library line about another word (\"'kivuli' hapa ni mahali pasipo na jua\", \"'lishe' hapa ni chakula\"). The stem \"Ni ipi ni ujumbe wa matini ...?\" also breaks agreement (ujumbe is U-class).",
+   "fix": "Make the context-clue library line general: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\" Reword the stem: \"Ujumbe wa matini kuhusu matunda na mimea ni upi?\""
+  },
+  {
+   "id": "kiswahili4.matini.mimea.spot",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings (\"bichi lisiloiva\", \"ulichana nywele\", \"aina ya tunda\") is a library line about another word (\"'kivuli' hapa ni mahali pasipo na jua\", \"'lishe' hapa ni chakula\"). The stem \"Ni ipi ni ujumbe wa matini ...?\" also breaks agreement (ujumbe is U-class).",
+   "fix": "Make the context-clue library line general: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\" Reword the stem: \"Ujumbe wa matini kuhusu matunda na mimea ni upi?\""
+  },
+  {
+   "id": "kiswahili4.matini.afya.choose",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings (\"bichi lisiloiva\", \"ulichana nywele\", \"aina ya tunda\") is a library line about another word (\"'kivuli' hapa ni mahali pasipo na jua\", \"'lishe' hapa ni chakula\"). The stem \"Ni ipi ni ujumbe wa matini ...?\" also breaks agreement (ujumbe is U-class).",
+   "fix": "Make the context-clue library line general: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\" Reword the stem: \"Ujumbe wa matini kuhusu matunda na mimea ni upi?\""
+  },
+  {
+   "id": "kiswahili4.matini.afya.spot",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings (\"bichi lisiloiva\", \"ulichana nywele\", \"aina ya tunda\") is a library line about another word (\"'kivuli' hapa ni mahali pasipo na jua\", \"'lishe' hapa ni chakula\"). The stem \"Ni ipi ni ujumbe wa matini ...?\" also breaks agreement (ujumbe is U-class).",
+   "fix": "Make the context-clue library line general: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\" Reword the stem: \"Ujumbe wa matini kuhusu matunda na mimea ni upi?\""
+  },
+  {
+   "id": "kiswahili4.tarakilishi.hifadhi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.tarakilishi.hifadhi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.wasifu.nyumbani.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.wasifu.nyumbani.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.wasifu.bendera.choose",
+   "verdict": "keep",
+   "note": "\"mistari myeupe\" is keyed; many books write \"mieupe\" for the MI plural. A native teacher should confirm which form the school uses.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.wasifu.bendera.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.huzuni.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.huzuni.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.mti.choose",
+   "verdict": "keep",
+   "note": "\"kina cha futi mbili\" uses feet; Kenyan classrooms use metric (sentimita sitini).",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.mti.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.mikono.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.maelezo.mikono.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.wageni.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.wageni.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.mbuga.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.mbuga.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.mwizi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.masimulizi.mwizi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.barua.safari.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.barua.safari.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.barua.akiba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili4.barua.akiba.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

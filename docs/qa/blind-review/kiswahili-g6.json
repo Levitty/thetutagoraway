@@ -1,0 +1,1020 @@
+{
+ "subject": "kiswahili",
+ "grade": 6,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every pool item and all four passages in kiswahili_g6_a.js to _g.js read and answered before the key; every typed-answer pool checked for a second right answer; kit families drawn with the feedback a child reads; Kiswahili sanifu and noun-class agreement checked; no paid calls). A native Kiswahili teacher must still confirm.",
+ "scope": "All 188 Grade 6 Kiswahili families (none had a blind review).",
+ "notes": [
+  "The worst problem is the same as English Grade 5: the type-the-gap families (andika neno linalokosekana) give no cue, so in 14 of the 38 a correct typed answer is marked wrong. The same gap builder is used in every Kiswahili grade, including the Grades 4 and 5 families blind-reviewed on 13 Nov, so those should be rechecked for this.",
+  "Three choose families have a second right option (vimilikishi, nafsi, mnyambuliko) and one passage is keyed to the wrong essay type.",
+  "Passages, methali, nahau, vitendawili, barua and the online-safety items are sound and in good standard Kiswahili. Two library feedback lines name the wrong word (tahadhari, msongo)."
+ ],
+ "families": [
+  {
+   "id": "kiswahili6.sifa.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sifa.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Any adjective with the right prefix fits (\"Wanafunzi ___ walipata zawadi.\" keyed \"wazuri\"; \"wakubwa\", \"werevu\" are just as right).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.sifa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viashiria.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viashiria.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Near and far both fit when the sentence gives no distance (\"Ukuta ___ umejengwa na mafundi.\" keyed \"huu\"; \"ule\" is right too).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.viashiria.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.vimilikishi.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Sisi tunapenda shule ___.\" is keyed \"yetu\", but \"yake\" (his/her school) and \"yangu\" are also good Kiswahili; nothing in the sentence says whose school it is.",
+   "fix": "\"Sisi tunapenda shule ___ kwa sababu tunasoma huko.\" (key yetu)."
+  },
+  {
+   "id": "kiswahili6.vimilikishi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Any owner fits (\"Kitabu ___ kimepotea.\" keyed \"changu\"; \"chako\", \"chake\" are right too).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.vimilikishi.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Sisi tunapenda shule ___.\" is keyed \"yetu\", but \"yake\" (his/her school) and \"yangu\" are also good Kiswahili; nothing in the sentence says whose school it is.",
+   "fix": "\"Sisi tunapenda shule ___ kwa sababu tunasoma huko.\" (key yetu)."
+  },
+  {
+   "id": "kiswahili6.idadi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.idadi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Any number fits (\"Wanafunzi ___ walichelewa.\" keyed \"wawili\"; \"watatu\" is right too).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.idadi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viulizi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viulizi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Ulikula chakula ___ jana?\" is keyed \"gani\", but \"kipi\" is right too; other gaps take more than one interrogative.",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.viulizi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.amba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.amba.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.amba.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.nafsi.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Two items have a second right answer: '\"___ ni mwanafunzi wa darasa la sita,\" alisema Juma.' (Wewe or Yeye fit as well as the key Mimi) and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu.\"' (Yeye fits as well as Wewe).",
+   "fix": "Tie each to the verb or a cue: 'Juma alijitambulisha: \"___ ni mwanafunzi wa darasa la sita.\"' and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu, Akinyi.\"'"
+  },
+  {
+   "id": "kiswahili6.nafsi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Two items have a second right answer: '\"___ ni mwanafunzi wa darasa la sita,\" alisema Juma.' (Wewe or Yeye fit as well as the key Mimi) and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu.\"' (Yeye fits as well as Wewe).",
+   "fix": "Tie each to the verb or a cue: 'Juma alijitambulisha: \"___ ni mwanafunzi wa darasa la sita.\"' and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu, Akinyi.\"'"
+  },
+  {
+   "id": "kiswahili6.nafsi.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Two items have a second right answer: '\"___ ni mwanafunzi wa darasa la sita,\" alisema Juma.' (Wewe or Yeye fit as well as the key Mimi) and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu.\"' (Yeye fits as well as Wewe).",
+   "fix": "Tie each to the verb or a cue: 'Juma alijitambulisha: \"___ ni mwanafunzi wa darasa la sita.\"' and 'Juma anamwambia Akinyi, \"___ ni rafiki yangu, Akinyi.\"'"
+  },
+  {
+   "id": "kiswahili6.viwakilishi.viashiria.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.viashiria.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Near and far both fit (\"___ ni vitabu vya shule.\" keyed \"Hivi\"; \"Vile\" is right too).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.viwakilishi.viashiria.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.viashiria.tofautisha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.viashiria.tofautisha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.idadi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.idadi.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.viwakilishi.idadi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.uakifishi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.uakifishi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.yaya.choose",
+   "verdict": "fix",
+   "reason": "One frame is not good Kiswahili: \"Maziwa ___meichacha jikoni.\" gives \"Maziwa yameichacha\" with a stray -i-.",
+   "fix": "\"Maziwa ___mechacha jikoni.\" (yamechacha)."
+  },
+  {
+   "id": "kiswahili6.ngeli.yaya.gap",
+   "verdict": "fix",
+   "reason": "One frame is not good Kiswahili: \"Maziwa ___meichacha jikoni.\" gives \"Maziwa yameichacha\" with a stray -i-.",
+   "fix": "\"Maziwa ___mechacha jikoni.\" (yamechacha)."
+  },
+  {
+   "id": "kiswahili6.ngeli.yaya.spot",
+   "verdict": "fix",
+   "reason": "One frame is not good Kiswahili: \"Maziwa ___meichacha jikoni.\" gives \"Maziwa yameichacha\" with a stray -i-.",
+   "fix": "\"Maziwa ___mechacha jikoni.\" (yamechacha)."
+  },
+  {
+   "id": "kiswahili6.ngeli.yaya.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.uu.choose",
+   "verdict": "keep",
+   "note": "mchele and mchanga are taught as U-I in many books (michele, michanga); the prefix u- is right either way, but a teacher should confirm the class name in the explanation.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.uu.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.uu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.uu.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.ii.choose",
+   "verdict": "keep",
+   "note": "\"Njaa inauma tumboni\" is a hunger sentence; not about a child, but the owner avoids hunger examples for Whitestar.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.ii.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.ii.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.ii.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.pakumu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.pakumu.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.pakumu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ngeli.pakumu.sentensi.choose",
+   "verdict": "fix",
+   "reason": "The keyed sentence \"Mle mnanuka vizuri.\" pairs kunuka (to stink) with vizuri; and one wrong option has a typo (\"panonuka\").",
+   "fix": "\"Mle mnanukia vizuri.\" with wrongs \"Mle panukia vizuri.\" and \"Mle kunanukia vizuri.\""
+  },
+  {
+   "id": "kiswahili6.ngeli.pakumu.sentensi.spot",
+   "verdict": "fix",
+   "reason": "The keyed sentence \"Mle mnanuka vizuri.\" pairs kunuka (to stink) with vizuri; and one wrong option has a typo (\"panonuka\").",
+   "fix": "\"Mle mnanukia vizuri.\" with wrongs \"Mle panukia vizuri.\" and \"Mle kunanukia vizuri.\""
+  },
+  {
+   "id": "kiswahili6.mnyambuliko.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Otieno na Achieng ___ barua kila mwezi.\" has no cue, so \"huandika\" (they write letters) is as right as the key \"huandikiana\".",
+   "fix": "Add the cue used by the other items: \"Otieno na Achieng ___ barua kila mwezi. (kila mmoja humwandikia mwenzake)\""
+  },
+  {
+   "id": "kiswahili6.mnyambuliko.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Otieno na Achieng ___ barua kila mwezi.\" has no cue, so \"huandika\" (they write letters) is as right as the key \"huandikiana\".",
+   "fix": "Add the cue used by the other items: \"Otieno na Achieng ___ barua kila mwezi. (kila mmoja humwandikia mwenzake)\""
+  },
+  {
+   "id": "kiswahili6.mnyambuliko.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Otieno na Achieng ___ barua kila mwezi.\" has no cue, so \"huandika\" (they write letters) is as right as the key \"huandikiana\".",
+   "fix": "Add the cue used by the other items: \"Otieno na Achieng ___ barua kila mwezi. (kila mmoja humwandikia mwenzake)\""
+  },
+  {
+   "id": "kiswahili6.vinyume.vivumishi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.vinyume.vivumishi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Some opposites have a second right word (\"mwerevu\": mjinga, but also mpumbavu).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.vinyume.vivumishi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masharti.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masharti.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The verb must be guessed (\"___ kwa bidii, utafaulu mtihani.\" keyed \"Ukisoma\"; \"Ukifanya kazi\", \"Ukijitahidi\" are right too).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.masharti.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masharti.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukanushaji.masharti.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukanushaji.masharti.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukanushaji.masharti.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.wingi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.wingi.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ki.wingi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.msamiati.maana",
+   "verdict": "fix",
+   "reason": "The explanation shown for \"bidhaa\" has a non-word: \"ili avuze\".",
+   "fix": "\"... mkekani ili aviuze.\""
+  },
+  {
+   "id": "kiswahili6.msamiati.tumia.choose",
+   "verdict": "fix",
+   "reason": "The stem \"ili wanunuzi waziona\" should be subjunctive after ili.",
+   "fix": "\"Bi Mwikali alipanga ___ zake kwenye mkeka ili wanunuzi wazione.\""
+  },
+  {
+   "id": "kiswahili6.msamiati.tumia.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Other words fit some gaps (\"Watoto ___ walipoona maji safi\" keyed \"walishangilia\"; \"walifurahi\" is right too; \"kuamua ___ pesa\": \"kukusanya\"). The library stem also has a grammar slip (see choose).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.msamiati.tumia.spot",
+   "verdict": "fix",
+   "reason": "The stem \"ili wanunuzi waziona\" should be subjunctive after ili.",
+   "fix": "\"Bi Mwikali alipanga ___ zake kwenye mkeka ili wanunuzi wazione.\""
+  },
+  {
+   "id": "kiswahili6.hadithi.nani",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.hadithi.nini",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.hadithi.andika",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.hadithi.nani.andika",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.hadithi.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.hadithi.mpangilio",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.tambua",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.maelekezo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.msamiati",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.nani",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.nini",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.andika",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.igizo.nani.andika",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.shairi.aina.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.shairi.aina.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.shairi.aina.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ufasaha.tambua.choose",
+   "verdict": "fix",
+   "reason": "\"Unaposoma na kufika kwenye alama ya kiulizi, ufanye nini?\" is answered in the first person (\"Nipandishe sauti ...\"): the persons do not match.",
+   "fix": "Ask \"Nifanye nini?\" or answer in the second person (\"Pandisha sauti kidogo kuonyesha swali\")."
+  },
+  {
+   "id": "kiswahili6.ufasaha.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ufasaha.sentensi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.usalama.hali.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.usalama.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.usalama.sentensi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kamusi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kamusi.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kamusi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maamkuzi.choose",
+   "verdict": "fix",
+   "reason": "\"Kwa herini\" is written as two words; Kiswahili sanifu writes \"Kwaherini\".",
+   "fix": "Key and options: \"Kwaherini\" (and keep \"Kwaheri\" for one person)."
+  },
+  {
+   "id": "kiswahili6.maamkuzi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Several greetings fit (\"Unamsalimia mtu mmoja ... mchana\" keyed \"Hujambo\"; \"Habari za mchana\" is right too; at night \"Usiku mwema\" as well as \"Lala salama\").",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.maamkuzi.spot",
+   "verdict": "fix",
+   "reason": "\"Kwa herini\" is written as two words; Kiswahili sanifu writes \"Kwaherini\".",
+   "fix": "Key and options: \"Kwaherini\" (and keep \"Kwaheri\" for one person)."
+  },
+  {
+   "id": "kiswahili6.heshima.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.heshima.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.heshima.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.heshima.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.heshima.sentensi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.methali.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.methali.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.methali.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.methali.maana.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.nahau.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.nahau.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.nahau.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.nahau.maana.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.visawe.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.visawe.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Each word has several synonyms (\"furaha\": bashasha, but also raha, shangwe; \"haraka\": upesi, but also kasi, chapuchapu).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.visawe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.visawe.kundi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sitiari.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sitiari.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Other animals are standard metaphors for the same trait (\"hard worker\": nyuki, but also punda; \"mjanja\": mbweha, but sungura is the classic trickster).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.sitiari.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sitiari.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sitiari.tambua.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.vitendawili.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.vitendawili.jibu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.vitendawili.jibu.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Some riddles have more than one known answer (\"Nina meno lakini sili\": kitana or msumeno; \"Hukimbia bila miguu\": mto or maji).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.vitendawili.jibu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.muktadha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.muktadha.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.muktadha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.muktadha.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.kifungu.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Simu ni kifaa cha mawasiliano ... Ina skrini na betri.\" is keyed \"maelezo\", but describing the features of a thing is \"wasifu\" by this subject's own definition (kiswahili6.insha.maana: \"Kueleza sifa za ... kitu ... ni wasifu\").",
+   "fix": "Make the passage a how-to: \"Ili kupiga simu, washa simu, andika nambari, kisha bonyeza kitufe cha kupiga.\" (maelezo)."
+  },
+  {
+   "id": "kiswahili6.insha.maana.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.maana.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.maana.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.muundo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.muundo.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.muundo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.insha.muundo.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.rasmi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.rasmi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Wako ___,\" is keyed \"mwaminifu\", but \"Wako mtiifu,\" is the closing most Kenyan schools teach (and the Grade 6 kit's own hint uses it).",
+   "fix": "Weka kidokezo kwenye mabano baada ya sentensi ili jibu moja tu lifae, kwa mfano \"Wanafunzi ___ walipata zawadi. (-zuri)\" au \"Ulikula chakula ___ jana? (aina)\"; vipengele visivyoweza kupewa kidokezo vibaki katika familia ya kuchagua tu. (Give the cue in brackets so only one typed answer fits.)"
+  },
+  {
+   "id": "kiswahili6.barua.rasmi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.rasmi.sentensi.choose",
+   "verdict": "keep",
+   "note": "the salutation \"Ndugu Mwalimu Mkuu,\" differs from the Grade 6 kit's \"Kwa Mwalimu Mkuu,\"; a teacher should pick one.",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.tarakilishi.mitindo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.tarakilishi.mitindo.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.tarakilishi.mitindo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.matamshi.ndchsh.choose",
+   "verdict": "fix",
+   "reason": "The meaning item \"Mtoto analia kwa sababu ya njaa\" is a hungry-child example, ruled out by the owner for Whitestar material.",
+   "fix": "\"Juma alikula haraka kwa sababu alikuwa na njaa baada ya mchezo.\""
+  },
+  {
+   "id": "kiswahili6.matamshi.ndchsh.spot",
+   "verdict": "fix",
+   "reason": "The meaning item \"Mtoto analia kwa sababu ya njaa\" is a hungry-child example, ruled out by the owner for Whitestar material.",
+   "fix": "\"Juma alikula haraka kwa sababu alikuwa na njaa baada ya mchezo.\""
+  },
+  {
+   "id": "kiswahili6.shairi.usawa.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.shairi.usawa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kujieleza.ushuru.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kujieleza.ushuru.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sauti.amani.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sauti.amani.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sauti.ushuru.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.sauti.ushuru.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kidijitali.misimu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kidijitali.misimu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kidijitali.jamii.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.kidijitali.jamii.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.makala.vigezo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.makala.vigezo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.matini.majanga.choose",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings is a fixed library line about another word (\"'tahadhari' hapa ni onyo ...\", \"'msongo' hapa ni mawazo mengi ...\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili6.matini.majanga.spot",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings is a fixed library line about another word (\"'tahadhari' hapa ni onyo ...\", \"'msongo' hapa ni mawazo mengi ...\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili6.matini.akili.choose",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings is a fixed library line about another word (\"'tahadhari' hapa ni onyo ...\", \"'msongo' hapa ni mawazo mengi ...\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili6.matini.akili.spot",
+   "verdict": "fix",
+   "reason": "The feedback for wrong word meanings is a fixed library line about another word (\"'tahadhari' hapa ni onyo ...\", \"'msongo' hapa ni mawazo mengi ...\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili6.mitindo.tarakilishi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.mitindo.tarakilishi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.wasifu.moyo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.wasifu.moyo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.wasifu.dada.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.wasifu.dada.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.umoja.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.umoja.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.moto.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.moto.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.mawazo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.maelezo.mawazo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.mechi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.mechi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.kasa.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.kasa.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.mfuko.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.masimulizi.mfuko.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.miti.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.miti.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.ushuru.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.barua.ushuru.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ji.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili6.ukubwa.ji.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

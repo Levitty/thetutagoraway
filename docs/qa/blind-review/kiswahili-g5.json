@@ -1,0 +1,253 @@
+{
+ "subject": "kiswahili",
+ "grade": 5,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every pool item in kiswahili_g5_g.js read and answered before its key, and every wrong option drawn with the feedback a child would read; Kiswahili sanifu and noun-class agreement checked; no paid calls). A native Kiswahili teacher must still confirm.",
+ "scope": "The 46 families of the 19 Nov questions wave (kiswahili_g5_g.js). The other 137 Grade 5 Kiswahili families had their blind review on 13 Nov (docs/qa/review-kiswahili-g5-2026-11-13.md).",
+ "notes": [
+  "No keyed answer was wrong. As in Grade 4, the main fault is feedback: library lines with a fixed example word (fua/vua, kula/kura, taka, dalili) shown for a different item, sometimes in English.",
+  "Maamkuzi, lugha rasmi and baruapepe items model respectful, standard Kiswahili well (Shikamoo/Marahaba, Mheshimiwa Chifu, no Sheng in formal places)."
+ ],
+ "families": [
+  {
+   "id": "kiswahili5.matamshi.fvszlr.choose",
+   "verdict": "fix",
+   "reason": "Every wrong spelling (\"fiazi\", \"lafiki\", \"thahabu\") gets the library line about another pair, in English: 'Neno lenye maana ya \"to wash clothes\" ni \"fua\". \"vua\" lina maana ya \"to take off or to fish\".'; the \"fua\" meaning item gets the kula/kura line.",
+   "fix": "Make the MATAMSHI library lines general and Kiswahili only (curriculum/kiswahili/g5.json): \"Sauti moja ikibadilika, neno hubadilika. Neno sahihi ni '{neno}'.\""
+  },
+  {
+   "id": "kiswahili5.matamshi.fvszlr.spot",
+   "verdict": "fix",
+   "reason": "Every wrong spelling (\"fiazi\", \"lafiki\", \"thahabu\") gets the library line about another pair, in English: 'Neno lenye maana ya \"to wash clothes\" ni \"fua\". \"vua\" lina maana ya \"to take off or to fish\".'; the \"fua\" meaning item gets the kula/kura line.",
+   "fix": "Make the MATAMSHI library lines general and Kiswahili only (curriculum/kiswahili/g5.json): \"Sauti moja ikibadilika, neno hubadilika. Neno sahihi ni '{neno}'.\""
+  },
+  {
+   "id": "kiswahili5.maamkuzi.miktadha.choose",
+   "verdict": "fix",
+   "reason": "Some feedback lines answer a different mistake: \"Bye, tutaonana!\" (a farewell) is told \"Kwa Kiswahili sanifu tunasema Hujambo au Shikamoo\", and \"Habari za asubuhi?\" in the evening (a greeting) is told about farewells (\"Agano hufuata wakati: ... usiku mwema\").",
+   "fix": "Split the library lines: one for Sheng or English in a greeting, one for Sheng or English in a farewell (\"Kwa Kiswahili sanifu tunaaga: Kwaheri\"), and a time line for greetings (\"Asubuhi: habari za asubuhi; jioni: habari za jioni\")."
+  },
+  {
+   "id": "kiswahili5.maamkuzi.miktadha.spot",
+   "verdict": "fix",
+   "reason": "Some feedback lines answer a different mistake: \"Bye, tutaonana!\" (a farewell) is told \"Kwa Kiswahili sanifu tunasema Hujambo au Shikamoo\", and \"Habari za asubuhi?\" in the evening (a greeting) is told about farewells (\"Agano hufuata wakati: ... usiku mwema\").",
+   "fix": "Split the library lines: one for Sheng or English in a greeting, one for Sheng or English in a farewell (\"Kwa Kiswahili sanifu tunaaga: Kwaheri\"), and a time line for greetings (\"Asubuhi: habari za asubuhi; jioni: habari za jioni\")."
+  },
+  {
+   "id": "kiswahili5.lugha.rasmi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.lugha.rasmi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.ushairi.maadili.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.ushairi.maadili.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.sikiliza.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.sikiliza.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.sauti.mapambo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.sauti.mapambo.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.sauti.akiba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.sauti.akiba.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.kidijitali.majira.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.kidijitali.majira.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.kidijitali.itikadi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.kidijitali.itikadi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.makala.maktaba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.makala.maktaba.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.matini.mazingira.choose",
+   "verdict": "fix",
+   "reason": "The feedback for the \"kame\" item is the line for \"taka\" (\"'taka' hapa ni vitu visivyotakiwa vinavyotupwa\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili5.matini.mazingira.spot",
+   "verdict": "fix",
+   "reason": "The feedback for the \"kame\" item is the line for \"taka\" (\"'taka' hapa ni vitu visivyotakiwa vinavyotupwa\").",
+   "fix": "Use the general context-clue line: \"Soma sentensi nzima: maana ya neno jipya hutokana na sentensi iliyomo.\""
+  },
+  {
+   "id": "kiswahili5.matini.magonjwa.choose",
+   "verdict": "fix",
+   "reason": "The feedback for the \"madimbwi\" item is the line for \"dalili\" (\"'dalili' hapa ni ishara zinazoonyesha ugonjwa\").",
+   "fix": "As kiswahili5.matini.mazingira: use the general context-clue line."
+  },
+  {
+   "id": "kiswahili5.matini.magonjwa.spot",
+   "verdict": "fix",
+   "reason": "The feedback for the \"madimbwi\" item is the line for \"dalili\" (\"'dalili' hapa ni ishara zinazoonyesha ugonjwa\").",
+   "fix": "As kiswahili5.matini.mazingira: use the general context-clue line."
+  },
+  {
+   "id": "kiswahili5.wasifu.mpishi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.wasifu.mpishi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.wasifu.mwalimu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.wasifu.mwalimu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.maelezo.umaskini.choose",
+   "verdict": "fix",
+   "reason": "One story line used as a wrong option is \"Siku moja tulikosa chakula tukalala njaa.\": a hungry-child example, which the owner has ruled out for Whitestar material (the pilot school).",
+   "fix": "Replace it with \"Siku moja tulisahau kuzima taa usiku kucha.\" (still a story, still about the home budget). A teacher should also confirm the essay title \"Jinsi ya Kupambana na Umaskini Nyumbani\" is the design's wording."
+  },
+  {
+   "id": "kiswahili5.maelezo.umaskini.spot",
+   "verdict": "fix",
+   "reason": "One story line used as a wrong option is \"Siku moja tulikosa chakula tukalala njaa.\": a hungry-child example, which the owner has ruled out for Whitestar material (the pilot school).",
+   "fix": "Replace it with \"Siku moja tulisahau kuzima taa usiku kucha.\" (still a story, still about the home budget). A teacher should also confirm the essay title \"Jinsi ya Kupambana na Umaskini Nyumbani\" is the design's wording."
+  },
+  {
+   "id": "kiswahili5.maelezo.mazingira.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.maelezo.mazingira.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.maelezo.malaria.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.maelezo.malaria.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.majeruhi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.majeruhi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.ndege.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.ndege.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.bibi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.masimulizi.bibi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.chapa.tarakilishi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.chapa.tarakilishi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.baruapepe.klabu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.baruapepe.klabu.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.baruapepe.akiba.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili5.baruapepe.akiba.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

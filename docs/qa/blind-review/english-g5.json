@@ -1,0 +1,654 @@
+{
+ "subject": "english",
+ "grade": 5,
+ "date": "2026-11-27",
+ "reviewer": "Claude (blind pass: every item of every pool and all ten passages in eng_g5_lang.js, eng_g5_vocab.js, eng_g5_reading.js and eng_g5_passages.js read and answered before reading the key; each wrong option tested as possible good English; every typed-answer item checked for a second right answer; sample spot and gap draws rendered; no paid calls)",
+ "scope": "All 114 Grade 5 English families (none had a blind review). One pool feeds a choose, a type-the-gap and a find-the-mistake family, so one fix often changes three.",
+ "notes": [
+  "The worst finding is in the type-the-gap families: most gapped sentences have no cue, so the child must guess the exact word the author had in mind (\"Kamau is ___ Baraka.\" keyed \"taller than\"; \"This is ___ bag.\" keyed \"Juma's\"). 21 of the 24 gap families mark correct answers wrong. The same gap builder is used for English Grades 1-8 (about 250 gap families), so the same problem is likely there too.",
+  "Two reading families ask a Market Day reader about Kamau's football, a copy-paste slip in the passage file.",
+  "The choose and spot families are mostly sound: keys right, Kenyan names and places, short sentences. The fixes there are wrong options that are acceptable English, and two misconception codes whose feedback names the wrong mistake."
+ ],
+ "families": [
+  {
+   "id": "eng5.dem.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.dem.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"the\" also fits most items (\"Do you see ___ cows across the river?\" -> the cows), so a correct typed answer is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.dem.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.coll.choose",
+   "verdict": "fix",
+   "reason": "The wrong option \"bunch\" (for cattle) and \"bunches\" (for sheep) carry M_COLL_THING_MIX, whose feedback says \"That group word is for animals, not for things like fruit\": the opposite of the child's mistake.",
+   "fix": "Give \"bunch\" used for animals its own line: \"Bunch is for things such as bananas or keys, not for animals.\" (a new code such as M_COLL_THING_FOR_ANIMAL)."
+  },
+  {
+   "id": "eng5.coll.gap",
+   "verdict": "fix",
+   "reason": "The wrong option \"bunch\" (for cattle) and \"bunches\" (for sheep) carry M_COLL_THING_MIX, whose feedback says \"That group word is for animals, not for things like fruit\": the opposite of the child's mistake.",
+   "fix": "Give \"bunch\" used for animals its own line: \"Bunch is for things such as bananas or keys, not for animals.\" (a new code such as M_COLL_THING_FOR_ANIMAL)."
+  },
+  {
+   "id": "eng5.coll.spot",
+   "verdict": "fix",
+   "reason": "The wrong option \"bunch\" (for cattle) and \"bunches\" (for sheep) carry M_COLL_THING_MIX, whose feedback says \"That group word is for animals, not for things like fruit\": the opposite of the child's mistake.",
+   "fix": "Give \"bunch\" used for animals its own line: \"Bunch is for things such as bananas or keys, not for animals.\" (a new code such as M_COLL_THING_FOR_ANIMAL)."
+  },
+  {
+   "id": "eng5.refl.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.refl.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.refl.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.too.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.too.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The child must guess the adjective: \"The box was ___ me to lift.\" is keyed \"too heavy for\", so \"too big for\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.too.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.must.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One keyed sentence is not good English: \"At the table you should ___ your food.\" keyed \"eat slowly\" gives \"you should eat slowly your food\"; and in the spot family \"Passengers should wear a seat belt. It is the law.\" can be shown as the mistake though should is not wrong English.",
+   "fix": "Change the item to \"At the table you should ___ and chew well.\" (key eat slowly). Keep the must/should strength items (seat belt, washing hands) out of the spot family; they stay in choose, where the cue picks the stronger word."
+  },
+  {
+   "id": "eng5.must.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The child must guess verb and adverb: \"You must ___ in the library.\" is keyed \"speak quietly\", so \"talk quietly\" or \"walk quietly\" is marked wrong; and one keyed sentence is not good English (see eng5.must.choose).",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.must.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "One keyed sentence is not good English: \"At the table you should ___ your food.\" keyed \"eat slowly\" gives \"you should eat slowly your food\"; and in the spot family \"Passengers should wear a seat belt. It is the law.\" can be shown as the mistake though should is not wrong English.",
+   "fix": "Change the item to \"At the table you should ___ and chew well.\" (key eat slowly). Keep the must/should strength items (seat belt, washing hands) out of the spot family; they stay in choose, where the cue picks the stronger word."
+  },
+  {
+   "id": "eng5.poss.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.poss.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"That cup is ___.\" is keyed \"mine\", but \"yours\", \"hers\" and \"his\" fit just as well.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.poss.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.comp.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.comp.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The child must guess the adjective: \"Kamau is ___ Baraka.\" is keyed \"taller than\", so \"older than\" or \"shorter than\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.comp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.aorder.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.aorder.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The child must guess the whole phrase: \"Wafula carried ___ to school.\" is keyed \"a large green bag\"; nothing in the sentence says which words.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.aorder.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.few.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.few.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"We do not have ___ time left.\" is keyed \"much\", but \"enough\" and \"any\" are also right.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.few.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.quant.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.quant.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Several gaps take other right words: \"Each of the girls ___ a bag.\" (carries, needs), \"All the ___ were clapping.\" (children, people), \"We do not have ___ for everyone to eat.\" (enough food is a guess).",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.quant.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.fut.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.fut.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The verb must be guessed: \"Tomorrow we will ___ to Nakuru.\" is keyed \"go\", so \"travel\" or \"drive\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.fut.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.tag.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.tag.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.tag.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.adv.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.adv.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The adverb must be guessed: \"Akinyi sings very ___.\" is keyed \"well\", so \"beautifully\" or \"sweetly\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.adv.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.advkind.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.could.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.could.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The verb must be guessed: \"He said he could ___ us.\" is keyed \"help\", so \"see\" or \"join\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.could.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.conj.choose",
+   "verdict": "fix",
+   "reason": "\"Would you like tea ___ milk?\" keyed \"or\": \"tea and milk\" is good English (tea with milk), so the wrong option is defensible.",
+   "fix": "\"Would you like tea ___ coffee? You may have only one.\" (key or)."
+  },
+  {
+   "id": "eng5.conj.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Would you like tea ___ milk?\" is keyed \"or\", but \"and\" (tea with milk) is good English.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.conj.spot",
+   "verdict": "fix",
+   "reason": "\"Would you like tea ___ milk?\" keyed \"or\": \"tea and milk\" is good English (tea with milk), so the wrong option is defensible.",
+   "fix": "\"Would you like tea ___ coffee? You may have only one.\" (key or)."
+  },
+  {
+   "id": "eng5.conjs.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.int.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.int.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Why ___ late?\" is keyed \"did you come\", but \"are you\" and \"were you\" are right too.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.int.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.same.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.same.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The noun must be guessed: \"The farmer keeps twenty ___.\" is keyed \"sheep\", so \"cows\" or \"goats\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.same.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ptime.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ptime.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Place items take other prepositions: \"The cup is ___ the table.\" (under, near), \"We wait for the matatu ___ the gate.\" (near, by, outside).",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.ptime.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.pdir.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.pdir.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The word must be guessed: \"The teacher ___ the classroom.\" is keyed \"entered\", so \"left\" or \"cleaned\" is marked wrong; \"After school I went ___.\" also takes \"out\", \"outside\".",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.pdir.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.comma.choose",
+   "verdict": "fix",
+   "reason": "\"In the morning we went to the farm.\" is marked wrong, but a comma after a short opening phrase is optional in British English.",
+   "fix": "Replace that item with an opening word that needs the comma: \"No, I cannot come today.\" (wrongs \"No I cannot come today.\", \"No I, cannot come today.\", \"No I cannot, come today.\")."
+  },
+  {
+   "id": "eng5.comma.spot",
+   "verdict": "fix",
+   "reason": "\"In the morning we went to the farm.\" is marked wrong, but a comma after a short opening phrase is optional in British English.",
+   "fix": "Replace that item with an opening word that needs the comma: \"No, I cannot come today.\" (wrongs \"No I cannot come today.\", \"No I, cannot come today.\", \"No I cannot, come today.\")."
+  },
+  {
+   "id": "eng5.speech.choose",
+   "verdict": "keep",
+   "note": "single quotation marks are marked wrong; they are correct British English, and the feedback says the teacher wants double. A teacher should confirm.",
+   "reason": ""
+  },
+  {
+   "id": "eng5.speech.spot",
+   "verdict": "keep",
+   "note": "as eng5.speech.choose",
+   "reason": ""
+  },
+  {
+   "id": "eng5.apos.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.apos.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The word must be guessed: \"This is ___ bag.\" is keyed \"Juma's\", a name the child cannot know; \"Fresh ___ for sale.\" is keyed \"bananas\".",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.apos.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.excl.choose",
+   "verdict": "fix",
+   "reason": "\"We went to the market!\" and \"My mother is a nurse!\" are marked wrong, but nothing in the item says the speaker is calm; an excited speaker may use one exclamation mark.",
+   "fix": "Give the feeling in the stem: \"Halima tells her friend calmly where she went. Which sentence is punctuated correctly?\" (key \"We went to the market.\"); or drop the single-! wrong option from calm items and keep only \"!!!\"."
+  },
+  {
+   "id": "eng5.excl.spot",
+   "verdict": "fix",
+   "reason": "\"We went to the market!\" and \"My mother is a nurse!\" are marked wrong, but nothing in the item says the speaker is calm; an excited speaker may use one exclamation mark.",
+   "fix": "Give the feeling in the stem: \"Halima tells her friend calmly where she went. Which sentence is punctuated correctly?\" (key \"We went to the market.\"); or drop the single-! wrong option from calm items and keep only \"!!!\"."
+  },
+  {
+   "id": "eng5.homo.choose",
+   "verdict": "fix",
+   "reason": "The wrong options \"right\" (for write) and \"see\" (for sea) carry M_HOMO_HEAR_HERE, so the child is told about hear and here.",
+   "fix": "Tag \"right\" and \"see\" with M_HOMO_SOUND_ONLY, or add codes for write/right and sea/see with their own feedback (\"Write means put words on paper; right means correct or the opposite of left.\")."
+  },
+  {
+   "id": "eng5.homo.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The word must be guessed: \"We ate a ___ of bread.\" (slice, loaf), \"I will ___ you at the gate.\" (see, wait for).",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.homo.spot",
+   "verdict": "fix",
+   "reason": "The wrong options \"right\" (for write) and \"see\" (for sea) carry M_HOMO_HEAR_HERE, so the child is told about hear and here.",
+   "fix": "Tag \"right\" and \"see\" with M_HOMO_SOUND_ONLY, or add codes for write/right and sea/see with their own feedback (\"Write means put words on paper; right means correct or the opposite of left.\")."
+  },
+  {
+   "id": "eng5.dbl.choose",
+   "verdict": "fix",
+   "reason": "\"In ___ the days are hot.\" (summer) is not how Kenyan children speak of the year, which has dry and rainy seasons.",
+   "fix": "Replace with \"We eat ___ at eight o'clock in the evening.\" (key dinner; wrongs diner, dinnar, dinna)."
+  },
+  {
+   "id": "eng5.dbl.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "A spelling item with no word to spell: \"Mama drinks ___ every morning.\" is keyed \"coffee\", so \"tea\" or \"milk\" is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.dbl.spot",
+   "verdict": "fix",
+   "reason": "\"In ___ the days are hot.\" (summer) is not how Kenyan children speak of the year, which has dry and rainy seasons.",
+   "fix": "Replace with \"We eat ___ at eight o'clock in the evening.\" (key dinner; wrongs diner, dinnar, dinna)."
+  },
+  {
+   "id": "eng5.rights.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.rights.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Every child needs a safe ___ to live in.\" is keyed \"shelter\", but \"home\" and \"place\" are right.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.rights.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.road.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.road.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Walk on the ___ when there is one.\" is keyed \"pavement\"; \"footpath\", the word most Kenyan children use, is marked wrong.",
+   "fix": "Show the word to change in brackets after every gapped sentence, so only one typed answer fits (for example \"The box was ___ me to lift. (heavy)\" -> too heavy for; \"This is ___ bag. (Juma)\" -> Juma's; \"Mama drinks ___ every morning. (the hot drink made from roasted beans)\" -> coffee). Items that cannot carry a cue go to the choose family only."
+  },
+  {
+   "id": "eng5.road.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.polite.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.polite.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.proverb.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.proverb.finish",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.proverb.finish-choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.simile.identify",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.simile.complete",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.simile.complete-choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.homonym.sentence",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.homonym.meaning",
+   "verdict": "fix",
+   "reason": "\"The suitcase is light.\" keyed \"not heavy\", but \"pale\" (a light-coloured suitcase) is also a fair reading.",
+   "fix": "\"Say what the word light means in 'The suitcase is light, so I can carry it easily.'\""
+  },
+  {
+   "id": "eng5.ref.source",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ref.alpha",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ref.guide",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.mood.feeling",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.mood.evidence",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Several wrong options also show the feeling, so there is more than one right answer: Mama \"kept looking at the road\" (worried), Kamau \"put his head on his arms\" and \"gave no reply to anyone\" (sad), Achieng \"hugged her friend\" and \"she shouted\" (excited), Otieno \"he shouted\" (angry), and \"The village was quiet\" (gloomy).",
+   "fix": "Wrong options must be plain facts that show no feeling: Mama \"the road\", \"one hour late\"; Kamau \"in the box\", \"his arms\"; Achieng \"her friend\", \"up and down\" ; Otieno \"the door\", \"his foot\"; the village \"over the hills\", \"the hills\". Keep Wafula as written (\"laughed with the others\" is a fair opposite)."
+  },
+  {
+   "id": "eng5.elem.choose",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The Market Day passage carries a question about another story: \"Where did Kamau play football every afternoon?\" A child reading about Achieng cannot answer it.",
+   "fix": "Delete the Kamau question from the achieng-market \"who\" list in eng_g5_passages.js (it belongs to kamau-ball, which already has it)."
+  },
+  {
+   "id": "eng5.elem.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The Market Day passage carries a question about another story: \"Where did Kamau play football every afternoon?\" A child reading about Achieng cannot answer it.",
+   "fix": "Delete the Kamau question from the achieng-market \"who\" list in eng_g5_passages.js (it belongs to kamau-ball, which already has it)."
+  },
+  {
+   "id": "eng5.elem.order",
+   "verdict": "fix",
+   "reason": "In A Cake for Mama the fourth event says \"Juma covered the cake with icing\", but the passage only says Juma suggested it (\"We can cover it with icing\").",
+   "fix": "\"The children covered the cake with pink icing.\""
+  },
+  {
+   "id": "eng5.predict.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.predict.clue",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.fact.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.fact.type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.fact.tfn",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.infer.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.infer.worked-out",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ctx.meaning",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.ctx.clue",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.main.idea",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.main.title",
+   "verdict": "fix",
+   "reason": "The passage rides with its own title, and in four passages the keyed title is that same title word for word (\"Water for the Village\", \"A Cake for Mama\", \"Why We Wash Our Hands\", \"Maize: Kenya's Main Food\"), so the screen gives the answer away.",
+   "fix": "Hide passage.title when a title question is asked, or show \"Read the passage\" with no title for these four."
+  },
+  {
+   "id": "eng5.sum.best",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.sum.leave",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.scan.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.scan.type",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "eng5.skim.gist",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}
