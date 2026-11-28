@@ -52,18 +52,24 @@ test('every Science Grade 5 find-the-mistake family puts its false step in more 
 import { readFileSync } from 'node:fs';
 import { audienceProblem } from '../scripts/lib/audience-lint.mjs';
 
-test('the safeguarding lint flags the 28 Nov review items and leaves teaching about abuse, cooking and animals alone', () => {
+test('the safeguarding lint flags a person shown in want or harmed, and leaves curriculum facts, abuse taught as wrong, cooking, animals and similes alone', () => {
   for (const t of ['Only so they are not beaten', 'Only to avoid a beating', 'A beating', 'Only no beating', 'Only my fair skin',
     '999 only for sweets', 'Call 116 for fun', 'The father beat the boy so he would obey',
     'A father spends money on alcohol and the family goes hungry.', 'Kioko\'s family has little food but shares with a visitor.',
-    'The plot may not feed everyone', 'She keeps one pad on all day to save money.', 'Mercy uses one pad from morning until night to save pads.',
-    'Juma says he has no toy because he has no money.', 'A gunny-bag mattress',
+    'Achieng\'s family farms a small plot that may not feed everyone.', 'She keeps one pad on all day to save money.', 'Mercy uses one pad from morning until night to save pads.',
+    'Juma says he has no toy because he has no money.', 'A gunny-bag mattress', 'Mtoto huyu hana chakula leo.',
+    'Mary shares her lunch with a hungry friend.', 'A pupil came to school hungry. What should the teacher do?',
+    'Amina gave her last coin away, though she had not eaten all day.', 'Wekesa says his family cannot afford a balanced meal.',
     'Otieno sees broken glass bottles at a dump. Should he collect them to sell?', 'You see a used syringe on the dumping site. Pick it to sell'])
     assert.ok(audienceProblem(t), t);
   for (const t of ['Ali beats the ox so it ploughs faster. Is this caring?', 'Beat the eggs until they are fluffy.', 'The eggs are beaten.',
     'Her heart is beating fast.', 'The beating of drums', 'Dial 999 in an emergency.', 'Jesus fed the hungry crowd.',
     'A girl is beaten badly at home. Which right is broken?', 'Elias says a hard caning is good discipline. Which step has the mistake?',
-    'He had no money and could not pay for his needs', 'Take waste to the dump or collection point.'])
+    'He had no money and could not pay for his needs', 'Take waste to the dump or collection point.',
+    // curriculum facts about causes and effects (Social Studies, Agriculture), animal stories and similes (builder-fixes review)
+    'Children go without food when crops fail.', 'Some children have no food during drought.', 'Families go hungry when the rains fail.',
+    'When a family cannot afford school fees, a child may drop out.', 'Sungura alikuwa na njaa kali.', 'Simba hana chakula.',
+    'The hare ran on, though he had not eaten.', 'Every day Hare grew more hungry.', 'He was as hungry as a wolf.'])
     assert.equal(audienceProblem(t), null, t);
 });
 
