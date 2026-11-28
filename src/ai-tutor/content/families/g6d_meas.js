@@ -21,7 +21,7 @@ export const FAMILIES = [
     gen: () => {
       const c = randInt(3, 9);
       return spot(`${person().name} changes the length of a pencil, ${c} cm, to millimetres.`, [`Step 1: The pencil is ${c} cm long.`, `Step 2: There are 100 mm in 1 cm, so ${c} cm is ${c * 100} mm.`, `Step 3: The pencil is ${c * 100} mm long.`], 1,
-        `There are 10 mm in 1 cm, not 100. So ${c} cm is ${c} × 10 = ${c * 10} mm.`, 'M_HUNDRED_NOT_TEN', ['Count the small marks in one centimetre on a ruler.', 'Check how many millimetres make one centimetre.']);
+        `There are 10 mm in 1 cm, not 100. So ${c} cm is ${c} × 10 = ${c * 10} mm.`, 'M_HUNDRED_NOT_TEN', ['Count the small marks in one centimetre on a ruler.', 'Check how many millimetres make one centimetre.'], 'The length is given in centimetres and is wanted in millimetres.');
     } }),
   fam({ id: 'g6d.len.longest-piece', cs: `${L}CONVERT_TO_MM`, form: 'table', rung: 3,
     gen: () => {
@@ -53,19 +53,19 @@ export const FAMILIES = [
       const [c1, m1] = split(), [c2, m2] = split();
       if (m1 + m2 < 10) return null;
       return spot(`${person().name} adds ${c1} cm ${m1} mm and ${c2} cm ${m2} mm.`, [`Step 1: The centimetres: ${c1} + ${c2} = ${c1 + c2} cm.`, `Step 2: The millimetres: ${m1} + ${m2} = ${m1 + m2} mm.`, `Step 3: The total is ${c1 + c2} cm ${m1 + m2} mm.`], 2,
-        `${m1 + m2} mm is 10 mm or more, so rename 10 mm as 1 cm: ${m1 + m2} mm is 1 cm ${m1 + m2 - 10} mm. The total is ${cmmm(c1 * 10 + m1 + c2 * 10 + m2)}.`, 'M_MM_OVER_NINE_LEFT', ['Look at the millimetres in the answer.', 'A length in cm and mm never has 10 mm or more in the mm part.']);
+        `${m1 + m2} mm is 10 mm or more, so rename 10 mm as 1 cm: ${m1 + m2} mm is 1 cm ${m1 + m2 - 10} mm. The total is ${cmmm(c1 * 10 + m1 + c2 * 10 + m2)}.`, 'M_MM_OVER_NINE_LEFT', ['Look at the millimetres in the answer.', 'A length in cm and mm never has 10 mm or more in the mm part.'], `The calculation is ${c1} cm ${m1} mm + ${c2} cm ${m2} mm.`);
     } }),
   fam({ id: 'g6d.len.subtract-spot', cs: `${L}SUBTRACT_CM_MM`, form: 'spot', rung: 3,
     gen: () => {
       const c1 = randInt(5, 9), m1 = randInt(0, 3), c2 = randInt(1, c1 - 2), m2 = randInt(m1 + 2, 9);
       return spot(`${person().name} subtracts ${c2} cm ${m2} mm from ${c1} cm ${m1} mm.`, [`Step 1: The millimetres: ${m2} mm is more than ${m1} mm.`, `Step 2: Take ${m1} mm from ${m2} mm to get ${m2 - m1} mm.`, `Step 3: The centimetres: ${c1} − ${c2} = ${c1 - c2}, so the answer is ${c1 - c2} cm ${m2 - m1} mm.`], 1,
-        `${m2} mm cannot be taken from ${m1} mm. Rename 1 cm as 10 mm, so ${c1} cm ${m1} mm is ${c1 - 1} cm ${m1 + 10} mm. The answer is ${cmmm((c1 * 10 + m1) - (c2 * 10 + m2))}.`, 'M_SMALLER_FROM_LARGER_MM', ['Which is the top mm number, and which is the bottom?', 'The top number must be big enough to take away from.']);
+        `${m2} mm cannot be taken from ${m1} mm. Rename 1 cm as 10 mm, so ${c1} cm ${m1} mm is ${c1 - 1} cm ${m1 + 10} mm. The answer is ${cmmm((c1 * 10 + m1) - (c2 * 10 + m2))}.`, 'M_SMALLER_FROM_LARGER_MM', ['Which is the top mm number, and which is the bottom?', 'The top number must be big enough to take away from.'], `The calculation is ${c1} cm ${m1} mm − ${c2} cm ${m2} mm.`);
     } }),
   fam({ id: 'g6d.len.multiply-spot', cs: `${L}MULTIPLY_CM_MM`, form: 'spot', rung: 3,
     gen: () => {
       const c = randInt(2, 6), m = randInt(5, 9), k = randInt(3, 6);
       return spot(`${person().name} multiplies ${c} cm ${m} mm by ${k}.`, [`Step 1: The centimetres: ${c} × ${k} = ${c * k} cm.`, `Step 2: The millimetres: ${m} × ${k} = ${m * k} mm.`, `Step 3: The answer is ${c * k} cm ${m * k} mm.`], 2,
-        `${m * k} mm is more than 10 mm, so rename it: ${m * k} mm is ${Math.floor(m * k / 10)} cm ${m * k % 10} mm. The answer is ${cmmm((c * 10 + m) * k)}.`, 'M_MM_NOT_RENAMED_AFTER_MULT', ['Look at the millimetres in the answer.', 'The mm part of an answer in cm and mm must be less than 10.']);
+        `${m * k} mm is more than 10 mm, so rename it: ${m * k} mm is ${Math.floor(m * k / 10)} cm ${m * k % 10} mm. The answer is ${cmmm((c * 10 + m) * k)}.`, 'M_MM_NOT_RENAMED_AFTER_MULT', ['Look at the millimetres in the answer.', 'The mm part of an answer in cm and mm must be less than 10.'], `The calculation is ${c} cm ${m} mm × ${k}.`);
     } }),
   fam({ id: 'g6d.len.share-rod-spot', cs: `${L}DIVIDE_CM_MM`, form: 'spot', rung: 3,
     gen: () => {
@@ -73,7 +73,7 @@ export const FAMILIES = [
       if (c % k === 0 || total > 400) return null;
       const sep = Math.floor(c / k) * 10 + Math.floor(m / k);
       return spot(`${person().name} cuts a rod of ${c} cm ${m} mm into ${k} equal pieces.`, [`Step 1: The centimetres: ${c} cm shared by ${k} is ${Math.floor(c / k)} cm, with ${c % k} cm left over that is not used.`, `Step 2: The millimetres: ${m} mm shared by ${k} is ${Math.floor(m / k)} mm.`, `Step 3: Each piece is ${cmmm(sep)}.`], 0,
-        `The left-over ${c % k} cm is part of the rod and must be shared too. Change the whole rod to ${total} mm, then ${total} ÷ ${k} = ${each} mm, which is ${cmmm(each)}.`, 'M_REMAINDER_CM_LOST', ['What happens to the centimetres that are left over?', 'Change the whole length to millimetres before dividing.']);
+        `The left-over ${c % k} cm is part of the rod and must be shared too. Change the whole rod to ${total} mm, then ${total} ÷ ${k} = ${each} mm, which is ${cmmm(each)}.`, 'M_REMAINDER_CM_LOST', ['What happens to the centimetres that are left over?', 'Change the whole length to millimetres before dividing.'], `The rod is ${c} cm ${m} mm long, and there are ${k} pieces.`);
     } }),
   fam({ id: 'g6d.len.measure-round-tin', cs: `${L}CIRCUMFERENCE_PRACTICAL`, form: 'why', rung: 1,
     gen: () => {
@@ -161,15 +161,15 @@ export const FAMILIES = [
     gen: () => {
       const t1 = randInt(5, 9), k1 = pick([100, 200, 300]), t2 = randInt(1, t1 - 2), k2 = pick([600, 700, 800, 900]);
       const ans = (t1 * 1000 + k1) - (t2 * 1000 + k2);
-      return spot(`A store has ${t1} t ${k1} kg of rice. ${person().name} takes out ${t2} t ${k2} kg. How much is left?`, [`Step 1: ${k2} kg is more than ${k1} kg.`, `Step 2: Take ${k1} kg from ${k2} kg to get ${k2 - k1} kg.`, `Step 3: The tonnes: ${t1} − ${t2} = ${t1 - t2}, so ${t1 - t2} t ${k2 - k1} kg is left.`], 1,
-        `${k2} kg cannot be taken from ${k1} kg. Rename 1 t as 1,000 kg, so ${t1} t ${k1} kg is ${t1 - 1} t ${k1 + 1000} kg. The answer is ${Math.floor(ans / 1000)} t ${ans % 1000} kg.`, 'M_SMALLER_FROM_LARGER_KG', ['Which is the top kg number and which is the bottom?', 'The top number must be big enough to take away from.']);
+      return spot(`A store has ${t1} t ${k1} kg of rice. ${person().name} takes out ${t2} t ${k2} kg and works out how much is left.`, [`Step 1: ${k2} kg is more than ${k1} kg.`, `Step 2: Take ${k1} kg from ${k2} kg to get ${k2 - k1} kg.`, `Step 3: The tonnes: ${t1} − ${t2} = ${t1 - t2}, so ${t1 - t2} t ${k2 - k1} kg is left.`], 1,
+        `${k2} kg cannot be taken from ${k1} kg. Rename 1 t as 1,000 kg, so ${t1} t ${k1} kg is ${t1 - 1} t ${k1 + 1000} kg. The answer is ${Math.floor(ans / 1000)} t ${ans % 1000} kg.`, 'M_SMALLER_FROM_LARGER_KG', ['Which is the top kg number and which is the bottom?', 'The top number must be big enough to take away from.'], `The calculation is ${t1} t ${k1} kg − ${t2} t ${k2} kg.`);
     } }),
   fam({ id: 'g6d.mass.multiply-spot', cs: `${S}MULTIPLY_TONNES_KG`, form: 'spot', rung: 3,
     gen: () => {
       const t = randInt(1, 4), k = pick([300, 400, 600, 700, 800]), n = randInt(3, 6), tot = (t * 1000 + k) * n;
       if (k * n < 1000) return null;   // 300 kg x 3 = 900 kg needs no renaming, so the working would have no mistake (blind review 27 Nov)
       return spot(`A lorry makes ${n} trips, each carrying ${t} t ${k} kg of sand. ${person().name} works out the total.`, [`Step 1: The tonnes: ${t} × ${n} = ${t * n} t.`, `Step 2: The kilograms: ${k} × ${n} = ${commas(k * n)} kg.`, `Step 3: The total is ${t * n} t ${commas(k * n)} kg.`], 2,
-        `${commas(k * n)} kg is 1,000 kg or more, so rename it: ${commas(k * n)} kg is ${Math.floor(k * n / 1000)} t ${k * n % 1000} kg. The total is ${Math.floor(tot / 1000)} t ${tot % 1000} kg.`, 'M_KG_NOT_RENAMED_AFTER_MULT', ['Look at the kilograms in the answer.', 'The kg part of a mass in tonnes and kg must be less than 1,000.']);
+        `${commas(k * n)} kg is 1,000 kg or more, so rename it: ${commas(k * n)} kg is ${Math.floor(k * n / 1000)} t ${k * n % 1000} kg. The total is ${Math.floor(tot / 1000)} t ${tot % 1000} kg.`, 'M_KG_NOT_RENAMED_AFTER_MULT', ['Look at the kilograms in the answer.', 'The kg part of a mass in tonnes and kg must be less than 1,000.'], `The calculation is ${t} t ${k} kg × ${n}.`);
     } }),
   fam({ id: 'g6d.mass.share-load', cs: `${S}DIVIDE_TONNES_KG`, form: 'word', rung: 3,
     gen: () => {
@@ -194,7 +194,7 @@ export const FAMILIES = [
     gen: () => {
       const pm = Math.random() < 0.5, h = pm ? randInt(2, 9) : randInt(2, 11), ev = pm ? (h <= 5 ? 'afternoon' : 'evening') : 'morning', ap = pm ? 'p.m.' : 'a.m.';
       return spot(`${person().name} writes a clock time. The clock shows quarter to ${h} in the ${ev}.`, [`Step 1: Quarter to the hour means 15 minutes before the hour.`, `Step 2: So the time is ${h}:45.`, `Step 3: It is in the ${ev}, so the time is written ${h}:45 ${ap}`], 1,
-        `Quarter to ${h} is 15 minutes before ${h}, which is 45 minutes past ${h - 1}. The time is written ${h - 1}:45 ${ap}`, 'M_QUARTER_TO_WRONG_HOUR', ['Which hour has the clock just passed at quarter to?', 'Quarter to ${h} is 45 minutes past the hour before.'.replace('${h}', h)]);
+        `Quarter to ${h} is 15 minutes before ${h}, which is 45 minutes past ${h - 1}. The time is written ${h - 1}:45 ${ap}`, 'M_QUARTER_TO_WRONG_HOUR', ['Which hour has the clock just passed at quarter to?', 'Quarter to ${h} is 45 minutes past the hour before.'.replace('${h}', h)], `The time is in the ${ev}.`);
     } }),
   fam({ id: 'g6d.time.match-24', cs: `${T}AM_PM_TO_24H_RELATE`, form: 'direct', rung: 1,
     gen: () => {
