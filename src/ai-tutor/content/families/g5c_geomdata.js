@@ -50,7 +50,7 @@ export const FAMILIES = [
       { q: 'must draw a horizontal line 8 cm long. Which is correct?', r: 'Ruler along the page bottom, 0 to 8', w: [['Tilt the book and draw straight to the 8 mark', 'The line will slope. Keep the page level.', 'M_DRAW_HV_DRIFT'], ['Draw from the very end of the ruler to the 8 mark', 'The ruler may have a gap before 0. Start at the 0 mark.', 'M_RULER_FROM_ONE']], s: 'Keep the paper straight and measure from 0.' },
     ], (p) => `${p.name} `) }),
   fam({ id: 'g5c.geol.drawhv.spot', cs: `${G}LINES.DRAW_HORIZONTAL_VERTICAL`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), n = randInt(5, 10); return spot(`${p.name} draws a vertical line ${n} cm long. Which step has the mistake?`, ['Step 1: Put the ruler on the paper.', `Step 2: Turn the book so that the ruler leans, and draw from the 1 mark to the ${n + 1} mark.`, `Step 3: Say the line is ${n} cm long.`], 1, `The page must be straight and measuring starts from 0. A vertical line goes straight up the page from the 0 mark to the ${n} mark.`, 'M_DRAW_HV_DRIFT', 'Is the line really upright?'); } }),
+    gen: () => { const p = person(), n = randInt(5, 10); return spot(`${p.name} draws a vertical line ${n} cm long. Which step has the first mistake?`, ['Step 1: Put the ruler on the paper.', `Step 2: Turn the book so that the ruler leans, and draw from the 1 mark to the ${n + 1} mark.`, `Step 3: Say the line is ${n} cm long.`], 1, `The page must be straight and measuring starts from 0. A vertical line goes straight up the page from the 0 mark to the ${n} mark.`, 'M_DRAW_HV_DRIFT', 'Is the line really upright?'); } }),
 
   fam({ id: 'g5c.geol.perp.which', cs: `${G}LINES.IDENTIFY_PERPENDICULAR`, form: 'direct', rung: 1,
     gen: fromPool([
@@ -83,7 +83,7 @@ export const FAMILIES = [
       { q: 'drew a line that meets a slanting line at a right angle, but 1 cm away from the point P marked on it. Was the task done correctly?', r: 'No, the line must go through P', w: [['Yes, because it is at a right angle', 'The line must go through the marked point P as well.', 'M_DRAWPERP_MISSES_POINT'], ['Yes, near enough', 'Check the instructions. The line must pass through P.', 'M_DRAWPERP_MISSES_POINT']], s: 'The perpendicular must pass through the marked point.' },
     ], (p) => `${p.name} `) }),
   fam({ id: 'g5c.geol.drawperp.spot', cs: `${G}LINES.DRAW_PERPENDICULAR`, form: 'spot', rung: 3,
-    gen: () => { const p = person(); return spot(`${p.name} draws a line perpendicular to a slanting line AB through P. Which step has the mistake?`, ['Step 1: Mark the point P on AB.', 'Step 2: Draw a straight upward line through P, because perpendicular means upright.', 'Step 3: Say the lines are perpendicular.'], 1, 'Perpendicular means at a right angle to the given line, even when it slants. Use a set square on the line at P.', 'M_DRAWPERP_ALWAYS_VERTICAL', 'Is the new line at a right angle to AB?'); } }),
+    gen: () => { const p = person(); return spot(`${p.name} draws a line perpendicular to a slanting line AB through P. Which step has the first mistake?`, ['Step 1: Mark the point P on AB.', 'Step 2: Draw a straight upward line through P, because perpendicular means upright.', 'Step 3: Say the lines are perpendicular.'], 1, 'Perpendicular means at a right angle to the given line, even when it slants. Use a set square on the line at P.', 'M_DRAWPERP_ALWAYS_VERTICAL', 'Is the new line at a right angle to AB?'); } }),
 
   fam({ id: 'g5c.geol.par.pairs', cs: `${G}LINES.IDENTIFY_PARALLEL`, form: 'direct', rung: 1,
     gen: fromPool([
@@ -119,7 +119,7 @@ export const FAMILIES = [
         hints: ['The gap is measured at a right angle to the lines.', 'A slanting measure is too long.'], steps: ['The gap is the straight-across distance.', `${d} cm.`], chk: (v) => v === d };
     } }),
   fam({ id: 'g5c.geol.drawpar.spot', cs: `${G}LINES.DRAW_PARALLEL`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), d = randInt(3, 5); return spot(`${p.name} draws a line parallel to AB, ${d} cm away. Which step has the mistake?`, ['Step 1: Mark the line AB.', `Step 2: Measure ${d} cm from AB at one end only, mark it, and draw the new line by eye.`, 'Step 3: Say the lines are parallel.'], 1, `Measure ${d} cm in at least two places and join the marks so the line stays the same distance from AB.`, 'M_DRAWPAR_ONE_MEASURE', 'Is the distance the same all along?'); } }),
+    gen: () => { const p = person(), d = randInt(3, 5); return spot(`${p.name} draws a line parallel to AB, ${d} cm away. Which step has the first mistake?`, ['Step 1: Mark the line AB.', `Step 2: Measure ${d} cm from AB at one end only, mark it, and draw the new line by eye.`, 'Step 3: Say the lines are parallel.'], 1, `Measure ${d} cm in at least two places and join the marks so the line stays the same distance from AB.`, 'M_DRAWPAR_ONE_MEASURE', 'Is the distance the same all along?'); } }),
 
   // ================================================================ ANGLES
   fam({ id: 'g5c.geoa.turn.degrees', cs: `${G}ANGLES.TURNS_AS_ANGLES`, form: 'word', rung: 1,
@@ -181,7 +181,7 @@ export const FAMILIES = [
         hints: ['Use the scale that starts at 0 on the baseline arm.', 'Ignore the other scale.'], steps: [`The scale from 0 on the baseline gives ${a}.`, `${a}°.`] };
     } }),
   fam({ id: 'g5c.geoa.prot.spot', cs: `${G}ANGLES.READ_PROTRACTOR_BOTH_SCALES`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), a = randInt(4, 8) * 10 + randInt(1, 4); return spot(`${p.name} reads an angle of ${a}° on a protractor as ${180 - a}°. Which step has the mistake?`, ['Step 1: One arm lies along the baseline with the 0 on the right.', `Step 2: Read the scale that starts at 0 on the left, ${180 - a}.`, `Step 3: The angle is ${180 - a}°.`], 1, `Read the scale that starts at 0 on the baseline arm. The angle is ${a}°.`, 'M_WRONG_SCALE', 'Which scale starts at 0 on the baseline arm?'); } }),
+    gen: () => { const p = person(), a = randInt(4, 8) * 10 + randInt(1, 4); return spot(`${p.name} reads an angle of ${a}° on a protractor as ${180 - a}°. Which step has the first mistake?`, ['Step 1: One arm lies along the baseline with the 0 on the right.', `Step 2: Read the scale that starts at 0 on the left, ${180 - a}.`, `Step 3: The angle is ${180 - a}°.`], 1, `Read the scale that starts at 0 on the baseline arm. The angle is ${a}°.`, 'M_WRONG_SCALE', 'Which scale starts at 0 on the baseline arm?'); } }),
 
   fam({ id: 'g5c.geoa.meas.place', cs: `${G}ANGLES.MEASURE_WITH_PROTRACTOR`, form: 'direct', rung: 1,
     gen: fromPool([
@@ -197,7 +197,7 @@ export const FAMILIES = [
         hints: ['Both arms cross the same scale.', 'The angle is the gap between the two readings.'], steps: [`${b} − ${a} = ${b - a}.`, `${b - a}°.`], chk: (v) => v === b - a };
     } }),
   fam({ id: 'g5c.geoa.meas.spot', cs: `${G}ANGLES.MEASURE_WITH_PROTRACTOR`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), a = randInt(3, 7) * 10; return spot(`${p.name} measures a ${a}° angle with arms 1 cm long. Which step has the mistake?`, ['Step 1: Put the centre of the protractor on the vertex.', `Step 2: The arms are too short to reach the scale, so guess about ${a + 10}°.`, `Step 3: Write ${a + 10}°.`], 1, `Extend the arms with a ruler until they reach the scale, then read the angle: ${a}°.`, 'M_SHORT_ARMS_GUESS', 'Should we guess a measurement?'); } }),
+    gen: () => { const p = person(), a = randInt(3, 7) * 10; return spot(`${p.name} measures a ${a}° angle with arms 1 cm long. Which step has the first mistake?`, ['Step 1: Put the centre of the protractor on the vertex.', `Step 2: The arms are too short to reach the scale, so guess about ${a + 10}°.`, `Step 3: Write ${a + 10}°.`], 1, `Extend the arms with a ruler until they reach the scale, then read the angle: ${a}°.`, 'M_SHORT_ARMS_GUESS', 'Should we guess a measurement?'); } }),
 
   fam({ id: 'g5c.geoa.ctx.unit', cs: `${G}ANGLES.MEASURE_ANGLES_IN_CONTEXT`, form: 'direct', rung: 1,
     gen: () => {
@@ -354,7 +354,7 @@ export const FAMILIES = [
       { q: 'asked 30 classmates their favourite drink and the record shows tea 12, uji 9, milk 8, juice 6. What should be checked?', r: 'Whether the total matches the 30 asked', w: [['Nothing is wrong, the numbers look fine to me', 'The total is 35 but only 30 were asked, so some answers were counted twice.', 'M_DOUBLE_COUNTING'], ['Whether tea is the biggest number', 'Check that the total equals the number asked.', 'M_DOUBLE_COUNTING']], s: '12 + 9 + 8 + 6 = 35, not 30.' },
     ], (p) => `${p.name} checks a friend's survey. The friend `) }),
   fam({ id: 'g5c.dat.col.fix', cs: `${D}COLLECT_DATA_30`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), v = [11, 9, 8, 6]; return spot(`${p.name} asked 30 classmates their favourite drink and recorded tea ${v[0]}, uji ${v[1]}, milk ${v[2]}, juice ${v[3]}. Which step has the mistake?`, ['Step 1: Ask each of the 30 classmates one question.', `Step 2: Record the answers: ${v.join(', ')}. The record is finished without adding them.`, 'Step 3: Say the record is correct.'], 1, `The numbers add to ${v.reduce((a, b) => a + b, 0)}, not 30, so some answers were counted twice or missed. Check the total against the number asked.`, 'M_DOUBLE_COUNTING', 'Does the total equal 30?'); } }),
+    gen: () => { const p = person(), v = [11, 9, 8, 6]; return spot(`${p.name} asked 30 classmates their favourite drink and recorded tea ${v[0]}, uji ${v[1]}, milk ${v[2]}, juice ${v[3]}. Which step has the first mistake?`, ['Step 1: Ask each of the 30 classmates one question.', `Step 2: Record the answers: ${v.join(', ')}. The record is finished without adding them.`, 'Step 3: Say the record is correct.'], 1, `The numbers add to ${v.reduce((a, b) => a + b, 0)}, not 30, so some answers were counted twice or missed. Check the total against the number asked.`, 'M_DOUBLE_COUNTING', 'Does the total equal 30?'); } }),
 
   fam({ id: 'g5c.dat.tab.headings', cs: `${D}DRAW_RECORDING_TABLE`, form: 'direct', rung: 1,
     gen: fromPool([
@@ -390,7 +390,7 @@ export const FAMILIES = [
         hints: ['Each [||||/] is 5.', 'Add the single strokes left.'], steps: [`${g} × 5 = ${g * 5}.`, `${g * 5} + ${r} = ${n}.`], chk: (v) => v === n };
     } }),
   fam({ id: 'g5c.dat.tg.spot', cs: `${D}DRAW_TALLY_GROUPS`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), n = randInt(7, 13); return spot(`${p.name} draws ${n} using tally marks. Which step has the mistake?`, ['Step 1: Draw groups of five.', 'Step 2: Draw five upright strokes and then one more crossing them, so each group has six strokes.', 'Step 3: Add the single strokes left.'], 1, 'A group of five is four uprights with one stroke across them. Five uprights and a crossing stroke make six.', 'M_GATE_SIX_STROKES', 'How many strokes make a group of five?'); } }),
+    gen: () => { const p = person(), n = randInt(7, 13); return spot(`${p.name} draws ${n} using tally marks. Which step has the first mistake?`, ['Step 1: Draw groups of five.', 'Step 2: Draw five upright strokes and then one more crossing them, so each group has six strokes.', 'Step 3: Add the single strokes left.'], 1, 'A group of five is four uprights with one stroke across them. Five uprights and a crossing stroke make six.', 'M_GATE_SIX_STROKES', 'How many strokes make a group of five?'); } }),
 
   fam({ id: 'g5c.dat.traw.drinks', cs: `${D}TALLY_RAW_DATA`, form: 'word', rung: 1,
     gen: () => {
@@ -413,7 +413,7 @@ export const FAMILIES = [
         hints: ['One stroke for each learner with that size.', 'Do not draw strokes for the size itself.'], steps: [`Size ${s} appears ${c} times.`, tal(c) + '.'] };
     } }),
   fam({ id: 'g5c.dat.traw.spot', cs: `${D}TALLY_RAW_DATA`, form: 'spot', rung: 3,
-    gen: () => { const p = person(); return spot(`${p.name} tallies the drinks: tea, uji, tea, milk, tea, uji, milk, tea, uji, tea. ${p.She} gets tea ||||, uji |||, milk ||. Which step has the mistake?`, ['Step 1: Go through the list one by one.', 'Step 2: Tally tea 4, uji 3, milk 2 and do not tick the items off.', 'Step 3: The total is 9.'], 1, 'There are 10 items, so one was missed. Tick off each item as it is tallied. Tea has 5, uji 3 and milk 2.', 'M_TALLY_SKIP_OR_REPEAT', 'Does the total match the list?'); } }),
+    gen: () => { const p = person(); return spot(`${p.name} tallies the drinks: tea, uji, tea, milk, tea, uji, milk, tea, uji, tea. ${p.She} gets tea ||||, uji |||, milk ||. Which step has the first mistake?`, ['Step 1: Go through the list one by one.', 'Step 2: Tally tea 4, uji 3, milk 2 and do not tick the items off.', 'Step 3: The total is 9.'], 1, 'There are 10 items, so one was missed. Tick off each item as it is tallied. Tea has 5, uji 3 and milk 2.', 'M_TALLY_SKIP_OR_REPEAT', 'Does the total match the list?'); } }),
 
   fam({ id: 'g5c.dat.tf.read', cs: `${D}TALLY_TO_FREQUENCY`, form: 'word', rung: 1,
     gen: () => {

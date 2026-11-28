@@ -57,7 +57,7 @@ export const FAMILIES = [
     make: ({ a, b, c, P, k, p, months }) => {
       const t1 = k === 0 ? a + b : a + b + c, t2 = k === 1 ? P + t1 : P - t1, t3 = k === 2 ? t2 + months : t2 * months;
       return {
-        question: `${p.name} has ${sh(P)} a month. The budget has food ${sh(a)}, rent share ${sh(b)} and clothes ${sh(c)}. ${p.She} works out how much ${p.she} can save in ${months} months. Which step has the mistake?`,
+        question: `${p.name} has ${sh(P)} a month. The budget has food ${sh(a)}, rent share ${sh(b)} and clothes ${sh(c)}. ${p.She} works out how much ${p.she} can save in ${months} months. Which step has the first mistake?`,
         working: [
           { text: `Spending: ${a} + ${b} + ${c} = ${commas(t1)}`, ok: t1 === a + b + c },
           { text: `Left each month: ${commas(P)} − ${commas(t1)} = ${commas(t2)}`, ok: t2 === P - t1 },
@@ -177,7 +177,7 @@ export const FAMILIES = [
     make: ({ s, w, have, X, k, p }) => {
       const need = k === 0 ? X + have : X - have, weeks = k === 1 ? need * s : need / s;
       return {
-        question: `${p.name} wants a school bag that costs ${sh(X)}. ${p.She} already has ${sh(have)} saved and saves ${sh(s)} a week. ${p.She} works out how many weeks to wait. Which step has the mistake?`,
+        question: `${p.name} wants a school bag that costs ${sh(X)}. ${p.She} already has ${sh(have)} saved and saves ${sh(s)} a week. ${p.She} works out how many weeks to wait. Which step has the first mistake?`,
         working: [
           { text: `The bag costs ${commas(X)} and ${commas(have)} is saved.`, ok: true },
           { text: `Still to save: ${commas(X)} ${k === 0 ? '+' : '−'} ${commas(have)} = ${commas(need)}`, ok: need === X - have },
@@ -280,7 +280,7 @@ export const FAMILIES = [
       const ra = rnd(a, u), rb = rnd(b, u), sa = k === 0 ? ra + u * pick([1, 2]) : ra, sb = k === 1 ? rb - u : rb, t = k === 2 ? sa + sb : sa - sb;
       const unit = u === 100 ? 'hundred' : 'thousand';
       return {
-        question: `${p.name} estimates ${commas(a)} − ${commas(b)} by rounding each number to the nearest ${unit}. Which step has the mistake?`,
+        question: `${p.name} estimates ${commas(a)} − ${commas(b)} by rounding each number to the nearest ${unit}. Which step has the first mistake?`,
         working: [
           { text: `${commas(a)} rounds to ${commas(sa)}.`, ok: sa === ra },
           { text: `${commas(b)} rounds to ${commas(sb)}.`, ok: sb === rb },
@@ -384,7 +384,7 @@ export const FAMILIES = [
     make: ({ a, b, ra, rb, q, k, p }) => {
       const sa2 = k === 0 ? ra + 100 : ra, sb = k === 1 ? b : rb, t = k === 2 ? sa2 * sb : sa2 / sb;
       return {
-        question: `${p.name} estimates ${a} ÷ ${b} by rounding ${a} to the nearest hundred and ${b} to the nearest ten. Which step has the mistake?`,
+        question: `${p.name} estimates ${a} ÷ ${b} by rounding ${a} to the nearest hundred and ${b} to the nearest ten. Which step has the first mistake?`,
         working: [
           { text: `${a} rounds to ${sa2}.`, ok: sa2 === ra },
           { text: `${b} rounds to ${sb}.`, ok: sb === rb },
@@ -445,7 +445,7 @@ export const FAMILIES = [
     make: ({ x, a, c, k, p }) => {
       const op = k === 0 ? '−' : '+', v = c + a;
       return {
-        question: `A school has ${c} learners after ${a} new learners joined. ${p.name} forms an equation to find how many there were before. Which step has the mistake?`,
+        question: `A school has ${c} learners after ${a} new learners joined. ${p.name} forms an equation to find how many there were before. Which step has the first mistake?`,
         working: [
           { text: 'Let p stand for the number of learners before.', ok: true },
           { text: `Equation: p ${op} ${a} = ${c}`, ok: op === '+' },
@@ -581,7 +581,7 @@ export const FAMILIES = [
       const total = round(shown[0] + shown[1] + shown[2], 3);
       const places = ['tenths', 'hundredths', 'thousandths'];
       return {
-        question: `${p.name} writes 0.${ds.join('')} as the sum of the values of its digits. Which step has the mistake?`,
+        question: `${p.name} writes 0.${ds.join('')} as the sum of the values of its digits. Which step has the first mistake?`,
         working: ds.map((d, i) => ({ text: `The digit ${d} is in the ${places[i]} place. Its value is ${shown[i]}.`, ok: shown[i] === round(d / 10 ** (i + 1), i + 1) }))
           .concat([{ text: `The three values add to ${total}.`, ok: true }]),
         fix: `The digit ${ds[k]} is in the ${places[k]} place, so its value is ${round(ds[k] / 10 ** (k + 1), k + 1)}. The value was taken from the wrong place.`,
@@ -760,7 +760,7 @@ export const FAMILIES = [
     make: ({ a, d, k, p }) => {
       const seq = [0, 1, 2, 3].map(i => a + d * i), last = seq[3], r = k === 0 ? d + 1 : d, x = k === 1 ? last + r + 1 : last + r, y = k === 2 ? x + r + 1 : x + r;
       return {
-        question: `${p.name} continues this pattern: ${seq.join(', ')}. ${p.She} wants the next two numbers. Which step has the mistake?`,
+        question: `${p.name} continues this pattern: ${seq.join(', ')}. ${p.She} wants the next two numbers. Which step has the first mistake?`,
         working: [
           { text: `The rule: each number is ${r} more than the one before.`, ok: r === d },
           { text: `The next number: ${last} + ${r} = ${x}`, ok: x === last + r },
@@ -861,7 +861,7 @@ export const FAMILIES = [
       const H = Math.floor(n / 100) % 10, T = Math.floor(n / 10) % 10, O = n % 10;
       const shownD = k === 0 ? O : T, up = k === 1 ? false : shownD >= 5, res = up ? fl(n, 100) + 100 : fl(n, 100);
       return {
-        question: `${p.name} rounds ${commas(n)} to the nearest hundred. Which step has the mistake?`,
+        question: `${p.name} rounds ${commas(n)} to the nearest hundred. Which step has the first mistake?`,
         working: [
           { text: `The hundreds digit is ${H}.`, ok: true },
           { text: `The digit next to it, on the right, is ${shownD}.`, ok: shownD === T },
@@ -1011,7 +1011,7 @@ export const FAMILIES = [
     make: ({ d, a, b, k, p }) => {
       const num = k === 0 ? a + b : a - b, den = k === 1 ? d - b : d;
       return {
-        question: `${p.name} works out ${a}/${d} − ${b}/${d}. Which step has the mistake?`,
+        question: `${p.name} works out ${a}/${d} − ${b}/${d}. Which step has the first mistake?`,
         working: [
           { text: `Both fractions have the denominator ${d}.`, ok: true },
           { text: `Numerators: ${a} ${k === 0 ? '+' : '−'} ${b} = ${num}`, ok: num === a - b },

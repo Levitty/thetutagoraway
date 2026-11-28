@@ -216,6 +216,8 @@ const INTER = [
   ['___ are you doing? I am washing my uniform. {!}', 'What', ['Who', 'M_INT_WHO_WHAT'], ['When', 'M_INT_WHEN_WHERE_WHY'], ['Why', 'M_INT_WHEN_WHERE_WHY'], 'The answer tells what she is doing: what.'],
   ['What ___ doing with my pen? {you, are}', 'are you', ['you are', 'M_INT_WORD_ORDER'], ['you', 'M_INT_DO_MISSING'], ['do you', 'M_INT_DO_MISSING'], 'In a question the helper verb comes before the subject: are you.'],
   ['Why ___ late? {come, you, did}', 'did you come', ['you came', 'M_INT_DO_MISSING'], ['you come', 'M_INT_DO_MISSING'], ['you did come', 'M_INT_WORD_ORDER'], 'A question about the past needs did, and then the plain verb: did you come.'],
+  ['Where ___ live? {you, do}', 'do you', ['you do', 'M_INT_WORD_ORDER'], ['you', 'M_INT_DO_MISSING'], ['are you', 'M_INT_DO_MISSING'], 'A question needs do before the subject, and then the plain verb: do you live.'],
+  ['When ___ leave? {the bus, does}', 'does the bus', ['the bus does', 'M_INT_WORD_ORDER'], ['the bus', 'M_INT_DO_MISSING'], ['is the bus', 'M_INT_DO_MISSING'], 'A question needs does before the subject, and then the plain verb: does the bus leave.'],
   ['Who ___ came to the party?', 'else', ['other else', 'M_INT_ELSE_POSITION'], ['else other', 'M_INT_ELSE_POSITION'], ['more else', 'M_INT_ELSE_POSITION'], 'Else on its own already means in addition: who else.'],
   ['How ___ more rice do we need? {many, much}', 'much', ['many', 'M_INT_HOW_MUCH_MANY'], ['more', 'M_INT_HOW_MUCH_MANY'], 'Rice cannot be counted one by one: how much.'],
   ['How ___ goats does he have? {many, much}', 'many', ['much', 'M_INT_HOW_MUCH_MANY'], ['more', 'M_INT_HOW_MUCH_MANY'], 'Goats can be counted: how many.'],

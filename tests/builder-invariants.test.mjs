@@ -291,6 +291,9 @@ test('kidNumbers leaves small and recurring numbers the builder meant, and still
   assert.equal(kidNumbers('2.0000000000000004'), '2');
   assert.equal(kidNumbers('0.7000000000000001 m'), '0.7 m');
   assert.equal(kidNumbers('100 ÷ 7 = 14.285714285714286'), '100 ÷ 7 = 14 2/7');
+  assert.equal(kidNumbers('55.55555555555556 ml'), '55 5/9 ml');   // 14 decimals, 16 digits: still a float
+  assert.equal(kidNumbers('166.66666666666666 ml'), '166 2/3 ml');
+  assert.equal(kidNumbers('123456.7890123 m'), '123456.7890123 m');   // a long number written on purpose is not rounded
 });
 
 const supsToInt = (s) => Number(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => ({ '⁻': '-' }[c] ?? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))));
@@ -308,4 +311,128 @@ test('g8c.dec.to-standard-form shows the number its key is, and g8c.dec.recurrin
     const [n, d] = p.answer.split('/').map(Number);
     assert.ok(Math.abs(Number(dec) - n / d) < 1e-3, `${p.question} | ${p.answer}`);
   }
+});
+
+// 11. Maths Grade 7-9 find-the-mistake (blind review 28 Nov 2026): the false step moves (spot_openings.js), the question
+//     asks for the FIRST mistake because a mistake is carried into later lines, and g7.construct.arc-reasons has one true reason.
+import { OPENINGS } from '../src/ai-tutor/content/families/spot_openings.js';
+const mathsSpot = (re) => ALL_FAMILIES.filter(f => (!f.subject || /^math/.test(f.subject)) && re.test(f.id));
+test('no Grade 7-9 Maths find-the-mistake family puts its false step in one place in more than 80% of draws', () => {
+  const stuck = [];
+  for (const f of mathsSpot(/^g[789]/)) {
+    const at = {}; let n = 0;
+    for (let i = 0; i < 40; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } if (!r.p.workingTruth) break; n++; const b = r.p.workingTruth.indexOf(false); at[b] = (at[b] || 0) + 1; }
+    if (n >= 20 && Math.max(...Object.values(at)) / n > 0.8) stuck.push(`${f.id} ${JSON.stringify(at)}`);
+  }
+  assert.deepEqual(stuck, []);
+  for (const id of Object.keys(OPENINGS)) assert.ok(ALL_FAMILIES.some(f => f.id === id), `spot_openings.js names no family ${id}`);
+});
+test('the opening line is true, never the false step, and the steps are renumbered', () => {
+  for (const id of Object.keys(OPENINGS)) {
+    const f = ALL_FAMILIES.find(x => x.id === id);
+    for (let i = 0; i < 20; i++) {
+      const { p } = drawFamily(f);
+      assert.equal(p.workingTruth.filter(t => !t).length >= 1, true);
+      assert.equal(p.mc.length, p.shownSteps.length);
+      assert.equal(p.answer, `Step ${p.workingTruth.indexOf(false) + 1}`);
+      if (p.workingTruth.length && !/undefined|NaN/.test(p.shownSteps[0])) continue;
+      assert.fail(`${id}: ${p.shownSteps[0]}`);
+    }
+  }
+});
+test('Maths find-the-mistake questions ask for the first mistake', () => {
+  const bad = [];
+  for (const f of mathsSpot(/^g\d/)) for (let i = 0; i < 3; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } const p = r.p; if (!p.workingTruth) break;
+    if (/One step is wrong|Which step has the mistake\?|Which step is wrong\?/.test(p.question)) bad.push(`${f.id}: ${p.question.slice(-60)}`);
+    if (!/first step that has a mistake/.test(p.instruction)) bad.push(`${f.id}: instruction ${p.instruction}`); }
+  assert.deepEqual(short(bad), []);
+});
+test('g7.construct.arc-reasons offers one true reason: the same-width reason is not a wrong option for the joining step', () => {
+  const f = ALL_FAMILIES.find(x => x.id === 'g7.construct.arc-reasons');
+  let seen = 0;
+  for (let i = 0; i < 80; i++) { const { p } = drawFamily(f); if (!/join the corner/.test(p.question)) continue; seen++;
+    assert.ok(!p.choices.includes('So that the crossing point is the same distance from each of the two marks on the arms'));
+    assert.ok(p.choices.includes('So that the new line is as long as the two arms')); }
+  assert.ok(seen > 5);
+});
+
+// 12. A question after a closing quotation mark, or ending with a quoted sentence, ends with "?" (English G7-8 blind reviews).
+test('asQuestion adds "?" after a closing quote and after a quoted sentence that ends a question', () => {
+  assert.equal(asQuestion('Asha says, "Homework does not help anyone." Which is the polite way to disagree.'), 'Asha says, "Homework does not help anyone." Which is the polite way to disagree?');
+  assert.equal(asQuestion('Which word is the conjunction in this sentence: "We ran because it rained."'), 'Which word is the conjunction in this sentence: "We ran because it rained."?');
+  assert.equal(asQuestion('Type the missing word in the sentence. "How ___ you?"'), 'Type the missing word in the sentence. "How ___ you?"');
+  assert.equal(asQuestion('Choose the word: "Mama is cooking."'), 'Choose the word: "Mama is cooking."');
+  // a quote with no end mark of its own is a punctuation item: no "?" beside it (english7.endmark.mark)
+  assert.equal(asQuestion('Which mark ends this sentence: "Look out, the glass is falling"'), 'Which mark ends this sentence: "Look out, the glass is falling"');
+  const bad = allDraws().filter(({ f, p }) => f.subject === 'english' && /(^|[.?!]["”]?\s+)(Which|What|Who|Why|How)\b[^.?!"]*\.$/.test(p.question)).map(({ f, p }) => `${f.id}: ${p.question.slice(-70)}`);
+  assert.deepEqual(short(bad), []);
+});
+test('the audience lint also flags a child who has not eaten or wears torn clothes', () => {
+  assert.ok(audienceProblem('Amina gave her last coin away, though she had not eaten all day.'));
+  assert.ok(audienceProblem("Wanjiru laughed at the new girl's torn shoes."));
+});
+
+// 13. S() kits (Grades 7-9): each wrong answer is coded for its own row, and no library line names another row
+//     (blind reviews of Kiswahili G8-G9 and English G9, 28 Nov 2026).
+import { makeKit } from '../src/ai-tutor/content/families/subject_kit.js';
+test('rowCase files a wrong answer under the code about its row and never shows another row\'s worked example', () => {
+  const MIS = { M_A: 'Sisi ni nafsi ya kwanza wingi.', M_B: 'Huyu huonyesha aliye karibu.', M_C: 'Wawili ni kiwakilishi cha idadi.' };
+  const kit = makeKit({ subject: 'kiswahili', grade: 8, prefix: 'KISW', signed: [], map: { skills: {}, outcomes: {}, misFeedback: MIS } });
+  const [, , w] = kit.rowCase('Ni kiwakilishi kipi cha kuonyesha mtu aliye karibu?', 'huyu', ['yule', 'wao', 'ninyi'], 'Huyu, huyo na yule huonyesha.', ['M_A', 'M_B', 'M_C']);
+  assert.deepEqual(w.map(x => x[1]), ['M_B', 'M_B', 'M_B']);
+  assert.ok(w.every(x => !x[2].includes('Sisi ni nafsi')));
+  const [, , w2] = kit.rowCase('Wanafunzi walifika. ___ walikaa mbele.', 'Wao', ['Sisi', 'Mimi', 'Wewe'], 'Wao ni nafsi ya tatu wingi.', ['M_A', 'M_B', 'M_C']);
+  assert.equal(w2[0][1], 'M_A'); assert.match(w2[0][2], /Sisi ni nafsi/);
+  assert.match(w2[1][2], /Jibu ni "Wao", si "Mimi"\./);
+});
+test('in every Grade 7-9 subject-kit family a wrong answer\'s library line shares a word with its question or options', () => {
+  const bad = [];
+  const words = (t) => new Set([...String(t).toLowerCase().matchAll(/[\p{L}]{4,}/gu)].map(m => m[0]));
+  for (const { f, p } of allDraws()) {
+    if (!/^(agriculture|cre|creativearts|english|integratedscience|kiswahili|pretechnical|socialstudies)[789]\./.test(f.id) || !p.choices) continue;
+    const ctx = words([p.question, ...p.choices].join(' '));
+    for (const m of p.misconceptions || []) if (/Sisi ni nafsi ya kwanza wingi/.test(m.feedback) && !ctx.has('sisi')) bad.push(`${f.id}: ${m.when} | ${m.feedback}`);
+  }
+  assert.deepEqual(short(bad), []);
+  const vn = ALL_FAMILIES.find(x => x.id === 'kiswahili8.vn.direct');
+  for (let i = 0; i < 40; i++) { const { p } = drawFamily(vn); if (p.answer !== 'huyu') continue;
+    for (const m of p.misconceptions) assert.ok(!/Sisi ni nafsi/.test(m.feedback), m.feedback); }
+});
+
+// 14. Kiswahili G8-G9 reading: a skill about one kind of text draws only that kind (persuasion, debate, instructions).
+test('Kiswahili Grade 8 and 9 persuasion, debate and instructions families draw only texts of their kind, in both halves', async () => {
+  for (const g of [8, 9]) {
+    const { PASSAGES, LISTENS } = await import(`../src/ai-tutor/content/families/kiswahili_g${g}_passages.js`);
+    const kindOf = new Map([...PASSAGES, ...(LISTENS || [])].map(p => [p.title, p.kind]));
+    for (const [tag, kind] of [['ushawishi', 'ushawishi'], ['mjadala', 'mjadala'], ['maagizo', 'maagizo']]) for (const half of ['a', 'b']) {
+      const f = ALL_FAMILIES.find(x => x.id === `kiswahili${g}.read.${tag}.${half}`);
+      if (!f) continue;
+      for (let i = 0; i < 25; i++) { const d = f.draw(); if (!d) continue; const t = (d.listening || d.passage).title; assert.equal(kindOf.get(t), kind, `${f.id}: ${t}`); }
+    }
+  }
+});
+
+// 15. English Grade 9 reading keys are whole answers (blind review 28 Nov 2026: "The writer suggests.", "a deep hole
+//     drilled", "People are discussing whether." keyed as right, often the shortest option).
+test('no English Grade 9 reading key stops mid-phrase, and the key is not the shortest option in most rows', async () => {
+  const { PASSAGES, LISTENS } = await import('../src/ai-tutor/content/families/english_g9_passages.js');
+  const rows = [...PASSAGES, ...LISTENS].flatMap(p => Object.values(p.q).flat());
+  const END = /\b(the|a|an|of|and|or|but|with|for|from|in|on|at|by|whether|that|suggests|uses|send|showing|drilled|collect)\.?"?$/i;
+  const OK = new Set(['gave a job to', 'stop the flow of']);   // word meanings that stand in for a verb (employed, block)
+  assert.deepEqual(rows.filter(r => END.test(r[1]) && !OK.has(r[1])).map(r => r[1]), []);
+  assert.deepEqual(rows.filter(r => /^"[^"]*\.$/.test(r[1])).map(r => r[1]), [], 'a quotation that is not closed');
+  const shortest = rows.filter(r => r[1].length < Math.min(...r.slice(2).filter(x => typeof x === 'string').map(x => x.length))).length;
+  assert.ok(shortest / rows.length < 0.25, `${shortest} of ${rows.length} keys are the shortest option`);
+  const summaries = rows.filter(r => /best summary/.test(r[0]));
+  assert.ok(summaries.every(r => r[1].split(/\s+/).length >= 8), 'a "best summary" key that is one short detail');
+});
+
+// 16. A gap glued to its verb stem with whole words as options ("Aliamka ___oga." + "akaoga") shows the stem as the cue.
+test('no subject-kit tap question glues the gap to a stem its options already contain', () => {
+  const bad = [];
+  for (const { f, p } of allDraws()) { if (!p.choices) continue; const g = /___(\p{L}+)/u.exec(p.question);
+    if (g && p.choices.some(c => c.length > g[1].length && c.endsWith(g[1]))) bad.push(`${f.id}: ${p.question.slice(0, 70)}`); }
+  assert.deepEqual(short(bad), []);
+  const kk = ALL_FAMILIES.find(x => x.id === 'kiswahili9.kk.direct');
+  for (let i = 0; i < 30; i++) { const { p } = drawFamily(kk); assert.ok(!/___\p{L}/u.test(p.question), p.question); }
 });

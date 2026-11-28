@@ -5,7 +5,7 @@ import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.agriculture.g7.
 import { SIGNED } from './agriculture_g7_signed.js';
 
 export { pick, shuffle, tbl };
-export const { choose, typed, spot, sfam } = makeKit({
+export const { choose, typed, spot, sfam, rowCase } = makeKit({
   subject: 'agriculture', grade: 7, prefix: 'AGRI', signed: SIGNED,
   map: { skills: SKILLS, outcomes: OUTCOMES, misFeedback: MIS_FEEDBACK },
 });

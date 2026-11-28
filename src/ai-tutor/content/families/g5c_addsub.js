@@ -49,7 +49,7 @@ export const FAMILIES = [
       const a = randInt(1, 4) * 100000 + randInt(0, 4) * 1000 + randInt(0, 4) * 100 + randInt(0, 4) * 10 + randInt(1, 4), b = randInt(11, 45) * 100 + randInt(1, 4) * 10 + randInt(0, 4), p = person();
       if (carries(a, b)) return null;
       const wrong = a + Number(`${b}000`.slice(0, 6));
-      return { question: `${p.name} adds ${commas(a)} and ${commas(b)}. Which step has the mistake?`,
+      return { question: `${p.name} adds ${commas(a)} and ${commas(b)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Write ${commas(a)} first.`, ok: true }, { text: `Step 2: Write ${commas(b)} under it, starting from the left edge, then add each column.`, ok: false }, { text: `Step 3: The sum is ${commas(wrong)}.`, ok: true }],
         fix: `Numbers must be lined up from the ones on the right. The correct sum is ${commas(a + b)}.`, mis: 'M_LEFT_ALIGN', hints: ['Are the ones digits in the same column?'], steps: [`${commas(a)} + ${commas(b)} = ${commas(a + b)}.`] };
     } }),
@@ -80,7 +80,7 @@ export const FAMILIES = [
       const a = r6(), b = r6();
       if (carries(a, b) !== 2 || a + b >= 1e6 || addDropCarry(a, b) === a + b) return null;
       const p = person(), t = a + b;
-      return { question: `${p.name} works out ${commas(a)} + ${commas(b)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${commas(a)} + ${commas(b)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Write the numbers with ones under ones.`, ok: true }, { text: `Step 2: Add each column and write the ones digit. Do not add the carried 1s.`, ok: false }, { text: `Step 3: The sum is ${commas(addDropCarry(a, b))}.`, ok: true }],
         fix: `The carried 1 must be added into the next column. The correct sum is ${commas(t)}.`, mis: 'M_DROP_CARRY', hints: ['What happens to a ten made in one column?'], steps: [`Correct sum: ${commas(t)}.`] };
     } }),
@@ -133,7 +133,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.add.e100.spot', cs: `${A}ESTIMATE_SUM_NEAREST_100`, form: 'spot', rung: 3,
     gen: () => {
       const a = randInt(3, 8) * 1000 + randInt(1, 8) * 100 + randInt(5, 9) * 10 + randInt(0, 9), b = randInt(2, 8) * 1000 + randInt(1, 9) * 100 + randInt(5, 9) * 10, p = person();
-      return { question: `${p.name} estimates ${commas(a)} + ${commas(b)} to the nearest hundred. Which step has the mistake?`,
+      return { question: `${p.name} estimates ${commas(a)} + ${commas(b)} to the nearest hundred. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${commas(a)} has tens digit ${Math.floor(a / 10) % 10}, so it rounds up to ${commas(rnd(a, 100))}.`, ok: true }, { text: `Step 2: ${commas(b)} has tens digit ${Math.floor(b / 10) % 10}, so it rounds down to ${commas(fl(b, 100))}.`, ok: false }, { text: `Step 3: Estimate: ${commas(rnd(a, 100))} + ${commas(fl(b, 100))} = ${commas(rnd(a, 100) + fl(b, 100))}.`, ok: true }],
         fix: `A tens digit of 5 or more rounds up, so ${commas(b)} rounds to ${commas(rnd(b, 100))}. The estimate is ${commas(rnd(a, 100) + rnd(b, 100))}.`, mis: 'M_ROUND_BY_TRUNCATING', hints: ['Which way does a tens digit of 5 or more round?'], steps: [`Estimate: ${commas(rnd(a, 100) + rnd(b, 100))}.`] };
     } }),
@@ -158,7 +158,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.add.e1000.spot', cs: `${A}ESTIMATE_SUM_NEAREST_1000`, form: 'spot', rung: 3,
     gen: () => {
       const a = randInt(20, 80) * 1000 + randInt(6, 9) * 100 + randInt(1, 9) * 10, b = randInt(10, 60) * 1000 + randInt(1, 4) * 100 + randInt(1, 9) * 10 + randInt(5, 9), p = person();
-      return { question: `${p.name} rounds each addend of ${commas(a)} + ${commas(b)} to the nearest thousand. Which step has the mistake?`,
+      return { question: `${p.name} rounds each addend of ${commas(a)} + ${commas(b)} to the nearest thousand. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${commas(a)}: the hundreds digit is ${Math.floor(a / 100) % 10}, so it rounds to ${commas(rnd(a, 1000))}.`, ok: true }, { text: `Step 2: ${commas(b)}: the ones digit is ${b % 10}, so it rounds up to ${commas(fl(b, 1000) + 1000)}.`, ok: false }, { text: `Step 3: Estimate ${commas(rnd(a, 1000))} + ${commas(fl(b, 1000) + 1000)} = ${commas(rnd(a, 1000) + fl(b, 1000) + 1000)}.`, ok: true }],
         fix: `The hundreds digit decides, not the ones digit. ${commas(b)} rounds to ${commas(rnd(b, 1000))}, so the estimate is ${commas(rnd(a, 1000) + rnd(b, 1000))}.`, mis: 'M_DECIDE_BY_LAST_DIGIT', hints: ['Which digit decides when rounding to the thousand?'], steps: [`Estimate: ${commas(rnd(a, 1000) + rnd(b, 1000))}.`] };
     } }),
@@ -235,7 +235,7 @@ export const FAMILIES = [
     gen: () => {
       const st = pick([15000, 25000, 35000]), s = randInt(2, 8) * 10000, p = person();
       const good = [s, s + st, s + 2 * st, s + 3 * st], bad = [s, s + st, s + 2 * st + 5000, s + 3 * st + 5000];
-      return { question: `${p.name} writes a pattern that starts at ${commas(s)} and adds ${commas(st)} each time. Which step has the mistake?`,
+      return { question: `${p.name} writes a pattern that starts at ${commas(s)} and adds ${commas(st)} each time. Which step has the first mistake?`,
         working: [{ text: `Step 1: First term ${commas(s)}.`, ok: true }, { text: `Step 2: Second term ${commas(good[1])}. Third term ${commas(bad[2])}.`, ok: false }, { text: `Step 3: Fourth term ${commas(bad[3])}.`, ok: true }],
         fix: `Each step must add exactly ${commas(st)}. The third term should be ${commas(good[2])} and the fourth ${commas(good[3])}.`, mis: 'M_PATTERN_RULE_DRIFT', hints: ['Check the difference between each pair of terms.'], steps: [`Correct pattern: ${good.map(commas).join(', ')}.`] };
     } }),
@@ -265,7 +265,7 @@ export const FAMILIES = [
       if (!String(b).includes('0') || String(a - b).includes('0')) return null;
       const bad = num(cols(a).map((d, i) => (cols(b)[i] === 0 ? 0 : d - cols(b)[i]))), p = person();
       if (bad === a - b) return null;
-      return { question: `${p.name} subtracts ${commas(b)} from ${commas(a)}. Which step has the mistake?`,
+      return { question: `${p.name} subtracts ${commas(b)} from ${commas(a)}. Which step has the first mistake?`,
         working: [{ text: 'Step 1: Write the numbers with ones under ones.', ok: true }, { text: 'Step 2: Where the bottom digit is 0, write 0 in the answer, because 0 takes everything away.', ok: false }, { text: `Step 3: Difference ${commas(bad)}.`, ok: true }],
         fix: `Taking 0 away leaves the top digit unchanged. The difference is ${commas(a - b)}.`, mis: 'M_DIGIT_MINUS_ZERO_IS_ZERO', hints: ['What is 7 − 0?'], steps: [`${commas(a)} − ${commas(b)} = ${commas(a - b)}.`] };
     } }),
@@ -295,7 +295,7 @@ export const FAMILIES = [
       const a = randInt(500000, 999999), b = randInt(100000, 499999);
       if (!noZeroDigit(a) || !noZeroDigit(b) || borrows(a, b) < 2 || subSmaller(a, b) === a - b) return null;
       const p = person();
-      return { question: `${p.name} works out ${commas(a)} − ${commas(b)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${commas(a)} − ${commas(b)}. Which step has the first mistake?`,
         working: [{ text: 'Step 1: Write the numbers with ones under ones.', ok: true }, { text: 'Step 2: In each column, take the smaller digit from the larger one.', ok: false }, { text: `Step 3: The difference is ${commas(subSmaller(a, b))}.`, ok: true }],
         fix: `When the top digit is smaller you must regroup, taking 1 from the next column. The difference is ${commas(a - b)}.`, mis: 'M_SMALLER_FROM_LARGER', hints: ['Can you take 7 from 3 and stay in whole numbers?'], steps: [`${commas(a)} − ${commas(b)} = ${commas(a - b)}.`] };
     } }),
@@ -329,7 +329,7 @@ export const FAMILIES = [
       if (!noZeroDigit(b)) return null;
       const ten = []; for (let i = 0; i < 6; i++) ten.push(i < 5 ? 10 - y[i] : lead - 1 - y[i]);
       if (ten.some(v => v < 0 || v > 9)) return null;
-      return { question: `${p.name} works out ${commas(a)} − ${commas(b)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${commas(a)} − ${commas(b)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: The first digit ${lead} is reduced by 1.`, ok: true }, { text: 'Step 2: Every zero becomes 10, and each is worked as 10 minus the digit below it.', ok: false }, { text: `Step 3: The difference is ${commas(num(ten))}.`, ok: true }],
         fix: `Each middle zero becomes 9, and only the ones column becomes 10. The difference is ${commas(a - b)}.`, mis: 'M_ZEROS_ALL_BECOME_TEN', hints: ['What does 500,000 equal if you think of 499,999 + 1?'], steps: [`${commas(a)} − ${commas(b)} = ${commas(a - b)}.`] };
     } }),
@@ -427,7 +427,7 @@ export const FAMILIES = [
   fam({ id: 'g5c.comb.calc.spot', cs: `${S}COMBINED_ADD_SUB_CALC`, form: 'spot', rung: 3,
     gen: () => {
       const a = randInt(40, 90) * 1000, b = randInt(10, 30) * 1000, c = randInt(5, 25) * 1000, p = person();
-      return { question: `${p.name} works out ${commas(a)} − ${commas(b)} + ${commas(c)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${commas(a)} − ${commas(b)} + ${commas(c)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Add ${commas(b)} and ${commas(c)} first to get ${commas(b + c)}.`, ok: false }, { text: `Step 2: Take ${commas(b + c)} from ${commas(a)} to get ${commas(a - b - c)}.`, ok: true }, { text: `Step 3: The answer is ${commas(a - b - c)}.`, ok: true }],
         fix: `Work from left to right: ${commas(a)} − ${commas(b)} = ${commas(a - b)}, then add ${commas(c)} to get ${commas(a - b + c)}.`, mis: 'M_ADD_BEFORE_SUBTRACT', hints: ['In which order should the operations go?'], steps: [`Correct: ${commas(a - b + c)}.`] };
     } }),
@@ -504,7 +504,7 @@ export const FAMILIES = [
     gen: () => {
       const st = pick([5000, 10000, 25000]), s = randInt(6, 9) * 10000, p = person();
       const good = [0, 1, 2, 3].map(i => s - i * st);
-      return { question: `${p.name} writes a pattern that starts at ${commas(s)} and subtracts ${commas(st)} each time. Which step has the mistake?`,
+      return { question: `${p.name} writes a pattern that starts at ${commas(s)} and subtracts ${commas(st)} each time. Which step has the first mistake?`,
         working: [{ text: `Step 1: First term ${commas(s)}, second term ${commas(good[1])}.`, ok: true }, { text: `Step 2: Third term ${commas(good[2] - st)}, because the step grows each time.`, ok: false }, { text: `Step 3: Fourth term ${commas(good[2] - 2 * st)}.`, ok: true }],
         fix: `The step stays ${commas(st)} every time. The terms are ${good.map(commas).join('; ')}.`, mis: 'M_PATTERN_STEP_NOT_CONSTANT', hints: ['Subtract each term from the one before it.'], steps: [`Correct: ${good.map(commas).join('; ')}.`] };
     } }),

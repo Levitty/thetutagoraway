@@ -5,7 +5,7 @@ import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.integratedscien
 import { SIGNED } from './integratedscience_g9_signed.js';
 
 export { pick, shuffle, tbl };
-export const { choose, typed, spot, sfam } = makeKit({
+export const { choose, typed, spot, sfam, rowCase } = makeKit({
   subject: 'integratedscience', grade: 9, prefix: 'INTE', signed: SIGNED,
   map: { skills: SKILLS, outcomes: OUTCOMES, misFeedback: MIS_FEEDBACK },
 });

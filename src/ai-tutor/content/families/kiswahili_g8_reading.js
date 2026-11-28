@@ -8,11 +8,22 @@
 import { fam, choose, pick } from './kiswahili_g8_lib.js';
 import { PASSAGES, LISTENS } from './kiswahili_g8_passages.js';
 
-const rowsFor = (src, types, half) => src.filter((_, i) => i % 2 === half).flatMap(p => types.flatMap(t => (p.q[t] || []).map(row => ({ p, row }))));
+// A skill about one kind of text (ushawishi, mjadala, maagizo) draws only texts of that kind (blind reviews, 28 Nov 2026:
+// splitting by position left each of these skills one family that never saw its kind). With two or more such texts the
+// halves split them; with one, both halves read it and split its question types.
+const KIND = { RS_USHAWISHI: 'ushawishi', RS_MJADALA: 'mjadala', LS_MAAGIZO: 'maagizo' };
+const rowsOf = (texts, types) => texts.flatMap(p => types.flatMap(t => (p.q[t] || []).map(row => ({ p, row }))));
+export const rowsFor = (src, types, half, kind) => {
+  const own = kind ? src.filter(p => p.kind === kind) : [];
+  if (!own.length) return rowsOf(src.filter((_, i) => i % 2 === half), types);
+  if (own.length > 1) return rowsOf(own.filter((_, i) => i % 2 === half), types);
+  const split = rowsOf(own, types.filter(t => own[0].q[t]?.length).filter((_, i) => i % 2 === half));
+  return split.length ? split : rowsOf(own, types);
+};
 // A stem that repeats across texts ("Ni muhtasari upi unafaa zaidi?") names its text, so each text gives its own distinct question.
 const stemFor = (q, p, src) => src.filter(x => Object.values(x.q).some(rs => rs.some(r => r[0] === q))).length > 1 ? `${q.replace(/\?$/, '')} katika "${p.title.replace(/[?!.:]+$/, '')}"?` : q;
 const mk = (id, src, types, half, h, listening) => () => {
-  const { p, row } = pick(rowsFor(src, types, half));
+  const { p, row } = pick(rowsFor(src, types, half, KIND[id]));
   const [q0, right, w1, w2, w3] = row;
   const q = stemFor(q0, p, src);
   const wrongs = [[w1, `M_KS8_${id}_DETAIL`], [w2, `M_KS8_${id}_OPPOSITE`], [w3, `M_KS8_${id}_NOTSAID`]];

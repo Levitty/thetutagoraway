@@ -5,7 +5,7 @@ import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.cre.g8.js';
 import { SIGNED } from './cre_g8_signed.js';
 
 export { pick, shuffle, tbl };
-export const { choose, typed, spot, sfam } = makeKit({
+export const { choose, typed, spot, sfam, rowCase } = makeKit({
   subject: 'cre', grade: 8, prefix: 'CRES', signed: SIGNED,
   map: { skills: SKILLS, outcomes: OUTCOMES, misFeedback: MIS_FEEDBACK },
 });

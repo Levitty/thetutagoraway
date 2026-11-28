@@ -20,7 +20,7 @@ export const FAMILIES = [
     draw: () => { const a = randInt(12, 48), b = randInt(2, 9); return a % 10 === 0 ? null : { a, b, p: person() }; },
     make: ({ a, b, p }) => {
       const whole = a * b, right = whole / 10, wrongShown = whole / 100;
-      return { question: `${p.name} worked out ${a / 10} × ${b}. Which step has the mistake?`, story: false,
+      return { question: `${p.name} worked out ${a / 10} × ${b}. Which step has the first mistake?`, story: false,
         working: [{ text: `Leave out the point: ${a} × ${b} = ${whole}`, ok: a * b === whole }, { text: `${a / 10} has 1 decimal place, so the answer needs 1 place.`, ok: true }, { text: `Put in the point: ${wrongShown}`, ok: wrongShown === right }],
         mis: 'M_POINT_NOT_MOVED_BACK',
         fix: `The answer needs 1 decimal place, so it is ${right}. The working put in 2 places.`,

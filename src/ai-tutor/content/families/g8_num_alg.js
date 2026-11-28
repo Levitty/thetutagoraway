@@ -48,7 +48,7 @@ export const FAMILIES = [
     draw: () => { const a = randInt(3, 9), b = randInt(a + 1, 14); return { a, b, p: person() }; },
     make: ({ a, b, p }) => {
       const shown = b - a;
-      return { question: `${p.name} works out by how many degrees the temperature rises from ${neg(-a)} °C to ${b} °C. Which step has the mistake?`,
+      return { question: `${p.name} works out by how many degrees the temperature rises from ${neg(-a)} °C to ${b} °C. Which step has the first mistake?`,
         working: [
           { text: `From ${neg(-a)} up to 0 is ${a} degrees.`, ok: true },
           { text: `From 0 up to ${b} is ${b} degrees.`, ok: true },
@@ -148,7 +148,7 @@ export const FAMILIES = [
       return { a, b, c, d, e, f, wn, wd, rn, rd, sn, sd, p: person() };
     },
     make: ({ a, b, c, d, e, f, wn, wd, sn, sd, p }) => ({
-      question: `${p.name} works out ${a}/${b} − ${c}/${d} ÷ ${e}/${f}. Which step has the mistake?`,
+      question: `${p.name} works out ${a}/${b} − ${c}/${d} ÷ ${e}/${f}. Which step has the first mistake?`,
       working: [
         { text: `Division first: ${c}/${d} ÷ ${e}/${f} = ${c}/${d} × ${e}/${f}`, ok: false },
         { text: `${c}/${d} × ${e}/${f} = ${wn}/${wd}`, ok: simp(c * e, d * f).join('/') === `${wn}/${wd}` },
@@ -231,7 +231,7 @@ export const FAMILIES = [
     draw: () => { const B = randInt(11, 39), C = randInt(11, 39); if (B % 10 === 0 || C % 10 === 0) return null; return { a: randInt(21, 99) / 10, B, C, p: person() }; },
     make: ({ a, B, C, p }) => {
       const b = B / 10, c = C / 10, right = round(b * c, 2), shown = round((B * C) / 10, 1);
-      return { question: `${p.name} works out ${a} + ${b} × ${c}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${a} + ${b} × ${c}. Which step has the first mistake?`,
         working: [
           { text: `Multiply first. Ignore the points: ${B} × ${C} = ${B * C}.`, ok: true },
           { text: `So ${b} × ${c} = ${shown}.`, ok: shown === right },
@@ -247,7 +247,7 @@ export const FAMILIES = [
     draw: () => { const sig = randInt(11, 99) / 10; if (Number.isInteger(sig)) return null; return { sig, k: randInt(4, 7), p: person() }; },
     make: ({ sig, k, p }) => {
       const N = Math.round(sig * 10) * 10 ** (k - 1), shown = k + 1;
-      return { question: `${p.name} writes the sh ${commas(N)} raised at a harambee in standard form. Which step has the mistake?`,
+      return { question: `${p.name} writes the sh ${commas(N)} raised at a harambee in standard form. Which step has the first mistake?`,
         working: [
           { text: `Put a point after the first digit of ${commas(N)}: ${sig}.`, ok: true },
           { text: `The point has moved ${shown} places.`, ok: shown === k },
@@ -624,7 +624,7 @@ export const FAMILIES = [
     },
     make: ({ g, h, p, q, p0 }) => {
       const A = g * p, B = g * q;
-      return { question: `${p0.name} factorises ${A}x + ${B} completely. Which step has the mistake?`,
+      return { question: `${p0.name} factorises ${A}x + ${B} completely. Which step has the first mistake?`,
         working: [
           { text: `The numbers are ${A} and ${B}. Their highest common factor is ${h}.`, ok: h === gcd(A, B) },
           { text: `${A}x ÷ ${h} = ${A / h}x.`, ok: true },
@@ -639,7 +639,7 @@ export const FAMILIES = [
   fam({ id: 'g8.algfrac.divide-top-spot', skill: 'G8_LINEAR_EQ_ADV', outcome: 'MATH.G8.ALGEBR.ALGEBRAIC_EXPRESSIONS.b', cskill: 'MATH.G8.ALGEBR.ALGEBRAIC_EXPRESSIONS.ALG_FRACTION_SIMPLIFY', rung: 2, form: 'spot',
     draw: () => { const c = pick([2, 3, 4, 5]), al = randInt(2, 5), be = randInt(2, 6); return be === c ? null : { c, al, be, p: person() }; },
     make: ({ c, al, be, p }) => ({
-      question: `${p.name} simplifies the algebraic fraction (${c * al}x + ${c * be})/${c}. Which step has the mistake?`,
+      question: `${p.name} simplifies the algebraic fraction (${c * al}x + ${c * be})/${c}. Which step has the first mistake?`,
       working: [
         { text: `Divide each part of the top by ${c}.`, ok: true },
         { text: `${c * al}x ÷ ${c} = ${al}x.`, ok: true },
@@ -738,7 +738,7 @@ export const FAMILIES = [
     draw: () => ({ S: randInt(14, 40) * 2, d: randInt(2, 6) * 2, p: person() }),
     make: ({ S, d, p }) => {
       const sign = '−';
-      return { question: `Two bags of maize weigh ${S} kg together. The big bag is ${d} kg heavier than the small bag. ${p.name} forms two equations and solves them. Which step has the mistake?`,
+      return { question: `Two bags of maize weigh ${S} kg together. The big bag is ${d} kg heavier than the small bag. ${p.name} forms two equations and solves them. Which step has the first mistake?`,
         working: [
           { text: 'Let x be the mass of the big bag and y the mass of the small bag.', ok: true },
           { text: `Together: x + y = ${S}.`, ok: true },
@@ -770,7 +770,7 @@ export const FAMILIES = [
     },
     make: ({ x0, m, c, pp, y0, t, p }) => {
       const wrongY = m * x0 - c;
-      return { question: `${p.name} solves y = ${m}x ${signed(c)} and ${pp}x + y = ${t} by substitution. Which step has the mistake?`,
+      return { question: `${p.name} solves y = ${m}x ${signed(c)} and ${pp}x + y = ${t} by substitution. Which step has the first mistake?`,
         working: [
           { text: `Replace y in the second equation: ${pp}x + (${m}x ${signed(c)}) = ${t}.`, ok: true },
           { text: `${pp + m}x ${signed(c)} = ${t}.`, ok: true },

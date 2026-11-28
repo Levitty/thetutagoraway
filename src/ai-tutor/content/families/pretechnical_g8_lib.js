@@ -5,7 +5,7 @@ import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.pretechnical.g8
 import { SIGNED } from './pretechnical_g8_signed.js';
 
 export { pick, shuffle, tbl };
-export const { choose, typed, spot, sfam } = makeKit({
+export const { choose, typed, spot, sfam, rowCase } = makeKit({
   subject: 'pretechnical', grade: 8, prefix: 'PRET', signed: SIGNED,
   map: { skills: SKILLS, outcomes: OUTCOMES, misFeedback: MIS_FEEDBACK },
 });

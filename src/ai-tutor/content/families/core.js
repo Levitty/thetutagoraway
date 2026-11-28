@@ -30,6 +30,7 @@
 // ============================================================================
 
 import { accepts, hintLadder, stepText } from '../schema.js';
+import { withOpening } from './spot_openings.js';
 import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
 import { kidNumbers, unitWords } from './child_text.js';
 import { fitProblem } from './feedback_fit.js';
@@ -68,8 +69,15 @@ const polishAll = (v) => {
 // English items are authored with a full stop after every stem. A question ends with "?": any sentence that
 // opens with a question word and ends with a full stop (outside quotation marks) gets one. Instructions
 // ("Choose the noun.") do not open with a question word and keep their full stop.
-const Q_WORD = /(^|[.?!]\s+)((?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\b)|Does|Did|Can|Will|Would|Should|Has|Have)\b[^.?!"\n]*|(?:When|Where)\b[^.?!",\n]*)\.(?=\s|"|$)/g;
-export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?') : t);
+// A question may also follow a closing quotation mark ('..." Which is the polite way to disagree.'), and one that ends
+// with a quoted sentence ('Which word is the conjunction in this sentence: "We ran because it rained."') ends with "?"
+// after the quotation (blind reviews, English Grades 7-8, 28 Nov 2026). Only a quoted sentence with its own end mark: a quote left
+// without one is a punctuation item ('Which mark ends this sentence: "Look out, the glass is falling"'), and a "?" beside it
+// would read as part of the answer.
+const QW = '(?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\\b)|Does|Did|Can|Will|Would|Should|Has|Have)';
+const Q_WORD = new RegExp(`(^|[.?!]["'”’]?\\s+)(${QW}\\b[^.?!"\\n]*|(?:When|Where)\\b[^.?!",\\n]*)\\.(?=\\s|"|$)`, 'g');
+const Q_QUOTED = new RegExp(`((?:^|[.?!]["'”’]?\\s+)(?:${QW}|When|Where)\\b[^.?!"\\n]*:\\s*"[^"\\n]*[.!?]["”])\\s*$`);
+export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?').replace(Q_QUOTED, '$1?') : t);
 
 // Turn one draw's make() output into the engine's problem object.
 // Numbers as a child reads them (no computer floats), and in Maths unit symbols that stand as words written out (child_text.js).
@@ -119,6 +127,7 @@ function buildProblem(def, d) {
       solution: { ...base.solution, answer: last.answer } };
   }
   if (m.working) {
+    m.working = withOpening(def.id, d, m.working);   // the false step moves (spot_openings.js)
     // The frame speaks the family's language: a Kiswahili family (lang: 'sw', or subject 'kiswahili') says "Hatua".
     const sw = def.lang === 'sw' || def.subject === 'kiswahili';
     const word = sw ? 'Hatua' : 'Step';
@@ -126,7 +135,7 @@ function buildProblem(def, d) {
     const bad = m.working.findIndex(s => !s.ok);
     const L = sw
       ? { instruction: 'Hatua moja ina kosa. Itafute.', right: l => `${l} ni sahihi. Endelea kukagua hatua zinazofuata.`, later: l => `${l} inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.` }
-      : { instruction: 'One step has a mistake. Find it.', right: l => `${l} is right. Keep checking the steps after it.`, later: l => `${l} follows on correctly from the step before it. The mistake happens earlier.` };
+      : { instruction: isMaths(def) ? 'Find the first step that has a mistake. A mistake can make later steps wrong too.' : 'One step has a mistake. Find it.', right: l => `${l} is right. Keep checking the steps after it.`, later: l => `${l} follows on correctly from the step before it. The mistake happens earlier.` };
     return { ...base, ...(sw ? { lang: 'sw' } : {}), type: 'spot-mistake', instruction: L.instruction,
       shownSteps: m.working.map(s => s.text), mc: labels, answer: labels[bad],
       accepts: [labels[bad], `${bad + 1}`, `${word.toLowerCase()}${bad + 1}`, `step${bad + 1}`], explain: m.fix,

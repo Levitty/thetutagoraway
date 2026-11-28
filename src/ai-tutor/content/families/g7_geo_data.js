@@ -124,7 +124,7 @@ export const FAMILIES = [
     make: ({ a, kind, R, v, p }) => {
       const right = 180 - a;
       return {
-        question: `Lines AB and CD are parallel. Angle x and the ${a}° angle are co-interior angles. ${p.name} worked out x. Which step has the mistake?`,
+        question: `Lines AB and CD are parallel. Angle x and the ${a}° angle are co-interior angles. ${p.name} worked out x. Which step has the first mistake?`,
         working: [
           { text: `Co-interior angles add up to ${R}°.`, ok: R === 180 },
           { text: `So x + ${a} = ${R}.`, ok: true },
@@ -302,7 +302,7 @@ export const FAMILIES = [
       const shape = n === 5 ? 'pentagon' : 'hexagon';
       const total = t * 180, each = total / n;
       return {
-        question: `${p.name} worked out each interior angle of a regular ${shape}. Which step has the mistake?`,
+        question: `${p.name} worked out each interior angle of a regular ${shape}. Which step has the first mistake?`,
         working: [
           { text: `The ${shape} has ${n} sides.`, ok: true },
           { text: `It splits into ${t} triangles from one corner.`, ok: t === n - 2 },
@@ -329,7 +329,7 @@ export const FAMILIES = [
     make: ({ base, piece, kind, times, total, claimed, shownTotal, p }) => {
       const wrongTimes = kind === 'count' ? (times === 1 ? 2 : 1) : times;
       return {
-        question: `${p.name} plans to construct an angle of ${total}° with a ruler and compasses. Which step of the plan has the mistake?`,
+        question: `${p.name} plans to construct an angle of ${total}° with a ruler and compasses. Which step of the plan has the first mistake?`,
         working: [
           { text: `Construct ${base}° first.`, ok: true },
           { text: `Construct 60° and bisect it ${wrongTimes === 1 ? 'once' : 'twice'} to get ${claimed}°.`, ok: claimed === 60 / 2 ** wrongTimes },
@@ -352,7 +352,10 @@ export const FAMILIES = [
         { do: 'join the corner to the point where the two arcs cross', why: 'That point is equally far from both arms, so the line splits the angle into two equal angles' },
         { do: 'open the compasses wider than half the gap between the two marks before drawing the crossing arcs', why: 'Otherwise the two arcs would be too short to meet' },
       ];
-      const opts = S.map((s, i) => ({ text: s.why, right: i === step, ...(i === step ? {} : { why: 'That is a good reason, but for a different step of the method. Check which step the question asks about.', mis: ['M_ARC_REASON_FOR_FIRST_ARC', 'M_ARC_REASON_FOR_CROSSING_STEP', 'M_ARC_REASON_FOR_BISECTOR_STEP', 'M_ARC_REASON_ARCS_TOO_SHORT'][i] }) }));
+      // For the joining step the same-width reason is true as well (it is what puts the crossing point on the bisector),
+      // so it is replaced by a false reason there (Maths G7 blind review, 28 Nov 2026).
+      const FALSE_FOR_JOIN = { text: 'So that the new line is as long as the two arms', right: false, why: 'The length of the line does not matter. What matters is that the crossing point is equally far from both arms, so the line splits the angle into two equal angles.', mis: 'M_ARC_REASON_FOR_CROSSING_STEP' };
+      const opts = S.map((s, i) => (step === 2 && i === 1 ? FALSE_FOR_JOIN : { text: s.why, right: i === step, ...(i === step ? {} : { why: 'That is a good reason, but for a different step of the method. Check which step the question asks about.', mis: ['M_ARC_REASON_FOR_FIRST_ARC', 'M_ARC_REASON_FOR_CROSSING_STEP', 'M_ARC_REASON_FOR_BISECTOR_STEP', 'M_ARC_REASON_ARCS_TOO_SHORT'][i] }) }));
       return {
         question: `When you bisect an angle with a ruler and compasses, you ${S[step].do}. Why?`,
         story: false, options: rot(opts, k),
@@ -731,7 +734,7 @@ export const FAMILIES = [
       return { a, b, d1, D, T, r, kind, shownT, shownV, p: person() };
     },
     make: ({ a, b, d1, D, T, r, kind, shownT, shownV, p }) => ({
-      question: `${p.name} reads the travel graph of a bus journey and works out the average speed for the whole journey, with the stop included. Which step has the mistake?`,
+      question: `${p.name} reads the travel graph of a bus journey and works out the average speed for the whole journey, with the stop included. Which step has the first mistake?`,
       model: { type: 'line-graph', data: { points: [{ x: 0, y: 0 }, { x: a, y: d1 }, { x: a + r, y: d1 }, { x: T, y: D }], xTicks: [0, 1, 2, 3, 4, 5].filter(x => x <= T), yTicks: [0, 40, 80, 120, 160, 200, 240].filter((y, i, arr) => y <= Math.ceil(D / 40) * 40), xLabel: 'Time (hours)', yLabel: 'Distance (km)' } },
       working: [
         { text: `The bus travelled ${D} km in all.`, ok: true },

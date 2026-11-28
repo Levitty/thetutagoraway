@@ -118,7 +118,7 @@ export const FAMILIES = [
         { text: `The line is ${finalText}.`, ok: finalText === eqText(shownG, cShown) },
       ];
       const fixes = { recip: 'The perpendicular gradient was only turned upside down. It must change sign as well, so that the two gradients multiply to −1.', neg: 'The sign was changed but the number was not turned upside down. The two gradients must multiply to −1.', sign: 'c = y − mx. The product mx was added to y instead of being taken away.', csign: 'The value of c was found correctly but written with the wrong sign in the final equation.' };
-      return { question: `Wekesa worked out the equation of the line perpendicular to ${lineEq(m, c0)} that passes through ${pt(p, q)}. Which step has the mistake?`,
+      return { question: `Wekesa worked out the equation of the line perpendicular to ${lineEq(m, c0)} that passes through ${pt(p, q)}. Which step has the first mistake?`,
         working, mis: { recip: 'M_PERP_RECIPROCAL_ONLY', neg: 'M_PERP_SIGN_ONLY', sign: 'M_C_SIGN_PERP', csign: 'M_C_WRITTEN_WRONG_SIGN' }[kind],
         fix: fixes[kind],
         steps: [`The perpendicular gradient is −1/${m}.`, `c = ${sg(q)} − (−1/${m}) × ${sg(p)} = ${sg(cTrue)}.`] };
@@ -214,7 +214,7 @@ export const FAMILIES = [
         { text: `${ruleText} = ${sumVal}`, ok: sumVal === ruleVal },
         { text: `The bearing of the school from the church is ${pad3(sumVal)}°.`, ok: true },
       ];
-      return { question: `Zawadi works out the bearing of a school from a church. The bearing of the church from the school is ${pad3(th)}°. Which step has the mistake?`,
+      return { question: `Zawadi works out the bearing of a school from a church. The bearing of the church from the school is ${pad3(th)}°. Which step has the first mistake?`,
         working,
         mis: kind === 'rule' ? 'M_BACK_BEARING_360_MINUS' : 'SLIP',
         fix: kind === 'rule' ? 'A back bearing is found by adding or taking away 180°, not by taking the bearing from 360°.' : `The sum was worked out wrongly. ${ruleText} does not give ${sumVal}.`,
@@ -375,7 +375,7 @@ export const FAMILIES = [
         w = [{ text: `The sides ${a} and ${A} match.`, ok: true }, { text: `Scale factor = ${A} ÷ ${a} = ${k}.`, ok: true }, { text: `x = ${b} ÷ ${k}.`, ok: false }, { text: `x = ${round(b / k, 2)} cm`, ok: true }];
       }
       const fixes = { add: 'Similar triangles are enlarged by multiplying, not by adding the same length to every side.', flip: 'The scale factor was found the wrong way up. It is the large side ÷ the small side.', div: 'The scale factor is a multiplier for going to the large triangle. Multiply, do not divide.' };
-      return { question: `Mutua finds the missing side x of two similar triangles. In the small triangle two sides are ${a} cm and ${b} cm. In the large triangle, the side that matches ${a} cm is ${A} cm, and x matches ${b} cm. Which step has the mistake?`,
+      return { question: `Mutua finds the missing side x of two similar triangles. In the small triangle two sides are ${a} cm and ${b} cm. In the large triangle, the side that matches ${a} cm is ${A} cm, and x matches ${b} cm. Which step has the first mistake?`,
         working: w, mis: { add: 'M_FACTOR_ADDED', flip: 'M_FACTOR_UPSIDE_DOWN', div: 'M_FACTOR_DIVIDED_TO_ENLARGE' }[kind],
         fix: fixes[kind], steps: [`Scale factor = ${A} ÷ ${a} = ${k}.`, `x = ${b} × ${k} = ${X} cm.`] };
     } }),
@@ -525,7 +525,7 @@ export const FAMILIES = [
         { text: `x = ${H} ${op} ${valUsed} = ${res} cm.`, ok: valUsed === val(usedR) },
       ];
       const fixes = { ratio: `The side x is ${side === 'opposite' ? 'opposite' : 'next to'} the angle and the other side given is the hypotenuse. That pair needs ${tr}, not ${other}.`, op: `From ${tr} ${A}° = x ÷ ${H}, multiply both sides by ${H}. Do not divide.`, val: `${usedR} ${A}° is ${val(usedR)}. The number used in the last step belongs to ${other}.` };
-      return { question: `${p.name} finds the side x of a right-angled triangle. The hypotenuse is ${H} cm and x is the side ${side === 'opposite' ? 'opposite' : 'next to'} the ${A}° angle. The table gives sin ${A}° = ${val('sin')} and cos ${A}° = ${val('cos')}. Which step has the mistake?`,
+      return { question: `${p.name} finds the side x of a right-angled triangle. The hypotenuse is ${H} cm and x is the side ${side === 'opposite' ? 'opposite' : 'next to'} the ${A}° angle. The table gives sin ${A}° = ${val('sin')} and cos ${A}° = ${val('cos')}. Which step has the first mistake?`,
         working, mis: { ratio: 'M_WRONG_RATIO_FOR_SIDES', op: 'M_DIVIDE_WHEN_UNKNOWN_ON_TOP', val: 'M_TABLE_VALUE_MISREAD' }[kind],
         fix: fixes[kind], steps: [`x is ${side} the angle, with the hypotenuse known: use ${tr}.`, `x = ${H} × ${tr} ${A}° = ${H} × ${val(tr)} = ${round(H * val(tr), 2)} cm.`] };
     } }),
@@ -621,7 +621,7 @@ export const FAMILIES = [
         { text: kind === 'eye' ? `Tree height = ${shown} m.` : `Tree height = ${shown} + ${eye} = ${total} m.`, ok: total === round(shown + eye, 2) },
       ];
       const fixes = { flip: 'The tangent is opposite ÷ adjacent. The height is the opposite side, so it goes on the top.', eye: `The sighting tube is ${eye} m above the ground. That must be added to get the height of the tree.`, slip: `${d} × ${t} was worked out wrongly. The decimal point is in the wrong place.` };
-      return { question: `${p.name} wants the height of a tree. ${p.She} sights its top at an angle of elevation of ${A}° from a spot ${d} m from its foot, holding a sighting tube ${eye} m above the ground. Using tan ${A}° = ${t}, ${p.she} works as shown. Which step has the mistake?`,
+      return { question: `${p.name} wants the height of a tree. ${p.She} sights its top at an angle of elevation of ${A}° from a spot ${d} m from its foot, holding a sighting tube ${eye} m above the ground. Using tan ${A}° = ${t}, ${p.she} works as shown. Which step has the first mistake?`,
         working, mis: { flip: 'M_TAN_UPSIDE_DOWN_E', eye: 'M_EYE_HEIGHT_FORGOTTEN', slip: 'SLIP' }[kind],
         fix: fixes[kind], steps: [`tan ${A}° = height above the tube ÷ ${d}, so the height is ${d} × ${t} = ${round(d * t, 1)} m.`, `Add the height of the tube: ${round(d * t, 1)} + ${eye} = ${round(d * t + eye, 1)} m.`] };
     } }),
@@ -702,7 +702,7 @@ export const FAMILIES = [
         { text: `Mean = ${sfx} ÷ ${div} = ${val}.`, ok: val === round(sfx / div, 2) },
       ];
       const fixes = { low: 'The value that stands for a class is its midpoint, the middle of the class, not its lower limit.', divide: 'The total of frequency × midpoint is divided by the total frequency, which is the number of learners, not the number of classes.', slip: `One product was worked out wrongly: ${f[slipAt]} × ${mids[slipAt]} is not ${prods[slipAt]}.` };
-      return { question: `${p.name} finds the mean mark from grouped data. ${f.map((v, i) => `${start + 10 * i} to under ${start + 10 * i + 10}: ${v} learners`).join('; ')}. Which step has the mistake?`,
+      return { question: `${p.name} finds the mean mark from grouped data. ${f.map((v, i) => `${start + 10 * i} to under ${start + 10 * i + 10}: ${v} learners`).join('; ')}. Which step has the first mistake?`,
         working, mis: { low: 'M_LOWER_LIMIT_FOR_MIDPOINT', divide: 'M_DIVIDE_BY_CLASSES', slip: 'SLIP' }[kind],
         fix: fixes[kind], steps: [`Midpoints: ${mids.join(', ')}.`, `Total of frequency × midpoint = ${trueSfx}, total learners = ${sf}, so the mean is ${round(trueSfx / sf, 2)}.`] };
     } }),
@@ -837,7 +837,7 @@ export const FAMILIES = [
         { text: kind === 'skip' ? `P(neither) = ${val}.` : `P(neither) = 1 − ${val} = ${res}.`, ok: kind !== 'skip' },
       ];
       const fixes = { times: 'For events that cannot both happen, "A or B" is found by adding the probabilities, not multiplying.', skip: 'P(A or B) is the chance of taking one of the roads. The chance of neither is 1 minus that.', slip: `${pa} + ${pb} is ${sum}, not ${val}.` };
-      return { question: `${p.name} knows that a boda boda rider takes road A with probability ${pa} and road B with probability ${pb}. The rider takes only one road each day. ${p.She} finds the probability that the rider takes neither road. Which step has the mistake?`,
+      return { question: `${p.name} knows that a boda boda rider takes road A with probability ${pa} and road B with probability ${pb}. The rider takes only one road each day. ${p.She} finds the probability that the rider takes neither road. Which step has the first mistake?`,
         working, mis: { times: 'M_OR_MULTIPLIED', skip: 'M_NEITHER_NOT_FROM_ONE', slip: 'SLIP' }[kind],
         fix: fixes[kind], steps: [`P(A or B) = ${pa} + ${pb} = ${sum}.`, `P(neither) = 1 − ${sum} = ${round(1 - sum, 2)}.`] };
     } }),

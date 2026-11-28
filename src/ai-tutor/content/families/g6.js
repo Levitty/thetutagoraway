@@ -120,7 +120,7 @@ export const FAMILIES = [
       const trueUp = Y >= 5, childUp = !trueUp;
       const childResult = (base + (childUp ? 1 : 0)) * pl;
       return {
-        question: `${p.name} rounded ${commas(N)} to the nearest ${pname.replace(/s$/, '')}. Which step has the mistake?`,
+        question: `${p.name} rounded ${commas(N)} to the nearest ${pname.replace(/s$/, '')}. Which step has the first mistake?`,
         working: [
           { text: `The digit in the ${pname} place is ${X}.`, ok: X === base % 10 },
           { text: `The digit to its right, in the ${rname} place, is ${Y}.`, ok: Y === Math.floor(N / (pl / 10)) % 10 },
@@ -215,7 +215,7 @@ export const FAMILIES = [
       const shownProd = kind === 'product' ? prod / 10 : prod;
       const fixed = ra * rb;
       return {
-        question: `${p.name} estimated ${commas(a)} × ${b} by rounding. Which step has the mistake?`,
+        question: `${p.name} estimated ${commas(a)} × ${b} by rounding. Which step has the first mistake?`,
         working: [
           { text: `${commas(a)} is closest to ${commas(ra)}.`, ok: ra === Math.round(a / 1000) * 1000 },
           { text: `${b} is closest to ${shownB}.`, ok: shownB === Math.round(b / 10) * 10 },
@@ -394,7 +394,7 @@ export const FAMILIES = [
     make: ({ n1, d1, n2, d2, k, p }) => {
       const shown = n2, diff = n1 - shown;
       return {
-        question: `${p.name} worked out ${fr(n1, d1)} − ${fr(n2, d2)}. Which step has the mistake?`,
+        question: `${p.name} worked out ${fr(n1, d1)} − ${fr(n2, d2)}. Which step has the first mistake?`,
         working: [
           { text: `The denominators are ${d1} and ${d2}. ${d1} is a multiple of ${d2}.`, ok: d1 % d2 === 0 },
           { text: `Change ${fr(n2, d2)} to a fraction with denominator ${d1}: ${fr(n2, d2)} = ${fr(shown, d1)}.`, ok: shown === n2 * k },
@@ -449,7 +449,7 @@ export const FAMILIES = [
     make: ({ d, n, w, p }) => {
       const s1 = w * n, s2 = s1 + n;
       return {
-        question: `${p.name} changed ${w} ${fr(n, d)} to an improper fraction. Which step has the mistake?`,
+        question: `${p.name} changed ${w} ${fr(n, d)} to an improper fraction. Which step has the first mistake?`,
         working: [
           { text: `Multiply the whole number by the numerator: ${w} × ${n} = ${s1}.`, ok: s1 === w * d },
           { text: `Add the numerator: ${s1} + ${n} = ${s2}.`, ok: s2 === s1 + n },
@@ -521,7 +521,7 @@ export const FAMILIES = [
     make: ({ n, d, kind, p }) => {
       const sn = kind === 'num' ? n + n : n * n, sd = kind === 'den' ? d + d : d * d;
       return {
-        question: `${p.name} worked out (${fr(n, d)})². Which step has the mistake?`,
+        question: `${p.name} worked out (${fr(n, d)})². Which step has the first mistake?`,
         working: [
           { text: `(${fr(n, d)})² means ${fr(n, d)} × ${fr(n, d)}.`, ok: true },
           { text: `Multiply the numerators: ${n} × ${n} = ${sn}.`, ok: sn === n * n },
@@ -601,7 +601,7 @@ export const FAMILIES = [
     make: ({ a, b, c, d, p }) => {
       const x = `${a}.${b}${c}9${d}`, good = `${a}.${b}${c + 1}0`, shown = `${a}.${b}${c}0`;
       return {
-        question: `${p.name} rounded ${x} to 3 decimal places. Which step has the mistake?`,
+        question: `${p.name} rounded ${x} to 3 decimal places. Which step has the first mistake?`,
         working: [
           { text: `The third decimal digit is 9 and the next digit is ${d}.`, ok: true },
           { text: `${d} is 5 or more, so round up.`, ok: d >= 5 },
@@ -715,7 +715,7 @@ export const FAMILIES = [
     make: ({ m, c, rhs, x, p }) => {
       const shown = rhs + c, right = rhs - c;
       return {
-        question: `${p.name} solved ${m}x + ${c} ≤ ${rhs}. Which step has the mistake?`,
+        question: `${p.name} solved ${m}x + ${c} ≤ ${rhs}. Which step has the first mistake?`,
         working: [
           { text: `Take ${c} from both sides: ${m}x ≤ ${rhs} + ${c}, which is ${m}x ≤ ${shown}.`, ok: shown === right },
           { text: `Divide both sides by ${m}: x ≤ ${shown / m}.`, ok: true },

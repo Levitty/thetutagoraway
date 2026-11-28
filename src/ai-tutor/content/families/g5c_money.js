@@ -70,7 +70,7 @@ export const FAMILIES = [
         hints: ['Find the row for the item.', 'Quantity × price of one.'], steps: [`${q[k]} × ${pr[k]} = ${q[k] * pr[k]}.`, `${sh(q[k] * pr[k])}.`], chk: (v) => v === q[k] * pr[k] };
     } }),
   fam({ id: 'g5c.mon.bic.spot', cs: `${Y}BUDGET_ITEM_COSTS`, form: 'spot', rung: 3,
-    gen: () => { const p = person(), q = randInt(3, 6), pr = pick([45, 65, 85]); return spot(`${p.name} works out the cost of ${q} exercise books at ${sh(pr)} each. Which step has the mistake?`, [`Step 1: One book costs ${sh(pr)}.`, `Step 2: The cost of ${q} books is ${pr} + ${q} = ${pr + q}.`, `Step 3: The line costs ${sh(pr + q)}.`], 1, `Several equal items: multiply. ${q} × ${pr} = ${q * pr}, so the line costs ${sh(q * pr)}.`, 'M_ADD_QTY_AND_PRICE', 'Is the cost of 5 books really close to the cost of 1?'); } }),
+    gen: () => { const p = person(), q = randInt(3, 6), pr = pick([45, 65, 85]); return spot(`${p.name} works out the cost of ${q} exercise books at ${sh(pr)} each. Which step has the first mistake?`, [`Step 1: One book costs ${sh(pr)}.`, `Step 2: The cost of ${q} books is ${pr} + ${q} = ${pr + q}.`, `Step 3: The line costs ${sh(pr + q)}.`], 1, `Several equal items: multiply. ${q} × ${pr} = ${q * pr}, so the line costs ${sh(q * pr)}.`, 'M_ADD_QTY_AND_PRICE', 'Is the cost of 5 books really close to the cost of 1?'); } }),
 
   // ---------------------------------------------------------------- BUDGET_TOTAL_BALANCE
   fam({ id: 'g5c.mon.bt.balance', cs: `${Y}BUDGET_TOTAL_BALANCE`, form: 'word', rung: 2,
@@ -108,7 +108,7 @@ export const FAMILIES = [
       { q: 'asks which of these is paid for by tax: a public school, or a shop owner\'s own car?', r: 'A public school', w: [['A shop owner\'s own car', 'Taxes pay for public services, not private things.', 'M_TAX_KEPT_BY_SHOP'], ['Neither, because tax is a fine', 'Tax is paid for public services.', 'M_TAX_IS_FINE']], s: 'Public schools are paid for with taxes.' },
     ], (p) => `${p.name} `) }),
   fam({ id: 'g5c.mon.tm.tf', cs: `${Y}TAX_MEANING`, form: 'spot', rung: 3,
-    gen: () => { const p = person(); return spot(`${p.name} explains tax. Which step has the mistake?`, ['Step 1: Tax is money that people and businesses pay to the government.', 'Step 2: The tax on a shop receipt is kept by the shop as extra profit.', 'Step 3: The government uses tax for roads, schools and hospitals.'], 1, 'The shop collects the tax from the customer and passes it to the government. It is not extra profit for the shop.', 'M_TAX_KEPT_BY_SHOP', 'Who gets the tax money in the end?'); } }),
+    gen: () => { const p = person(); return spot(`${p.name} explains tax. Which step has the first mistake?`, ['Step 1: Tax is money that people and businesses pay to the government.', 'Step 2: The tax on a shop receipt is kept by the shop as extra profit.', 'Step 3: The government uses tax for roads, schools and hospitals.'], 1, 'The shop collects the tax from the customer and passes it to the government. It is not extra profit for the shop.', 'M_TAX_KEPT_BY_SHOP', 'Who gets the tax money in the end?'); } }),
 
   // ---------------------------------------------------------------- TAX_ON_RECEIPT
   fam({ id: 'g5c.mon.tr.amount', cs: `${Y}TAX_ON_RECEIPT`, form: 'table', rung: 1,

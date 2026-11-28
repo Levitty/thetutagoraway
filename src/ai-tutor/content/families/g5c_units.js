@@ -92,7 +92,7 @@ function build(name) {
   F({ id: `g5c.${W}.k2s.spot`, cs: sk('k2s'), form: 'spot', rung: 3,
     gen: () => {
       const b = randInt(2, 9), s = f === 60 ? randInt(10, 55) : randInt(11, 99), t = plain(b, s, f), p = person();
-      return { question: `${p.name} changes ${fmt(b, s)} into ${small}. Which step has the mistake?`,
+      return { question: `${p.name} changes ${fmt(b, s)} into ${small}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${b} ${big} = ${b * f} ${small}.`, ok: true }, { text: `Step 2: Write the ${big} and ${small} digits side by side: ${b}${s}.`, ok: false }, { text: `Step 3: So the answer is ${b}${s} ${small}.`, ok: true }],
         fix: `Add the ${small} to the converted ${big}: ${b * f} + ${s} = ${t} ${small}.`, mis: mis.k2sconcat, hints: ['Is the number far too small?'], steps: [`${t} ${small}.`] };
     } });
@@ -119,7 +119,7 @@ function build(name) {
   F({ id: `g5c.${W}.s2k.spot`, cs: sk('s2k'), form: 'spot', rung: 3,
     gen: () => {
       const b = randInt(2, 9), s = f === 60 ? randInt(10, 55) : randInt(101, 900), t = plain(b, s, f), p = person();
-      return { question: `${p.name} writes ${t} ${small} in ${big} and ${small}. Which step has the mistake?`,
+      return { question: `${p.name} writes ${t} ${small} in ${big} and ${small}. Which step has the first mistake?`,
         working: [{ text: `Step 1: Look for whole ${big} in ${t} ${small}.`, ok: true }, { text: `Step 2: Split the number after the hundreds digit: ${Math.floor(t / 100)} and ${t % 100}.`, ok: false }, { text: `Step 3: ${fmt(Math.floor(t / 100), t % 100)}.`, ok: true }],
         fix: `${f} ${small} make 1 ${big}, so divide by ${f}: ${fmt(b, s)}.`, mis: mis.s2kd100, hints: [`How many ${small} make 1 ${big}?`], steps: [`${fmt(b, s)}.`] };
     } });
@@ -157,7 +157,7 @@ function build(name) {
       const ok = f === 60 ? sum >= 60 && sum < 100 : sum >= 100 && sum < f;
       if (!ok) return null;
       const rb = b1 + b2 + (f === 60 ? 1 : 0), rs = f === 60 ? sum - 60 : sum, wb = f === 60 ? b1 + b2 : b1 + b2 + 1, ws = f === 60 ? sum : sum - 100, p = person();
-      return { question: `${p.name} adds ${fmt(b1, s1)} and ${fmt(b2, s2)}. Which step has the mistake?`,
+      return { question: `${p.name} adds ${fmt(b1, s1)} and ${fmt(b2, s2)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${s1} + ${s2} = ${sum} ${small}.`, ok: true }, { text: f === 60 ? `Step 2: ${sum} is less than 100, so no regrouping is needed.` : `Step 2: ${sum} is 100 or more, so change 100 ${small} into 1 ${big}.`, ok: false }, { text: `Step 3: ${fmt(wb, ws)}.`, ok: true }],
         fix: `${f} ${small} make 1 ${big}. ${fmt(b1 + b2 + Math.floor(sum / f), sum % f)} is the sum.`, mis: mis.add100, hints: [`How many ${small} make 1 ${big}?`], steps: [`${fmt(b1 + b2 + Math.floor(sum / f), sum % f)}.`] };
     } });
@@ -188,7 +188,7 @@ function build(name) {
       const [b1, s1, b2, s2] = subDraw(), t = plain(b1, s1, f) - plain(b2, s2, f);
       if (s2 <= s1 || t <= 0) return null;
       const [rb, rs] = norm(t, f), p = person();
-      return { question: `${p.name} works out ${fmt(b1, s1)} − ${fmt(b2, s2)}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${fmt(b1, s1)} − ${fmt(b2, s2)}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${s1} ${small} is less than ${s2} ${small}, so exchange 1 ${big} for ${f} ${small}.`, ok: true }, { text: `Step 2: ${s1} + ${f} − ${s2} = ${s1 + f - s2} ${small}. Keep ${b1} ${big}.`, ok: false }, { text: `Step 3: ${b1} − ${b2} = ${b1 - b2} ${big}. Answer ${fmt(b1 - b2, s1 + f - s2)}.`, ok: true }],
         fix: `After the exchange the ${big} go down by 1: ${b1 - 1} − ${b2} = ${b1 - 1 - b2}. The answer is ${fmt(rb, rs)}.`, mis: mis.subNoRed, hints: [`What happens to the ${big} when you exchange one?`], steps: [`${fmt(rb, rs)}.`] };
     } });
@@ -219,7 +219,7 @@ function build(name) {
       const [b, s, n] = mulDraw(), sm = s * n;
       if (sm < f || (f === 60 && sm < 100)) return null;
       const cb = Math.floor(sm / f), p = person();
-      return { question: `${p.name} works out ${fmt(b, s)} × ${n}. Which step has the mistake?`,
+      return { question: `${p.name} works out ${fmt(b, s)} × ${n}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${b} × ${n} = ${b * n} ${big}.`, ok: true }, { text: `Step 2: ${s} × ${n} = ${sm} ${small}. Copy ${sm} ${small} into the answer.`, ok: false }, { text: `Step 3: ${fmt(b * n, sm)}.`, ok: true }],
         fix: `${sm} ${small} = ${cb} ${big} ${sm % f} ${small}. The answer is ${fmt(b * n + cb, sm % f)}.`, mis: mis.mulNo, hints: [`Can ${sm} ${small} stay in the ${small} column?`], steps: [`${fmt(b * n + cb, sm % f)}.`] };
     } });
@@ -255,7 +255,7 @@ function build(name) {
       const t = plain(b, s, f);
       if (t % n !== 0 || b % n === 0) return null;
       const [rb, rs] = norm(t / n, f), rem = b % n, p = person();
-      return { question: `${p.name} divides ${fmt(b, s)} by ${n}. Which step has the mistake?`,
+      return { question: `${p.name} divides ${fmt(b, s)} by ${n}. Which step has the first mistake?`,
         working: [{ text: `Step 1: ${b} ÷ ${n} = ${Math.floor(b / n)} remainder ${rem}.`, ok: true }, { text: `Step 2: Ignore the remainder and divide the ${small}: ${s} ÷ ${n} = ${s / n}.`, ok: false }, { text: `Step 3: ${fmt(Math.floor(b / n), s / n)}.`, ok: true }],
         fix: `The ${rem} left ${big} is ${rem * f} ${small}. Add it to ${s}: ${rem * f + s} ÷ ${n} = ${(rem * f + s) / n}. The answer is ${fmt(rb, rs)}.`, mis: mis.divIgn, hints: ['Check by multiplying your answer by ' + n + '.'], steps: [`${fmt(rb, rs)}.`] };
     } });
