@@ -82,8 +82,8 @@ export const FAMILIES = [
     gen: () => {
       const l = pick(['p', 'n']), a = randInt(5, 15), t = a + randInt(8, 30), p = person();
       return { question: `A matatu had some passengers. At Kisumu ${a} more got in, making ${t}. Let ${l} be the number at first. ${p.name} forms the equation. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Start with ${l} passengers.`, ok: true }, { text: `Step 2: ${a} got in, so add ${a}.`, ok: true }, { text: `Step 3: Write ${l} − ${a} = ${t}.`, ok: false }],
-        fix: `Step 2 says add ${a}, but Step 3 takes ${a} away. ${a} more got in, so the number went up: ${l} + ${a} = ${t}.`, mis: 'M_OPERATION_OPPOSITE_TO_STORY', hints: ['Is this an equation that shows the story?'], steps: [`${l} + ${a} = ${t}.`] };
+        opening: `The matatu ends with ${t} passengers.`, working: [{ text: `Step 1: Start with ${l} passengers.`, ok: true }, { text: `Step 2: ${a} got in, so add ${a}.`, ok: true }, { text: `Step 3: Write ${l} − ${a} = ${t}.`, ok: false }],
+        fix: `The working says add ${a}, but the equation takes ${a} away. ${a} more got in, so the number went up: ${l} + ${a} = ${t}.`, mis: 'M_OPERATION_OPPOSITE_TO_STORY', hints: ['Is this an equation that shows the story?'], steps: [`${l} + ${a} = ${t}.`] };
     } }),
 
   // ---------------------------------------------------------------- EQ_FORM_MUL_DIV
@@ -133,7 +133,7 @@ export const FAMILIES = [
     gen: () => {
       const l = L(), a = randInt(10, 40), b = randInt(10, 40), p = person();
       return { question: `${p.name} solves ${l} − ${a} = ${b}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${l} − ${a} = ${b}.`, ok: true }, { text: `Step 2: Take the smaller number from the larger: ${Math.max(a, b)} − ${Math.min(a, b)} = ${Math.abs(a - b)}.`, ok: false }, { text: `Step 3: ${l} = ${Math.abs(a - b)}.`, ok: true }],
+        opening: `Find the number ${l} that makes the equation true.`, working: [{ text: `Step 1: ${l} − ${a} = ${b}.`, ok: true }, { text: `Step 2: Take the smaller number from the larger: ${Math.max(a, b)} − ${Math.min(a, b)} = ${Math.abs(a - b)}.`, ok: false }, { text: `Step 3: ${l} = ${Math.abs(a - b)}.`, ok: true }],
         fix: `${l} is bigger than ${b}. Add ${a} to both sides: ${l} = ${b} + ${a} = ${a + b}.`, mis: 'M_SUBTRACTS_FOR_X_MINUS', hints: ['Check by putting your answer into the equation.'], steps: [`${l} = ${a + b}.`] };
     } }),
 
@@ -158,7 +158,7 @@ export const FAMILIES = [
     gen: () => {
       const k = randInt(3, 9), x = randInt(4, 15), t = k * x, l = L(), p = person();
       return { question: `${p.name} solves ${k}${l} = ${t}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${k}${l} = ${t} means ${k} times ${l} is ${t}.`, ok: true }, { text: `Step 2: To find ${l}, multiply ${t} by ${k}.`, ok: false }, { text: `Step 3: ${l} = ${t * k}.`, ok: true }],
+        opening: `The equation is ${k}${l} = ${t}.`, working: [{ text: `Step 1: ${k}${l} = ${t} means ${k} times ${l} is ${t}.`, ok: true }, { text: `Step 2: To find ${l}, multiply ${t} by ${k}.`, ok: false }, { text: `Step 3: ${l} = ${t * k}.`, ok: true }],
         fix: `Undo multiplying by dividing: ${l} = ${t} ÷ ${k} = ${x}.`, mis: 'M_MULTIPLIES_FOR_AX', hints: ['Is ' + k + ' times your answer equal to ' + t + '?'], steps: [`${l} = ${x}.`] };
     } }),
 
@@ -212,7 +212,7 @@ export const FAMILIES = [
       const k = randInt(2, 6), x = randInt(4, 15), b = randInt(5, 30), c = k * x + b, p = person();
       if (c % k !== 0) return null;
       return { question: `${p.name} solves ${k}x + ${b} = ${c}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Divide both sides by ${k} first: x + ${b} ÷ ${k} = ${c / k}.`, ok: false }, { text: `Step 2: Take ${b} from ${c / k}: x = ${c / k - b}.`, ok: true }, { text: `Step 3: x = ${c / k - b}.`, ok: true }],
+        opening: `The equation is ${k}x + ${b} = ${c}.`, working: [{ text: `Step 1: Divide both sides by ${k} first: x + ${b} ÷ ${k} = ${c / k}.`, ok: false }, { text: `Step 2: Take ${b} from ${c / k}: x = ${c / k - b}.`, ok: true }, { text: `Step 3: x = ${c / k - b}.`, ok: true }],
         fix: `Undo the addition first: ${k}x = ${c - b}, then divide: x = ${x}.`, mis: 'M_UNDOES_IN_WRONG_ORDER', hints: ['Check by putting your answer into the equation.'], steps: [`x = ${x}.`] };
     } }),
 ];
