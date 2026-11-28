@@ -1,0 +1,51 @@
+// English and Kiswahili Grades 1-3: the systemic problems of the blind reviews of 28 Nov 2026
+// (docs/qa/blind-review-{english,kiswahili}-g{1,2,3}-2026-11-28.md), each checked across every Grade 1-3 family.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fits, fitProblem, foreignWords } from '../src/ai-tutor/content/families/feedback_fit.js';
+
+const load = async (subject) => {
+  const out = [];
+  for (const g of [1, 2, 3]) out.push(...(await import(`../src/ai-tutor/content/subjects/${subject}_g${g}.js`)).default.families);
+  return out;
+};
+const ENGLISH = await load('english');
+const EN_LINES = {};
+for (const g of [1, 2, 3]) Object.assign(EN_LINES, (await import(`../src/ai-tutor/content/subjects/english_g${g}.js`)).default.map.misFeedback);
+const KISWAHILI = await load('kiswahili');
+const draws = (def, n = 120) => { const out = []; for (let i = 0; i < n; i++) { const m = def.draw(); if (m) out.push(m); } return out; };
+// What fitProblem sees of a raw draw: the item's own words.
+const contextOf = (m) => [m.question, ...(m.options || []).map(o => o.text), m.answer, ...(m.accepts || []), ...(m.steps || []),
+  m.passage?.text, m.passage?.title, ...(m.working || []).map(w => w.text), ...(m.wrong || []).map(w => w[0])].filter(x => x != null);
+// Every library line a child can read after a wrong answer: [code, line].
+const libLines = (m) => [
+  ...(m.options || []).filter(o => !o.right && o.why).map(o => [o.mis, o.why]),
+  ...(m.wrong || []).map(w => [w[2], w[1]]),
+  ...(m.working && m.mis ? m.mis.map(c => [c, EN_LINES[c] || '']) : []),   // a find-the-mistake fix: the library line in it
+];
+
+// ---- 1. Feedback lines carry no other item's example, quoted or not
+test('fix 1: the fit check catches an unquoted example word from another item (English G1-3)', () => {
+  const p = (question, choices, feedback, mis = 'M1_X') => ({ familyId: 'english1.x.gap', question, choices, answer: choices[0], solutionSteps: ['Shoes on my feet are near: these.'], misconceptions: [{ when: choices[1], feedback, mis }] });
+  const cut = (q, c, f) => fitProblem(p(q, c, f)).misconceptions[0].feedback;
+  assert.doesNotMatch(cut('___ are my shoes.', ['These', 'Them'], 'Those cows. Many shoes, near: these.'), /cows/);
+  assert.doesNotMatch(cut('The person who leads our location is the ...', ['chief', 'macho'], 'In English: chief. Water comes from the tap.'), /tap/);
+  assert.deepEqual(foreignWords('Say each sound as you write it: w-a-s.', ['I ___ a lion at the park.', 'saw', 'asw']), ['w-a-s']);
+  assert.deepEqual(foreignWords('Rain: stay inside.', ['The sun is out and it is dry. Let us play ___.', 'outside', 'inside']), ['rain']);
+  // a teaching line fits any item; a quoted gloss is still checked by the quoted-word rule
+  assert.equal(fits('Point with this, that, these or those, not them.', ['___ are my shoes.', 'These', 'Them'], 'en', true), true);
+  // Grades 4-9 and Kiswahili keep the quoted-word rule only
+  assert.match(fitProblem({ ...p('___ are my shoes.', ['These', 'Them'], 'Those cows are far away.'), familyId: 'english5.x.gap' }).misconceptions[0].feedback, /cows/);
+});
+
+test('fix 1: every library line of every English G1-3 family fits every item it is shown on', () => {
+  const bad = new Map();
+  for (const def of ENGLISH) for (const m of draws(def)) {
+    const ctx = contextOf(m);
+    for (const [code, line] of libLines(m)) {
+      const f = foreignWords(line, ctx);
+      if (f.length || !fits(line, ctx, 'en')) bad.set(`${code}`, `${def.id}: ${f.join(', ')} | ${line}`);
+    }
+  }
+  assert.deepEqual([...bad.values()].slice(0, 20), [], `${bad.size} library lines name words that are not in the item`);
+});

@@ -222,8 +222,8 @@
      },
      "cause": "The letters look different, so the child expects different sounds.",
      "reveals": "Offer \"scarf and shirt\" beside \"scarf and skirt\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Sc and sk both say s-k: scarf, skirt.",
-     "feedback": "Sc and sk both say s-k: scarf, skirt.",
+     "help": "Sc and sk can both say s-k.",
+     "feedback": "Sc and sk can both say s-k.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -825,8 +825,8 @@
      },
      "cause": "The first idea is said.",
      "reveals": "Offer \"a football match\" beside \"planting a garden\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Use a word from the title.",
-     "feedback": "Use a word from the title.",
+     "help": "Use a clue from the words to guess.",
+     "feedback": "Use a clue from the words to guess.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -889,8 +889,8 @@
      },
      "cause": "The child does not know the sentence gives clues.",
      "reveals": "Offer \"I do not know.\" beside \"wet and dirty with soil\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Look for clues: after the rain.",
-     "feedback": "Look for clues: after the rain.",
+     "help": "Look for clues in the words around it.",
+     "feedback": "Look for clues in the words around it.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -953,8 +953,8 @@
      },
      "cause": "Question words are not matched to answers.",
      "reveals": "Offer \"to the farm\" beside \"on Sunday\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "When wants a time.",
-     "feedback": "When wants a time.",
+     "help": "Look at the question word: who, what, where or when.",
+     "feedback": "Look at the question word: who, what, where or when.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -969,8 +969,8 @@
      },
      "cause": "A word is matched, not the meaning.",
      "reveals": "Offer \"The hen laid an egg.\" beside \"grass\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Find the sentence about the cow.",
-     "feedback": "Find the sentence about the cow.",
+     "help": "Find the sentence that answers the question.",
+     "feedback": "Find the sentence that answers the question.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -985,8 +985,8 @@
      },
      "cause": "Every question is treated as yes or no.",
      "reveals": "Offer \"Yes.\" beside \"red\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "What colour wants a colour.",
-     "feedback": "What colour wants a colour.",
+     "help": "This is not a yes or no question.",
+     "feedback": "This is not a yes or no question.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -1174,8 +1174,8 @@
      },
      "cause": "The present form is used for all times.",
      "reveals": "Offer \"is\" beside \"was\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Last week: was.",
-     "feedback": "Last week: was.",
+     "help": "It happened before: was or were, not is or are.",
+     "feedback": "It happened before: was or were, not is or are.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -1704,8 +1704,8 @@
      },
      "cause": "A home language with sh and no ch, or the reverse.",
      "reveals": "Offer \"shop\" beside \"chop\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ch starts with a stop: t-sh.",
-     "feedback": "Ch starts with a stop: t-sh.",
+     "help": "Ch starts with a stop: t-sh. Sh has no stop.",
+     "feedback": "Ch starts with a stop: t-sh. Sh has no stop.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -1720,8 +1720,8 @@
      },
      "cause": "Some home languages have no sh.",
      "reveals": "Offer \"sip\" beside \"ship\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Sh: round lips, shhh.",
-     "feedback": "Sh: round lips, shhh.",
+     "help": "Sh needs round lips: shhh. S is a hiss: sss.",
+     "feedback": "Sh needs round lips: shhh. S is a hiss: sss.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -1736,8 +1736,8 @@
      },
      "cause": "Five-vowel home languages have one o sound.",
      "reveals": "Offer \"cot\" beside \"coat\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long o slides: o-oo, coat.",
-     "feedback": "Long o slides: o-oo, coat.",
+     "help": "Long o slides, o-oo; short o is quick.",
+     "feedback": "Long o slides, o-oo; short o is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -1752,8 +1752,8 @@
      },
      "cause": "L and r are merged in some home languages.",
      "reveals": "Offer \"crown\" beside \"clown\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Tongue up for l: clown.",
-     "feedback": "Tongue up for l: clown.",
+     "help": "For l the tongue goes up; for r it curls back.",
+     "feedback": "For l the tongue goes up; for r it curls back.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -2170,8 +2170,8 @@
      },
      "cause": "Only the exact words are looked for.",
      "reveals": "Offer \"It does not say.\" beside \"happy\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Smiling and clapping show happy.",
-     "feedback": "Smiling and clapping show happy.",
+     "help": "It is not written, but the clues show it.",
+     "feedback": "It is not written, but the clues show it.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -2186,8 +2186,8 @@
      },
      "cause": "A feeling is chosen from the child's own idea.",
      "reveals": "Offer \"sleepy\" beside \"hurt and sad\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "What does crying show?",
-     "feedback": "What does crying show?",
+     "help": "Use the clue: what did the person or animal do?",
+     "feedback": "Use the clue: what did the person or animal do?",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -2250,8 +2250,8 @@
      },
      "cause": "Home life is mixed into the text.",
      "reveals": "Offer \"ugali, like us\" beside \"rice\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "The text says rice; at home you may eat ugali.",
-     "feedback": "The text says rice; at home you may eat ugali.",
+     "help": "Keep to what the text says; your own life can be different.",
+     "feedback": "Keep to what the text says; your own life can be different.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -2436,8 +2436,8 @@
      },
      "cause": "Kiswahili and spoken Kenyan English mark the subject twice.",
      "reveals": "Offer \"My mother she cooks rice.\" beside \"My mother cooks rice.\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "One subject: My mother cooks.",
-     "feedback": "One subject: My mother cooks.",
+     "help": "Name the person once: use the name or he or she, not both.",
+     "feedback": "Name the person once: use the name or he or she, not both.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -2879,8 +2879,8 @@
      },
      "cause": "The home language has one e sound.",
      "reveals": "Offer \"let\" beside \"late\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long a slides: e-ee, late.",
-     "feedback": "Long a slides: e-ee, late.",
+     "help": "Long a slides, e-ee; short e is quick.",
+     "feedback": "Long a slides, e-ee; short e is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3517,8 +3517,8 @@
      },
      "cause": "Kenyan English often adds g after ng, and spelling shows g.",
      "reveals": "Offer \"yes\" beside \"no\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ng is one nose sound: sing, no g at the end.",
-     "feedback": "Ng is one nose sound: sing, no g at the end.",
+     "help": "Ng is one nose sound, with no g at the end.",
+     "feedback": "Ng is one nose sound, with no g at the end.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3533,8 +3533,8 @@
      },
      "cause": "Five-vowel home languages have one i.",
      "reveals": "Offer \"ship\" beside \"sheep\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long e is longer, lips in a smile: sheep.",
-     "feedback": "Long e is longer, lips in a smile: sheep.",
+     "help": "Long ee is longer, lips in a smile; short i is quick.",
+     "feedback": "Long ee is longer, lips in a smile; short i is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3549,8 +3549,8 @@
      },
      "cause": "A vowel is slipped after s.",
      "reveals": "Offer \"2 (si-tar)\" beside \"1\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ssss-t: one clap.",
-     "feedback": "Ssss-t: one clap.",
+     "help": "Hiss straight into t: s and t go together in one beat.",
+     "feedback": "Hiss straight into t: s and t go together in one beat.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3867,8 +3867,8 @@
      },
      "cause": "The -ed rule is used for every verb.",
      "reveals": "Offer \"goed\" beside \"went\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Some verbs change: go, went.",
-     "feedback": "Some verbs change: go, went.",
+     "help": "Some verbs do not take -ed: they change to a new past word.",
+     "feedback": "Some verbs do not take -ed: they change to a new past word.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3883,8 +3883,8 @@
      },
      "cause": "The time word is not linked to the verb.",
      "reveals": "Offer \"visit\" beside \"visited\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Last month: add -ed.",
-     "feedback": "Last month: add -ed.",
+     "help": "It happened before: use the past form.",
+     "feedback": "It happened before: use the past form.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -3915,8 +3915,8 @@
      },
      "cause": "Did is added to show the past.",
      "reveals": "Offer \"did played\" beside \"played\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "In a statement: just played.",
-     "feedback": "In a statement: just played.",
+     "help": "In a telling sentence, use just the past word, with no did.",
+     "feedback": "In a telling sentence, use just the past word, with no did.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -4152,8 +4152,8 @@
      },
      "cause": "L and r merged.",
      "reveals": "Offer \"grad\" beside \"glad\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Glad: g-l.",
-     "feedback": "Glad: g-l.",
+     "help": "Gl: the tongue goes up for l. Gr: the tongue curls back for r.",
+     "feedback": "Gl: the tongue goes up for l. Gr: the tongue curls back for r.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4306,8 +4306,8 @@
      },
      "cause": "The child hears a and does not know ar as one long sound.",
      "reveals": "Offer \"cat\" beside \"star\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ar is long and open: car, star, market.",
-     "feedback": "Ar is long and open: car, star, market.",
+     "help": "Ar is long, with the mouth open wide; short a is quick.",
+     "feedback": "Ar is long, with the mouth open wide; short a is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4338,8 +4338,8 @@
      },
      "cause": "The k after n is missed.",
      "reveals": "Offer \"sing\" beside \"sink\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Sink ends with a click.",
-     "feedback": "Sink ends with a click.",
+     "help": "Nk ends with a click of k; ng has no click.",
+     "feedback": "Nk ends with a click of k; ng has no click.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4354,8 +4354,8 @@
      },
      "cause": "The second consonant of the cluster is lost.",
      "reveals": "Offer \"sip\" beside \"slip\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "S-lll-ip.",
-     "feedback": "S-lll-ip.",
+     "help": "Sl is two sounds: s, then l. Listen for the l.",
+     "feedback": "Sl is two sounds: s, then l. Listen for the l.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -4649,8 +4649,8 @@
      },
      "cause": "Teeth is heard more often.",
      "reveals": "Offer \"teeth\" beside \"tooth\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "One tooth.",
-     "feedback": "One tooth.",
+     "help": "One: use the word for one.",
+     "feedback": "One: use the word for one.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -4779,8 +4779,8 @@
      },
      "cause": "The r is not heard in garden.",
      "reveals": "Offer \"gaden\" beside \"garden\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Say every part: gar-den.",
-     "feedback": "Say every part: gar-den.",
+     "help": "Say every part and write every letter.",
+     "feedback": "Say every part and write every letter.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4795,8 +4795,8 @@
      },
      "cause": "The letters are remembered but not their order.",
      "reveals": "Offer \"siad\" beside \"said\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Said: s-a-i-d.",
-     "feedback": "Said: s-a-i-d.",
+     "help": "Check the order of the letters.",
+     "feedback": "Check the order of the letters.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4811,8 +4811,8 @@
      },
      "cause": "The child is unsure when letters double.",
      "reveals": "Offer \"shopp\" beside \"shop\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Shop ends with one p.",
-     "feedback": "Shop ends with one p.",
+     "help": "This word has one of that letter.",
+     "feedback": "This word has one of that letter.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -4941,8 +4941,8 @@
      },
      "cause": "Th is missing in most Kenyan home languages.",
      "reveals": "Offer \"tin\" beside \"thin\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Tongue between the teeth, blow: thin.",
-     "feedback": "Tongue between the teeth, blow: thin.",
+     "help": "For th, put the tongue between the teeth and blow.",
+     "feedback": "For th, put the tongue between the teeth and blow.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4973,8 +4973,8 @@
      },
      "cause": "The child sounds the h in wh.",
      "reveals": "Offer \"heel\" beside \"wheel\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "In wheel, white and when, wh says w.",
-     "feedback": "In wheel, white and when, wh says w.",
+     "help": "Wh says w, not h.",
+     "feedback": "Wh says w, not h.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -4989,8 +4989,8 @@
      },
      "cause": "Each vowel letter is given its own beat.",
      "reveals": "Offer \"2 (di-a)\" beside \"1\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ear glides in one beat: deer.",
-     "feedback": "Ear glides in one beat: deer.",
+     "help": "Ear glides in one beat, not two.",
+     "feedback": "Ear glides in one beat, not two.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -5235,8 +5235,8 @@
      },
      "cause": "The present continuous is the first learnt.",
      "reveals": "Offer \"is\" beside \"was\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Yesterday: was cooking.",
-     "feedback": "Yesterday: was cooking.",
+     "help": "It was going on in the past: was or were.",
+     "feedback": "It was going on in the past: was or were.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5283,8 +5283,8 @@
      },
      "cause": "The doubling rule is not known.",
      "reveals": "Offer \"runing\" beside \"running\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Run, running: double the n.",
-     "feedback": "Run, running: double the n.",
+     "help": "Short vowel, one last letter: double it before -ing.",
+     "feedback": "Short vowel, one last letter: double it before -ing.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -5394,8 +5394,8 @@
      },
      "cause": "Th is said as t and spelt as said.",
      "reveals": "Offer \"torn\" beside \"thorn\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Thorn: t-h.",
-     "feedback": "Thorn: t-h.",
+     "help": "Write th, not t or d.",
+     "feedback": "Write th, not t or d.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5410,8 +5410,8 @@
      },
      "cause": "The h is silent and left out.",
      "reveals": "Offer \"weel\" beside \"wheel\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Wheel has a silent h: w-h.",
-     "feedback": "Wheel has a silent h: w-h.",
+     "help": "Write wh: w then h.",
+     "feedback": "Write wh: w then h.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5580,8 +5580,8 @@
      },
      "cause": "The vowel slide of long i is not heard.",
      "reveals": "Offer \"kit\" beside \"kite\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long i slides: a-ee, kite.",
-     "feedback": "Long i slides: a-ee, kite.",
+     "help": "Long i slides, a-ee; short i is quick.",
+     "feedback": "Long i slides, a-ee; short i is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5596,8 +5596,8 @@
      },
      "cause": "One o sound in the home language.",
      "reveals": "Offer \"hop\" beside \"hope\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long o slides: o-oo, hope.",
-     "feedback": "Long o slides: o-oo, hope.",
+     "help": "Long o slides, o-oo; short o is quick.",
+     "feedback": "Long o slides, o-oo; short o is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5612,8 +5612,8 @@
      },
      "cause": "The last consonant is lost.",
      "reveals": "Offer \"ban\" beside \"band\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ban-d: listen for d.",
-     "feedback": "Ban-d: listen for d.",
+     "help": "Listen for the d at the end: n, then d.",
+     "feedback": "Listen for the d at the end: n, then d.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -5628,8 +5628,8 @@
      },
      "cause": "The home language has one a sound.",
      "reveals": "Offer \"pan\" beside \"pain\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long a slides: e-ee, pain.",
-     "feedback": "Long a slides: e-ee, pain.",
+     "help": "Long a slides, e-ee; short a is quick.",
+     "feedback": "Long a slides, e-ee; short a is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -6140,8 +6140,8 @@
      },
      "cause": "Nk is heard as ng.",
      "reveals": "Offer \"ping\" beside \"pink\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Pink ends with k.",
-     "feedback": "Pink ends with k.",
+     "help": "If you hear a click of k at the end, write nk, not ng.",
+     "feedback": "If you hear a click of k at the end, write nk, not ng.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6172,8 +6172,8 @@
      },
      "cause": "The r is silent in British English and is left out.",
      "reveals": "Offer \"ca\" beside \"car\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Car: c-a-r.",
-     "feedback": "Car: c-a-r.",
+     "help": "The long ar sound needs both letters: a, then r.",
+     "feedback": "The long ar sound needs both letters: a, then r.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6188,8 +6188,8 @@
      },
      "cause": "The long a is spelt with two a letters, as in some Kenyan languages.",
      "reveals": "Offer \"paak\" beside \"park\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Long a in park is spelt ar.",
-     "feedback": "Long a in park is spelt ar.",
+     "help": "The long ar sound is spelt ar, not aa.",
+     "feedback": "The long ar sound is spelt ar, not aa.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -6318,8 +6318,8 @@
      },
      "cause": "Reading by letter: every vowel is given its full sound.",
      "reveals": "Offer \"teach\" beside \"er\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "The end of teacher is a quick uh.",
-     "feedback": "The end of teacher is a quick uh.",
+     "help": "A weak sound at the end of a word is a quick uh.",
+     "feedback": "A weak sound at the end of a word is a quick uh.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6334,8 +6334,8 @@
      },
      "cause": "L and r merged.",
      "reveals": "Offer \"blush\" beside \"brush\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Curl the tongue: brush.",
-     "feedback": "Curl the tongue: brush.",
+     "help": "For r, curl the tongue back; for l, the tongue goes up.",
+     "feedback": "For r, curl the tongue back; for l, the tongue goes up.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6683,8 +6683,8 @@
      },
      "cause": "The number word is kept whole.",
      "reveals": "Offer \"fiveth\" beside \"fifth\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Five, fifth: ve becomes f.",
-     "feedback": "Five, fifth: ve becomes f.",
+     "help": "Some order words change: one, first; two, second; three, third; five, fifth.",
+     "feedback": "Some order words change: one, first; two, second; three, third; five, fifth.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6699,8 +6699,8 @@
      },
      "cause": "Kenyan school talk (position two) is carried in.",
      "reveals": "Offer \"number two\" beside \"second\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "For a place in a line or race: second.",
-     "feedback": "For a place in a line or race: second.",
+     "help": "For a place in order, use the order word: first, second, third.",
+     "feedback": "For a place in order, use the order word: first, second, third.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6747,8 +6747,8 @@
      },
      "cause": "Near and far are not linked to the words.",
      "reveals": "Offer \"these\" beside \"those\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Far: those.",
-     "feedback": "Far: those.",
+     "help": "Near is these; far is those.",
+     "feedback": "Near is these; far is those.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6763,8 +6763,8 @@
      },
      "cause": "The noun is not made plural.",
      "reveals": "Offer \"tree\" beside \"trees\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Those trees: more than one.",
-     "feedback": "Those trees: more than one.",
+     "help": "These and those need more than one: add -s.",
+     "feedback": "These and those need more than one: add -s.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6779,8 +6779,8 @@
      },
      "cause": "Common in spoken English.",
      "reveals": "Offer \"them\" beside \"those\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Those cups.",
-     "feedback": "Those cups.",
+     "help": "Point with these or those, not them.",
+     "feedback": "Point with these or those, not them.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -6907,8 +6907,8 @@
      },
      "cause": "L and r merged.",
      "reveals": "Offer \"blush\" beside \"brush\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Brush: b-r.",
-     "feedback": "Brush: b-r.",
+     "help": "For br, write b then r; the tongue curls back for r.",
+     "feedback": "For br, write b then r; the tongue curls back for r.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6923,8 +6923,8 @@
      },
      "cause": "Kiswahili ticha is carried over and the weak end is spelt as heard.",
      "reveals": "Offer \"ticha\" beside \"teacher\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Teacher ends with er.",
-     "feedback": "Teacher ends with er.",
+     "help": "The weak sound at the end is often spelt er.",
+     "feedback": "The weak sound at the end is often spelt er.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -6939,8 +6939,8 @@
      },
      "cause": "The long o is spelt with one letter.",
      "reveals": "Offer \"bord\" beside \"board\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Board: oa.",
-     "feedback": "Board: oa.",
+     "help": "The long o sound is often spelt with two letters: oa.",
+     "feedback": "The long o sound is often spelt with two letters: oa.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -7078,8 +7078,8 @@
      },
      "cause": "The /ɜː/ sound is missing in Kenyan home languages.",
      "reveals": "Offer \"bad\" beside \"her\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Er, ir and ur say the same long sound: her, bird, turn.",
-     "feedback": "Er, ir and ur say the same long sound: her, bird, turn.",
+     "help": "Er, ir and ur all say the same long sound, not a.",
+     "feedback": "Er, ir and ur all say the same long sound, not a.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7094,8 +7094,8 @@
      },
      "cause": "Y is learnt as the i of my.",
      "reveals": "Offer \"sky\" beside \"funny\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "At the end of a long word y says ee: puppy, funny.",
-     "feedback": "At the end of a long word y says ee: puppy, funny.",
+     "help": "At the end of a long word, y says ee.",
+     "feedback": "At the end of a long word, y says ee.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7126,8 +7126,8 @@
      },
      "cause": "L and r merged.",
      "reveals": "Offer \"clash\" beside \"crash\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Curl the tongue: crash.",
-     "feedback": "Curl the tongue: crash.",
+     "help": "For r, curl the tongue back; for l, the tongue goes up.",
+     "feedback": "For r, curl the tongue back; for l, the tongue goes up.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -7429,8 +7429,8 @@
      },
      "cause": "The time word is skipped.",
      "reveals": "Offer \"a farm at night with the moon\" beside \"a farm in the morning sun\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Morning means sun coming up.",
-     "feedback": "Morning means sun coming up.",
+     "help": "Check the time the text gives: morning, afternoon or night.",
+     "feedback": "Check the time the text gives: morning, afternoon or night.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7461,8 +7461,8 @@
      },
      "cause": "A true word that is too wide.",
      "reveals": "Offer \"animals\" beside \"caring for a goat\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Is the whole text about all animals?",
-     "feedback": "Is the whole text about all animals?",
+     "help": "That is too wide. What is the whole text about?",
+     "feedback": "That is too wide. What is the whole text about?",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7667,8 +7667,8 @@
      },
      "cause": "The pair is learnt together.",
      "reveals": "Offer \"cock\" beside \"hen\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Hen is the mother; cock crows.",
-     "feedback": "Hen is the mother; cock crows.",
+     "help": "That is the other one of the pair.",
+     "feedback": "That is the other one of the pair.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7683,8 +7683,8 @@
      },
      "cause": "Kiswahili adds a word (ng'ombe dume), so the child adds one.",
      "reveals": "Offer \"boy cow\" beside \"bull\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "English has its own word: bull.",
-     "feedback": "English has its own word: bull.",
+     "help": "English has its own word for the male or female.",
+     "feedback": "English has its own word for the male or female.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7699,8 +7699,8 @@
      },
      "cause": "The female word is not known.",
      "reveals": "Offer \"lion\" beside \"lioness\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Lion and lioness.",
-     "feedback": "Lion and lioness.",
+     "help": "This pair has two different words.",
+     "feedback": "This pair has two different words.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -7715,8 +7715,8 @@
      },
      "cause": "The side of the family is thought of, not man or woman.",
      "reveals": "Offer \"uncle\" beside \"aunt\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Aunt is a woman.",
-     "feedback": "Aunt is a woman.",
+     "help": "An aunt is a woman; an uncle is a man.",
+     "feedback": "An aunt is a woman; an uncle is a man.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -8004,8 +8004,8 @@
      },
      "cause": "The glide of oi is not heard.",
      "reveals": "Offer \"cone\" beside \"coin\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Oi slides: o-ee, coin, boy.",
-     "feedback": "Oi slides: o-ee, coin, boy.",
+     "help": "Oi slides, o-ee; short o is quick.",
+     "feedback": "Oi slides, o-ee; short o is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8020,8 +8020,8 @@
      },
      "cause": "Dr does sound close to j, and the child takes it for j.",
      "reveals": "Offer \"j\" beside \"dr\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "It starts with d, then r: dr-um.",
-     "feedback": "It starts with d, then r: dr-um.",
+     "help": "Dr is two sounds: d, then r. It is not j.",
+     "feedback": "Dr is two sounds: d, then r. It is not j.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8052,8 +8052,8 @@
      },
      "cause": "The two glides are close.",
      "reveals": "Offer \"hair\" beside \"hear\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ear starts with ee: hear. Air starts with e: hair.",
-     "feedback": "Ear starts with ee: hear. Air starts with e: hair.",
+     "help": "Ear says eer, with a smile; air opens the mouth more.",
+     "feedback": "Ear says eer, with a smile; air opens the mouth more.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -8243,8 +8243,8 @@
      },
      "cause": "One detail is held in mind.",
      "reveals": "Offer \"a big brown dog\" beside \"a small brown dog with a long tail\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Check every word: small, brown, long tail.",
-     "feedback": "Check every word: small, brown, long tail.",
+     "help": "Check every word: one detail does not fit.",
+     "feedback": "Check every word: one detail does not fit.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8275,8 +8275,8 @@
      },
      "cause": "The order of who did what is lost.",
      "reveals": "Offer \"a rat chasing a cat\" beside \"a cat chasing a rat\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Who is chasing?",
-     "feedback": "Who is chasing?",
+     "help": "Read again: who does the action?",
+     "feedback": "Read again: who does the action?",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8291,8 +8291,8 @@
      },
      "cause": "The number word is skipped.",
      "reveals": "Offer \"one bird on a wall\" beside \"three birds on a wall\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "How many? Three.",
-     "feedback": "How many? Three.",
+     "help": "Count again: how many does the text say?",
+     "feedback": "Count again: how many does the text say?",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -8744,8 +8744,8 @@
      },
      "cause": "The glide of ow is not heard.",
      "reveals": "Offer \"tone\" beside \"town\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Ow slides: a-oo, town, cow.",
-     "feedback": "Ow slides: a-oo, town, cow.",
+     "help": "Ow slides, a-oo; short o is quick.",
+     "feedback": "Ow slides, a-oo; short o is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8760,8 +8760,8 @@
      },
      "cause": "One o sound in the home language.",
      "reveals": "Offer \"pot\" beside \"port\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Or is long: port.",
-     "feedback": "Or is long: port.",
+     "help": "Or is long, with round lips; short o is quick.",
+     "feedback": "Or is long, with round lips; short o is quick.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -8792,8 +8792,8 @@
      },
      "cause": "Reading by letter.",
      "reveals": "Offer \"wa\" beside \"ter (a quick uh)\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "The end of water and flower is a quick uh.",
-     "feedback": "The end of water and flower is a quick uh.",
+     "help": "At the end of many words er is a quick uh, not each letter said.",
+     "feedback": "At the end of many words er is a quick uh, not each letter said.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -9150,8 +9150,8 @@
      },
      "cause": "Two ways of comparing are mixed.",
      "reveals": "Offer \"more cleaner\" beside \"cleaner\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Cleaner already means more clean.",
-     "feedback": "Cleaner already means more clean.",
+     "help": "The -er word already means more.",
+     "feedback": "The -er word already means more.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -9182,8 +9182,8 @@
      },
      "cause": "The spelling rule is not known.",
      "reveals": "Offer \"biger\" beside \"bigger\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Big, bigger: double g.",
-     "feedback": "Big, bigger: double g.",
+     "help": "Short vowel, one last letter: double it before -er.",
+     "feedback": "Short vowel, one last letter: double it before -er.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -9493,8 +9493,8 @@
      },
      "cause": "One u sound in the home language.",
      "reveals": "Offer \"pull\" beside \"pool\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Pool is long; pull is short.",
-     "feedback": "Pool is long; pull is short.",
+     "help": "Long oo is long; short oo is quick. Say both and listen.",
+     "feedback": "Long oo is long; short oo is quick. Say both and listen.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -9525,8 +9525,8 @@
      },
      "cause": "L and r merged.",
      "reveals": "Offer \"play\" beside \"pray\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Curl the tongue: pray.",
-     "feedback": "Curl the tongue: pray.",
+     "help": "For r, curl the tongue back; for l, the tongue goes up.",
+     "feedback": "For r, curl the tongue back; for l, the tongue goes up.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -9541,8 +9541,8 @@
      },
      "cause": "The two glides both end in ee.",
      "reveals": "Offer \"tie\" beside \"toy\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Toy starts with o; tie starts with a.",
-     "feedback": "Toy starts with o; tie starts with a.",
+     "help": "Oy slides from o to ee; long i slides from a to ee.",
+     "feedback": "Oy slides from o to ee; long i slides from a to ee.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -9811,8 +9811,8 @@
      },
      "cause": "Mine and my are mixed.",
      "reveals": "Offer \"mine\" beside \"my\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "My radio; the radio is mine.",
-     "feedback": "My radio; the radio is mine.",
+     "help": "My goes before a thing; mine stands alone at the end.",
+     "feedback": "My goes before a thing; mine stands alone at the end.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -9843,8 +9843,8 @@
      },
      "cause": "Word for word: ni yetu, it is us.",
      "reveals": "Offer \"us\" beside \"ours\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Belongs to us: ours.",
-     "feedback": "Belongs to us: ours.",
+     "help": "Use the word that shows whose it is: mine, yours, his, hers, ours.",
+     "feedback": "Use the word that shows whose it is: mine, yours, his, hers, ours.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -9995,8 +9995,8 @@
      },
      "cause": "The Kiswahili word redio is close.",
      "reveals": "Offer \"redio\" beside \"radio\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "In English: radio.",
-     "feedback": "In English: radio.",
+     "help": "That is a Kiswahili word. Choose the English name.",
+     "feedback": "That is a Kiswahili word. Choose the English name.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10233,8 +10233,8 @@
      },
      "cause": "Tr does sound close to ch.",
      "reveals": "Offer \"chain\" beside \"train\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "It starts with t, then r: t-rain.",
-     "feedback": "It starts with t, then r: t-rain.",
+     "help": "Tr is two sounds: t, then r. It is not ch.",
+     "feedback": "Tr is two sounds: t, then r. It is not ch.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10265,8 +10265,8 @@
      },
      "cause": "The y before oo is not heard.",
      "reveals": "Offer \"cool\" beside \"cube\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Cube says k-you-b.",
-     "feedback": "Cube says k-you-b.",
+     "help": "Long u can say you: listen for the y at the start.",
+     "feedback": "Long u can say you: listen for the y at the start.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10281,8 +10281,8 @@
      },
      "cause": "Ow can say two sounds and the wrong one is chosen.",
      "reveals": "Offer \"crowed\" beside \"crowd\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Crowd: a-oo, like cow.",
-     "feedback": "Crowd: a-oo, like cow.",
+     "help": "Ow slides, a-oo; long o slides, o-oo.",
+     "feedback": "Ow slides, a-oo; long o slides, o-oo.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -10563,8 +10563,8 @@
      },
      "cause": "Questions at home keep the statement order.",
      "reveals": "Offer \"Where Juma is going?\" beside \"Where is Juma going?\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Swap: is Juma.",
-     "feedback": "Swap: is Juma.",
+     "help": "In a question, the helping word comes before who or what does it.",
+     "feedback": "In a question, the helping word comes before who or what does it.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10708,8 +10708,8 @@
      },
      "cause": "Kiswahili puts the describing word after the noun (gauni jekundu).",
      "reveals": "Offer \"She wore a dress red.\" beside \"She wore a red dress.\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "In English the describing word comes first: red dress.",
-     "feedback": "In English the describing word comes first: red dress.",
+     "help": "In English the describing word comes before the naming word.",
+     "feedback": "In English the describing word comes before the naming word.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10902,8 +10902,8 @@
      },
      "cause": "The second consonant is lost.",
      "reveals": "Offer \"sot\" beside \"spot\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "S-p-ot.",
-     "feedback": "S-p-ot.",
+     "help": "Sp is two sounds: s, then p. Listen for the p.",
+     "feedback": "Sp is two sounds: s, then p. Listen for the p.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
@@ -10918,8 +10918,8 @@
      },
      "cause": "Kenyan English uses one a sound for both.",
      "reveals": "Offer \"cap\" beside \"cup\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "Cup: short uh with the mouth half open.",
-     "feedback": "Cup: short uh with the mouth half open.",
+     "help": "Short u is a quick uh, the mouth half open. Short a opens the mouth wide.",
+     "feedback": "Short u is a quick uh, the mouth half open. Short a opens the mouth wide.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     }
@@ -11564,8 +11564,8 @@
      },
      "cause": "A vowel after s.",
      "reveals": "Offer \"2 (su-weep)\" beside \"1\" in a fresh sentence or text and ask again; picking it again shows the error is still there.",
-     "help": "S and w together: sweep.",
-     "feedback": "S and w together: sweep.",
+     "help": "S and w go together in one beat, with no sound between.",
+     "feedback": "S and w go together in one beat, with no sound between.",
      "source": "to confirm by a Kenyan English teacher: a common classroom error of Kenyan learners of English, written offline (18 Nov 2026), not traced to a study",
      "status": "draft"
     },
