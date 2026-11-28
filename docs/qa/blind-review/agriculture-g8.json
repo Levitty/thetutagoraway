@@ -1,0 +1,442 @@
+{
+ "subject": "agriculture",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times; every direct and story row in agriculture_g8_a.js and _b.js read and answered before the key; find-the-mistake workings read for order and placement; no paid calls). An Agriculture and Nutrition teacher must still confirm.",
+ "scope": "All 75 Grade 8 Agriculture and Nutrition families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip: soil and water conservation, rain-water tanks (first flush, tap above the bottom), kitchen and keyhole gardens, poultry folds, pests and diseases, fish and poultry processing (the teacher handles knives and slaughter), milk and meat preservation, meal planning and serving styles, kitchen cleaning (never mix bleach), seams, waterers and ICT safety are right.",
+  "14 of the 25 skill trios (42 families) are built by S() in agriculture_g8_lib.js (one explanation, position tags, weak wrong options). Spot position fixed by builder-fixes.",
+  "The 11 T() trios are good; most of their find-the-mistake workings open with the false step before the scene is set (T() places it by a hash of the question).",
+  "Whitestar audience: the one \"cannot afford meat\" item is fixed on builder-fixes."
+ ],
+ "families": [
+  {
+   "id": "agriculture8.sc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.sc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.sc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.ws.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.ws.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.ws.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.kg.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.kg.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.kg.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.pf.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pf.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pf.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.pd.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pd.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pd.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.fp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.fp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.fp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.pd2.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pd2.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.pd2.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.mp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.mp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.mp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.me.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.me.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.me.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.bm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.bm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.bm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.kc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.kc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.kc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.sm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.sm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.sm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.wa.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.wa.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.wa.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.ic.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.ic.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in agriculture_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (ca2, hs2, gs2, fb2, fr2, pcm, mpr, kr, sew, wd, ia): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "agriculture8.ic.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "agriculture8.ca2.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.ca2.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.ca2.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He placed the line by eye, without marking the contour. | He collected stones from the field. | He laid them in a line across the slope.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.hs2.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.hs2.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.hs2.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She lets the first dirty rain run straight into the tank. | Her gutters slope to the down pipe. | A mesh keeps leaves out.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.gs2.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.gs2.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.gs2.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She buys all her herbs because herbs cannot grow at home. | She grows kale and tomatoes. | She grows onions.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.fb2.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.fb2.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.fb2.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He used heavy timber and iron sheets so it is strong. | He sketched the fold first. | He made handles for carrying.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.fr2.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.fr2.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.fr2.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She sweeps the droppings away as rubbish after moving the fold. | She feeds the birds every morning. | She gives clean water.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.pcm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.pcm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.pcm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]So she grows tomatoes in the same bed every season. | Diseases can stay in the soil. | Some attack only one crop.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.mpr.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.mpr.story",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Wekesa says his family cannot afford a balanced meal because meat is too dear.\" Fixed by builder-fixes (5e2b60e).",
+   "fix": "As on qa/builder-fixes: \"Wekesa's family does not eat meat. What can they use for protein instead?\" (key unchanged: Ndengu or omena)."
+  },
+  {
+   "id": "agriculture8.mpr.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]So she starts the beans last. | She wants everything ready together. | She knows beans take longest.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.kr.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.kr.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.kr.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He never empties it, only adds new food. | He checks dates on packets. | He keeps the store dry.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.sew.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.sew.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.sew.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.wd.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.wd.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.wd.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She gave it to the hens without testing it. | She sketched an upturned bottle in a dish. | She built it at the hens' height.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture8.ia.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.ia.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture8.ia.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

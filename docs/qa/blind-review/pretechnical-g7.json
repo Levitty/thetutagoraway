@@ -1,0 +1,61 @@
+{
+ "subject": "pretechnical",
+ "grade": 7,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every row in pretechnical_g7_d.js was read and answered before the key; working order checked; no paid calls). A Pre-Technical Studies teacher must still confirm.",
+ "scope": "The 9 Grade 7 Pre-Technical families added on 19 Nov (computer use, drawing lettering, measuring and marking tools; pretechnical_g7_d.js). The other 98 Grade 7 families had their blind review on 13 Nov.",
+ "notes": [
+  "No wrong key and no factual slip: shutting down before switching off, saving with a clear name and folder, double-clicking an icon, plain single-stroke capitals with guide lines and wider word gaps, try-square stock on the face edge, reading a rule from 0 with the eye straight above, scribing before dot-punching.",
+  "All three find-the-mistake families have cases that open with the false step before the scene is set (T() in pretechnical_g7_lib.js places it by a hash of the question)."
+ ],
+ "families": [
+  {
+   "id": "pretechnical7.cu.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.cu.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.cu.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g7_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She kept Document1 and the folder it offered. | She clicked Save. | The computer suggested the name Document1.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical7.dlt.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.dlt.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.dlt.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g7_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She wrote her own name in joined-up writing. | She printed NAME and DATE in capitals. | She drew guide lines first.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical7.tu.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.tu.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical7.tu.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g7_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She let the stock rest anywhere on the board. | She chose the straight face edge. | She scribed along the blade.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  }
+ ]
+}

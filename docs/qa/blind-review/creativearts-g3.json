@@ -1,0 +1,155 @@
+{
+ "subject": "creativearts",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in creativeactivities_g3_a.js was read and answered before the key; facts, reading level, safeguarding and Whitestar audience checked for Grade 3; no paid calls). A lower-primary teacher must still confirm.",
+ "scope": "All 28 Grade 3 Creative Activities families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip: push and pull, colour mixing, regular and irregular shapes, rhythm names (taa, ta-te, taa-aa, taa-aa-aa-aa) and clapping syllables, printing and random repeats, collage, paper weaving, assemblage toys (cover sharp tin edges), string instruments (orutu with a bow, mouth bow), clay beads, the national anthem lines and etiquette, and water safety (shout and throw something that floats; never jump in) are right.",
+  "Whitestar audience: one toy item has a child with no money for a toy; rewritten."
+ ],
+ "families": [
+  {
+   "id": "creativearts3.push.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.push.game",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.colour.mix",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.colour.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.shapes.kind",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.shapes.picture",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.duration.names",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.duration.song",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.repeat.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.repeat.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.collage.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.collage.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.weave.how",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.weave.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.toys.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.toys.story",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Juma says he has no toy because he has no money\" frames a child as unable to afford a toy.",
+   "fix": "\"Juma wants a toy lorry for a game this afternoon. What can he do?\" (key unchanged: Make one from old boxes; wrong options: \"Wait until someone buys one\", \"Only draw one on paper\")."
+  },
+  {
+   "id": "creativearts3.strings.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.strings.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.beads.steps",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.beads.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.anthem.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.anthem.message",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.anthem.occasions",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.anthem.etiquette",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.water.dangers",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.water.dangerstory",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.water.safety",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "creativearts3.water.safestory",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Whitestar audience, noted: \"Mama sends Atieno to draw water from the well\"; a teacher may prefer a school water tank"
+  }
+ ]
+}

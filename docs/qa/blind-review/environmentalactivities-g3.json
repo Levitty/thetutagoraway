@@ -1,0 +1,168 @@
+{
+ "subject": "environmentalactivities",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in environmentalactivities_g3_a.js and _b.js was read and answered before the key; facts, reading level, safeguarding and Whitestar audience checked for Grade 3; no paid calls). A lower-primary teacher must still confirm.",
+ "scope": "All 30 Grade 3 Environmental Activities families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip: road crossing (look right, left, right again; wait for your own green light), lightning and floods, sand, clay and loam, the covered pot boils faster, boiling after filtering, poisonous plants (Sodom apple, unknown berries), stinging nettle with gloves, food groups (milk and omena body-building), animal welfare and waste that earns money are right.",
+  "Safeguarding is strong: a secret touch is told to a trusted adult even when the person is known; fallen wires and dams are avoided.",
+  "Whitestar audience: two waste items put a child at a dumping site collecting things to sell, and one bedding item offers a gunny-bag mattress; rewritten."
+ ],
+ "families": [
+  {
+   "id": "environmentalactivities3.bedding.what",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Which of these can we use as bedding? A gunny-bag mattress\" (wrong option \"Only a shop mattress\") frames a sack mattress as what a family uses.",
+   "fix": "Key: \"A foam mattress\" (wrong options: \"A jerrycan\", \"A cooking pot\")."
+  },
+  {
+   "id": "environmentalactivities3.bedding.home",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Whitestar audience, noted: \"Akinyi sleeps on a reed mat\"; a teacher may prefer \"Akinyi has a reed mat by her bed\""
+  },
+  {
+   "id": "environmentalactivities3.feelings.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.feelings.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.emotional.which",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.emotional.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.food.group",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.food.plate",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.safe.place",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.safe.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.road.sign",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.road.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.culture.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.culture.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.weather.danger",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.weather.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.soil.feel",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.soil.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.heat.source",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.heat.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.water.safe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.water.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.plants.safety",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.plants.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.edible.sort",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.edible.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.animals.give",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.animals.care",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "environmentalactivities3.waste.which",
+   "verdict": "fix",
+   "reason": "Whitestar audience and safeguarding: the items place a Grade 3 child at a dumping site deciding whether to collect waste to sell (a syringe, broken glass bottles). The KICD topic (waste that earns money) does not need a child scavenging. (\"You see a used syringe on the dumping site.\")",
+   "fix": "\"On a school walk, the class sees a used syringe by the road. What do you do?\" (key unchanged: Leave it and tell an adult)."
+  },
+  {
+   "id": "environmentalactivities3.waste.story",
+   "verdict": "fix",
+   "reason": "Whitestar audience and safeguarding: the items place a Grade 3 child at a dumping site deciding whether to collect waste to sell (a syringe, broken glass bottles). The KICD topic (waste that earns money) does not need a child scavenging. (\"Otieno sees broken glass bottles at a dump. Should he collect them to sell?\")",
+   "fix": "\"Otieno sees broken glass bottles in the school compound. Should he pick them up?\" (key: No, leave them and tell an adult)."
+  }
+ ]
+}

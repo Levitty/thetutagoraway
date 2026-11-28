@@ -1,0 +1,453 @@
+{
+ "subject": "pretechnical",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times; every direct and story row in pretechnical_g8_a.js to _c.js read and answered before the key, every scale and money sum worked; find-the-mistake workings read for order and placement; no paid calls). A Pre-Technical Studies teacher must still confirm.",
+ "scope": "All 76 Grade 8 Pre-Technical Studies families (none had a blind review).",
+ "notes": [
+  "No wrong key and no factual slip. Every scale-drawing length (1:50, 1:100, 1:20, 1:30, 2:1, choosing a scale to fit A4 or A3), every profit, cash and capital sum, the hexagon side equal to the radius, Scratch repeat shapes, drawing-sheet layout (A4 297 by 210 mm, title block bottom right), fire safety (stop, drop and roll; lid on an oil fire; power off before an electrical fire), data protection, materials and tools are right.",
+  "18 of the 25 skill trios (54 families) are built by S() in pretechnical_g8_lib.js: one family-wide explanation, misconception tags by position, and many dead wrong options (\"The name of the shop cat\"). Spot position fixed by builder-fixes. The seven T() trios (fire fighting, constructions, scale, Scratch, cutting tools, final accounts, budgets) are good and are the model.",
+  "Small style point: thousands are written \"1 350 mm\" in older families and \"300,000 mm\" in the T() ones; one house style would help."
+ ],
+ "families": [
+  {
+   "id": "pretechnical8.fc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.fc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.fc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.fp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.fp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.fp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.dt.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dt.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dt.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.dp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.di.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.di.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.di.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.dl.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dl.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dl.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.dm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.dr.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dr.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.dr.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.sc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.sc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.sc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.vp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.vp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.vp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.cm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.cm.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.cm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.cr.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.cr.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.cr.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.ct.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.ct.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.ct.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.sw.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.sw.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.sw.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.bk.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.bk.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.bk.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.bu.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.bu.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.bu.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.mk.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.mk.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.mk.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.mk.why",
+   "verdict": "keep",
+   "reason": "",
+   "note": "one explanation for all five cases, but it fits each"
+  },
+  {
+   "id": "pretechnical8.ds.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.ds.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in pretechnical_g8_lib.js: every case shows the same family-wide explanation (often about another case), and each wrong option is tagged with the misconception at its list position, not the one it shows. Many wrong options are not believable, so they test little. The question and key are right.",
+   "fix": "Rewrite the trio in the T() row shape already used in this subject-grade (fe, gc, sv, vs8, cu8, fs, bp): each wrong option names its own misconception (\"text|i\"), each row carries its own one-line why, and each wrong option is a mistake a learner really makes."
+  },
+  {
+   "id": "pretechnical8.ds.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 every time and repeated Step 1 in the question. Left over: most false steps contradict the step before (\"So ... is only for passing exams\"), so they test reading, not ideas.",
+   "fix": "Merge qa/builder-fixes for the position, then rewrite each false step as a believable wrong idea that does not contradict a step shown."
+  },
+  {
+   "id": "pretechnical8.fe.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.fe.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.fe.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.gc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.gc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.gc.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He set the compass to less than half the line. | He bisected a straight line. | He used arcs from both ends.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical8.sv.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.sv.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.sv.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]5,000 x 50 = 250,000 mm. | 5 m is 5,000 mm. | This is a reduction, so he divides.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical8.vs8.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.vs8.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.vs8.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.cu8.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.cu8.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.cu8.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He held the piece in one hand while sawing with the other. | He marked the cutting line. | He chose a tenon saw.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical8.fs.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.fs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.fs.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in pretechnical_g8_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Capital = 45,000 + 15,000 = 60,000. | His assets are 45,000 shillings. | His liabilities are 15,000 shillings.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "pretechnical8.bp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.bp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "pretechnical8.bp.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

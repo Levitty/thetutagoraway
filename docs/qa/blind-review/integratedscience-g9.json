@@ -1,0 +1,443 @@
+{
+ "subject": "integratedscience",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every row in integratedscience_g9_a.js to _c.js was read and answered before the key, with the explanation and the misconception line a child reads; facts checked against the KICD Grade 9 Integrated Science design; no paid calls). An Integrated Science teacher must still confirm.",
+ "scope": "All 72 Grade 9 Integrated Science families (none had a blind review).",
+ "notes": [
+  "One cause behind 66 of the 67 fixes: 22 of the 24 skill trios are built by S() in integratedscience_g9_lib.js, which shows one family-wide sentence as the explanation for every case and gives each wrong option the misconception at its list position. A child who picks a wrong answer reads feedback about something else (\"Sodium is 2, 8, 1.\" after a helium question; \"Cutting forests upsets food webs.\" after \"which is the producer?\"). The T() shape in the same file (wpp, rd, 19 Nov) already does it right; move the S() trios to it. This is not on qa/builder-fixes.",
+  "The S() find-the-mistake families had the false step at Step 3 every time with Step 1 repeated in the question: fixed by builder-fixes (bc3c1a5). The false steps mostly contradict the step before, so they test reading, not ideas.",
+  "Two factual slips: \"most water is absorbed in the large intestine\" (it is the small intestine) and \"carbon does not conduct electricity\" (graphite does).",
+  "Teacher to confirm: hard water \"good for bones and teeth\" (KICD wording) and water ripples as transverse waves (the usual simplification)."
+ ],
+ "families": [
+  {
+   "id": "integratedscience9.ap.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Protons are positive, electrons negative, neutrons have no charge.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ap.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Protons are positive, electrons negative, neutrons have no charge.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ap.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.mn.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Atomic number = protons.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mn.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Atomic number = protons.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mn.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.ea.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Sodium is 2, 8, 1.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ea.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Sodium is 2, 8, 1.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ea.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.mm.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Metals usually conduct electricity.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mm.story",
+   "verdict": "fix",
+   "reason": "\"A black, brittle solid does not conduct electricity. What is it likely to be? A non-metal such as carbon\": graphite (pencil lead), a form of carbon, does conduct, so a learner who knows this is caught out. Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Metals usually conduct electricity.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "\"A yellow, brittle solid does not conduct electricity. What is it likely to be?\" (key: A non-metal such as sulphur; wrong: a metal such as iron, copper, zinc). Then Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mm.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.mp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Copper conducts electricity well.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Copper conducts electricity well.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.al.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Brass: copper and zinc. Steel: iron and carbon.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.al.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Brass: copper and zinc. Steel: iron and carbon.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.al.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.ru.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Painting and oiling prevent rust.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ru.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Painting and oiling prevent rust.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ru.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.hs.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Boiling can soften temporary hard water.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.hs.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Boiling can soften temporary hard water.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.hs.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.lp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"A broad thin leaf catches light.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.lp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"A broad thin leaf catches light.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.lp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.ps.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Iodine turns blue-black with starch.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ps.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Iodine turns blue-black with starch.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ps.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.an.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Animals are grouped by what they eat.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.an.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Animals are grouped by what they eat.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.an.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.te.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Carnivores have large canines.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.te.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Carnivores have large canines.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.te.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.dg.direct",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"Where is most water absorbed?\" keys \"In the large intestine\", but most water is taken up in the small intestine; the large intestine takes back the water left in the waste. Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Food is absorbed in the small intestine; water in the large intestine.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "\"Where is water taken back from the undigested waste?\" (key: In the large intestine). Then Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.dg.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Food is absorbed in the small intestine; water in the large intestine.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.dg.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.fp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Petals attract insects.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Petals attract insects.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.pl.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Wind flowers have feathery stigmas; insect flowers have bright petals.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.pl.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Wind flowers have feathery stigmas; insect flowers have bright petals.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.pl.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.fd.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Wind-dispersed seeds have wings or hairs.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fd.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Wind-dispersed seeds have wings or hairs.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fd.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.ba.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Light, temperature, water and soil are abiotic.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ba.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Light, temperature, water and soil are abiotic.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.ba.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.fc.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Cutting forests upsets food webs.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fc.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Cutting forests upsets food webs.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.fc.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.cv.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"A convex mirror forms a small upright virtual image.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.cv.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"A convex mirror forms a small upright virtual image.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.cv.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.mu.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Shaving and torch mirrors are concave.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mu.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Shaving and torch mirrors are concave.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.mu.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.wt.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"In a transverse wave particles move at right angles to the direction of travel.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.wt.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"In a transverse wave particles move at right angles to the direction of travel.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.wt.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.wp.direct",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Frequency is measured in hertz.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.wp.story",
+   "verdict": "fix",
+   "reason": "Systemic, S() in integratedscience_g9_lib.js: every case shows the same explanation (\"Frequency is measured in hertz.\"), which often has nothing to do with the question asked, and each wrong option is given the misconception at its list position, not the one it shows, so the feedback can name the wrong idea. The questions and keys themselves are right.",
+   "fix": "Rewrite the trio in the T() row shape already in this file (wpp, rd): each wrong option names its own misconception (\"text|i\") and each row carries its own one-line why, e.g. for the helium row \"Helium has only 2 electrons, so they all fit in the first shell.\""
+  },
+  {
+   "id": "integratedscience9.wp.spot",
+   "verdict": "fix",
+   "reason": "Fixed by builder-fixes (bc3c1a5): S() put the false step at Step 3 in every draw and repeated Step 1 in the question; arrange() now moves it and the prefix is gone. Left over: most false steps simply contradict the step before (\"They have no charge. So neutrons are positive\"), so the trap is wording, not an idea.",
+   "fix": "Merge qa/builder-fixes for the position. Then rewrite each false step as a believable wrong idea that does not contradict a step shown, e.g. \"Step 1: Neutrons are in the nucleus. Step 2: The nucleus holds the protons. Step 3: So neutrons must be positive too.\""
+  },
+  {
+   "id": "integratedscience9.wpp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience9.wpp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience9.wpp.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience9.rd.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience9.rd.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "integratedscience9.rd.spot",
+   "verdict": "fix",
+   "reason": "In the Ochieng case the steps come out of order: \"The ray leaves the top of the object. | It reflects back parallel to the axis (false). | It travels parallel to the principal axis.\" The ray is reflected before it has travelled to the mirror.",
+   "fix": "Ochieng case: \"The ray leaves the top of the object. | It travels parallel to the principal axis to the mirror. | It reflects back parallel to the axis.\" (false: the last step; fix unchanged)."
+  }
+ ]
+}

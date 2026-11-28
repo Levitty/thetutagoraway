@@ -1,0 +1,382 @@
+{
+ "subject": "agriculture",
+ "grade": 9,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every row in agriculture_g9_a.js and _b.js was read and answered before the key; working order checked; food-safety and grafting facts checked; no paid calls). An Agriculture and Nutrition teacher must still confirm.",
+ "scope": "All 69 Grade 9 Agriculture and Nutrition families (none had a blind review).",
+ "notes": [
+  "All 23 trios are T() (19 Nov): wrong options name their own misconception and the facts are sound (forage and hay, integrated farming, organic inputs, store hygiene, flour mixtures, waste facilities, disinfecting clothes, grafting, sun dryers). No wrong key.",
+  "Food safety for a teacher: three items teach that leftovers kept with no fridge are fine \"until the next day\". Cooked food should be cooled and kept cold, or eaten at the next meal.",
+  "Most find-the-mistake workings open with the false step before the scene is set (T() places it by a hash of the question). One change in T() fixes all.",
+  "Teacher to confirm: \"soaking in salt solution\" as a way of disinfecting clothes (KICD lists it; it is a weak disinfectant)."
+ ],
+ "families": [
+  {
+   "id": "agriculture9.hm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.hm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.hm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]They need not store feed; they can always move. | Her family keeps goats. | Droughts come every few years.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.hk.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.hk.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.hk.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He stacked it on the bare ground with a flat top. | He collected the dry hay. | He chose a dry place.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.lw.direct",
+   "verdict": "fix",
+   "reason": "\"Without a fridge, how long can leftovers be kept? Until the next day.\" Food safety, teacher to confirm: cooked food kept with no fridge is safe only for a few hours (WHO: no more than two hours at room temperature before it is cooled and kept cold). \"Until the next day\" teaches children to keep stew or beans in a cupboard overnight.",
+   "fix": "Key: \"Only until the next meal, cooled, covered and kept cool\" (wrong options unchanged)."
+  },
+  {
+   "id": "agriculture9.lw.story",
+   "verdict": "fix",
+   "reason": "\"A school has leftover ugali and beans after lunch. Which plan is best? Cool, cover and use tomorrow\" and \"Mutua ... Use them by the next day\". Food safety, teacher to confirm: cooked food kept with no fridge is safe only for a few hours (WHO: no more than two hours at room temperature before it is cooled and kept cold). \"Until the next day\" teaches children to keep stew or beans in a cupboard overnight.",
+   "fix": "Keys: \"Cool, cover, keep it cold and use it at the next meal\" and \"Use them at the next meal, or keep them in a fridge\"."
+  },
+  {
+   "id": "agriculture9.lw.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He keeps it for a week in the cupboard. | He cools the food fast. | He covers it.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.lp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.lp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.lp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She mixed the old stew into the fresh to use it up. | She had leftover chicken stew. | She was cooking fresh stew.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.ip.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.ip.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.ip.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.im.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.im.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.im.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He drew the arrow from the pond to the hutch. | He sketched the plot first. | He put the hutch over the pond.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.op.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.op.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.op.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]An organic garden needs no inputs at all. | Mulch keeps moisture in. | It adds organic matter.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.oi.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.oi.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.oi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She stored the beans and will fix the leak later. | She cleaned the store. | She sealed the cracks.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.sm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He never checks the store after that. | He fitted rat guards. | He keeps the surroundings clean.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.fm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.fm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.fm.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.mp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.mp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.mp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]She poured all the water in at once. | She measured the flour. | She sifted it.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.fp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.fp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.fp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]The oil temperature does not matter. | He cut the dough into triangles. | The teacher fried them.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.wf.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.wf.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.wf.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]Rain will always clean a blocked drain. | Drains carry dirty water away. | Rubbish can block them.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.wc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.wc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.wc.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He put the wet bin back with the lid shut. | He put on gloves. | He cleaned the bin and the sink.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.dm.direct",
+   "verdict": "keep",
+   "reason": "",
+   "note": "teacher to confirm: \"soaking in salt solution\" as a disinfecting method"
+  },
+  {
+   "id": "agriculture9.dm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.dm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]If a shirt looks clean, it is free of germs. | Germs cannot be seen. | Some clothes carry germs after illness.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.dp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.dp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.dp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He dried them in a damp shaded corner. | He disinfected the sheets. | He rinsed them.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.gm.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gm.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gm.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]The rootstock is the shoot on top. | Grafting joins two plants. | The scion comes from a good plant.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.gs.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gs.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gs.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He fitted any part of the cuts together. | He chose a healthy rootstock. | The teacher made matching cuts.\"). Also: the Kiptoo case is titled \"Kiptoo explains labelling\" but is about matching the cambium layers.",
+   "fix": "Title: \"Kiptoo explains how he fitted the graft.\" In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.gc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gp.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gp.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.gp.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]The good fruit came from the rootstock. | His avocado was grafted for improvement. | It fruited in three years.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.sd.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sd.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.sd.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]A dryer is no better than a mat. | Mats are cheap. | Dryers take time to build.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  },
+  {
+   "id": "agriculture9.su.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.su.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "agriculture9.su.spot",
+   "verdict": "fix",
+   "reason": "Systemic, T() in agriculture_g9_lib.js: the false step's place is taken from a hash of the question, not from the order of the work, so some cases open with the false step before the steps that set the scene (e.g. \"[F]He left it in the dryer for days until needed. | His spinach was crisp. | It was ready.\").",
+   "fix": "In T(), put the false step second or last, never first, and keep the true steps in the order of the work (as subject_kit.js arrange() does on qa/builder-fixes for sp()); or write each row with the false step at its natural place."
+  }
+ ]
+}

@@ -46,7 +46,7 @@ const sample = (id) => { try { const p = drawFamily(byId.get(id)).p; return { q:
 setFamilyMode('reviewed');
 console.warn = warn;
 
-const NAME = { maths: 'Mathematics' };
+const NAME = { maths: 'Mathematics', integratedscience: 'Integrated Science', socialstudies: 'Social Studies', creativearts: 'Creative Arts', pretechnical: 'Pre-Technical', environmentalactivities: 'Environmental Activities', cre: 'CRE' };
 const name = NAME[subject] || subject[0].toUpperCase() + subject.slice(1);
 const fams = data.families;
 const by = (v) => fams.filter(x => x.verdict === v);

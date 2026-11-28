@@ -1,0 +1,282 @@
+{
+ "subject": "cre",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in cre_g3_a.js to _c.js was read and answered before the key; Bible references checked; reading level and safeguarding checked for eight-year-olds; no paid calls). A CRE teacher must still confirm.",
+ "scope": "All 52 Grade 3 CRE families (none had a blind review).",
+ "notes": [
+  "No Bible slip: Genesis 2-3, the four Gospels and 27 New Testament books, the burning bush and Jethro's flock, Jonah three days and nights, Naaman washing seven times, the furnace (Daniel 3), the wise men at a house, the Good Samaritan, John 6, Peter on the water, Jairus' daughter, Easter, Ananias and Sapphira, Psalm 136:1, the unforgiving servant, the Lord's Prayer, Pentecost and the fruit of the Spirit.",
+  "One non-unique key: \"How many men did the king see in the fire?\" offers both \"Four\" and \"Four, one was a guard\".",
+  "Safeguarding is strong: bad touch is never the child's fault, tell another adult if the first does not listen, Childline 116.",
+  "Teacher to decide: the Elisha and the bears story (2 Kings 2:23-24) asks eight-year-olds how many boys the bears attacked (forty-two). The lesson (respect elders) is in the KICD design; the count of mauled children is not needed.",
+  "Whitestar audience: the one hungry-friend item is fixed on builder-fixes."
+ ],
+ "families": [
+  {
+   "id": "cre3.gender.genesis",
+   "verdict": "keep",
+   "reason": "",
+   "note": "sensitive topic (male and female); a CRE teacher should read the trio first"
+  },
+  {
+   "id": "cre3.gender.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.cope.ways",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.cope.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.family.members",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.family.tree",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.adam.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.adam.disobey",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.adam.results",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.adam.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.bible.word",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.bible.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.nt.books",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.nt.gospels",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.moses.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.moses.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.jonah.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.jonah.results",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.naaman.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.naaman.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.hebrews.facts",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "\"How many men did the king see in the fire?\" keys \"Four\", but the wrong option \"Four, one was a guard\" also says four, so a child who counts right can pick either.",
+   "fix": "Wrong options: \"Three, all burning\" and \"Two\"."
+  },
+  {
+   "id": "cre3.hebrews.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.elisha.facts",
+   "verdict": "fix",
+   "reason": "Age-appropriateness: \"How many boys did the bears attack? Forty-two\" and \"How many bears came out of the woods?\" make eight-year-olds dwell on children being mauled; the lesson is respect for elders.",
+   "fix": "Replace the two count questions with \"Who were the boys rude to?\" (key: Elisha, a servant of God) and \"What should the boys have done when they met Elisha?\" (key: Greet him with respect)."
+  },
+  {
+   "id": "cre3.elisha.lessons",
+   "verdict": "fix",
+   "reason": "Same as elisha.facts: \"Ouma says one bear attacked two boys. What does the Bible say? Two bears, forty-two boys.\"",
+   "fix": "\"Ouma says the boys did nothing wrong because they were only joking. What is true?\" (key: Mocking an elder is wrong, even as a joke)."
+  },
+  {
+   "id": "cre3.wisemen.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.wisemen.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.samaritan.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.samaritan.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.loaves.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.loaves.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.water.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.water.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.jairus.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.jairus.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.easter.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.easter.events",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.honesty.ananias",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.honesty.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.thanks.ways",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.thanks.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.forgive.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.forgive.lessons",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.trust.who",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.trust.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.chores.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.chores.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.prayer.lords",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.prayer.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.pentecost.facts",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.pentecost.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.fruit.name",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "cre3.fruit.match",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Chebet shares her lunch with a hungry friend.\" Fixed by builder-fixes (5e2b60e).",
+   "fix": "As on qa/builder-fixes: \"Chebet helps a friend pick up the books she dropped. Which fruit does she show?\" (key unchanged: Kindness)."
+  }
+ ]
+}

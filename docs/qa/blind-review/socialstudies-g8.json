@@ -1,0 +1,322 @@
+{
+ "subject": "socialstudies",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every family drawn 100 times so every case in socialstudies_g8_a.js to _d.js was read and answered before the key, with the explanation a child reads; dates, places, constitution chapters and numbers checked; no paid calls). A Social Studies teacher must still confirm.",
+ "scope": "All 60 Grade 8 Social Studies families (none had a blind review).",
+ "notes": [
+  "No wrong key. Facts checked and right: 2019 census 47.6 million, Constitution promulgated 27 August 2010, Chapter 4 Bill of Rights, Chapter 6 Leadership and Integrity, Article 53 name and nationality, Childline 116, Koobi Fora at Lake Turkana, Olduvai in Tanzania, Wangari Maathai Nobel 2004.",
+  "Safeguarding: one child-protection item offers \"999 only for sweets\" as a wrong number. 999 is Kenya's police emergency number, so a child must never learn it is wrong. Replaced.",
+  "Whitestar audience: \"Achieng's family has seven children and farms a small plot. The plot may not feed everyone\" shows a child's family short of food. Rewritten as land shared down the generations, the same lesson.",
+  "Two find-the-mistake families keep the false step at Step 2 in all five cases (population, map areas). The others vary."
+ ],
+ "families": [
+  {
+   "id": "socialstudies8.si.pt.trait",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.si.pt.value",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.si.pt.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sa.se.what",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sa.se.effects",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sa.se.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cs.st.order",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cs.st.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cs.st.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sc.ev.order",
+   "verdict": "keep",
+   "reason": "",
+   "note": "teacher to confirm: Australopithecus is called an \"early human\" here, as commonly taught"
+  },
+  {
+   "id": "socialstudies8.sc.ev.evidence",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sc.ev.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sc.cr.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sc.cr.keep",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.sc.cr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ec.sw.cities",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ec.sw.legacy",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ec.sw.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ts.tr.how",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ts.tr.effects",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.ts.tr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.pg.po.causes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.pg.po.kenya",
+   "verdict": "fix",
+   "reason": "Whitestar audience: \"Achieng's family has seven children and farms a small plot. What can happen? The plot may not feed everyone\" shows a child's family short of food.",
+   "fix": "\"A farmer's plot was shared among his sons, and each son later shared his part among his own sons. What can happen?\" (key: Each share becomes too small to farm well; wrong: The plot grows bigger; Nothing changes; Every share gets bigger)."
+  },
+  {
+   "id": "socialstudies8.pg.po.spot",
+   "verdict": "fix",
+   "reason": "All five cases put the false step at Step 2, so a child can answer by place.",
+   "fix": "Move the false step last in two cases, e.g. \"Births raise the population. | Moving in raises it too. | More deaths raise the population. (false)\" and \"Kenya has a young population. | Kenya had about 47.6 million people in 2019. | Kenya had about 4.7 million people in 2019. (false)\"."
+  },
+  {
+   "id": "socialstudies8.dv.dv.kenya",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.dv.dv.use",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.dv.dv.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.dv.pr.refuse",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.dv.pr.emotion",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.dv.pr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.pc.fc.causes",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.pc.fc.skills",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.pc.fc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.mp.tm.info",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.mp.tm.area",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.mp.tm.spot",
+   "verdict": "fix",
+   "reason": "All five cases put the false step at Step 2, so a child can answer by place.",
+   "fix": "Move the false step last in two cases, e.g. \"A lake is 4 squares by 3 squares. | Each square is 1 square kilometre. | He adds 4 and 3 to get 7 square kilometres. (false)\" and \"The key has signs. | It tells what each sign means. | The key shows the north. (false)\"."
+  },
+  {
+   "id": "socialstudies8.wc.cl.factors",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.wc.cl.regions",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.wc.cl.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.vg.vg.regions",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.vg.vg.conserve",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.vg.vg.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hs.st.where",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hs.st.why",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hs.st.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cn.co.arms",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cn.co.lead",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cn.co.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hr.hr.child",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hr.hr.protect",
+   "verdict": "fix",
+   "reason": "Safeguarding: \"What number can a child call in Kenya to get help?\" has the wrong option \"999 only for sweets\". 999 is the police emergency number in Kenya; a child must not learn that it is wrong or a joke.",
+   "fix": "Wrong options: \"555\", \"000\", \"123\" (key unchanged: 116, Childline Kenya). Explanation: \"Childline Kenya is 116, free. In danger, 999 or 112 reaches the police.\""
+  },
+  {
+   "id": "socialstudies8.hr.hr.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cz.cz.qualities",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Whitestar audience: the wrong option \"Ignoring a hungry neighbour\" is an adult neighbour, left; a teacher may prefer \"Ignoring a neighbour who needs help\""
+  },
+  {
+   "id": "socialstudies8.cz.cz.harmony",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cz.cz.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.cc.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hc.direct",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hc.story",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "socialstudies8.hc.spot",
+   "verdict": "fix",
+   "reason": "Two cases read badly: Brian \"He shouted and threatened so she would listen\" comes before the head teacher is named; Wairimu \"A girl was married off at 14. | She told everyone in the village as gossip.\" reads as if the girl told everyone.",
+   "fix": "Brian: \"He found out the facts. | He went to the head teacher. | He shouted and threatened so she would listen. (false)\". Wairimu: \"A girl was married off at 14. | Wairimu knew it was wrong. | Wairimu told everyone in the village as gossip. (false)\"."
+  }
+ ]
+}
