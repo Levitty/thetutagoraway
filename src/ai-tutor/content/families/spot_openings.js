@@ -32,6 +32,11 @@ export const OPENINGS = {
   'g7.angles.polygon-spot': () => 'A regular polygon has equal sides and equal angles.',
   'g7.construct.spot-plan': ({ total }) => `The angle to construct is ${total}°.`,
   'g7.dec.point-spot': ({ a, b }) => `The calculation is ${a / 10} × ${b}.`,
+  'g6.whole.round-spot': ({ N }) => `The number is ${commas(N)}.`,
+  'g6.fsub.spot': ({ n1, d1, n2, d2 }) => `The calculation is ${n1}/${d1} − ${n2}/${d2}.`,
+  'g6.mixed.convert-spot': ({ w, n, d }) => `The mixed number is ${w} ${n}/${d}.`,
+  'g6.dec.round-carry': ({ a, b, c, d }) => `The number is ${a}.${b}${c}9${d}.`,
+  'g6.ineq.spot-solve': ({ m, c, rhs }) => `The inequality is ${m}x + ${c} ≤ ${rhs}.`,
 };
 /** The working, with the family's true opening line in front of it in about half the draws. */
 // A family whose gen() builds its own numbers (the Grade 5 and 6 kits, g5c.* and g6d.*) gives the line itself as

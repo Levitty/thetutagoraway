@@ -320,7 +320,7 @@ import { OPENINGS } from '../src/ai-tutor/content/families/spot_openings.js';
 const mathsSpot = (re) => ALL_FAMILIES.filter(f => (!f.subject || /^math/.test(f.subject)) && re.test(f.id));
 test('no Grade 5-9 Maths find-the-mistake family puts its false step in one place in more than 80% of draws', () => {
   const stuck = [];
-  for (const f of mathsSpot(/^(g[789]|g5c\.|g6d\.)/)) {
+  for (const f of mathsSpot(/^(g[6789]|g5c\.)/)) {
     const at = {}; let n = 0;
     for (let i = 0; i < 40; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } if (!r.p.workingTruth) break; n++; const b = r.p.workingTruth.indexOf(false); at[b] = (at[b] || 0) + 1; }
     if (n >= 20 && Math.max(...Object.values(at)) / n > 0.8) stuck.push(`${f.id} ${JSON.stringify(at)}`);
