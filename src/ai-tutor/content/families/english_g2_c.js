@@ -158,7 +158,7 @@ export const FAMILIES = [
     ['Which letter is tall: a, k or n?', 'k', ['a', 'AS_WHICH'], ['n', 'AS_WHICH'], 'k reaches up.'],
     ['Which letter is tall: o, d or e?', 'd', ['o', 'AS_WHICH'], ['e', 'AS_WHICH'], 'd reaches up.'],
     ['In "hat", how tall are h and t?', 'taller than a', ['the same as a', 'AS_SHORT'], ['written as capitals', 'AS_CAPITAL'], 'h and t reach up higher than a.'],
-    ['Which way is "bed" written right in a sentence?', 'bed', ['Bed', 'AS_CAPITAL'], ['BeD', 'AS_CAPITAL'], 'We do not use capitals to make letters tall.'],
+    ['Which way is "bed" written right in the middle of a sentence?', 'bed', ['Bed', 'AS_CAPITAL'], ['BeD', 'AS_CAPITAL'], 'We do not use capitals to make letters tall.'],
     ['How tall is t next to l in "little"?', 'a bit shorter than l', ['as tall as l', 'AS_T_LIKE_L'], ['as short as i', 'AS_SHORT'], 't is tall, but a little shorter than l.'],
     ['Which letters reach up tall?', 'b, d, f, h, k, l and t', ['a, c, e, o and s', 'AS_WHICH'], ['g, j, p, q and y', 'AS_WHICH'], 'b, d, f, h, k, l and t reach up.'],
   ], text: [

@@ -98,8 +98,8 @@ export const FAMILIES = [
     ['Do you want tea ___ milk? Choose one.', 'or', ['and', 'OR_AND'], ['but', 'OR_AND'], 'A choice of one needs or.'],
     ['Is it Monday ___ Tuesday today?', 'or', ['and', 'OR_AND'], ['so', 'OR_AND'], 'It cannot be both, so we use or.'],
     ['Shall we walk ___ take a bus?', 'or', ['and', 'OR_AND'], ['but', 'OR_AND'], 'We do one or the other: or.'],
-    ['Would you like a mango ___ a banana?', 'or', ['and', 'OR_AND'], ['so', 'OR_AND'], 'A choice needs or.'],
-    ['Is your bag red ___ blue?', 'or', ['and', 'OR_AND'], ['but', 'OR_AND'], 'A choice of colour needs or.'],
+    ['Would you like a mango ___ a banana? Choose one.', 'or', ['and', 'OR_AND'], ['so', 'OR_AND'], 'A choice needs or.'],
+    ['Is your bag red ___ blue? It is one colour.', 'or', ['and', 'OR_AND'], ['but', 'OR_AND'], 'A choice of colour needs or.'],
   ] }),
 
   ...S('numbers', 'CARDINAL_ORDINAL', { h: ['Are you counting, or telling a place in order?', 'Counting: one, two, three. Order: first, second, third, fourth, fifth.'], typed: true, topic: 'about numbers and order', gap: [
@@ -134,8 +134,8 @@ export const FAMILIES = [
     ['The cow gives milk. The ___ is the father of the calf.', 'bull', ['cow', 'GP_SAME_WORD'], ['boy cow', 'GP_BOY_COW'], 'The father is a bull.'],
     ["My mother's brother is my ___.", 'uncle', ['aunt', 'GP_UNCLE_AUNT'], ['sister', 'GP_SWAP'], 'A man is an uncle.'],
     ['The lion and the ___ have cubs.', 'lioness', ['lion', 'GP_SAME_WORD'], ['girl lion', 'GP_BOY_COW'], 'The mother is a lioness.'],
-    ['The king sat next to the ___.', 'queen', ['king', 'GP_SAME_WORD'], ['prince', 'GP_SWAP'], 'The female is the queen.'],
-    ['The ram and the ___ ate grass.', 'ewe', ['ram', 'GP_SAME_WORD'], ['girl sheep', 'GP_BOY_COW'], 'The female sheep is a ewe.'],
+    ['The king sat next to his wife, the ___.', 'queen', ['king', 'GP_SAME_WORD'], ['prince', 'GP_SWAP'], 'The female is the queen.'],
+    ['The ram and the ___ are the father and mother of the lamb.', 'ewe', ['ram', 'GP_SAME_WORD'], ['girl sheep', 'GP_BOY_COW'], 'The female sheep is a ewe.'],
   ] }),
 
   ...S('prepositions', 'PREPOSITIONS', { h: ['Where is it, or where is it going?', 'On touches, above is higher. Behind is at the back. Along goes the long way, across goes to the other side.'], topic: 'about where things are', gap: [

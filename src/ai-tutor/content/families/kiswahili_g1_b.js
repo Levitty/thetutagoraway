@@ -73,7 +73,7 @@ const P5 = {
   fact: [
     ['Rafiki wa Akinyi anaitwa nani?', 'Wanjiku', ['Otieno', 'M1_UFM_OWN_T5'], ...ws('M1_UFM_OWN_T5', 'Jibu liko kwenye kifungu: rafiki anayeitwa Wanjiku.')('Amina', 'Juma'), 'Kifungu kinasema rafiki anaitwa Wanjiku.', { t: 1 }],
     ['Akinyi na Wanjiku hucheza wapi?', 'shuleni', ...ws('M1_UFM_OWN_T5', 'Jibu liko kwenye kifungu: Tunacheza pamoja shuleni.')('nyumbani', 'sokoni', 'shambani'), 'Hucheza shuleni.', { t: 1 }],
-    ['Wanjiku akianguka, Akinyi hufanya nini?', 'anamwinua|humwinua', ...ws('M1_UFM_OWN_T5', 'Jibu liko kwenye kifungu: Wanjiku akianguka, mimi ninamwinua.')('anamcheka', 'anakimbia', 'analia'), 'Akinyi humwinua.', { t: 1 }],
+    ['Wanjiku akianguka, Akinyi hufanya nini?', 'anamwinua|humwinua|ninamwinua|anamsaidia kusimama|humsaidia kusimama|ninamsaidia kusimama', ...ws('M1_UFM_OWN_T5', 'Jibu liko kwenye kifungu: Wanjiku akianguka, mimi ninamwinua.')('anamcheka', 'anakimbia', 'analia'), 'Akinyi humwinua.', { t: 1 }],
     ['Nani anasimulia kifungu hiki?', 'Akinyi', ...ws('M1_UFM_OWN_T5', 'Jibu liko kwenye kifungu: Mimi ni Akinyi.')('Wanjiku', 'mwalimu', 'mama'), 'Kifungu kinaanza: "Mimi ni Akinyi".', { t: 1 }],
   ],
 };

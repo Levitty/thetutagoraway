@@ -8693,7 +8693,7 @@
       "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.a",
       "ENGL.G2.READIN.T11_FLUENCY.a"
      ],
-     "mastery": "The child hears and picks out words with fr, /aʊ/ (cow, flower), /ɔː/ (forest, warm) and /ə/ in a sentence or conversation (for example fruit, flower, forest, water) and tells them from words that differ by one sound. Evidence rule: at least four of the last five fresh questions right across at least two question forms, and no repeated pick of the same misconception.",
+     "mastery": "The child hears and picks out words with fr, /aʊ/ (cow, flower), /ɔː/ (fort, warm) and /ə/ in a sentence or conversation (for example fruit, flower, fort, water) and tells them from words that differ by one sound. Evidence rule: at least four of the last five fresh questions right across at least two question forms, and no repeated pick of the same misconception.",
      "question_forms": [
       "which word has the sound",
       "circle the words with the sound",
@@ -8752,7 +8752,7 @@
     {
      "code": "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.FR_OW_OR_SCHWA.M2_OR_SHORT_O",
      "skill": "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.FR_OW_OR_SCHWA",
-     "error": "Hears or (forest, warm) as short o.",
+     "error": "Hears or (fort, warm) as short o.",
      "example": {
       "question": "The teacher says \"port\". Port or pot?",
       "wrong_answer": "pot",

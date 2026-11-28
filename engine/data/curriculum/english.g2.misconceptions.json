@@ -3076,7 +3076,7 @@
  },
  "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.FR_OW_OR_SCHWA.M2_OR_SHORT_O": {
   "skill": "ENGL.G2.LISTEN.T11_PRONUNCIATION_AND_VO.FR_OW_OR_SCHWA",
-  "error": "Hears or (forest, warm) as short o.",
+  "error": "Hears or (fort, warm) as short o.",
   "example": {
    "question": "The teacher says \"port\". Port or pot?",
    "wrong_answer": "pot",

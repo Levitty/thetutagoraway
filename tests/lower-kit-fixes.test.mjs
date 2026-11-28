@@ -140,3 +140,19 @@ test('fix 6: Kiswahili G1-3 feedback speaks of the text and the item\'s own thin
     assert.ok(thing && m.question.toLowerCase().includes(thing[1].toLowerCase()), `${m.question} -> ${o.why}`);
   }
 });
+
+// ---- 7. The wrong keys the reviews found: exactly one option is right, or every right answer is accepted
+test('fix 7: the items with a second right answer are reworded so one answer is right (English G1-3, Kiswahili G1)', () => {
+  const seen = (pattern) => [...ENGLISH, ...KISWAHILI].flatMap(d => draws(d, 25).map(m => ({ id: d.id, m }))).filter(({ m }) => pattern.test(m.question));
+  const all = [...ENGLISH, ...KISWAHILI].flatMap(d => draws(d, 25).map(m => `${m.question} ${(m.working || []).map(w => w.text).join(' ')}`)).join('\n');
+  for (const old of ['my food with my sister."', 'my food with my sister. (', 'The ___ sells sugar and salt', 'sat next to the ___.', 'Is your bag red ___ blue?"', 'a mango ___ a banana?"',
+    'Stand ___ the line', 'climbed ___ the tree', 'Lee met Neema', 'in the forest." Which word has the or sound', 'like forest?', 'written right in a sentence?', 'The sky is blue and dry'])
+    assert.ok(!all.includes(old), old);
+  for (const { id, m } of seen(/He ___ come tomorrow|they ___ watch the new TV/)) if (m.options) assert.ok(!m.options.some(o => o.text === 'shall'), id);
+  for (const { id, m } of seen(/Which way is "bed" written right/)) assert.match(m.question, /middle of a sentence/, id);
+  const jibu = KISWAHILI.find(d => d.id === 'kiswahili1.rafiki.jibu');
+  for (const m of draws(jibu, 60).filter(m => /Akinyi hufanya nini/.test(m.question))) {
+    for (const a of ['anamwinua', 'humwinua', 'ninamwinua', 'anamsaidia kusimama']) assert.ok(m.chk(a), a);
+  }
+});
+
