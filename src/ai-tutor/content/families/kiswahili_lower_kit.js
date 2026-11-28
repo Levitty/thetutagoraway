@@ -122,7 +122,7 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   const half = (pool, r) => pool.filter((_, i) => i % 2 === r);
   const trio = (key, cs, pool, { stem, hints, topic, rungs = [1, 2, 3], thinOk = false, oc = outcomeLetters(cs, 3), gapStem, tag }) => [
     kw({ id: `${key}.choose`, cs, oc: oc[0], form: 'direct', rung: rungs[0], kind: kindOf('choose', tag), gen: choose(half(pool, 0), { stem, hints }) }),
-    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), letters: /tahajia/.test(gapStem || ''), hints }) }),   // a spelling gap: the letters are the cue
+    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), closed: pool.closed, letters: /tahajia/.test(gapStem || ''), hints }) }),   // a spelling gap: the letters are the cue; a closed pool (closedPool) stays typed
     kw({ id: `${key}.spot`, cs, oc: oc[2], form: 'spot', rung: rungs[2], kind: kindOf('spot', tag), gen: spot(pool, { topic, hints }) }),
   ];
   const duo = (key, cs, pool, { stem = 'Chagua sentensi sahihi.', hints, topic, oc = outcomeLetters(cs, 2), tag, rung = 1 }) => [

@@ -7,6 +7,7 @@
 // A native Kiswahili speaker must check every item: docs/qa/kiswahili-g1-review-2026-11-19.md.
 // ============================================================================
 import { H, trio, one } from './kiswahili_g1_lib.js';
+import { closedPool } from './gap_cue.js';   // a frame with one right answer stays typed (blind review, 28 Nov 2026)
 
 // ---------------------------------------------------------------- T1 mimi na sisi
 const C_NAF = 'SARUFI.T1_MATUMIZI_YA_MIMI_NA_.NAFSI';
@@ -206,15 +207,15 @@ export const FAMILIES = [
   ...one('nafsi.kitenzi', C_NAF, NAF_VERB, { stem: 'Chagua kitenzi kinachofaa:', oc: 'b', tag: 'kitenzi', hints: H('Angalia neno la kwanza: mimi au sisi?', 'Mimi huenda na ni-; sisi huenda na tu-.') }),
 
   ...one('wingi.tambua', C_UW2, UW2_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Angalia mwanzo wa neno.') }),
-  ...trio('wingi', C_UW2, UW2, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za umoja na wingi', hints: H('Moja ni umoja; mbili ni wingi.', 'Kila ngeli ina wingi wake.') }),
+  ...trio('wingi', C_UW2, closedPool(UW2), { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za umoja na wingi', hints: H('Moja ni umoja; mbili ni wingi.', 'Kila ngeli ina wingi wake.') }),
 
   ...trio('huyu', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za huyu na hawa', hints: H('Ni mtu mmoja, watu wengi, au kitu?', 'Neno la kuonyesha hufuata nomino.') }),
   ...one('huyu.tambua', C_ONY3, ONY3_ID, { oc: 'a', tag: 'tambua', hints: H('Mtu mmoja au watu wengi?', 'Angalia nomino kwanza.') }),
 
-  ...trio('wingi2', C_UW4, UW4, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za umoja na wingi', hints: H('Moja ni umoja; mbili ni wingi.', 'Maneno mengine hubadilika kwa njia yake.') }),
+  ...trio('wingi2', C_UW4, closedPool(UW4), { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za umoja na wingi', hints: H('Moja ni umoja; mbili ni wingi.', 'Maneno mengine hubadilika kwa njia yake.') }),
   ...one('wingi2.tambua', C_UW4, UW4_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Ma- au mi- mwanzoni mara nyingi huonyesha wingi.') }),
 
-  ...trio('angu', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -angu na -etu', hints: H('Mwenye kitu ni mtu mmoja, au ni watu wengi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
+  ...trio('angu', C_MIL, closedPool(MIL), { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -angu na -etu', hints: H('Mwenye kitu ni mtu mmoja, au ni watu wengi?', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
   ...one('angu.sentensi', C_MIL, MIL_S, { stem: 'Chagua sentensi sahihi.', oc: 'b', tag: 'sentensi', hints: H('Nomino huja kwanza.', 'Neno la mwenyewe hufuata ngeli ya kitu.') }),
 
   ...trio('zuri', C_ZUR, ZUR, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za sifa', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa sifa hufuata mwanzo wa nomino.') }),

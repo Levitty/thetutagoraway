@@ -70,3 +70,17 @@ test('fix 2: a several-word typed answer shows each word jumbled on its own (Eng
   }
   assert.ok(several > 0, 'no several-word typed answer drawn (english3.quantifiers.type has a lot of, a few)');
 });
+
+// ---- 3. Kiswahili one-answer sentence frames stay typed (closed), not tap questions
+test('fix 3: the Kiswahili frames with one right answer are typed gaps, marked closed', () => {
+  const CLOSED = ['kiswahili1.wingi.gap', 'kiswahili1.wingi2.gap', 'kiswahili1.angu.gap', 'kiswahili2.huyo.gap', 'kiswahili2.ako.gap', 'kiswahili3.yule.gap', 'kiswahili3.ake.gap'];
+  for (const id of CLOSED) {
+    const def = KISWAHILI.find(d => d.id === id);
+    assert.ok(def, id);
+    for (const m of draws(def, 40)) {
+      assert.ok(m.answer && !m.options, `${id}: drawn as a tap question`);
+      assert.equal(m.gapClosed, true, id);
+      assert.ok(m.wrong.every(([w]) => w !== m.answer), id);
+    }
+  }
+});

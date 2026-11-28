@@ -6,6 +6,7 @@
 // A native Kiswahili speaker must check every item: docs/qa/kiswahili-g3-review-2026-11-19.md.
 // ============================================================================
 import { H, trio, duo, one } from './kiswahili_g3_lib.js';
+import { closedPool } from './gap_cue.js';   // a frame with one right answer stays typed (blind review, 28 Nov 2026)
 
 // ---------------------------------------------------------------- T1 yeye na wao
 const C_NAF = 'SARUFI.T1_MATUMIZI_YA_YEYE_NA_.NAFSI';
@@ -200,12 +201,12 @@ export const FAMILIES = [
   ...duo('wingi2.badili', C_UW2, UW2, { stem: 'Chagua jibu sahihi.', oc: ['b', 'b'], tag: 'badili', rung: 2, topic: 'za wingi', hints: H('Badilisha nomino, kisha badilisha na kitenzi.', 'Kila ngeli ina wingi wake: kiatu - viatu, mti - miti.') }),
   ...one('wingi2.tambua', C_UW2, UW2_ID, { oc: 'a', tag: 'tambua', hints: H('Umoja ni kitu kimoja; wingi ni vitu vingi.', 'Angalia mwanzo wa nomino: ki- au vi-? m- au mi-?') }),
 
-  ...trio('yule', C_ONY3, ONY3, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za huyu, yule na wale', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nawe au yuko mbali?') }),
+  ...trio('yule', C_ONY3, closedPool(ONY3), { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za huyu, yule na wale', hints: H('Ni mmoja au ni wengi?', 'Yuko karibu nawe au yuko mbali?') }),
 
   ...trio('wingi4.kitenzi', C_UW4, UW4, { stem: 'Chagua kitenzi kinachofaa:', gapStem: 'Andika kitenzi kinachokosekana:', oc: ['a', 'b', 'b'], topic: 'kuhusu kazi za watu', hints: H('Nomino ni ya umoja au ya wingi?', 'Watu wengi huenda na wa- mwanzoni mwa kitenzi.') }),
   ...one('wingi4.badili', C_UW4, UW4_BADILI, { oc: 'b', tag: 'badili', rung: 2, hints: H('Badilisha kila neno linalohusika, si nomino peke yake.', 'Maneno kama jino - meno hayafuati kawaida.') }),
 
-  ...trio('ake', C_MIL, MIL, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -ake na -ao', hints: H('Mwenye kitu ni mmoja au ni wengi?', 'Kimilikishi hufuata ngeli ya kitu chenyewe.') }),
+  ...trio('ake', C_MIL, closedPool(MIL), { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['a', 'b', 'b'], topic: 'za -ake na -ao', hints: H('Mwenye kitu ni mmoja au ni wengi?', 'Kimilikishi hufuata ngeli ya kitu chenyewe.') }),
   ...one('ake.sentensi', C_MIL, MIL_S, { stem: 'Chagua sentensi sahihi.', oc: 'b', tag: 'sentensi', hints: H('Nomino huja kwanza.', 'Kimilikishi hufuata ngeli ya nomino.') }),
 
   ...trio('rangi', C_RAN, RAN, { stem: 'Chagua neno linalofaa:', gapStem: 'Andika neno linalokosekana:', oc: ['b', 'b', 'b'], topic: 'za rangi', hints: H('Nomino ni ya ngeli gani?', 'Mwanzo wa rangi hufuata mwanzo wa nomino.') }),
