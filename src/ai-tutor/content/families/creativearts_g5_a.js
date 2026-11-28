@@ -121,6 +121,8 @@ export const FAMILIES = [
     sp('Kamau explains dribbling. Which step has the mistake?', ['Step 1: He pushes the ball.', 'Step 2: He kicks it far ahead.', 'Step 3: He chases it.'], 1, 'In a dribble the touches are small so the ball stays close.', 'M_FB_DRIBBLE_FAR'),
     sp('Chebet describes a pass. Which step has the mistake?', ['Step 1: She places her standing foot beside the ball.', 'Step 2: She kicks with her toes for power.', 'Step 3: She follows through.'], 1, 'Use the laces for a strong kick.', 'M_FB_TOE_POKE'),
     sp('Juma explains stopping. Which step has the mistake?', ['Step 1: He watches the ball.', 'Step 2: He puts the sole on top and calls it an inside stop.', 'Step 3: The ball stops.'], 1, 'The sole on top is a step trap. The inside stop uses the side of the foot.', 'M_FB_TRAP_SWAP'),
+    sp('Kiprop explains dribbling. Which step has the mistake?', ['Step 1: He keeps the ball close to his feet.', 'Step 2: He uses small touches.', 'Step 3: He kicks the ball far ahead of him.'], 2, 'In dribbling the ball stays close, with small touches.', 'M_FB_DRIBBLE_FAR'),
+    sp('Wanjiru explains the instep kick. Which step has the mistake?', ['Step 1: She places her other foot beside the ball.', 'Step 2: She keeps her eyes on the ball.', 'Step 3: She kicks with her toes.'], 2, 'An instep kick uses the laces, not the toes.', 'M_FB_TOE_POKE'),
   ], { h: ['Check each step against the right part of the foot.', 'Laces kick, inside stops, sole traps.'], s1: 'Find the step that is not true.' })),
 
   // ---------------------------------------------------------------- FB.PAPIER_MACHE

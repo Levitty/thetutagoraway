@@ -99,6 +99,8 @@ export const FAMILIES = [
     sp('Juma orders notes. Which step has the mistake?', ['Step 1: G, A, B go up.', 'Step 2: Then comes high C.', 'Step 3: He says high C is lower than G.'], 2, 'High C is above G.', 'M_DR_HIGH_C_LOW'),
     sp('Njeri explains pitch. Which step has the mistake?', ['Step 1: She covers more holes.', 'Step 2: The air column gets longer.', 'Step 3: She says the note gets higher.'], 2, 'A longer air column gives a lower note.', 'M_DR_MORE_HOLES_HIGHER'),
     sp('Amina lists notes. Which step has the mistake?', ['Step 1: G is lowest.', 'Step 2: A is next.', 'Step 3: High D is lower than B.'], 2, 'High D is above B.', 'M_DR_HIGH_C_LOW'),
+    sp('Musa orders recorder notes. Which step has the mistake?', ['Step 1: G is the lowest of G, A and B.', 'Step 2: A is lower than B because A comes first in the alphabet.', 'Step 3: B is the highest of the three.'], 1, 'Pitch is not set by the alphabet. A is lower than B because more holes are covered.', 'M_DR_ALPHABET_ORDER'),
+    sp('Nafula explains holes. Which step has the mistake?', ['Step 1: A covers the thumb and two fingers.', 'Step 2: Covering more holes gives a higher note.', 'Step 3: B covers fewer holes than A.'], 1, 'More holes covered gives a lower note.', 'M_DR_MORE_HOLES_HIGHER'),
   ], { h: ['Check each step.', 'More holes covered, lower note.'], s1: 'Find the step that is not true.' })),
 
   // ---------------------------------------------------------------- DR.TECHNIQUE
@@ -168,6 +170,8 @@ export const FAMILIES = [
     sp('Juma gets in. Which step has the mistake?', ['Step 1: He changes.', 'Step 2: He skips the shower.', 'Step 3: He gets in.'], 1, 'Shower first.', 'M_SW_NO_SHOWER'),
     sp('Njeri enters the water. Which step has the mistake?', ['Step 1: She does not know the depth.', 'Step 2: She dives in head first.', 'Step 3: She hits the bottom.'], 1, 'Enter legs first.', 'M_SW_DIVE_SHALLOW'),
     sp('Amina walks to the pool. Which step has the mistake?', ['Step 1: She puts on her costume.', 'Step 2: She runs along the wet side.', 'Step 3: She slips.'], 1, 'Walk on the pool side.', 'M_SW_RUN_POOL'),
+    sp('Kerubo plans a swim. Which step has the mistake?', ['Step 1: She walks to the pool.', 'Step 2: She waits for the teacher.', 'Step 3: She skips the shower because she will get wet anyway.'], 2, 'Shower before swimming to keep the pool water clean.', 'M_SW_NO_SHOWER'),
+    sp('Otieno plans a swim. Which step has the mistake?', ['Step 1: He showers.', 'Step 2: He walks to the shallow end.', 'Step 3: He dives in head first.'], 2, 'Never dive into shallow water. Enter feet first.', 'M_SW_DIVE_SHALLOW'),
   ], { h: ['Check each step.', 'Walk, shower, adult watching, legs first.'], s1: 'Find the step that is not safe.' })),
 
   // ---------------------------------------------------------------- SW.COUNTING_GAMES
@@ -237,6 +241,8 @@ export const FAMILIES = [
     sp('Juma discusses a dance. Which step has the mistake?', ['Step 1: It was a wedding.', 'Step 2: He calls the wedding the community.', 'Step 3: The dancers wore beads.'], 1, 'A wedding is the occasion.', 'M_AP_TERM_OCCASION_COMMUNITY'),
     sp('Njeri discusses a dance. Which step has the mistake?', ['Step 1: The dancers wore skirts.', 'Step 2: She calls the skirts formation.', 'Step 3: They sang.'], 1, 'Clothes are costume.', 'M_AP_TERM_FORMATION_COSTUME'),
     sp('Amina discusses a dance. Which step has the mistake?', ['Step 1: The Maasai are the community.', 'Step 2: She says the community is when it is done.', 'Step 3: Ceremonies are occasions.'], 1, 'The community is the people.', 'M_AP_TERM_OCCASION_COMMUNITY'),
+    sp('Achieng discusses a dance. Which step has the mistake?', ['Step 1: One singer led the song.', 'Step 2: The group answered her.', 'Step 3: She calls the group the soloist.'], 2, 'The group that answers is the chorus. The leader is the soloist.', 'M_AP_TERM_SOLOIST_CHORUS'),
+    sp('Wafula discusses a dance. Which step has the mistake?', ['Step 1: The dancers wore sisal skirts.', 'Step 2: They stood in two lines.', 'Step 3: He calls the sisal skirts a formation.'], 2, 'The sisal skirts are costume. The two lines are a formation.', 'M_AP_TERM_FORMATION_COSTUME'),
   ], { h: ['Check each step.', 'Formation shape, costume clothes, occasion when, community who.'], s1: 'Find the step that uses a word wrongly.' })),
 
   // ---------------------------------------------------------------- AP.ANTHEM
