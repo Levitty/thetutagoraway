@@ -177085,7 +177085,7 @@ var CUBES = [
     rung: 2,
     form: "spot",
     draw: () => {
-      const n = randInt(2, 7), type = pick(["sq-sign", "sign-slip", "arith"]);
+      const n = randInt(2, 7), type = pick(["sq-sign", "sign-slip", "sign-slip", "arith"]);
       return type === "arith" && n === 2 ? null : { n, type, who: person() };
     },
     make: ({ n, type, who }) => {
@@ -180992,9 +180992,9 @@ var FAMILIES235 = [
         w24 = [{ text: `The sides ${a} and ${A5} match.`, ok: true }, { text: `The large triangle is ${A5} \u2212 ${a} = ${diff} cm longer.`, ok: false }, { text: `So x = ${b} + ${diff}.`, ok: true }, { text: `x = ${b + diff} cm`, ok: true }];
       } else if (kind === "flip") {
         const f = round(a / A5, 3);
-        w24 = [{ text: `The sides ${a} and ${A5} match.`, ok: true }, { text: `Scale factor = ${a} \xF7 ${A5} = ${f}.`, ok: near2(f, k, 1e-3) }, { text: `x = ${b} \xD7 ${f}.`, ok: true }, { text: `x = ${round(b * f, 2)} cm`, ok: true }];
+        w24 = [{ text: `The sides ${a} and ${A5} match.`, ok: true }, { text: `The side x matches ${b}.`, ok: true }, { text: `Scale factor = ${a} \xF7 ${A5} = ${f}.`, ok: near2(f, k, 1e-3) }, { text: `x = ${b} \xD7 ${f}.`, ok: true }, { text: `x = ${round(b * f, 2)} cm`, ok: true }];
       } else {
-        w24 = [{ text: `The sides ${a} and ${A5} match.`, ok: true }, { text: `Scale factor = ${A5} \xF7 ${a} = ${k}.`, ok: true }, { text: `x = ${b} \xF7 ${k}.`, ok: false }, { text: `x = ${round(b / k, 2)} cm`, ok: true }];
+        w24 = [{ text: `The sides ${a} and ${A5} match.`, ok: true }, { text: `The side x matches ${b}.`, ok: true }, { text: `Scale factor = ${A5} \xF7 ${a} = ${k}.`, ok: true }, { text: `x = ${b} \xF7 ${k}.`, ok: false }, { text: `x = ${round(b / k, 2)} cm`, ok: true }];
       }
       const fixes = { add: "Similar triangles are enlarged by multiplying, not by adding the same length to every side.", flip: "The scale factor was found the wrong way up. It is the large side \xF7 the small side.", div: "The scale factor is a multiplier for going to the large triangle. Multiply, do not divide." };
       return {
@@ -188909,7 +188909,7 @@ var FAMILIES240 = [
     form: "spot",
     draw: () => {
       const a = pick([52, 58, 64, 68, 72, 76, 82]);
-      const kind = pick(["rule", "rule", "arith"]);
+      const kind = pick(["rule", "arith"]);
       const R9 = kind === "rule" ? pick([360, 90]) : 180;
       const slip = pick([10, -10, 20]);
       const v = kind === "rule" ? R9 - a : 180 - a + slip;
