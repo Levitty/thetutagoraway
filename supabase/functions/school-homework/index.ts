@@ -814,6 +814,10 @@ function resultsFor(sittings) {
   return out;
 }
 
+// src/school/exitDoor.js
+var exitWords = (school, reason) => reason === "revoked" ? "This link no longer works because " + (school || "the school") + " has stopped it. Ask the school if you think this is wrong." : "This link no longer works because this learner has left " + (school || "the school") + ". Ask the school if you think this is wrong.";
+var exitAnswer = (school, exit) => ({ status: 410, body: { success: false, left: true, school: school || "", error: exitWords(school, exit?.reason) } });
+
 // src/ai-tutor/content/curriculumMap.g5.js
 var SUBSTRANDS = {
   "MATH.G5.NUMBER.WHOLE_NUMBERS": {
@@ -4496,6 +4500,8 @@ async function learnerHome(p, deps) {
     if (!uid) return no(401, "Sign in first.");
     const link = await store.childLink(uid, String(p.child));
     if (!link) return ok({ linked: false });
+    const gone2 = store.learnerExit ? await store.learnerExit(link.door.id, link.learner_ref) : null;
+    if (gone2) return exitAnswer(link.door.name, gone2);
     return ok({ linked: true, home: buildHome(link.door.name, await store.homeSittings(link.door.id, link.learner_ref), deps.now()) });
   }
   const ipKey2 = "i" + String(deps.ipKey || "unknown").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
@@ -4516,6 +4522,8 @@ async function learnerHome(p, deps) {
     await store.homeTry(refKey, false, at);
     return no(404, WRONG);
   }
+  const gone = store.learnerExit ? await store.learnerExit(door.id, c.ref) : null;
+  if (gone) return exitAnswer(door.name, gone);
   return ok({ linked: true, home: buildHome(door.name, await store.homeSittings(door.id, c.ref), deps.now()) });
 }
 
@@ -4575,6 +4583,8 @@ async function learnerHomework(p, deps) {
   const found = await store.sittingByCode(code);
   if (!found) return no2(404, "This link is not right. Ask the teacher for it again.");
   const { sitting, homework, door } = found;
+  const gone = store.learnerExit && door?.id ? await store.learnerExit(door.id, sitting.learner_ref) : null;
+  if (gone) return exitAnswer(door.name, gone);
   const s0 = { ...sitting, mode: homework.mode };
   const head = { title: homework.title, due_on: homework.due_on, count: (sitting.items || []).length, mode: homework.mode };
   if (homework.mode === "paper") return ok2({ ...head, view: { status: "paper" } });
@@ -4658,7 +4668,7 @@ function supabaseStore(admin) {
       }
     },
     async sittingByCode(code) {
-      const { data } = await admin.from("school_homework_sittings").select("*, school_homework(*, school_doors(id, code, secret, active, results_url))").eq("code", code).maybeSingle();
+      const { data } = await admin.from("school_homework_sittings").select("*, school_homework(*, school_doors(id, code, name, secret, active, results_url))").eq("code", code).maybeSingle();
       if (!data || !data.school_homework?.school_doors?.active) return null;
       const { school_homework: hw, ...sitting } = data;
       const { school_doors: door, ...homework } = hw;
@@ -4750,6 +4760,25 @@ function supabaseStore(admin) {
       const { data } = await admin.from("school_learner_links").select("learner_ref, linked_at, school_doors(id, code, name, active)").eq("parent_id", userId).eq("child_id", childId).order("linked_at", { ascending: false }).limit(5);
       const l = (data || []).find((x) => x.school_doors?.active);
       return l ? { door: { id: l.school_doors.id, code: l.school_doors.code, name: l.school_doors.name }, learner_ref: l.learner_ref } : null;
+    },
+    // Learners Tuta says have left (exitDoor.js, migration 20261127_school_learner_exits.sql).
+    async saveExits(doorId, rows) {
+      const at = (/* @__PURE__ */ new Date()).toISOString();
+      for (let i = 0; i < rows.length; i += 200) {
+        const { error } = await admin.from("school_learner_exits").upsert(rows.slice(i, i + 200).map((r) => ({ door_id: doorId, ...r, recorded_at: at })), { onConflict: "door_id,learner_ref" });
+        if (error) throw new Error("Not saved");
+      }
+    },
+    async clearExits(doorId, refs) {
+      for (let i = 0; i < refs.length; i += 200) {
+        const { error } = await admin.from("school_learner_exits").delete().eq("door_id", doorId).in("learner_ref", refs.slice(i, i + 200));
+        if (error) throw new Error("Not saved");
+      }
+    },
+    async learnerExit(doorId, ref) {
+      const { data, error } = await admin.from("school_learner_exits").select("reason, left_on").eq("door_id", doorId).eq("learner_ref", ref).maybeSingle();
+      if (error) throw new Error("Not read");
+      return data || null;
     }
   };
 }
