@@ -135,7 +135,7 @@ const KAN = [
   ['Mimi ni mgonjwa, kwa hiyo ___ shuleni leo.', 'siendi', ['sienda', 'M1_SAR_FINALA_T7'], ['sinaendi', 'M1_SAR_KEEPNA_T7'], ['haendi', 'M1_SAR_PERSNEG_T7'], 'Ninaenda - siendi.'],
   ['Sisi tumechoka, kwa hiyo ___ leo.', 'hatuchezi', ['hatucheza', 'M1_SAR_FINALA_T7'], ['hatunachezi', 'M1_SAR_KEEPNA_T7'], ['sichezi', 'M1_SAR_PERSNEG_T7'], 'Tunacheza - hatuchezi: sisi huanza na hatu-.'],
   ['Sisi tuko likizoni, kwa hiyo ___ shuleni.', 'hatuendi', ['hatuenda', 'M1_SAR_FINALA_T7'], ['hatunaendi', 'M1_SAR_KEEPNA_T7'], ['siendi', 'M1_SAR_PERSNEG_T7'], 'Tunaenda - hatuendi.'],
-  ['Mimi sina sabuni, kwa hiyo ___ sasa.', 'siogi', ['sioga', 'M1_SAR_FINALA_T7'], ['sinaogi', 'M1_SAR_KEEPNA_T7'], ['haogi', 'M1_SAR_PERSNEG_T7'], 'Ninaoga - siogi.'],
+  ['Mimi nimeshaoga, kwa hiyo ___ tena.', 'siogi', ['sioga', 'M1_SAR_FINALA_T7'], ['sinaogi', 'M1_SAR_KEEPNA_T7'], ['haogi', 'M1_SAR_PERSNEG_T7'], 'Ninaoga - siogi.'],
   ['Chai ni moto sana, kwa hiyo sisi ___ sasa.', 'hatunywi', ['hatunywa', 'M1_SAR_FINALA_T7'], ['hatunanywi', 'M1_SAR_KEEPNA_T7'], ['sinywi', 'M1_SAR_PERSNEG_T7'], 'Tunakunywa - hatunywi.'],
 ];
 const KAN_S = [

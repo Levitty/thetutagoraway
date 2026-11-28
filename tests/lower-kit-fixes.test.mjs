@@ -156,3 +156,10 @@ test('fix 7: the items with a second right answer are reworded so one answer is 
   }
 });
 
+// ---- 8. Whitestar audience rule: no child's home without soap, no tap that is usually dry
+test('fix 8: the two items that broke the audience rule use the review\'s rewrites', () => {
+  const all = [...ENGLISH, ...KISWAHILI].flatMap(d => draws(d, 40).map(m => `${m.question} ${(m.working || []).map(w => w.text).join(' ')}`)).join('\n');
+  assert.doesNotMatch(all, /sina sabuni|tap has water/i);
+  assert.match(all, /Mimi nimeshaoga, kwa hiyo/);
+  assert.match(all, /The new swing is ready!/);
+});

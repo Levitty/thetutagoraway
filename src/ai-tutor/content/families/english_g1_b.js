@@ -262,7 +262,7 @@ export const FAMILIES = [
     ['"___ A big fish!" said Kip.', 'Wow!', ['Ouch!', 'SU_OUCH'], ['Kumbe!', 'SU_HOME_WORD'], 'Kip is surprised: Wow!'],
     ['"___ You are here!" said Mama.', 'Oh!', ['Oh no!', 'SU_SAD'], ['Ouch!', 'SU_OUCH'], 'Mama is surprised: Oh!'],
     ['"___ What a tall tree!" said Amina.', 'Wow!', ['Kumbe!', 'SU_HOME_WORD'], ['Alas!', 'SU_SAD'], 'Amina is surprised: Wow!'],
-    ['"___ The tap has water today!" said Juma.', 'Oh!', ['Ouch!', 'SU_OUCH'], ['Alas!', 'SU_SAD'], 'Juma is surprised: Oh!'],
+    ['"___ The new swing is ready!" said Juma.', 'Oh!', ['Ouch!', 'SU_OUCH'], ['Alas!', 'SU_SAD'], 'Juma is surprised: Oh!'],
     ['"___ So many birds!" said Grandpa.', 'Wow!', ['Oh no!', 'SU_SAD'], ['Kumbe!', 'SU_HOME_WORD'], 'Grandpa is surprised: Wow!'],
   ] }),
 ];
