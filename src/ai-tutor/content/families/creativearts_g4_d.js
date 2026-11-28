@@ -55,6 +55,8 @@ export const FAMILIES = [
     sp('Hana leaves her recorder in the sun. Which step has the mistake?', ['Step 1: Hana finishes playing.', 'Step 2: She puts the recorder in the sun.', 'Step 3: She says it is safe.'], 1, 'Keep it away from heat.', 'M_CA4_DR_STORE'),
     sp('Ibra says he does not need to wash his hands. Which step has the mistake?', ['Step 1: Ibra comes from the playground.', 'Step 2: He does not wash his hands.', 'Step 3: He plays the recorder.'], 1, 'Wash hands before playing to keep the recorder clean.', 'M_CA4_DR_SHARE'),
     sp('Jada packs her recorder wet. Which step has the mistake?', ['Step 1: Jada finishes a song.', 'Step 2: She packs the wet recorder.', 'Step 3: She says that is fine.'], 1, 'Dry it before putting it away.', 'M_CA4_DR_STORE'),
+    sp('Njeri finishes playing her recorder. Which step has the mistake?', ['Step 1: Njeri plays her recorder in class.', 'Step 2: Her friend asks to play it next.', 'Step 3: She hands it over without cleaning the mouthpiece.'], 2, 'Clean the mouthpiece every time before sharing.', 'M_CA4_DR_SHARE'),
+    sp('Mohamed cares for his recorder. Which step has the mistake?', ['Step 1: Mohamed plays his recorder.', 'Step 2: He wipes it dry.', 'Step 3: He leaves it on a hot windowsill in the sun.'], 2, 'Store a recorder in its case in a cool place.', 'M_CA4_DR_STORE'),
   ], { h: ['Clean, dry, away from heat.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- DR.NOTES
@@ -125,6 +127,8 @@ export const FAMILIES = [
     sp('Hana says she can swim alone because she is good. Which step has the mistake?', ['Step 1: Hana swims well.', 'Step 2: She goes to the pool with no adult.', 'Step 3: She says she is safe.'], 1, 'Never swim alone. Always have a teacher or lifeguard.', 'M_CA4_SW_ALONE'),
     sp('Ian pushes a friend at the edge. Which step has the mistake?', ['Step 1: Ian is at the pool.', 'Step 2: He pushes a friend in.', 'Step 3: He says it is a joke.'], 1, 'Never push others at the pool.', 'M_CA4_SW_PUSH'),
     sp('Jia jumps in head first at the shallow end. Which step has the mistake?', ['Step 1: Jia sees the shallow end.', 'Step 2: She jumps in head first.', 'Step 3: She says it is safe.'], 1, 'Enter feet first.', 'M_CA4_SW_DIVE_SHALLOW'),
+    sp('Kendi goes swimming. Which step has the mistake?', ['Step 1: Kendi showers before swimming.', 'Step 2: She walks to the pool side.', 'Step 3: She swims while no adult is watching.'], 2, 'Swim only when an adult is watching.', 'M_CA4_SW_ALONE'),
+    sp('Mutiso goes swimming. Which step has the mistake?', ['Step 1: Mutiso showers.', 'Step 2: He walks to the shallow end.', 'Step 3: He pushes his friend into the water for fun.'], 2, 'Never push anyone into the water.', 'M_CA4_SW_PUSH'),
   ], { h: ['Feet first, walk, never alone, never push.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- SW.FLOAT

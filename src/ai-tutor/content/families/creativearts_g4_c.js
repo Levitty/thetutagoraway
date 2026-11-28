@@ -54,6 +54,8 @@ export const FAMILIES = [
     sp('Yaw says a sprinter stops at the line. Which step has the mistake?', ['Step 1: Yaw watches the finish.', 'Step 2: The sprinter runs through the line.', 'Step 3: He says the sprinter stops at the line.'], 2, 'A sprinter runs through the finish line.', 'M_CA4_AT_STOP_LINE'),
     sp('Zoe says a sprinter looks at the ground by the toes. Which step has the mistake?', ['Step 1: Zoe watches a sprinter.', 'Step 2: The head is up and the eyes look ahead.', 'Step 3: She says the sprinter looks at the ground by the toes.'], 2, 'A sprinter looks ahead.', 'M_CA4_AT_LOOK_DOWN'),
     sp('Abel runs on his heels and says it is the best. Which step has the mistake?', ['Step 1: Abel runs the 100 metres.', 'Step 2: He lands on his heels.', 'Step 3: He says heels are best.'], 2, 'Run on the ball of each foot.', 'M_CA4_AT_HEELS'),
+    sp('Akinyi runs a sprint. Which step has the mistake?', ['Step 1: Akinyi starts on the signal.', 'Step 2: She runs on her heels.', 'Step 3: She runs past the finish line.'], 1, 'Sprinters run on the balls of their feet.', 'M_CA4_AT_HEELS'),
+    sp('Otieno runs a sprint. Which step has the mistake?', ['Step 1: Otieno starts on the signal.', 'Step 2: He slows down and stops at the finish line.', 'Step 3: He looks straight ahead.'], 1, 'Run through the finish line, do not stop at it.', 'M_CA4_AT_STOP_LINE'),
   ], { h: ['Think of a fast runner.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- AT.FLAG
@@ -170,6 +172,8 @@ export const FAMILIES = [
     sp('Cy says unison means different parts. Which step has the mistake?', ['Step 1: Cy sings with the class.', 'Step 2: Everyone sings the same notes.', 'Step 3: He says unison means different parts.'], 2, 'Unison is the same notes together.', 'M_CA4_SG_UNISON_PARTS'),
     sp('Di says pitch means speed. Which step has the mistake?', ['Step 1: Di sings a high note.', 'Step 2: She sings a low note.', 'Step 3: She says pitch is speed.'], 2, 'Pitch is high or low.', 'M_CA4_SG_PITCH_SPEED'),
     sp('Ed says loud singing is a fast tempo. Which step has the mistake?', ['Step 1: Ed sings loud.', 'Step 2: The speed stays the same.', 'Step 3: He says the tempo is fast.'], 2, 'Loudness is dynamics. The speed did not change.', 'M_CA4_SG_TEMPO_LOUD'),
+    sp('Grade 4 sings a song. Which step has the mistake?', ['Step 1: The class sings softly and then loudly.', 'Step 2: Wanza says the tempo changed.', 'Step 3: The teacher says the speed stayed the same.'], 1, 'Loud and soft is dynamics. Tempo is the speed.', 'M_CA4_SG_TEMPO_LOUD'),
+    sp('Grade 4 sings a song. Which step has the mistake?', ['Step 1: The class sings fast and then slowly.', 'Step 2: Mutai says the dynamics changed.', 'Step 3: The loudness stayed the same.'], 1, 'Fast and slow is tempo. Dynamics are loud and soft.', 'M_CA4_SG_DYNAMICS_FAST'),
   ], { h: ['Tempo speed, dynamics loud or soft, pitch high or low.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- SG.EAC
@@ -216,6 +220,8 @@ export const FAMILIES = [
     sp('Mia says all communities sing the same songs. Which step has the mistake?', ['Step 1: Mia hears songs from two communities.', 'Step 2: The words are different.', 'Step 3: She says they are the same.'], 2, 'Each community has its own songs.', 'M_CA4_SG_FOLK_ALL_SAME'),
     sp('Ned says a wedding song is a naming song. Which step has the mistake?', ['Step 1: Ned goes to a wedding.', 'Step 2: People sing for the new couple.', 'Step 3: He says it is a naming song.'], 2, 'A wedding song is a marriage song.', 'M_CA4_SG_FOLK_NAMING'),
     sp('Ona says a harvest song is a funeral song. Which step has the mistake?', ['Step 1: Ona hears a harvest song.', 'Step 2: People sing as they harvest.', 'Step 3: She says it is a funeral song.'], 2, 'A harvest song is a work song.', 'M_CA4_SG_FOLK_FUNERAL_WORK'),
+    sp('Kerubo hears a song. Which step has the mistake?', ['Step 1: Kerubo hears women sing while they weed a shamba.', 'Step 2: She says it is a funeral song.', 'Step 3: The women keep time with their hoes.'], 1, 'A song sung while working is a work song.', 'M_CA4_SG_FOLK_FUNERAL_WORK'),
+    sp('Lekishon hears a song. Which step has the mistake?', ['Step 1: Lekishon hears a song sung when a baby is named.', 'Step 2: He says all folk songs are the same.', 'Step 3: He hears a different song at a wedding.'], 1, 'Folk songs differ by occasion: naming, wedding, work and more.', 'M_CA4_SG_FOLK_ALL_SAME'),
   ], { h: ['Ask: when is the song sung?', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- PH.DEVICES
@@ -262,5 +268,7 @@ export const FAMILIES = [
     sp('Ben says the centre of interest is the middle of the room. Which step has the mistake?', ['Step 1: Ben takes a photograph.', 'Step 2: He points to the middle of the room.', 'Step 3: He says that is the centre of interest.'], 2, 'The centre of interest is the main thing the photograph is about.', 'M_CA4_PH_CENTRE_MEANING'),
     sp('Cara says shooting into the sun gives a good face photograph. Which step has the mistake?', ['Step 1: Cara faces the sun.', 'Step 2: Her friend stands in front of the sun.', 'Step 3: She says the face will be bright.'], 2, 'The face will be dark. Put the sun behind the photographer.', 'M_CA4_PH_SUN_BEHIND_SUBJECT'),
     sp('Dru stands far from a goat and says it is clear. Which step has the mistake?', ['Step 1: Dru wants a photograph of a goat.', 'Step 2: He stands very far away.', 'Step 3: He says the goat is clear.'], 2, 'Move closer so the goat is clear.', 'M_CA4_PH_CENTRE_SMALL'),
+    sp('Wambui takes a photograph of her friend. Which step has the mistake?', ['Step 1: Wambui stands facing her friend.', 'Step 2: She puts the sun behind her friend.', 'Step 3: She presses the button.'], 1, 'Keep the sun behind you, so light falls on your friend\'s face.', 'M_CA4_PH_SUN_BEHIND_SUBJECT'),
+    sp('Baraka photographs a cow. Which step has the mistake?', ['Step 1: Baraka sees a cow in a field.', 'Step 2: He stands so far away that the cow is a tiny dot.', 'Step 3: He takes the photograph.'], 1, 'The centre of interest should be big and clear in the picture.', 'M_CA4_PH_CENTRE_SMALL'),
   ], { h: ['Light on the subject, clear main thing.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 ];

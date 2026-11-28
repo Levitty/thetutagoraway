@@ -54,6 +54,8 @@ export const FAMILIES = [
     sp('Otieno says a kayamba is melodic. Which step has the mistake?', ['Step 1: Otieno shakes the kayamba.', 'Step 2: He hears one kind of sound.', 'Step 3: He says it is melodic.'], 2, 'One kind of sound means non-melodic.', 'M_CA4_PC_ALL_MELODIC'),
     sp('Wanjiru says every instrument is melodic. Which step has the mistake?', ['Step 1: Wanjiru plays a xylophone and a shaker.', 'Step 2: Both make a sound.', 'Step 3: She says both are melodic.'], 2, 'Only the xylophone can play different notes. The shaker is non-melodic.', 'M_CA4_PC_ALL_MELODIC'),
     sp('Dennis says quiet instruments are non-melodic. Which step has the mistake?', ['Step 1: Dennis plays a quiet set of tuned bars.', 'Step 2: He plays a tune on it.', 'Step 3: He says it is non-melodic because it is quiet.'], 2, 'It plays a tune, so it is melodic. Quiet does not matter.', 'M_CA4_PC_LOUD_MELODIC'),
+    sp('Wanjiru sorts instruments. Which step has the mistake?', ['Step 1: Wanjiru hits a drum and hears one kind of sound.', 'Step 2: She says the drum is melodic because it is loud.', 'Step 3: She plays a tune on a nyatiti and hears different notes.'], 1, 'Melodic means it can play different notes for a tune. Loudness does not decide it.', 'M_CA4_PC_LOUD_MELODIC'),
+    sp('Odera sorts instruments. Which step has the mistake?', ['Step 1: Odera shakes a kayamba.', 'Step 2: He says non-melodic means the kayamba sounds bad.', 'Step 3: He uses it to keep the beat for a song.'], 1, 'Non-melodic means it cannot play a tune. It still sounds good and keeps the beat.', 'M_CA4_PC_NONMEL_MEANS'),
   ], { h: ['Melodic means different notes for a tune.', 'Cross out the answers that cannot be right, then pick from the rest.'], s1: 'Check each step against what melodic means.' })),
 
   // ---------------------------------------------------------------- PC.DRUMPARTS
@@ -77,6 +79,8 @@ export const FAMILIES = [
     sp('Peter says a big drum sounds higher. Which step has the mistake?', ['Step 1: Peter hits a small drum and a big drum.', 'Step 2: He hears both.', 'Step 3: He says the big drum is higher.'], 2, 'A big drum has a lower sound.', 'M_CA4_PC_BIG_HIGHER'),
     sp('Sofia says the stick makes the sound alone. Which step has the mistake?', ['Step 1: Sofia lifts a stick.', 'Step 2: She hits it on a drum.', 'Step 3: She says the stick makes the sound alone.'], 2, 'The stick hits the skin and the skin vibrates to make the sound.', 'M_CA4_PC_STICK_SOUND'),
     sp('Tom tightens the ropes on his drum. Which step has the mistake?', ['Step 1: Tom pulls the ropes tight.', 'Step 2: The skin gets tighter.', 'Step 3: He says the sound gets lower.'], 2, 'A tighter skin gives a higher sound.', 'M_CA4_PC_LOOSE_HIGHER'),
+    sp('Kiprop tests a drum. Which step has the mistake?', ['Step 1: Kiprop tightens the drum skin.', 'Step 2: He says a tighter skin gives a lower sound.', 'Step 3: He hits it and listens.'], 1, 'A tighter skin gives a higher sound. A looser skin gives a lower one.', 'M_CA4_PC_LOOSE_HIGHER'),
+    sp('Nafula plays two drums. Which step has the mistake?', ['Step 1: Nafula hits a big drum and a small drum.', 'Step 2: She says the big drum gives the higher sound.', 'Step 3: She listens to the two sounds again.'], 1, 'A bigger drum gives a lower sound. A small drum gives a higher one.', 'M_CA4_PC_BIG_HIGHER'),
   ], { h: ['Which part vibrates?', 'Cross out the answers that cannot be right, then pick from the rest.'], s1: 'Check each step against how a drum works.' })),
 
   // ---------------------------------------------------------------- PC.CHARCOAL
@@ -169,6 +173,8 @@ export const FAMILIES = [
     sp('Lucy says orange is a primary colour. Which step has the mistake?', ['Step 1: Lucy mixes red and yellow.', 'Step 2: She gets orange.', 'Step 3: She says orange is primary.'], 2, 'Orange is made by mixing, so it is secondary.', 'M_CA4_PM_ORANGE_PRIMARY'),
     sp('Brian says white is primary. Which step has the mistake?', ['Step 1: Brian adds white to red.', 'Step 2: The red gets lighter.', 'Step 3: He says white is a primary colour.'], 2, 'White makes colours lighter. It is not primary.', 'M_CA4_PM_BLACK_PRIMARY'),
     sp('Rose says purple is primary. Which step has the mistake?', ['Step 1: Rose mixes red and blue.', 'Step 2: She gets purple.', 'Step 3: She says purple is primary.'], 2, 'Purple is made by mixing, so it is secondary.', 'M_CA4_PM_GREEN_PRIMARY'),
+    sp('Achieng mixes paint. Which step has the mistake?', ['Step 1: Achieng mixes red and yellow.', 'Step 2: She says orange is a primary colour.', 'Step 3: She paints a sunset with it.'], 1, 'Orange is made by mixing red and yellow, so it is secondary.', 'M_CA4_PM_ORANGE_PRIMARY'),
+    sp('Musa paints a picture. Which step has the mistake?', ['Step 1: Musa looks for the primary colours in his box.', 'Step 2: He picks black as one of them.', 'Step 3: He also picks red and yellow.'], 1, 'The primary colours are red, yellow and blue. Black is not primary.', 'M_CA4_PM_BLACK_PRIMARY'),
   ], { h: ['Primary colours cannot be mixed from other colours.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- PM.MIX
@@ -238,5 +244,7 @@ export const FAMILIES = [
     sp('Edwin pastes a bus into a ball games montage. Which step has the mistake?', ['Step 1: Edwin has the theme ball games.', 'Step 2: He pastes a picture of a bus.', 'Step 3: He says it belongs.'], 2, 'A bus is not about ball games.', 'M_CA4_PM_MONT_RANDOM'),
     sp('Gladys says neatness does not matter. Which step has the mistake?', ['Step 1: Gladys pastes quickly.', 'Step 2: Glue shows and edges are rough.', 'Step 3: She says it does not matter.'], 2, 'A neat montage has clean edges and little glue showing.', 'M_CA4_PM_MONT_MESSY'),
     sp('Ian makes a montage by painting. Which step has the mistake?', ['Step 1: Ian has a theme.', 'Step 2: He paints a picture.', 'Step 3: He calls it a montage.'], 2, 'A montage is made by pasting cut-out pictures.', 'M_CA4_PM_MONT_PAINT'),
+    sp('Wangari makes a montage. Which step has the mistake?', ['Step 1: Wangari collects pictures from old magazines.', 'Step 2: She paints the pictures onto the card with a brush.', 'Step 3: She sticks the card on the classroom wall.'], 1, 'A montage is made by cutting out pictures and pasting them, not painting.', 'M_CA4_PM_MONT_PAINT'),
+    sp('Kamau makes a montage. Which step has the mistake?', ['Step 1: Kamau cuts out pictures of animals.', 'Step 2: He sticks them far apart with gaps between.', 'Step 3: He gives it a title.'], 1, 'In a montage the pictures overlap.', 'M_CA4_PM_MONT_GAPS'),
   ], { h: ['Montage: cut, overlap, paste, neat.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 ];

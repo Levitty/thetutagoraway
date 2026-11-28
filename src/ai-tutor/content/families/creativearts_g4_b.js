@@ -78,6 +78,8 @@ export const FAMILIES = [
     sp('Fred ends his pattern on a short note. Which step has the mistake?', ['Step 1: Fred claps taa ta-te taa.', 'Step 2: He ends on ta-te.', 'Step 3: He says it ends well.'], 2, 'A good pattern ends on a long note.', 'M_CA4_RH_END_SHORT'),
     sp('Sara says repeating a part makes the pattern wrong. Which step has the mistake?', ['Step 1: Sara repeats a short part.', 'Step 2: People remember it easily.', 'Step 3: She says it is wrong.'], 2, 'Repetition is a good quality.', 'M_CA4_RH_NO_REPEAT'),
     sp('Karim says ta-te ta-te ta-te ta-te has variation. Which step has the mistake?', ['Step 1: Karim claps four ta-te.', 'Step 2: Every note value is the same.', 'Step 3: He says it has variation.'], 2, 'Variation means different note values.', 'M_CA4_RH_ALL_SAME'),
+    sp('Wekesa composes a rhythm. Which step has the mistake?', ['Step 1: Wekesa claps taa taa ta-te taa.', 'Step 2: He removes every part that repeats.', 'Step 3: He claps it for the class.'], 1, 'Repeating parts help people remember a rhythm. A good pattern can repeat.', 'M_CA4_RH_NO_REPEAT'),
+    sp('Moraa composes a rhythm. Which step has the mistake?', ['Step 1: Moraa writes four beats.', 'Step 2: She uses taa on every beat.', 'Step 3: She claps it for the class.'], 1, 'A good pattern mixes note values, such as taa and ta-te.', 'M_CA4_RH_ALL_SAME'),
   ], { h: ['Variation, repetition, a long ending.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- RH.LETTERING
@@ -102,6 +104,8 @@ export const FAMILIES = [
     sp('Oscar says every letter has an ascender or a descender. Which step has the mistake?', ['Step 1: Oscar writes the word ace.', 'Step 2: All three letters stay in the main body.', 'Step 3: He says each has an ascender or descender.'], 2, 'Letters like a, c and e have neither.', 'M_CA4_RH_ALL_ASC'),
     sp('Hanna says d has a descender. Which step has the mistake?', ['Step 1: Hanna writes d.', 'Step 2: The stem goes up above the body.', 'Step 3: She says d has a descender.'], 2, 'A stem going up is an ascender.', 'M_CA4_RH_B_DESC'),
     sp('Elias says y has an ascender. Which step has the mistake?', ['Step 1: Elias writes y on a ruled line.', 'Step 2: The tail goes below the line.', 'Step 3: He says y has an ascender.'], 2, 'A tail below the line is a descender.', 'M_CA4_RH_G_ASC'),
+    sp('Nekesa writes the letter d. Which step has the mistake?', ['Step 1: Nekesa writes d on a ruled line.', 'Step 2: She says d has a descender.', 'Step 3: She writes the word dog.'], 1, 'The tall stem of d goes up. It is an ascender.', 'M_CA4_RH_B_DESC'),
+    sp('Juma writes the letter g. Which step has the mistake?', ['Step 1: Juma writes g on a ruled line.', 'Step 2: He says the tail of g is an ascender.', 'Step 3: He writes the word egg.'], 1, 'The tail of g goes below the line. It is a descender.', 'M_CA4_RH_G_ASC'),
   ], { h: ['Up is ascender. Down is descender.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- ML.SOLFA
@@ -171,6 +175,8 @@ export const FAMILIES = [
     sp('Ivan says stepwise motion is big jumps. Which step has the mistake?', ['Step 1: Ivan sings d r m.', 'Step 2: Each note is next to the last.', 'Step 3: He says these are big jumps.'], 2, 'Moving to the next syllable is stepwise motion.', 'M_CA4_ML_STEP_JUMPS'),
     sp('Jill says ending on any syllable is fine. Which step has the mistake?', ['Step 1: Jill sings d r m r.', 'Step 2: She stops on r.', 'Step 3: She says it is finished.'], 2, 'A good melody ends on d.', 'M_CA4_ML_END_NOT_D'),
     sp('Kai says d d d d is varied. Which step has the mistake?', ['Step 1: Kai sings d d d d.', 'Step 2: Every syllable is the same.', 'Step 3: He says it is varied.'], 2, 'Variation means different syllables.', 'M_CA4_ML_ONE_SYLLABLE'),
+    sp('Halima composes a melody. Which step has the mistake?', ['Step 1: Halima sings d r m f s.', 'Step 2: She ends the melody on s.', 'Step 3: She sings it to her group.'], 1, 'A good melody ends on d.', 'M_CA4_ML_END_NOT_D'),
+    sp('Kibet composes a melody. Which step has the mistake?', ['Step 1: Kibet starts on d.', 'Step 2: He sings d d d d all through.', 'Step 3: He ends on d.'], 1, 'A good melody varies its syllables.', 'M_CA4_ML_ONE_SYLLABLE'),
   ], { h: ['Steps, variety, end on d.', 'Read each step on its own and ask whether it is true.'], s1: 'Read each step and find the one that is not true.' })),
 
   // ---------------------------------------------------------------- ML.CLAY
