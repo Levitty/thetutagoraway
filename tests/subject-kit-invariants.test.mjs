@@ -152,7 +152,7 @@ test('unnumbered find-the-mistake steps in Social Studies and Agriculture never 
 });
 
 // 4. The same for the numbered reasoning chains in the other kits (28 Nov 2026): each family gained cases with the false step last.
-const CHAIN_KITS = ['socialstudies4.', 'socialstudies6.'];
+const CHAIN_KITS = ['socialstudies4.', 'socialstudies6.', 'socialstudies7.'];
 test('numbered find-the-mistake chains in the fixed kits put the false step in more than one place', () => {
   const one = [];
   for (const pre of CHAIN_KITS) {

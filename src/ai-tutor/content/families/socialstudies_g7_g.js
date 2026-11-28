@@ -20,6 +20,8 @@ export const FAMILIES = [
     SP('SE_REVENGE', 'Charles', 'being teased', 'Charles says the best way to stop teasing is to shout and push.', 'Shouting and pushing make a quarrel bigger. Walk away and tell a teacher.'),
     SP('SE_ANGER_BAD', 'Dorcas', 'feeling afraid before a test', 'Dorcas says she should hide her fear and never tell anyone.', 'Fear is normal. Sharing it with someone you trust helps.'),
     SP('SE_REVENGE', 'Evans', 'losing a match', 'Evans says it is fine to kick the ball away in anger.', 'Kicking the ball away hurts the game. Calm down and congratulate the winners.'),
+    S('A classmate takes Wanjiru\'s seat at lunch. Which step has the mistake?', ['Step 1: Wanjiru feels angry.', 'Step 2: She takes three slow breaths before she speaks.', '!Step 3: She tells herself she is a bad person for feeling angry.'], 'Anger is a normal feeling. What matters is how we manage what we do with it, as she did.', 'SE_ANGER_BAD'),
+    S('Kiprop\'s friend spills water on his book. Which step has the mistake?', ['Step 1: Kiprop feels angry.', 'Step 2: He walks away to calm down.', '!Step 3: He comes back and pours water on his friend\'s book.'], 'Getting back at someone makes things worse. Calm down, then talk about it.', 'SE_REVENGE'),
   ], HINT)),
   fam('eo.op.spot', `${EO}EO_OPPORTUNITY`, 'spot', 3, spot([
     SP('EO_CAPITAL_ONLY', 'Faith', 'starting a business', 'Faith says a business needs only a lot of money.', 'A business begins with a need that people have and a plan, as well as money.'),
@@ -27,6 +29,8 @@ export const FAMILIES = [
     SP('EO_CAPITAL_ONLY', 'Halima', 'a snack stall', 'Halima says she can open a stall without checking that people want snacks.', 'Check that customers need the product before you spend money.'),
     SP('EO_SOCIAL_PROFIT', 'Ian', 'a water project', 'Ian says a social enterprise must never earn any money.', 'A social enterprise earns money while it solves a community problem.'),
     SP('EO_CAPITAL_ONLY', 'Joy', 'a poultry plan', 'Joy says no plan is needed if she buys many hens.', 'A plan is needed so that the business can last.'),
+    S('Nekesa plans a business. Which step has the mistake?', ['Step 1: Nekesa sees that parents near the school have nowhere to buy exercise books.', 'Step 2: She writes a plan for a small stationery stall.', '!Step 3: She decides the only thing she needs is a lot of money.'], 'A business starts from a need and a plan. Money is only one part.', 'EO_CAPITAL_ONLY'),
+    S('A group starts a business that collects plastic and turns it into fencing posts. Which step has the mistake?', ['Step 1: The group sees plastic littering the estate.', 'Step 2: They sell the posts and use the money to collect more plastic.', '!Step 3: Mutua says they are not entrepreneurs because they do not chase the most profit.'], 'Social entrepreneurs earn money by solving a community problem.', 'EO_SOCIAL_PROFIT'),
   ], HINT)),
   fam('ec.fa.spot', `${EC}EC_FACTORS`, 'spot', 3, spot([
     SP('EC_NILE_EVERY', 'Kamau', 'Great Zimbabwe', 'Kamau says Great Zimbabwe grew because of the Nile floods.', 'Great Zimbabwe grew from cattle, gold and trade. The Nile is in Egypt.'),
@@ -34,6 +38,8 @@ export const FAMILIES = [
     SP('EC_NILE_EVERY', 'Moses', 'the Kingdom of Kongo', 'Moses says Kongo grew on the yearly floods of the Nile.', 'Kongo grew on the Congo River area, farming, metal work and trade.'),
     SP('EC_WHITE_BUILT', 'Naomi', 'African kingdoms', 'Naomi says Africans could not have built a great stone city.', 'Africans built Great Zimbabwe. The evidence shows it.'),
     SP('EC_NILE_EVERY', 'Omondi', 'ancient Egypt', 'Omondi says Egypt grew because of cattle and gold at Zimbabwe.', 'Egypt grew on the fertile Nile valley.'),
+    S('Odera explains why ancient Egypt grew. Which step has the mistake?', ['Step 1: Odera learns the Nile flooded every year.', 'Step 2: He learns the flood left fertile silt on the farms.', '!Step 3: He writes that Great Zimbabwe grew for the same reason.'], 'Great Zimbabwe grew from cattle, gold and trade. The Nile is in Egypt.', 'EC_NILE_EVERY'),
+    S('Rehema studies Great Zimbabwe. Which step has the mistake?', ['Step 1: Rehema learns the walls were built of stone without mortar.', 'Step 2: She learns the Shona live in that area today.', '!Step 3: She writes that visitors from other lands built the walls.'], 'The ancestors of the Shona built Great Zimbabwe.', 'EC_WHITE_BUILT'),
   ], HINT)),
   fam('ec.co.spot', `${EC}EC_CONTRIB`, 'spot', 3, spot([
     SP('EC_MIX_GIFT', 'Pendo', 'hieroglyphs', 'Pendo says Great Zimbabwe gave the world hieroglyphs.', 'Hieroglyphs and papyrus came from ancient Egypt.'),
@@ -41,6 +47,8 @@ export const FAMILIES = [
     SP('EC_MIX_GIFT', 'Rose', 'dry stone walls', 'Rose says ancient Egypt is famous for stone walls built without mortar.', 'Great Zimbabwe is famous for its stone walls.'),
     SP('EC_MIX_GIFT', 'Sam', 'copper and iron work', 'Sam says Great Zimbabwe was famed for copper crosses and cloth.', 'Kongo was famed for metal work and cloth.'),
     SP('EC_NO_GIFT', 'Tabitha', 'the 365-day calendar', 'Tabitha says it has no link with ancient Africa.', 'The Egyptians made a calendar of 365 days.'),
+    S('Kemunto lists gifts of ancient Egypt. Which step has the mistake?', ['Step 1: She names hieroglyphs.', 'Step 2: She names paper made from papyrus.', '!Step 3: She writes that both came from Great Zimbabwe.'], 'Hieroglyphs and papyrus came from ancient Egypt.', 'EC_MIX_GIFT'),
+    S('Omondi thinks about ancient African kingdoms. Which step has the mistake?', ['Step 1: Omondi learns Egypt made a calendar of 365 days.', 'Step 2: He learns African smiths worked iron and gold.', '!Step 3: He writes that ancient African kingdoms gave the world nothing.'], 'The calendar, writing and metal work from Africa are still used today.', 'EC_NO_GIFT'),
   ], HINT)),
   fam('sl.fo.spot', `${SL}SL_FORMS`, 'spot', 3, spot([
     SP('SL_ONLY_PAST', 'Umi', 'slavery today', 'Umi says slavery ended completely long ago.', 'Slavery still exists in forms such as trafficking and forced labour.'),
@@ -48,6 +56,8 @@ export const FAMILIES = [
     SP('SL_ONLY_PAST', 'Wanjiku', 'child labour', 'Wanjiku says child labour is not a kind of slavery today.', 'Forced child labour takes away freedom, so it is a modern form of slavery.'),
     SP('SL_SERVANT_PAID', 'Xavier', 'a paid farm job', 'Xavier says a paid job where a worker may leave is servitude.', 'A person who is paid and free to leave is not in servitude.'),
     SP('SL_ONLY_PAST', 'Yusuf', 'trafficking', 'Yusuf says trafficking happens only in books about the past.', 'Trafficking exists today and is a modern form of slavery.'),
+    S('Wambui reads a news report. Which step has the mistake?', ['Step 1: Wambui reads about people taken to another country.', 'Step 2: They were forced to work and could not leave.', '!Step 3: She writes that slavery ended completely long ago.'], 'Trafficking and forced labour are forms of slavery today.', 'SL_ONLY_PAST'),
+    S('Kamau thinks about servitude. Which step has the mistake?', ['Step 1: Kamau\'s uncle works long hours as a mason.', 'Step 2: He is paid and can leave the job when he wants.', '!Step 3: Kamau writes that his uncle is in servitude.'], 'Servitude means being forced and unable to leave. Chosen, paid work is not servitude.', 'SL_SERVANT_PAID'),
   ], HINT)),
   fam('sl.in.spot', `${SL}SL_INDIAN`, 'spot', 3, spot([
     SP('SL_ONLY_EUROPE', 'Zawadi', 'the Indian Ocean slave trade', 'Zawadi says it was run only by Europeans.', 'Traders from Arabia and the coast and some inland leaders took part.'),
@@ -55,6 +65,8 @@ export const FAMILIES = [
     SP('SL_ONLY_EUROPE', 'Baraka', 'the trade routes', 'Baraka says the traders used railways built by Europeans.', 'Caravans carried captives to the coast and dhows carried them across the ocean.'),
     SP('SL_NO_DEMAND', 'Cheptoo', 'Zanzibar', 'Cheptoo says Zanzibar needed no workers.', 'Clove plantations on Zanzibar needed many workers.'),
     SP('SL_ONLY_EUROPE', 'Daudi', 'the winds', 'Daudi says European steamships carried the dhows.', 'Dhows sailed with the monsoon winds.'),
+    S('Ali studies the Indian Ocean slave trade. Which step has the mistake?', ['Step 1: Ali learns captives were taken to the coast.', 'Step 2: He learns Arab and Swahili traders shipped them to Arabia.', '!Step 3: He writes that only Europeans ran this trade.'], 'Traders from Arabia and the coast and some inland leaders took part.', 'SL_ONLY_EUROPE'),
+    S('Nasimiyu studies why the trade grew. Which step has the mistake?', ['Step 1: She learns there were clove plantations on Zanzibar.', 'Step 2: She learns the plantation owners wanted workers.', '!Step 3: She writes that nobody wanted to buy captives.'], 'Captives were bought to work on plantations, so demand made the trade grow.', 'SL_NO_DEMAND'),
   ], HINT)),
   fam('mt.co.spot', `${MT}MT_COMPARE`, 'spot', 3, spot([
     SP('MT_BARTER_MONEY', 'Esther', 'barter', 'Esther says barter means buying goods with coins.', 'Barter is swapping goods for goods with no money.'),
@@ -62,6 +74,8 @@ export const FAMILIES = [
     SP('MT_BARTER_MONEY', 'Grace', 'a fish and maize swap', 'Grace says a fish for maize swap is a sale with money.', 'It is barter because goods are swapped and no money is used.'),
     SP('MT_BARTER_NO_PROBLEM', 'Hassan', 'swapping a goat', 'Hassan says a goat can be divided easily to pay for small things.', 'A goat cannot be divided, which is a problem of barter.'),
     SP('MT_BARTER_NO_PROBLEM', 'Irene', 'money', 'Irene says money is not needed because barter works perfectly.', 'Money is a common measure of value that all accept.'),
+    S('Achieng explains barter. Which step has the mistake?', ['Step 1: Achieng\'s grandmother gave a basket of millet.', 'Step 2: She got a pot in return.', '!Step 3: Achieng writes that her grandmother bought the pot with coins.'], 'Swapping goods for goods with no money is barter.', 'MT_BARTER_MONEY'),
+    S('A fisherman wants maize but the maize farmer does not want fish. Which step has the mistake?', ['Step 1: The fisherman offers fish.', 'Step 2: The farmer says no.', '!Step 3: Juma writes that barter had no problems.'], 'Barter needs both people to want what the other has, as this shows.', 'MT_BARTER_NO_PROBLEM'),
   ], HINT)),
   fam('mt.mo.spot', `${MT}MT_MONEY`, 'spot', 3, spot([
     SP('MT_COINS_FIRST', 'Jelani', 'early money', 'Jelani says coins were the first money in Africa.', 'Cowrie shells, beads, salt and iron tools were used before coins.'),
@@ -69,6 +83,8 @@ export const FAMILIES = [
     SP('MT_COINS_FIRST', 'Linet', 'cowrie shells', 'Linet says cowrie shells were never used as money.', 'Cowrie shells were accepted as money in many places.'),
     SP('MT_ALL_GOOD', 'Mark', 'a farmer\'s loan', 'Mark says a loan can never cause trouble.', 'A loan that cannot be repaid becomes a debt.'),
     SP('MT_ALL_GOOD', 'Nelima', 'taxes in money', 'Nelima says taxes in money never changed how people lived.', 'Taxes in money pushed many people to earn wages.'),
+    S('Imani traces early money in Africa. Which step has the mistake?', ['Step 1: Imani learns people first swapped goods.', 'Step 2: She learns cowrie shells and iron tools were used later.', '!Step 3: She writes that coins were the first money in Africa.'], 'Cowrie shells, beads, salt and iron tools were used before coins.', 'MT_COINS_FIRST'),
+    S('Kibet thinks about the effects of money. Which step has the mistake?', ['Step 1: Kibet knows money made trade easier.', 'Step 2: He knows some people borrowed and fell into debt.', '!Step 3: He writes that money brought only good effects.'], 'Money also brought debt and a gap between rich and poor.', 'MT_ALL_GOOD'),
   ], HINT)),
   fam('dv.sk.spot', `${DV}DV_SKILLS`, 'spot', 3, spot([
     SP('DV_ASSERT_RUDE', 'Odhiambo', 'assertiveness', 'Odhiambo says being assertive means being loud and rude.', 'Assertive means saying what you need clearly and respectfully.'),
@@ -76,6 +92,8 @@ export const FAMILIES = [
     SP('DV_ASSERT_RUDE', 'Quincy', 'saying no to a friend', 'Quincy says the best way to say no is to shout.', 'You can say no calmly and firmly without shouting.'),
     SP('DV_EMPATHY_PITY', 'Rehema', 'a crying classmate', 'Rehema says the empathetic thing is to laugh and walk away.', 'Sit with the classmate, listen and comfort her.'),
     SP('DV_ASSERT_RUDE', 'Stephen', 'negotiation', 'Stephen says negotiation means shouting until the other gives in.', 'Negotiation means talking until both sides agree.'),
+    S('Wafula is asked to lend his calculator again. Which step has the mistake?', ['Step 1: Wafula needs it for his own test.', 'Step 2: He wants to say no.', '!Step 3: He shouts at his classmate to show he is assertive.'], 'Assertive means saying no clearly and calmly, with respect.', 'DV_ASSERT_RUDE'),
+    S('Njeri\'s friend has lost her grandmother. Which step has the mistake?', ['Step 1: Njeri sees her friend crying.', 'Step 2: She imagines how her friend feels.', '!Step 3: She feels sorry and says nothing to her.'], 'Empathy means understanding how she feels and responding kindly.', 'DV_EMPATHY_PITY'),
   ], HINT)),
   fam('pe.re.spot', `${PE}PE_RESOLVE`, 'spot', 3, spot([
     SP('PE_TAKE_SIDES', 'Titus', 'a mediator', 'Titus says a mediator takes the side of the person who asked.', 'A mediator is neutral and helps both sides agree.'),
@@ -83,6 +101,8 @@ export const FAMILIES = [
     SP('PE_TAKE_SIDES', 'Vincent', 'a village dispute', 'Vincent says the mediator should tell the other side they are wrong at once.', 'A mediator listens to both sides without taking a side.'),
     SP('PE_SOLVE_FIRST', 'Wambui', 'a quarrel over a pen', 'Wambui says the teacher should punish the loudest learner first.', 'The teacher should listen to both learners first.'),
     SP('PE_SOLVE_FIRST', 'Yohana', 'peaceful steps', 'Yohana says solutions come before listening.', 'Listening comes first, then naming the problem, then solutions.'),
+    S('Abdi asks Halima to settle his quarrel with Musa. Which step has the mistake?', ['Step 1: Halima meets both boys.', 'Step 2: She listens to each side.', '!Step 3: She supports Abdi because he asked her first.'], 'A mediator stays neutral and helps both sides agree.', 'PE_TAKE_SIDES'),
+    S('Ursula helps two friends who quarrel. Which step has the mistake?', ['Step 1: Both friends calm down.', 'Step 2: Ursula listens to each side.', '!Step 3: She says she should have decided who was guilty before listening.'], 'First stay calm and listen to each side. Blaming first makes the quarrel worse.', 'PE_SOLVE_FIRST'),
   ], HINT)),
   fam('cs.st.spot', `${CS}CS_STEPS`, 'spot', 3, spot([
     SP('CS_ACT_FIRST', 'Zainab', 'a CSL project', 'Zainab says the first step is to start the activity.', 'The first step is to identify the need.'),
@@ -90,6 +110,8 @@ export const FAMILIES = [
     SP('CS_ACT_FIRST', 'Beatrice', 'planting trees', 'Beatrice says the class can plant before checking what the school needs.', 'First find the need, then plan, then plant.'),
     SP('CS_NO_REPORT', 'Collins', 'reflection', 'Collins says reflection is a waste of time.', 'Reflection shows what worked and what to improve.'),
     SP('CS_ACT_FIRST', 'Diana', 'the order of steps', 'Diana says the order is act, need, plan, report.', 'The order is need, plan, act, report.'),
+    S('Zainab orders the steps of a CSL project. Which step has the mistake?', ['Step 1: She plans the activity.', 'Step 2: She carries it out with the class.', '!Step 3: She finds out what the community needs last of all.'], 'The first step is to identify the need. Planning comes after.', 'CS_ACT_FIRST'),
+    S('Grade 7 finishes a tree-planting project. Which step has the mistake?', ['Step 1: The class finds the school compound is bare.', 'Step 2: They plant 50 seedlings.', '!Step 3: They end the project without a report.'], 'The class should report and reflect on what was learnt.', 'CS_NO_REPORT'),
   ], HINT)),
   fam('hi.so.spot', `${HI}HI_SOURCES`, 'spot', 3, spot([
     SP('HI_ONLY_BOOKS', 'Edwin', 'sources of history', 'Edwin says history comes only from books.', 'History comes from oral stories, objects, buildings, writings and pictures.'),
@@ -97,6 +119,8 @@ export const FAMILIES = [
     SP('HI_ONLY_BOOKS', 'George', 'elders\' stories', 'George says elders\' stories are not a source of history.', 'Oral stories are an important source of history.'),
     SP('HI_ARCH_ORAL', 'Hellen', 'a song about a clan\'s journey', 'Hellen says the song is an archaeological source.', 'A song is an oral source.'),
     SP('HI_ONLY_BOOKS', 'Isaac', 'fossils', 'Isaac says fossils tell us nothing about the past.', 'Fossils are archaeological sources that tell us about the past.'),
+    S('Kariuki finds out about his village\'s past. Which step has the mistake?', ['Step 1: Kariuki listens to his grandfather\'s stories.', 'Step 2: He visits an old fort nearby.', '!Step 3: He writes that history comes only from books.'], 'Oral stories and buildings are sources of history too, as he used.', 'HI_ONLY_BOOKS'),
+    S('Mwende finds old pots on a farm. Which step has the mistake?', ['Step 1: Mwende sees they are very old.', 'Step 2: Experts dig them out carefully.', '!Step 3: She writes that the pots are an oral source.'], 'Things dug from the ground are archaeological sources.', 'HI_ARCH_ORAL'),
   ], HINT)),
   fam('hi.pr.spot', `${HI}HI_PRIMARY`, 'spot', 3, spot([
     SP('HI_NEW_PRIMARY', 'Jackline', 'a 2024 textbook on the Berlin Conference', 'Jackline says the textbook is a primary source.', 'The author was not there, so it is a secondary source.'),
@@ -104,6 +128,8 @@ export const FAMILIES = [
     SP('HI_NEW_PRIMARY', 'Lilian', 'a documentary made last year', 'Lilian says the documentary is primary.', 'It was made later by people who were not there, so it is secondary.'),
     SP('HI_PHOTO_SECONDARY', 'Martin', 'a photograph taken in 1963', 'Martin says an old photograph is secondary because it is old.', 'A photograph taken at the time is primary.'),
     SP('HI_NEW_PRIMARY', 'Nancy', 'an old book', 'Nancy says an old book is always primary.', 'It depends on whether the author was there.'),
+    S('Otieno finds a photo of Jomo Kenyatta at independence in 1963. Which step has the mistake?', ['Step 1: Otieno sees the photo was taken on the day.', 'Step 2: He knows a primary source comes from the time.', '!Step 3: He writes that the photo is a secondary source.'], 'The photo was taken at the time, so it is a primary source.', 'HI_PHOTO_SECONDARY'),
+    S('Chebet reads a book about the Mau Mau written in 2015. Which step has the mistake?', ['Step 1: Chebet sees the author was born long after.', 'Step 2: She knows the author used older sources.', '!Step 3: She writes that the book is a primary source.'], 'The author was not there, so the book is a secondary source.', 'HI_NEW_PRIMARY'),
   ], HINT)),
   fam('ea.ni.spot', `${EA}EA_NILE`, 'spot', 3, spot([
     SP('EA_FLOOD_BAD', 'Oscar', 'the Nile flood', 'Oscar says the flood only destroyed farms.', 'The flood left rich silt that made the soil fertile.'),
@@ -111,6 +137,8 @@ export const FAMILIES = [
     SP('EA_FLOOD_BAD', 'Rashid', 'farmers waiting for the flood', 'Rashid says farmers feared the flood and wanted it to stop.', 'Farmers welcomed the flood for its rich silt.'),
     SP('EA_NO_SURPLUS', 'Sylvia', 'scribes', 'Sylvia says scribes grew the wheat.', 'Scribes kept records. Farmers grew the wheat.'),
     SP('EA_NO_SURPLUS', 'Tom', 'towns', 'Tom says towns grew with no extra food.', 'Extra food let people become builders and traders in towns.'),
+    S('Juma studies farming in ancient Egypt. Which step has the mistake?', ['Step 1: Juma learns the Nile flooded each year.', 'Step 2: He learns the water left black silt on the land.', '!Step 3: He writes that the flood only destroyed farms.'], 'The silt made the soil fertile, so the flood helped farming.', 'EA_FLOOD_BAD'),
+    S('Mohamed studies ancient Egypt. Which step has the mistake?', ['Step 1: Farmers grew more food than they needed.', 'Step 2: The extra food was stored.', '!Step 3: He writes that the surplus changed nothing.'], 'A surplus fed scribes, builders and traders, so towns grew.', 'EA_NO_SURPLUS'),
   ], HINT)),
   fam('mm.fe.spot', `${MM}MM_FEATURES`, 'spot', 3, spot([
     SP('MM_KENYA_HIGHEST', 'Ugo', 'the highest mountain in Africa', 'Ugo says Mount Kenya is the highest.', 'Kilimanjaro in Tanzania is the highest. Mount Kenya is second.'),
@@ -118,6 +146,8 @@ export const FAMILIES = [
     SP('MM_KENYA_HIGHEST', 'Wilson', 'the largest lake in Africa', 'Wilson says Lake Turkana is the largest.', 'Lake Victoria is the largest lake in Africa.'),
     SP('MM_SAHARA_COLD', 'Yvonne', 'the longest river', 'Yvonne says the Congo is the longest river.', 'The Nile is the longest river in Africa.'),
     SP('MM_SAHARA_COLD', 'Zack', 'the Sahara', 'Zack says the Sahara is in the south of Africa.', 'The Sahara is in the north of Africa.'),
+    S('Wangari lists Africa\'s highest mountains. Which step has the mistake?', ['Step 1: Wangari reads Kilimanjaro is about 5,895 m.', 'Step 2: She reads Mount Kenya is about 5,199 m.', '!Step 3: She writes that Mount Kenya is the highest.'], '5,895 is more than 5,199, so Kilimanjaro is the highest.', 'MM_KENYA_HIGHEST'),
+    S('Baraka compares deserts. Which step has the mistake?', ['Step 1: Baraka knows the Sahara covers much of North Africa.', 'Step 2: He knows it is far larger than the Kalahari.', '!Step 3: He writes that the Kalahari is the largest hot desert.'], 'The Sahara is the largest hot desert.', 'MM_SAHARA_COLD'),
   ], HINT)),
   fam('es.st.spot', `${ES}ES_STRUCTURE`, 'spot', 3, spot([
     SP('ES_CRUST_THICK', 'Alice', 'the layers of the earth', 'Alice says the crust is the thickest layer.', 'The crust is the thinnest layer.'),
@@ -125,6 +155,8 @@ export const FAMILIES = [
     SP('ES_CRUST_THICK', 'Carol', 'where people live', 'Carol says people live on the mantle.', 'People live on the crust.'),
     SP('ES_CORE_COLD', 'Dennis', 'the core', 'Dennis says the core is made of ice.', 'The core is mostly iron and nickel and is very hot.'),
     SP('ES_CRUST_THICK', 'Elsie', 'the order of layers', 'Elsie says the mantle is above the crust.', 'The crust is on top, then the mantle, outer core and inner core.'),
+    S('Kerubo learns the layers of the earth. Which step has the mistake?', ['Step 1: She learns we live on the crust.', 'Step 2: She learns the mantle is much deeper.', '!Step 3: She writes that the crust is the thickest layer.'], 'The crust is the thinnest layer.', 'ES_CRUST_THICK'),
+    S('Mutai learns about the core. Which step has the mistake?', ['Step 1: Mutai learns the core is at the centre.', 'Step 2: He learns it is made of iron and nickel.', '!Step 3: He writes that the inner core is cold and hollow.'], 'The inner core is solid and very hot.', 'ES_CORE_COLD'),
   ], HINT)),
   fam('we.el.spot', `${WE}WE_ELEMENTS`, 'spot', 3, spot([
     SP('WE_TEMP_BAROMETER', 'Fred', 'weather instruments', 'Fred says a barometer measures temperature.', 'A thermometer measures temperature. A barometer measures air pressure.'),
@@ -132,6 +164,8 @@ export const FAMILIES = [
     SP('WE_TEMP_BAROMETER', 'Henry', 'wind speed', 'Henry says a wind vane measures wind speed.', 'An anemometer measures speed. A wind vane shows direction.'),
     SP('WE_WEATHER_CLIMATE', 'Imani', 'weather and climate', 'Imani says weather and climate mean the same.', 'Weather is short term. Climate is the long-term pattern.'),
     SP('WE_TEMP_BAROMETER', 'Jonah', 'rainfall', 'Jonah says a hygrometer measures rainfall.', 'A rain gauge measures rainfall. A hygrometer measures humidity.'),
+    S('The weather station has several instruments. Which step has the mistake?', ['Step 1: Lilian reads the thermometer.', 'Step 2: She reads the barometer.', '!Step 3: She writes that the barometer shows the temperature.'], 'A barometer measures air pressure. The thermometer shows temperature.', 'WE_TEMP_BAROMETER'),
+    S('Kipkemoi records the weather for a week in Nairobi. Which step has the mistake?', ['Step 1: Each day he notes rain and temperature.', 'Step 2: Five days are sunny.', '!Step 3: He writes that Nairobi\'s climate is sunny and dry.'], 'Climate is the weather pattern over many years, not one week.', 'WE_WEATHER_CLIMATE'),
   ], HINT)),
   fam('fw.me.spot', `${FW}FW_METHODS`, 'spot', 3, spot([
     SP('FW_QUESTION_OBS', 'Kate', 'counting vehicles', 'Kate says counting vehicles at a gate is an interview.', 'Counting what we see is observation.'),
@@ -139,6 +173,8 @@ export const FAMILIES = [
     SP('FW_OPINION_OBS', 'Mary', 'a road study', 'Mary says you can see why drivers speed just by watching.', 'To know why, ask the drivers.'),
     SP('FW_QUESTION_OBS', 'Nick', 'a questionnaire', 'Nick says a questionnaire is a single spoken question.', 'A questionnaire is a set of written questions.'),
     SP('FW_QUESTION_OBS', 'Olive', 'a focus group', 'Olive says a focus group is one person counting cars.', 'A focus group is a small group talking about a topic.'),
+    S('Grade 7 studies traffic at the school gate. Which step has the mistake?', ['Step 1: Zuri stands at the gate.', 'Step 2: She counts the matatus that pass.', '!Step 3: She records this as an interview.'], 'Counting what we see is observation.', 'FW_QUESTION_OBS'),
+    S('Grade 7 wants to know what traders think of the new market. Which step has the mistake?', ['Step 1: Musa watches the market.', 'Step 2: He notes how many stalls are open.', '!Step 3: He says his notes show what traders think.'], 'Opinions must be asked for, with an interview or questionnaire.', 'FW_OPINION_OBS'),
   ], HINT)),
   fam('pd.be.spot', `${PD}PD_BERLIN`, 'spot', 3, spot([
     SP('PD_BERLIN_DIVIDED', 'Paul', 'the Berlin Conference', 'Paul says every African border was drawn at Berlin.', 'Berlin set the rules for claiming land. Borders were drawn after.'),
@@ -146,6 +182,8 @@ export const FAMILIES = [
     SP('PD_BERLIN_DIVIDED', 'Ronald', 'the aim of the conference', 'Ronald says Berlin gave Africa its independence.', 'Berlin set rules for European powers to claim African land.'),
     SP('PD_BERLIN_AFRICANS', 'Sharon', 'the host', 'Sharon says the host was an African king.', 'Germany hosted the conference under Bismarck.'),
     SP('PD_BERLIN_DIVIDED', 'Thomas', 'effective occupation', 'Thomas says a power could claim land just by writing its name.', 'Effective occupation meant real control of the land.'),
+    S('Achola studies the Berlin Conference of 1884 to 1885. Which step has the mistake?', ['Step 1: She learns European powers met in Berlin.', 'Step 2: She learns they agreed rules for claiming land in Africa.', '!Step 3: She writes that every African border was drawn at Berlin.'], 'Berlin set the rules. Most borders were drawn later by treaties.', 'PD_BERLIN_DIVIDED'),
+    S('Kioko studies who went to Berlin. Which step has the mistake?', ['Step 1: Kioko learns 14 countries sent people.', 'Step 2: He learns they were European countries and the United States.', '!Step 3: He writes that African chiefs voted there.'], 'No African leaders were invited to Berlin.', 'PD_BERLIN_AFRICANS'),
   ], HINT)),
   fam('pd.im.spot', `${PD}PD_IMPLICATIONS`, 'spot', 3, spot([
     SP('PD_ALL_GOOD', 'Ursula', 'colonial rule', 'Ursula says colonial rule brought only benefits.', 'It took land and independence, and some roads served colonial interests.'),
@@ -153,6 +191,8 @@ export const FAMILIES = [
     SP('PD_ALL_GOOD', 'Winnie', 'railways', 'Winnie says railways were built mainly to serve African farmers.', 'Railways mainly carried raw materials to the ports for the colonial economy.'),
     SP('PD_BORDERS_FAIR', 'Xolani', 'a divided community', 'Xolani says a border cannot split a people.', 'Many peoples were split by colonial borders.'),
     SP('PD_ALL_GOOD', 'Yasmin', 'colonial taxes', 'Yasmin says taxes helped Africans become richer.', 'Taxes in money pushed many people to work for wages or grow cash crops.'),
+    S('Wekesa studies colonial rule in Kenya. Which step has the mistake?', ['Step 1: Wekesa learns the railway was built.', 'Step 2: He learns Africans lost land in the highlands.', '!Step 3: He writes that colonial rule brought only benefits.'], 'It also took land and independence.', 'PD_ALL_GOOD'),
+    S('Moraa studies the Kenya-Tanzania border. Which step has the mistake?', ['Step 1: Moraa learns the Maasai live on both sides.', 'Step 2: She learns the border was drawn by colonial powers.', '!Step 3: She writes that colonial borders kept every community together.'], 'Borders split some communities, such as the Maasai.', 'PD_BORDERS_FAIR'),
   ], HINT)),
   fam('ck.up.spot', `${CK}CK_UPHOLD`, 'spot', 3, spot([
     SP('CK_BRIBE_OK', 'Zephania', 'a small bribe', 'Zephania says a small bribe does not hurt the Constitution.', 'Even a small bribe breaks the rule of law and integrity.'),
@@ -160,6 +200,8 @@ export const FAMILIES = [
     SP('CK_BRIBE_OK', 'Brian', 'a police officer', 'Brian says it is fine to give a bribe to avoid a fine.', 'Giving a bribe breaks the law and the national values.'),
     SP('CK_ONLY_LEADERS', 'Clara', 'learners', 'Clara says learners have no part in upholding the Constitution.', 'Learners uphold it by respecting rights and obeying rules.'),
     SP('CK_BRIBE_OK', 'Dan', 'a court order', 'Dan says a court order may be ignored if it is inconvenient.', 'Obeying the courts upholds the rule of law.'),
+    S('A driver is stopped by traffic police. Which step has the mistake?', ['Step 1: The driver has no licence.', 'Step 2: He offers a small amount of money.', '!Step 3: Nduta says a small bribe does not hurt the Constitution.'], 'Any bribe breaks the rule of law and integrity.', 'CK_BRIBE_OK'),
+    S('Grade 7 learns who protects the Constitution. Which step has the mistake?', ['Step 1: They learn leaders take an oath to protect it.', 'Step 2: They learn citizens obey the law.', '!Step 3: Njoroge writes that only leaders must protect it.'], 'Every citizen must protect the Constitution.', 'CK_ONLY_LEADERS'),
   ], HINT)),
   fam('hr.eq.spot', `${HR}HR_EQUITY`, 'spot', 3, spot([
     SP('HR_EQUAL_EQUITY', 'Elijah', 'equity', 'Elijah says equity means everyone gets exactly the same.', 'Equity means everyone gets what is fair for their need.'),
@@ -167,6 +209,8 @@ export const FAMILIES = [
     SP('HR_EQUAL_EQUITY', 'Gabriel', 'a learner who cannot see the board', 'Gabriel says she should sit at the back like everyone else.', 'Equity gives her a seat near the front.'),
     SP('HR_EARNED', 'Hope', 'a child who steals', 'Hope says such a child loses all rights.', 'Human rights cannot be taken away.'),
     SP('HR_EARNED', 'Ivy', 'who has rights', 'Ivy says only adults have human rights.', 'Human rights belong to every person, including children.'),
+    S('A learner who uses a wheelchair joins the class. Which step has the mistake?', ['Step 1: The school builds a ramp.', 'Step 2: Other learners use the stairs.', '!Step 3: Kendi says this is unfair because equity means everyone gets the same.'], 'Equity means each gets what is fair for their need.', 'HR_EQUAL_EQUITY'),
+    S('Biko learns about human rights. Which step has the mistake?', ['Step 1: Biko learns every person has rights.', 'Step 2: He learns rights belong to people because they are human.', '!Step 3: He writes that only well-behaved people earn rights.'], 'Human rights belong to everyone. They cannot be earned.', 'HR_EARNED'),
   ], HINT)),
   fam('cz.gl.spot', `${CZ}CZ_GLOBAL`, 'spot', 3, spot([
     SP('CZ_GLOBAL_ALL_GOOD', 'Joseph', 'globalisation', 'Joseph says globalisation has only good effects.', 'It can also harm local culture and firms.'),
@@ -174,5 +218,7 @@ export const FAMILIES = [
     SP('CZ_GLOBAL_ALL_GOOD', 'Lawrence', 'cheap imports', 'Lawrence says cheap imports never hurt local weavers.', 'Cheap imports can make local firms lose customers.'),
     SP('CZ_GLOBAL_ONLINE', 'Maria', 'the links between countries', 'Maria says trade and travel are not part of globalisation.', 'Trade, travel and money also link countries.'),
     SP('CZ_GLOBAL_ALL_GOOD', 'Noah', 'the spread of disease', 'Noah says globalisation can never spread disease.', 'Quick travel can spread disease across the world.'),
+    S('Shiru studies globalisation. Which step has the mistake?', ['Step 1: Shiru sees Kenyan tea sold in many countries.', 'Step 2: She sees imported clothes sold cheaply at the market.', '!Step 3: She writes that globalisation has only good effects.'], 'Cheap imports can hurt local tailors and weavers.', 'CZ_GLOBAL_ALL_GOOD'),
+    S('Lekishon studies globalisation. Which step has the mistake?', ['Step 1: Lekishon sees flowers from Naivasha flown to Europe.', 'Step 2: He sees tourists from many countries.', '!Step 3: He writes that globalisation means only the internet.'], 'Globalisation includes trade, travel and money too.', 'CZ_GLOBAL_ONLINE'),
   ], HINT)),
 ];
