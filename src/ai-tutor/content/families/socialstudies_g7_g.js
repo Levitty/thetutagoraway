@@ -20,7 +20,7 @@ export const FAMILIES = [
     SP('SE_REVENGE', 'Charles', 'being teased', 'Charles says the best way to stop teasing is to shout and push.', 'Shouting and pushing make a quarrel bigger. Walk away and tell a teacher.'),
     SP('SE_ANGER_BAD', 'Dorcas', 'feeling afraid before a test', 'Dorcas says she should hide her fear and never tell anyone.', 'Fear is normal. Sharing it with someone you trust helps.'),
     SP('SE_REVENGE', 'Evans', 'losing a match', 'Evans says it is fine to kick the ball away in anger.', 'Kicking the ball away hurts the game. Calm down and congratulate the winners.'),
-    S('A classmate takes Wanjiru\'s seat at lunch. Which step has the mistake?', ['Step 1: Wanjiru feels angry.', 'Step 2: She takes three slow breaths before she speaks.', '!Step 3: She tells herself she is a bad person for feeling angry.'], 'Anger is a normal feeling. What matters is how we manage what we do with it, as she did.', 'SE_ANGER_BAD'),
+    S('A classmate takes Wanjiru\'s seat at lunch. Which step has the mistake?', ['Step 1: Wanjiru feels angry.', 'Step 2: She takes three slow breaths before she speaks.', '!Step 3: She tells herself she is a bad person for feeling angry.'], 'Anger is a normal feeling. What matters is what we do with it, as she did.', 'SE_ANGER_BAD'),
     S('Kiprop\'s friend spills water on his book. Which step has the mistake?', ['Step 1: Kiprop feels angry.', 'Step 2: He walks away to calm down.', '!Step 3: He comes back and pours water on his friend\'s book.'], 'Getting back at someone makes things worse. Calm down, then talk about it.', 'SE_REVENGE'),
   ], HINT)),
   fam('eo.op.spot', `${EO}EO_OPPORTUNITY`, 'spot', 3, spot([

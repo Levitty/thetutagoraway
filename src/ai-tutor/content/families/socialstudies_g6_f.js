@@ -154,7 +154,7 @@ export const FAMILIES = [
     mk('gold', 'Mercy', 'Geita in Tanzania is famous for soda ash', 'She says Geita is a lake.', 'Geita is famous for gold. Soda ash is at Lake Magadi.', 'MN_MINERAL_PLACE'),
     mk('gems', 'Samuel', 'tanzanite is mined in Uganda', 'He says all coloured gems are Ugandan.', 'Tanzanite is mined only in Tanzania.', 'MN_TANZANITE'),
     S('Kerubo lists minerals and where they are found. Which step has the mistake?', ['Step 1: Kerubo knows soda ash is a mineral.', 'Step 2: She knows it is mined at Lake Magadi.', '!Step 3: She writes that soda ash is mined at Lake Victoria.'], 'Soda ash is mined at Lake Magadi in Kenya.', 'MN_MINERAL_PLACE'),
-    S('Nduta learns about tanzanite. Which step has the mistake?', ['Step 1: Nduta knows tanzanite is a blue gemstone.', 'Step 2: She learns it is mined near Arusha.', '!Step 3: She writes that tanzanite is mined in Kenya.'], 'Tanzanite is mined only in Tanzania, near Mererani in the Arusha area.', 'MN_TANZANITE'),
+    S('Nduta learns about tanzanite. Which step has the mistake?', ['Step 1: Nduta knows tanzanite is a blue gemstone.', 'Step 2: She learns it is mined near Arusha.', '!Step 3: She writes that tanzanite is mined in Kenya.'], 'Tanzanite is mined only in Tanzania, in the Mererani hills south-east of Arusha.', 'MN_TANZANITE'),
   ], H('Which step puts a mineral in the wrong place, or calls a crop a mineral?', 'Soda ash: Magadi. Tanzanite: Tanzania.', 'Check each step against the minerals.'))),
   fam('mn.me.spot', `${MN}MN_METHODS`, 'spot', 3, spot([
     mk('limestone', 'Alex', 'limestone is mined in deep shafts', 'He says all minerals need shafts.', 'Limestone is quarried from an open pit near the surface.', 'MN_METHOD_SWAP'),
