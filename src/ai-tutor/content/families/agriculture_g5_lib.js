@@ -1,6 +1,6 @@
 // The family kit for Agriculture and Nutrition Grade 5 (shared kit: subject_kit.js). sfam({ id, cs, form, rung, gen }) builds a family;
 // cs is the skill code without 'AGRI.G5.'. choose, typed and spot write the gen(): see subject_kit.js.
-import { makeKit, pick, shuffle, tbl } from './subject_kit.js';
+import { makeKit, movable, pick, shuffle, tbl } from './subject_kit.js';
 import { SKILLS, OUTCOMES, MIS_FEEDBACK } from '../curriculumMap.agriculture.g5.js';
 import { SIGNED } from './agriculture_g5_signed.js';
 
@@ -17,4 +17,6 @@ export const fam = (tag, cs, form, rung, gen, oc) => sfam({ id: `agriculture5.${
 //   Q(question, right, ['wrong text|CODE', ...], why, extra?)   CODE is the misconception without 'M_AG_'
 //   S(question, ['true step', '!false step', ...], fix, 'CODE')   a step that starts with ! is the false one
 export const Q = (q, right, wrongs, why, extra) => [q, right, wrongs.map(w => { const [t, c] = w.split('|'); return [t, `M_AG_${c}`]; }), why, ...(extra ? [extra] : [])];
-export const S = (q, steps, fix, code) => [q, steps.map(s => (s.startsWith('!') ? [s.slice(1), false] : [s, true])), fix, `M_AG_${code}`];
+// Unnumbered steps are separate statements, so the false one moves (second or last, never first: arrange() in subject_kit.js);
+// numbered steps are a chain of reasoning written in order and stay as written (28 Nov 2026).
+export const S = (q, steps, fix, code) => { const c = [q, steps.map(s => (s.startsWith('!') ? [s.slice(1), false] : [s, true])), fix, `M_AG_${code}`]; return /^(Step|Hatua)\s+\d/.test(steps[0]) ? c : movable(c); };

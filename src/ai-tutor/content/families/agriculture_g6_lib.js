@@ -17,7 +17,9 @@ export const fam = (tag, cs, form, rung, gen, oc) => sfam({ id: `agriculture6.${
 //   Q(question, right, ['wrong text|CODE', ...], why, extra?)   CODE is the misconception without 'M_AG_'
 //   S(question, ['true step', '!false step', ...], fix, 'CODE')   a step that starts with ! is the false one
 export const Q = (q, right, wrongs, why, extra) => [q, right, wrongs.map(w => { const [t, c] = w.split('|'); return [t, `M_AG_${c}`]; }), why, ...(extra ? [extra] : [])];
-export const S = (q, steps, fix, code) => [q, steps.map(s => (s.startsWith('!') ? [s.slice(1), false] : [s, true])), fix, `M_AG_${code}`];
+// Unnumbered steps are separate statements, so the false one moves (second or last, never first: arrange() in subject_kit.js);
+// numbered steps are a chain of reasoning written in order and stay as written (28 Nov 2026).
+export const S = (q, steps, fix, code) => { const c = [q, steps.map(s => (s.startsWith('!') ? [s.slice(1), false] : [s, true])), fix, `M_AG_${code}`]; return /^(Step|Hatua)\s+\d/.test(steps[0]) ? c : movable(c); };
 
 // T(tag, 'SUB.SKILL', ['M_CODE', ...], [hint1, hint2], directRows, storyRows, spotRows, oc?)  (19 Nov 2026, the depth-pass skills)
 // A direct or story row is [question, right, 'wrong|i', 'wrong|i', 'wrong|i', why?]: i is the index in the codes of the misconception

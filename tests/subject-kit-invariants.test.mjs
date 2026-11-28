@@ -133,3 +133,18 @@ test('the explanation a child reads after a wrong option starts with that case\'
     for (const w of wrongs) if (why && !w.why.startsWith(why)) bad.push(`${f.id}: ${q.slice(0, 60)} / ${w.text}`);
   assert.deepEqual(short(bad), []);
 });
+
+// 2b. The compact S() writers (Social Studies G4-G8, Agriculture G4-G6): unnumbered steps are separate statements, so the
+//     false one moves; numbered steps are a chain of reasoning and need cases written with the false step last (listed in
+//     the 28 Nov report: Science G4, Creative Arts G4-G5, Social Studies G4-G7).
+test('unnumbered find-the-mistake steps in Social Studies and Agriculture never keep the false step in one place', () => {
+  const fixed = [];
+  for (const f of ALL_FAMILIES.filter(f => /^(socialstudies|agriculture)[4-8]\./.test(f.id) && f.form === 'spot')) {
+    const ws = draws(f, 40).map(d => d.working || []).filter(w => w.length >= 3 && !/^(Step|Hatua)\s+\d/.test(w[0].text));
+    if (ws.length < 10) continue;
+    const places = new Set(ws.map(w => w.findIndex(s => !s.ok)));
+    if (places.size === 1) fixed.push(`${f.id}: always step ${[...places][0] + 1}`);
+    if (places.has(0)) fixed.push(`${f.id}: false step first`);
+  }
+  assert.deepEqual(short(fixed), []);
+});

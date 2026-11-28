@@ -46,7 +46,7 @@ export const FAMILIES = [
       ['A class wants to raise the issue of a broken school toilet that girls cannot use. Which order is right?', 'Facts, office, calm, follow up', 'Shout first, facts later|1', 'Gossip, then forget it|0', 'Tell a secret friend only|3'],
     ], [
       ['Brian explains how he raised a rights issue. ' + STEP, 'He found out the facts.', 'He went to the head teacher.', 'He shouted and threatened so she would listen.', 'Speak clearly and calmly with the facts.', 1],
-      ['Wairimu explains reporting. ' + STEP, 'A girl was married off at 14.', 'Wairimu knew it was wrong.', 'She told everyone in the village as gossip.', 'Tell a teacher, the chief or the children\'s office.', 0],
+      ['Wairimu explains reporting. ' + STEP, 'A girl was married off at 14.', 'Wairimu knew it was wrong.', 'Wairimu told everyone in the village as gossip.', 'Tell a teacher, the chief or the children\'s office.', 0],
       ['Omar explains the last step. ' + STEP, 'He reported the issue to the chief.', 'The chief listened.', 'After that he forgot about it.', 'Follow up politely or go to another office.', 2],
       ['Lilian explains choosing who to tell. ' + STEP, 'A boy in her estate is not allowed to go to school.', 'She wanted to help.', 'She told a classmate who keeps secrets.', 'Tell someone who can act: a teacher, the chief or 116.', 3],
       ['Daudi explains the steps. ' + STEP, 'Get the facts.', 'Choose the right person or office.', 'Once it is reported, the job is finished.', 'Listen to the reply and follow up.', 2],
