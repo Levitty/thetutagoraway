@@ -1,0 +1,461 @@
+{
+ "subject": "kiswahili",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every pool item and all five passages in kiswahili_g3_a.js to _c.js read and answered before the key, including the shop arithmetic; every typed pool checked for a second right answer; 60 draws per family rendered with the feedback a child reads, on this branch and on qa/builder-fixes; Kiswahili sanifu, noun-class agreement, reading level for an eight-year-old, safeguarding and the Whitestar audience rule checked; no paid calls). A native Kiswahili teacher must still confirm.",
+ "scope": "All 84 Grade 3 Kiswahili families (none had a blind review).",
+ "notes": [
+  "The strongest of the three lower grades: keys are right on every tap family, the passages are sound (the Kenyan flag's four colours, standing for the anthem, not touching a fallen power line, counting change: 100 - 60 - 30 = 10), and the safety passage teaches the right thing.",
+  "Typed gaps again: five pools give no cue and take a second right answer ('Madaktari ___ wagonjwa' takes wanapima; 'Jembe ___ ni la babu' takes lile; 'Darasa letu lina wanafunzi ___' takes ishirini or wengi; 'Tulikunywa maziwa ya ___ wa babu' takes mbuzi). Fixed by builder-fixes: tap questions for the grammar pools, jumbled letters for the spelling pools. yule, ake and kanusha carry their own cue (distance, owner, the reason) and admit one answer; builder-fixes made them tap too.",
+  "One example-bound feedback line: every wrong place word in the juu ya / ndani ya / mbele ya families reads 'Angalia tena mpira ulipo.' (look again where the ball is), and there is no ball in any item. Two prediction families still cite 'dalili za picha' with no picture (the other three already say 'dalili za kifungu').",
+  "Nothing breaks the Whitestar audience rule."
+ ],
+ "families": [
+  {
+   "id": "kiswahili3.nafsi.neno.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.nafsi.kitenzi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.nafsi.kitenzi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Yeye ___ maji kisimani.' takes anakunywa; 'Yeye ___ shuleni kila siku.' takes anasoma; 'Yeye ___ barua kwa bibi.' takes anatuma.",
+   "fix": "Weka kitenzi kwenye mabano: 'Yeye ___ maji kisimani. (-chota)' (anachota).",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): the pool is now a tap question."
+  },
+  {
+   "id": "kiswahili3.nafsi.kitenzi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi2.badili.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi2.badili.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi2.tambua.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.yule.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.yule.gap",
+   "verdict": "keep",
+   "reason": "",
+   "note": "The sentence gives the distance ('aliye mbali', 'walio karibu nami'), so one answer fits; builder-fixes made it a tap question, where closed: true would keep it typed."
+  },
+  {
+   "id": "kiswahili3.yule.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi4.kitenzi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi4.kitenzi.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Madaktari ___ wagonjwa hospitalini.' takes wanapima; 'Madereva ___ magari barabarani.' takes wanaosha.",
+   "fix": "Weka kitenzi kwenye mabano: 'Madaktari ___ wagonjwa hospitalini. (-tibu)' (wanatibu).",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): the pool is now a tap question."
+  },
+  {
+   "id": "kiswahili3.wingi4.kitenzi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.wingi4.badili.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.ake.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.ake.gap",
+   "verdict": "keep",
+   "reason": "",
+   "note": "The owner is named ('Juma ana viatu vipya. Viatu ___'), so one answer fits; could stay typed with closed: true."
+  },
+  {
+   "id": "kiswahili3.ake.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.ake.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.rangi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.rangi.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.rangi.spot",
+   "verdict": "keep",
+   "reason": "",
+   "note": "The child's sentences keep the cue in brackets ('Kiti cheupe (-eupe) ...'); see Grade 1."
+  },
+  {
+   "id": "kiswahili3.rangi.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kanusha.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kanusha.gap",
+   "verdict": "keep",
+   "reason": "",
+   "note": "The reason fixes the verb ('Wageni wameshiba, kwa hiyo ___ wali tena.'); could stay typed with closed: true."
+  },
+  {
+   "id": "kiswahili3.kanusha.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kanusha.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.hili.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.hili.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Jembe ___ ni la babu.' takes lile; 'Mayai ___ ni mabovu.' takes yale or yangu.",
+   "fix": "Weka kidokezo: 'Jembe ___ ni la babu. (karibu)' (hili).",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): the pool is now a tap question."
+  },
+  {
+   "id": "kiswahili3.hili.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.hili.wingi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.mahali.choose",
+   "verdict": "fix",
+   "reason": "Every wrong place word reads 'Angalia tena mpira ulipo.', and no item has a ball.",
+   "fix": "Mstari wa M3_SAR_SWAPPOS_T9: 'Angalia tena kitu kilipo: juu, ndani, mbele au nyuma?'"
+  },
+  {
+   "id": "kiswahili3.mahali.gap",
+   "verdict": "fix",
+   "reason": "As mahali.choose ('mpira ulipo' for plates on a table).",
+   "fix": "Mstari wa M3_SAR_SWAPPOS_T9 kama kiswahili3.mahali.choose."
+  },
+  {
+   "id": "kiswahili3.mahali.spot",
+   "verdict": "fix",
+   "reason": "As mahali.choose.",
+   "fix": "Mstari wa M3_SAR_SWAPPOS_T9 kama kiswahili3.mahali.choose."
+  },
+  {
+   "id": "kiswahili3.mahali.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kinyume.neno.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kinyume.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kinyume.gap",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Only two items reach this family (the odd half of a five-item pool); add one or two so the draws vary."
+  },
+  {
+   "id": "kiswahili3.kinyume.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.uzalendo.maana",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.uzalendo.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.uzalendo.tabiri",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.uzalendo.funzo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.uzalendo.jibu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kuzaliwa.maana",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kuzaliwa.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kuzaliwa.tabiri",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kuzaliwa.funzo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kuzaliwa.jibu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.usalama.maana",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.usalama.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.usalama.tabiri",
+   "verdict": "fix",
+   "reason": "A wrong prediction reads 'Tabiri kwa kutumia dalili za picha na za kifungu', but the passage has no picture.",
+   "fix": "Mstari wa M3_UFM_GUESS_T5: 'Tabiri kwa kutumia dalili za kifungu.'"
+  },
+  {
+   "id": "kiswahili3.usalama.funzo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.usalama.jibu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.dukani.maana",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.dukani.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.dukani.tabiri",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.dukani.funzo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.dukani.jibu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.sokoni.maana",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.sokoni.ujumbe",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.sokoni.tabiri",
+   "verdict": "fix",
+   "reason": "As usalama.tabiri.",
+   "fix": "Mstari wa M3_UFM_GUESS_T9: 'Tabiri kwa kutumia dalili za kifungu.'"
+  },
+  {
+   "id": "kiswahili3.sokoni.funzo",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.sokoni.jibu",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.pambizo.swali.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.pambizo.kauli.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.pambizo.kauli.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kiulizi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kiulizi.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kiulizi.matumizi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.imla.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.imla.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Darasa letu lina wanafunzi ___.' takes ishirini or wengi; 'Juma ni ___ wa darasa la tatu.' takes kiranja.",
+   "fix": "Herufi za neno, zimechanganywa, baada ya pengo.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): spelling gaps show the jumbled letters."
+  },
+  {
+   "id": "kiswahili3.imla.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.imla.tahajia.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.tahajia.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.tahajia.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Tulikunywa maziwa ya ___ wa babu.' takes mbuzi; 'Mama alinunua ___ sokoni.' takes almost any food.",
+   "fix": "Herufi za neno, zimechanganywa, baada ya pengo.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): spelling gaps show the jumbled letters."
+  },
+  {
+   "id": "kiswahili3.tahajia.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.tahajia.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kisa.mambo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.kisa.panga",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.masimulizi.mambo.choose",
+   "verdict": "fix",
+   "reason": "For 'Insha ya masimulizi inasimulia nini?', the option 'kichwa kirefu bila maelezo' reads 'Kichwa kinasema insha inahusu nini: Safari Yangu ya Sokoni.', the line of the title item.",
+   "fix": "Mstari wa M3_INS_TITLE_T9: 'Kichwa peke yake si insha; insha ya masimulizi inasimulia matukio.'"
+  },
+  {
+   "id": "kiswahili3.masimulizi.panga",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.maelezo.mambo.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.maelezo.sentensi.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "kiswahili3.maelezo.sentensi.spot",
+   "verdict": "keep",
+   "reason": ""
+  }
+ ]
+}

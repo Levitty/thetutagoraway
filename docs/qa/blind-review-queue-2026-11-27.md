@@ -141,6 +141,27 @@ Counted by the grade in each family's outcome code (the 27 Nov table counted G1-
 2. Every Maths working carries its mistake into the later lines, so a later step is often false too, while several G9 questions say "One step is wrong". Ask "Which step has the first mistake?".
 3. **Regression on qa/builder-fixes (not on main):** child_text.js kidNumbers() rewrites any number with 7+ decimals, so g8c.dec.to-standard-form shows "a width of 0 m" (0.0000047 m) and g8c.dec.recurring-to-fraction shows "0.59..." for 0.59595959.... Narrow it to true binary floats before merging.
 
+## Done 28 Nov (lower grades: English and Kiswahili Grades 1-3)
+
+Branch qa/blind-review-nov28-lower. Checked against qa/builder-fixes too: families its typed-gap cue rule already fixes say "Fixed by builder-fixes" in their note.
+
+| Subject | Grade | Families reviewed | Keep | Fix | Drop | Wrong or non-unique key | Summary |
+|---|---|---|---|---|---|---|---|
+| English | G1 | 104 | 56 | 48 | 0 | 7 | docs/qa/blind-review-english-g1-2026-11-28.md |
+| English | G2 | 143 | 79 | 64 | 0 | 22 | docs/qa/blind-review-english-g2-2026-11-28.md |
+| English | G3 | 136 | 73 | 63 | 0 | 18 | docs/qa/blind-review-english-g3-2026-11-28.md |
+| Kiswahili | G1 | 74 | 61 | 13 | 0 | 9 | docs/qa/blind-review-kiswahili-g1-2026-11-28.md |
+| Kiswahili | G2 | 87 | 72 | 15 | 0 | 9 | docs/qa/blind-review-kiswahili-g2-2026-11-28.md |
+| Kiswahili | G3 | 84 | 73 | 11 | 0 | 5 | docs/qa/blind-review-kiswahili-g3-2026-11-28.md |
+| **All** | | **628** | **414** | **214** | **0** | **70** | |
+
+**Cross-cutting, worth one fix each:**
+1. English Grades 1-3 library feedback lines (curriculum/english/g1-g3.json) carry the example of one item with no quote marks ("Those cows.", "In English: chief.", "Rain: stay inside.", "Find the sentence about the cow."), so feedback_fit.js on qa/builder-fixes, which checks quoted words only, does not catch them. 113 of the 383 English families show at least one such line; most English fixes are this. Kiswahili's lower kit already strips the map's bracketed example and is far better.
+2. Most of the 70 wrong keys are typed gaps with no cue; qa/builder-fixes fixes them (jumbled letters in English, tap questions or jumbled letters in Kiswahili). Left over: in english_lower_kit.js a several-word answer ("a lot of") gets its spaces jumbled in with the letters; and Kiswahili frame pools that admit one answer (wingi, huyo, ako, yule, ake) were made tap where closed: true would keep them typed.
+3. The English in-text lead "Read this sentence, then find the answer in it:" is put before predictions, feelings, traits and word meanings, where the answer is not in the sentence.
+4. Find-the-mistake families: English stems hard-code "her" ("Hassan wrote three sentences about her family."); several English topics name a theme the sentences are not about; Kiswahili calls the four sentences "Hatua" (steps); both subjects show a bracket cue ("(-zuri)", "(box)") inside the sentences a child is said to have written.
+5. Kiswahili prediction feedback cites "dalili za picha" in 9 families where no passage has a picture.
+
 ## Still to do (no blind review yet)
 
-Kiswahili G1-G3 (245); English G1-G3 (383); and every subject row above marked 3 (Agriculture G6-G9, CRE G1-G3 and G6-G8, Creative Arts/Activities G3 and G6-G9, Environmental Activities G1-G3, Integrated Science G8-G9, Pre-Technical G7 wave and G8-G9, Science G5, Social Studies G8-G9). Kiswahili G8-G9, English G7 wave, G8, G9 and Maths G1-G3, G7-G9 were done on 28 Nov.
+None. Every remaining family was reviewed on 28 Nov: Kiswahili G8-G9 and English G7 wave, G8, G9 (qa/blind-review-nov28-lang); Maths G1-G3 and G7-G9 (qa/blind-review-nov28-maths); English and Kiswahili G1-G3 (qa/blind-review-nov28-lower); and every other subject row above marked 3 (qa/blind-review-nov28-subjects, queue in docs/qa/blind-review-queue-2026-11-28-subjects.md). Nothing is signed off: the Decision columns in docs/qa/blind-review/ are for teachers.

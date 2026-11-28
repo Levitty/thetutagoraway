@@ -1,0 +1,797 @@
+{
+ "subject": "english",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass: every item of every pool in english_g3_a.js, _b.js and _c.js read and answered before the key; each wrong option tried as possible good English, in the gap and in the find-the-mistake sentence; every typed item checked for a second right answer, and the builder-fixes typed draws rendered; 80 draws per family rendered with the wrong-answer feedback a child reads; reading level, picture dependence, Kenyan context, British English and the Whitestar audience rule checked; no paid calls). A Kenyan lower-primary English teacher must still confirm.",
+ "scope": "All 136 Grade 3 English families (none had a blind review). Every gap pool feeds a tap family, a find-the-mistake family and often a typed family, so one item fix often fixes three.",
+ "notes": [
+  "As in Grades 1 and 2, the worst problem is example-bound feedback: library lines in curriculum/english/g3.json name the word of one item with no quote marks ('Find the sentence about the cow.', 'crying shows sad.', 'Look for clues: after rain, walked slowly.', 'wool comes from sheep', 'Moon means night.', 'Gift ends with f and t.'), so feedback_fit.js does not catch them. The worst: 'I was a lion at the park' reads 'Say each sound ... w-a-s.' when the answer is saw. One rewrite per library code, given under each family.",
+  "16 typed families had items with no cue ('Papa can ___ a car.', 'Akinyi and Atieno are ___.', 'The clock struck ___.'). Fixed by builder-fixes with jumbled letters, with one gap left: for a several-word answer ('a lot of', 'a few') the jumbled letters include the spaces, shown as '(l,  , a, t, o,  , f, o)', under a stem that says 'Type the one missing word'. That needs a builder change in english_lower_kit.js (leave several-word items out of the typed family, as gap_cue.js gapPlan does).",
+  "Find-the-mistake stems hard-code 'her' ('Hassan wrote three sentences about her family.') in the be, have and possessive families, where the child is learning pronouns; four other spot topics name a theme the sentences are not about (a festival, sports day, safety, animals).",
+  "Item keys: 'He ___ come tomorrow.' marks 'shall' wrong, but 'He shall come tomorrow' is good British English; the in-text lead says the answer is in the sentence for predictions, feelings and word meanings, where it is not.",
+  "Phonics, letter formation, spacing, commas, capitals, writing steps and facts are sound; Kenyan names and places throughout. Nothing breaks the Whitestar audience rule."
+ ],
+ "families": [
+  {
+   "id": "english3.bl-br-cl-ch.choose",
+   "verdict": "fix",
+   "reason": "'cup' and 'cat' for the ch and cl items read 'Say it slowly: b-l-ack. Bag has b, then a.'.",
+   "fix": "Library line BL_FIRST_LETTER: 'Say it slowly and listen for the second sound too.'"
+  },
+  {
+   "id": "english3.bl-br-cl-ch.text",
+   "verdict": "fix",
+   "reason": "'cleans' for the ch item reads 'b-l-ack. Bag has b, then a.'.",
+   "fix": "Library line BL_FIRST_LETTER as english3.bl-br-cl-ch.choose."
+  },
+  {
+   "id": "english3.theme-words.choose",
+   "verdict": "fix",
+   "reason": "'farmer' for a nurse and 'waiter' for a cook read 'wool comes from sheep'; 'bed' and 'road' read 'Point at the thing in her hand'.",
+   "fix": "Library lines TW_SAME_GROUP: 'That one is close, but think about what makes the right one different.' TW_PICTURE_NEAR: 'That is near it, but it is not the thing asked about.'"
+  },
+  {
+   "id": "english3.theme-words.gap",
+   "verdict": "fix",
+   "reason": "Feedback as theme-words.choose ('spend' reads 'wool comes from sheep').",
+   "fix": "Library lines as english3.theme-words.choose."
+  },
+  {
+   "id": "english3.theme-words.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'I ___ the floor with a broom.' (sweep, clean), 'Put the ___ in the bin' (litter, rubbish), 'We ___ our elders in the morning.' (greet, help).",
+   "fix": "The jumbled letters after each gap; library lines as english3.theme-words.choose.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.theme-words.spot",
+   "verdict": "fix",
+   "reason": "Feedback as theme-words.choose.",
+   "fix": "Library lines as english3.theme-words.choose."
+  },
+  {
+   "id": "english3.dr-fl-fr-gl.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.dr-fl-fr-gl.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.cr-pl-st-sn.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.cr-pl-st-sn.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.wr-pr-sm-st.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.wr-pr-sm-st.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.sl-sw-sp-thr.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.sl-sw-sp-thr.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.dr-gr-shr.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.dr-gr-shr.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.dw-tw-nk-sq.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "'dwell' and 'dwarf' are rare words for an eight-year-old; few common words start with dw."
+  },
+  {
+   "id": "english3.dw-tw-nk-sq.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.ft-ct-lt-rd.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.ft-ct-lt-rd.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.lk-lf-lm-mp.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.lk-lf-lm-mp.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.mb-nt-nd-nch.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.mb-nt-nd-nch.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.nkl-pt-nth-nd.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.nkl-pt-nth-nd.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.gr-pr-ew.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.gr-pr-ew.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.lf-rf-spl.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.lf-rf-spl.text",
+   "verdict": "keep",
+   "reason": "",
+   "note": "'Half the calf sat on the shelf.' is a nonsense sentence; it tests the l sound, but 'The calf ate half the hay by the shelf.' reads better."
+  },
+  {
+   "id": "english3.spr-str.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.spr-str.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.scr-qu.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.scr-qu.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.be.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.be.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.be.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Yesterday I ___ sick.' and 'Last night the baby ___ hungry.' take 'felt' as well as 'was'.",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.be.spot",
+   "verdict": "fix",
+   "reason": "The stem says 'Hassan wrote three sentences about her family.' for boys too.",
+   "fix": "topic: 'about a family'"
+  },
+  {
+   "id": "english3.do.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.do.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Juma ___ his homework every day.' (does, finishes), 'Did you ___ the dishes?' (wash, dry).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.do.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.have.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.have.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Yesterday Baraka ___ a cold.' (had, caught), 'My father ___ a bicycle.' (has, had, rides).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.have.spot",
+   "verdict": "fix",
+   "reason": "The stem says 'Baraka wrote three sentences about her friends.' for boys too.",
+   "fix": "topic: 'about friends'"
+  },
+  {
+   "id": "english3.indefinite.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.indefinite.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.plurals.gap",
+   "verdict": "fix",
+   "reason": "'mans', 'foots' and 'mouses' read 'Some nouns change: child, children.'; 'mens', 'feets', 'mices' read 'Children is already plural: no -s.'.",
+   "fix": "Library lines PL_ADD_S: 'This word changes for more than one; it does not take -s.' PL_DOUBLE: 'That word is already more than one: no -s.'"
+  },
+  {
+   "id": "english3.plurals.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The ___ are playing football.' (children, boys), 'Wash your ___ before you sleep.' (feet, hands), 'Many ___ sell vegetables' (women, men).",
+   "fix": "The jumbled letters after each gap; library lines as english3.plurals.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.plurals.spot",
+   "verdict": "fix",
+   "reason": "Feedback as plurals.gap.",
+   "fix": "Library lines as english3.plurals.gap."
+  },
+  {
+   "id": "english3.future.gap",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'He ___ come tomorrow.' and 'Next week they ___ watch the new TV.' mark 'shall' wrong, but 'He shall come' is good British English, only less common.",
+   "fix": "'He ___ come tomorrow.' options will / wills / is; 'Next week they ___ watch the new TV.' options will / wills / are."
+  },
+  {
+   "id": "english3.future.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Tomorrow I will ___ my grandmother.' (visit, call), 'Baraka will ___ the radio tonight.' (mend, fix), 'He ___ come tomorrow.' (will, shall, may).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.future.spot",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "'He shall come tomorrow.' is drawn as the sentence with the mistake.",
+   "fix": "Items as english3.future.gap."
+  },
+  {
+   "id": "english3.but-because.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.but-because.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.but-because.spot",
+   "verdict": "keep",
+   "reason": "",
+   "note": "'The road was busy and we crossed safely.' is drawn as the mistake; 'and' is weak there but not wrong English. A teacher may prefer items where and is plainly wrong."
+  },
+  {
+   "id": "english3.quantifiers.gap",
+   "verdict": "fix",
+   "reason": "'a few' for milk or salt reads 'Water cannot be counted'; 'much' for hens or cows reads 'Goats can be counted: many.'.",
+   "fix": "Library lines QT_FEW_UNCOUNT: 'You cannot count this: use some, much or a lot of.' QT_MUCH_COUNT: 'You can count these: use many or a few.' QT_MANY_UNCOUNT: 'You cannot count this: use much or a lot of.'"
+  },
+  {
+   "id": "english3.quantifiers.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'There are ___ goats' (many, few, some) and 'The cow gives ___ milk.' (a lot of, much, some). After builder-fixes the cue for 'a lot of' and 'a few' shows the spaces among the letters, under a stem that asks for one word.",
+   "fix": "Leave the several-word items ('a lot of', 'a few') out of the typed family; the single words keep the jumbled letters. Library lines as english3.quantifiers.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters (not enough here: several-word answers)."
+  },
+  {
+   "id": "english3.quantifiers.spot",
+   "verdict": "fix",
+   "reason": "Feedback as quantifiers.gap.",
+   "fix": "Library lines as english3.quantifiers.gap."
+  },
+  {
+   "id": "english3.opposites.choose",
+   "verdict": "fix",
+   "reason": "'big' for tall reads 'The opposite is as far away as you can go: cold.'; 'huge', 'quick' and 'high' read 'wild animals, tame animals'.",
+   "fix": "Library lines OP_NEAR: 'That is near, not the other end.' OP_SAME: 'That means the same. The opposite means the other way.'"
+  },
+  {
+   "id": "english3.opposites.gap",
+   "verdict": "fix",
+   "reason": "Feedback as opposites.choose.",
+   "fix": "Library lines as english3.opposites.choose."
+  },
+  {
+   "id": "english3.opposites.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "The typed stem drops 'opposite', so 'Its mother is ___.' takes 'big', 'A tortoise is ___.' takes 'small' or 'slow', 'A dog is ___.' takes 'friendly'.",
+   "fix": "Typed question: 'Type the opposite in the gap.' with the jumbled letters; library lines as english3.opposites.choose.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.opposites.spot",
+   "verdict": "fix",
+   "reason": "Feedback as opposites.choose.",
+   "fix": "Library lines as english3.opposites.choose."
+  },
+  {
+   "id": "english3.prepositions.gap",
+   "verdict": "fix",
+   "reason": "'behind' for the teacher reads 'Behind: the tree hides you.'.",
+   "fix": "Library line PP_BEHIND_FRONT: 'Behind is at the back; in front of is where you can be seen.'"
+  },
+  {
+   "id": "english3.prepositions.spot",
+   "verdict": "fix",
+   "reason": "The stem says the sentences are 'about a festival'; they are about a book, a cat, a ball and a teacher. Feedback as prepositions.gap.",
+   "fix": "topic: 'about where things are'; library line as english3.prepositions.gap."
+  },
+  {
+   "id": "english3.compare.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.compare.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'A giraffe is ___ than a zebra.' takes 'bigger' and 'heavier' as well as 'taller'.",
+   "fix": "'A giraffe is ___ than a zebra. (tall)'",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.compare.spot",
+   "verdict": "fix",
+   "reason": "The stem says the sentences are 'about sports day'; they are about giraffes, elephants and bags.",
+   "fix": "topic: 'about animals and things'"
+  },
+  {
+   "id": "english3.possessive.gap",
+   "verdict": "fix",
+   "reason": "'him', 'us', 'them' and 'you' read 'It belongs to me: it is mine.'.",
+   "fix": "Library line PO_OBJECT_FORM: 'Use the word that shows whose it is: mine, yours, his, hers, ours, theirs.'"
+  },
+  {
+   "id": "english3.possessive.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Whose bag is this? It is ___.' takes any owner (mine, his, hers); 'The pencil is ___.' takes 'lost'; 'Is this pen ___, Juma?' takes 'new'.",
+   "fix": "The jumbled letters after each gap; library line as english3.possessive.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.possessive.spot",
+   "verdict": "fix",
+   "reason": "The stem says 'Otieno wrote three sentences about her things.' for boys too; feedback as possessive.gap.",
+   "fix": "topic: 'about things and who owns them'; library line as english3.possessive.gap."
+  },
+  {
+   "id": "english3.wh.choose",
+   "verdict": "fix",
+   "reason": "Every word-order option reads 'After why, swap: are you.', also for how, whom and how is.",
+   "fix": "Library line WH_NO_INVERSION: 'In a question, the helping word comes before who or what does it.'"
+  },
+  {
+   "id": "english3.wh.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.wh.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.adverbs.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.adverbs.gap",
+   "verdict": "fix",
+   "reason": "'careful', 'quick' and 'slow' read 'How does she sing? Add -ly: beautifully.'.",
+   "fix": "Library line AD_ADJECTIVE: 'To tell how something is done, add -ly.'"
+  },
+  {
+   "id": "english3.adverbs.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Wanjiku sings ___.' (beautifully, well, loudly), 'The cheetah ran ___.' (quickly, fast).",
+   "fix": "The jumbled letters after each gap; library line as english3.adverbs.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.adverbs.spot",
+   "verdict": "fix",
+   "reason": "Feedback as adverbs.gap.",
+   "fix": "Library line as english3.adverbs.gap."
+  },
+  {
+   "id": "english3.displeasure.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.displeasure.gap",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.displeasure.spot",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.predict.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.predict.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but a prediction never is.",
+   "fix": "Lead for this family: 'Read this sentence:'."
+  },
+  {
+   "id": "english3.characters.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.characters.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.word-context.choose",
+   "verdict": "fix",
+   "reason": "'I cannot know.' reads 'Look for clues: after rain, walked slowly.' for the elephant, the door and Wanjiku.",
+   "fix": "Library line WC_GIVES_UP: 'Look for clues in the words around it.'"
+  },
+  {
+   "id": "english3.word-context.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, but a meaning is not; feedback as word-context.choose.",
+   "fix": "Lead for this family: 'Read this sentence:'; library line as english3.word-context.choose."
+  },
+  {
+   "id": "english3.direct-q.choose",
+   "verdict": "fix",
+   "reason": "Wrong sentences read 'Find the sentence about the cow.' for the shop, the bicycle and Halima.",
+   "fix": "Library line DQ_WORD_MATCH: 'Find the sentence that answers the question.'"
+  },
+  {
+   "id": "english3.direct-q.text",
+   "verdict": "fix",
+   "reason": "As direct-q.choose; 'Yes.' for a when question reads 'Why wants a reason'.",
+   "fix": "Library lines DQ_WORD_MATCH as english3.direct-q.choose; DQ_YES_ONLY: 'This is not a yes or no question.'"
+  },
+  {
+   "id": "english3.indirect-q.choose",
+   "verdict": "fix",
+   "reason": "'It does not say.' reads 'crying shows sad.' for the cold, happy, rain and tummy items; 'happy' for Amina reads 'What does jumping up and down show?'.",
+   "fix": "Library lines IQ_NOT_THERE: 'It is not written, but the clues show it.' IQ_FEELING_GUESS: 'Use the clue: what did the person do?'"
+  },
+  {
+   "id": "english3.indirect-q.text",
+   "verdict": "fix",
+   "reason": "The lead says the answer is in the sentence, while the hint says it is not written; 'The plate was empty.' reads 'The answer is in another sentence: the clouds.'.",
+   "fix": "Lead for this family: 'Read this sentence:'. Library lines as english3.indirect-q.choose; IQ_COPY_LINE: 'That only repeats the text. What does the clue tell you?'"
+  },
+  {
+   "id": "english3.main-idea.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.main-idea.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.summarise.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.summarise.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.sequence.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.sequence.text",
+   "verdict": "fix",
+   "reason": "For the 'After ...' items the wrong options read 'Before tells you which came first.'.",
+   "fix": "Library line SE_ORDER_TOLD: 'Before and after tell you which came first, not the order of the words.'"
+  },
+  {
+   "id": "english3.visualise.choose",
+   "verdict": "fix",
+   "reason": "'in the morning' for sunset and 'sunny' for a rainy day read 'Moon means night.'.",
+   "fix": "Library line VI_TIME: 'Check the time or weather words in the text.'"
+  },
+  {
+   "id": "english3.visualise.text",
+   "verdict": "fix",
+   "reason": "Wrong pictures read 'tall, thin, red hat' for the dog, the house and the cow; 'at night' for the morning cow reads 'Moon means night.'.",
+   "fix": "Library lines VI_ONE_DETAIL: 'Check every describing word: one does not fit.' VI_TIME as english3.visualise.choose."
+  },
+  {
+   "id": "english3.tall-letters.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.tall-letters.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.spacing.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.spacing.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.on-line.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.on-line.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.bdpq.gap",
+   "verdict": "fix",
+   "reason": "'I was a lion at the park.' reads 'Say each sound ... left to right: w-a-s.', but the answer there is saw.",
+   "fix": "Library line BD_WAS_SAW: 'Was and saw have the same letters. Read left to right.'"
+  },
+  {
+   "id": "english3.bdpq.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Put the pen in your ___.' (bag, pocket), 'The ducks swim in the ___.' (pond, river), 'I ___ a lion at the park.' (saw, fed); feedback as bdpq.gap.",
+   "fix": "The jumbled letters after each gap; library line as english3.bdpq.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.bdpq.spot",
+   "verdict": "fix",
+   "reason": "Feedback as bdpq.gap.",
+   "fix": "Library line as english3.bdpq.gap."
+  },
+  {
+   "id": "english3.spell-dr-gr-shr.gap",
+   "verdict": "fix",
+   "reason": "'glow' and 'glapes' read 'Grass: g-r.'; 'srink' reads 'Shrub starts with sh, then r.'.",
+   "fix": "Library lines SP_GR_GL: 'Write g then r.' SP_SHR_SR: 'Write sh, then r.'"
+  },
+  {
+   "id": "english3.spell-dr-gr-shr.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'A small ___ grows by the gate.' (shrub, tree), 'Papa can ___ a car.' (drive, fix), 'Water runs into the ___.' (drain, river).",
+   "fix": "The jumbled letters after each gap; library lines as english3.spell-dr-gr-shr.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.spell-dr-gr-shr.spot",
+   "verdict": "fix",
+   "reason": "Feedback as spell-dr-gr-shr.gap.",
+   "fix": "Library lines as english3.spell-dr-gr-shr.gap."
+  },
+  {
+   "id": "english3.spell-dw-tw-nk-sq.gap",
+   "verdict": "fix",
+   "reason": "'sing' for sink reads 'Bank ends with k.'.",
+   "fix": "Library line SP_NK_NG: 'The word ends with nk: write the k.'"
+  },
+  {
+   "id": "english3.spell-dw-tw-nk-sq.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Akinyi and Atieno are ___.' (twins, sisters, friends), 'The clock struck ___.' (twelve, one), 'We keep money in a ___.' (bank, tin).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.spell-dw-tw-nk-sq.spot",
+   "verdict": "fix",
+   "reason": "The stem says the sentences are 'about safety'; they are about a square, a bank, twins and a squirrel.",
+   "fix": "topic: 'about things around us'"
+  },
+  {
+   "id": "english3.spell-ft-ct-lt-rd.gap",
+   "verdict": "fix",
+   "reason": "'bel', 'sal' and 'sof' read 'Gift ends with f and t.'; 'cart' and 'hart' read 'Bird ends with d.'.",
+   "fix": "Library lines SP_DROP_LAST: 'Write both letters at the end.' SP_END_VOWEL: 'The word stops at its last letter: no extra i.' SP_RD_RT: 'The word ends with d, not t.'"
+  },
+  {
+   "id": "english3.spell-ft-ct-lt-rd.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'Grandma gave me a ___.' (gift, book), 'Papa wears a ___.' (belt, hat), 'The ground is very ___.' (hard, dry, wet).",
+   "fix": "The jumbled letters after each gap; library lines as english3.spell-ft-ct-lt-rd.gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.spell-ft-ct-lt-rd.spot",
+   "verdict": "fix",
+   "reason": "The stem says the sentences are 'about animals'; most are about a gift, a belt, salt and a card. Feedback as spell-ft-ct-lt-rd.gap.",
+   "fix": "topic: 'about home'; library lines as english3.spell-ft-ct-lt-rd.gap."
+  },
+  {
+   "id": "english3.commas.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.commas.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.capitals.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.capitals.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.end-marks.choose",
+   "verdict": "keep",
+   "reason": "",
+   "note": "Telling sentences offer '!' as wrong; the skill is when ! is used, so it can stay."
+  },
+  {
+   "id": "english3.end-marks.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.picture-words.choose",
+   "verdict": "fix",
+   "reason": "'filimbi' reads 'Say it in English: ball.'.",
+   "fix": "Library line PW_HOME_WORD: 'That is a Kiswahili word. Say it in English.'"
+  },
+  {
+   "id": "english3.picture-words.gap",
+   "verdict": "fix",
+   "reason": "'filimbi' and 'kamba' read 'Say it in English: ball.'.",
+   "fix": "Library line PW_HOME_WORD as english3.picture-words.choose."
+  },
+  {
+   "id": "english3.picture-words.type",
+   "verdict": "fix",
+   "key": "wrong",
+   "reason": "Typed with no cue: 'The goalkeeper stands in front of the ___.' (net, goal), 'Juma hit the ball with a ___.' (bat, stick).",
+   "fix": "The jumbled letters after each gap.",
+   "note": "Fixed by builder-fixes (qa/builder-fixes): typed gaps with no cue show the jumbled letters."
+  },
+  {
+   "id": "english3.picture-words.spot",
+   "verdict": "fix",
+   "reason": "Feedback as picture-words.gap.",
+   "fix": "Library line PW_HOME_WORD as english3.picture-words.choose."
+  },
+  {
+   "id": "english3.jumbled.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.jumbled.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.order-sentences.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.order-sentences.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.writing-steps.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.writing-steps.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.facts.choose",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.facts.text",
+   "verdict": "keep",
+   "reason": ""
+  },
+  {
+   "id": "english3.order-facts.choose",
+   "verdict": "fix",
+   "reason": "'nothing is missing' and 'dry them again' for the hand-washing item read 'Can you cover the roots before the seedling is in?'.",
+   "fix": "Library line OF_SKIP: 'Check each step: is one missing before the next?'"
+  },
+  {
+   "id": "english3.order-facts.text",
+   "verdict": "fix",
+   "reason": "As order-facts.choose ('put on gloves' reads 'Can you cover the roots ...').",
+   "fix": "Library line OF_SKIP as english3.order-facts.choose."
+  }
+ ]
+}
