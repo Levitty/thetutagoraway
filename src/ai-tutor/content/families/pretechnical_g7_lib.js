@@ -39,5 +39,5 @@ export const T = (tag, cs, codes, h, direct, story, spots, oc) => {
     fam(`${tag}.direct`, cs, 'direct', 1, choose(cases(direct), hint), ocOf(0)),
     fam(`${tag}.story`, cs, 'word', 2, choose(cases(story), hint), ocOf(1)),
     fam(`${tag}.spot`, cs, 'spot', 3, spot(spots.map(spotCase), hint), ocOf(2)),
-  ].map(f => Object.assign(f, { builder: "T" }));
+  ].map((f, k) => Object.assign(f, { builder: "T", ...(k < 2 ? { tagRows: [direct, story][k].map(([, , ...w]) => w.filter(x => x.includes('|')).map(x => Number(x.split('|')[1]))) } : {}) }));
 };

@@ -119,7 +119,7 @@ export const FAMILIES = [
       ['Which note is sharp in G major?', 'F', 'B|1', 'C|1', 'G|1', 'F is sharp in G major.'],
       ['On which note does G major begin and end?', 'G', 'C|2', 'D|2', 'F-sharp|1', 'G major begins and ends on G.'],
       ['Which is the scale of G major?', 'G A B C D E F-sharp G', 'G A B C D E F G|1', 'F G A B-flat C D E F|0', 'G A B C-sharp D E F G|1', 'G major is G A B C D E F-sharp G.'],
-      ['How many sharps does G major have?', 'One', 'Two|0', 'None|0', 'Three|0', 'G major has one sharp.'],
+      ['How many sharps does G major have?', 'One', 'Two|0', 'None|0', 'Three|0', 'The key signature of G major has one sharp, F-sharp.'],
     ], [
       ['A learner writes the key signature of G major. What does she draw?', 'One sharp on the F line', 'One flat on the B line|0', 'No sharps or flats|0', 'Two sharps|0', 'One sharp on the F line.'],
       ['A piece in G major has an F. How is it played?', 'As F-sharp', 'As F-natural|1', 'As F-flat|1', 'As G|1', 'Every F is played as F-sharp.'],

@@ -78,3 +78,52 @@ test('no string in any family source breaks the audience or safeguarding lint (e
   }
   assert.deepEqual(short(bad), []);
 });
+
+// 1. S() in the ten Grade 7-9 kits showed one family-wide explanation for every case and tagged each wrong option with the
+//    misconception at its list position. Its 183 trios (549 families) now use T(): own explanation, own misconception.
+const S_KITS = ['integratedscience_g9', 'socialstudies_g9', 'cre_g7', 'cre_g8', 'agriculture_g7', 'agriculture_g8', 'creativearts_g7',
+  'creativearts_g8', 'pretechnical_g8', 'pretechnical_g9'];
+
+test('S() is gone from the ten Grade 7-9 subject kits and nothing calls it', () => {
+  for (const k of S_KITS) {
+    const lib = readFileSync(new URL(`${k}_lib.js`, FAM_DIR), 'utf8');
+    assert.ok(!/export const S\b/.test(lib), `${k}_lib.js still exports S()`);
+    for (const f of readdirSync(FAM_DIR).filter(x => x.startsWith(`${k}_`) && /_[a-z]\.js$/.test(x)))
+      assert.ok(!/\.\.\.S\(/.test(readFileSync(new URL(f, FAM_DIR), 'utf8')), `${f} still calls S()`);
+  }
+});
+
+const caseView = (f, n = 80) => {
+  const byQ = new Map();
+  for (const d of draws(f, n)) byQ.set(d.question, { why: d.steps?.[1], wrongs: (d.options || []).filter(o => !o.right) });
+  return byQ;
+};
+const chooseT = () => kitFamilies().filter(f => f.form !== 'spot');
+
+test('every former S() case carries its own explanation; only the 19 Nov T() trios keep the skill summary', () => {
+  let own = 0, summary = 0; const partial = [];
+  for (const f of chooseT()) {
+    const v = caseView(f), whys = new Set([...v.values()].map(x => x.why));
+    if (v.size < 2) continue;
+    if (whys.size === v.size) own++;
+    else if (whys.size === 1) summary++;
+    else partial.push(`${f.id}: ${v.size} questions, ${whys.size} explanations`);
+  }
+  assert.deepEqual(short(partial), []);
+  assert.ok(own >= 366, `only ${own} T() families carry their own explanation per case (366 came from S())`);
+  assert.ok(summary <= 230, `${summary} T() families share one explanation (the 115 trios of 19 Nov have 230; no new ones)`);
+});
+
+test('no T() family tags its wrong options by list position, as S() did (each row 0, 1, 2 in the order written)', () => {
+  const bad = chooseT().filter(f => f.tagRows?.length >= 3 && f.tagRows.every(t => t.length >= 3 && t.every((x, k) => x === k)))
+    .map(f => f.id);
+  assert.deepEqual(short(bad), []);
+  assert.ok(chooseT().every(f => Array.isArray(f.tagRows)), 'T() records each row\'s misconception tags');
+});
+
+test('the explanation a child reads after a wrong option starts with that case\'s own reason', () => {
+  const bad = [];
+  for (const f of chooseT()) for (const [q, { why, wrongs }] of caseView(f, 30))
+    for (const w of wrongs) if (why && !w.why.startsWith(why)) bad.push(`${f.id}: ${q.slice(0, 60)} / ${w.text}`);
+  assert.deepEqual(short(bad), []);
+});

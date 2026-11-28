@@ -12,15 +12,15 @@ const IN = 'FOUNDA.INTRODUCTION_TO_CREATIVE.', CO = 'FOUNDA.COMPONENTS_OF_CREATI
 export const FAMILIES = [
   ...T('cc', 'FOUNDA.INTRODUCTION_TO_CREATIVE.CA_CATEGORIES', M('CC_ONE_ONLY', 'CC_SPORT', 'CC_ARTS'),
     ['The categories work together.', 'Art and craft, music, sports and performing arts.'], [
-      ['How do music and dance relate?', 'They often work together', 'They never go together|0', 'Dance needs no music|1', 'They are the same thing|2', 'Music and dance often work together, as in a cultural dance.'],
-      ['Which is a category of Creative Arts and Sports?', 'Physical education and sports', 'Mathematics|0', 'Science|1', 'Languages|2', 'Physical education and sports is one category; the others are art and craft, music and performing arts.'],
-      ['Which is art and craft?', 'Making a collage', 'Playing football|0', 'Singing a hymn|1', 'Acting a play|2', 'A collage is art and craft.'],
+      ['How do music and dance relate?', 'They often work together', 'They never go together|0', 'Dance needs no music|0', 'They are the same thing|0', 'Music and dance often work together, as in a cultural dance.'],
+      ['Which is a category of Creative Arts and Sports?', 'Physical education and sports', 'Mathematics|1', 'Science|1', 'Languages|1', 'Physical education and sports is one category; the others are art and craft, music and performing arts.'],
+      ['Which is art and craft?', 'Making a collage', 'Playing football|2', 'Singing a hymn|2', 'Acting a play|2', 'A collage is art and craft.'],
       ['Which is music?', 'Singing a song together', 'Acting a play|0', 'Throwing a javelin|1', 'Painting a picture|2', 'Singing a song is music.'],
-      ['Which is physical education and sports?', 'Playing handball', 'Dancing|0', 'Carving a stool|1', 'Acting a play|2', 'Handball is physical education and sports.'],
+      ['Which is physical education and sports?', 'Playing handball', 'Dancing|1', 'Carving a stool|1', 'Acting a play|1', 'Handball is physical education and sports.'],
     ], [
-      ['A school show has a song, a dance and a short play together. What does this show?', 'The categories work together', 'The categories never mix|0', 'Only one category is allowed at a time|1', 'Each must be on a different day|2', 'A show with song, dance and drama shows the categories working together.'],
-      ['Wanjiru makes a collage for the school hall. Which category is this?', 'Art and craft', 'Music|0', 'Sports|1', 'Performing arts|2', 'A collage is art and craft.'],
-      ['Kamau plays handball on the field. Which category is this?', 'Physical education and sports', 'Performing arts|0', 'Music|1', 'Art and craft|2', 'Handball is physical education and sports.'],
+      ['A school show has a song, a dance and a short play together. What does this show?', 'The categories work together', 'The categories never mix|0', 'Only one category is allowed at a time|0', 'Each must be on a different day|0', 'A show with song, dance and drama shows the categories working together.'],
+      ['Wanjiru makes a collage for the school hall. Which category is this?', 'Art and craft', 'Music|2', 'Sports|2', 'Performing arts|2', 'A collage is art and craft.'],
+      ['Kamau plays handball on the field. Which category is this?', 'Physical education and sports', 'Performing arts|1', 'Music|1', 'Art and craft|1', 'Handball is physical education and sports.'],
       ['A choir sings at the assembly. Which category is this?', 'Music', 'Performing arts only|0', 'Sports|1', 'Art and craft|2', 'A choir is music.'],
       ['A class acts a story with costumes. Which category is this?', 'Performing arts', 'Music only|0', 'Sports|1', 'Art and craft|2', 'Acting a story with costumes is performing arts.'],
     ], [
@@ -35,7 +35,7 @@ export const FAMILIES = [
       ['What is the setting of a story?', 'Where and when it happens', 'The people in it|1', 'The order of events|2', 'The title of the story|0', 'The setting is where and when the story happens.'],
       ['Who are the characters?', 'The people or animals in the story', 'The place of the story|0', 'The order of events|2', 'The writer|1', 'Characters are the people or animals in the story.'],
       ['What is the plot?', 'The order of events', 'The place where it happens|0', 'The people in the story|1', 'The lesson learnt|2', 'The plot is the order of events.'],
-      ['Which is an element of a story?', 'Characters', 'The cover|0', 'The page numbers|1', 'The price|2', 'Characters are an element of a story.'],
+      ['Which is an element of a story?', 'Characters', 'The cover|1', 'The page numbers|1', 'The price|1', 'Characters are an element of a story.'],
       ['In "A village at night", which is the setting?', 'A village at night', 'The villagers|1', 'What happens in the village|2', 'Night only, not the village|0', 'A village at night is the setting: the place and the time.'],
     ], [
       ['A story is set in a market in the morning. What is this?', 'The setting', 'The plot|2', 'The characters|1', 'The title|0', 'A market in the morning is the setting.'],
@@ -54,13 +54,13 @@ export const FAMILIES = [
     ['Match each word with what it means.', 'Agility is changing direction quickly.'], [
       ['Which is the ability to change direction quickly?', 'Agility', 'Flexibility|1', 'Endurance|2', 'Speed|0', 'Agility is changing direction quickly.'],
       ['Which is the range of movement at a joint?', 'Flexibility', 'Strength|1', 'Agility|0', 'Endurance|2', 'Flexibility is the range of movement at a joint.'],
-      ['Which is lasting a long time without tiring?', 'Endurance', 'Speed|0', 'Power|1', 'Agility|2', 'Endurance is lasting a long time without tiring.'],
-      ['Which is a health-related component of fitness?', 'Flexibility', 'Reaction time|0', 'Agility|1', 'Coordination|2', 'Flexibility is a health-related component.'],
-      ['Which is a skill-related component of fitness?', 'Balance', 'Body composition|0', 'Flexibility|1', 'Muscular endurance|2', 'Balance is a skill-related component.'],
+      ['Which is lasting a long time without tiring?', 'Endurance', 'Speed|2', 'Power|2', 'Agility|0', 'Endurance is lasting a long time without tiring.'],
+      ['Which is a health-related component of fitness?', 'Flexibility', 'Reaction time|1', 'Agility|1', 'Coordination|1', 'Flexibility is a health-related component.'],
+      ['Which is a skill-related component of fitness?', 'Balance', 'Body composition|1', 'Flexibility|1', 'Muscular endurance|2', 'Balance is a skill-related component.'],
     ], [
       ['A footballer changes direction fast to avoid a tackle. Which component is this?', 'Agility', 'Flexibility|1', 'Endurance|2', 'Speed|0', 'Changing direction fast is agility.'],
       ['A gymnast bends and stretches far. Which component is this?', 'Flexibility', 'Strength|1', 'Balance|0', 'Endurance|2', 'Bending and stretching far is flexibility.'],
-      ['A runner keeps going for a long time. Which component is this?', 'Endurance', 'Speed|0', 'Power|1', 'Agility|2', 'Keeping going a long time is endurance.'],
+      ['A runner keeps going for a long time. Which component is this?', 'Endurance', 'Speed|2', 'Power|2', 'Agility|0', 'Keeping going a long time is endurance.'],
       ['A learner lifts a heavy bucket. Which component is this?', 'Muscular strength', 'Flexibility|1', 'Balance|0', 'Endurance|2', 'Lifting a heavy bucket is muscular strength.'],
       ['A girl stands on one leg for a long time. Which component is this?', 'Balance', 'Endurance|2', 'Strength|1', 'Agility|0', 'Standing on one leg is balance.'],
     ], [
@@ -72,17 +72,17 @@ export const FAMILIES = [
     ], [null, 'b', 'b']),
   ...T('nv', 'FOUNDA.COMPONENTS_OF_CREATIVE_A.NOTE_VALUES', M('NV_MINIM', 'NV_SEMIBREVE', 'NV_BAR'),
     ['Semibreve 4, minim 2, crotchet 1, quaver half a beat.', 'A bar in 2 time holds 2 crotchet beats.'], [
-      ['How many beats is a minim?', '2', '1|0', '4|1', '3|2', 'A minim is 2 beats.'],
-      ['How many beats is a semibreve?', '4', '2|0', '1|1', '3|2', 'A semibreve is 4 beats.'],
+      ['How many beats is a minim?', '2', '1|0', '4|1', '3|0', 'A minim is 2 beats.'],
+      ['How many beats is a semibreve?', '4', '2|1', '1|1', '3|1', 'A semibreve is 4 beats.'],
       ['In 2 time, a bar holds how many crotchet beats?', '2', '4|2', '1|1', '3|0', 'In 2 time a bar holds 2 crotchet beats.'],
-      ['How many beats is a crotchet?', '1', '2|0', '4|1', 'Half a beat|2', 'A crotchet is 1 beat; a minim is 2.'],
-      ['How many beats is a quaver?', 'Half a beat', 'One beat|0', 'Two beats|1', 'A quarter of a beat|2', 'A quaver is half a beat.'],
+      ['How many beats is a crotchet?', '1', '2|0', '4|1', 'Half a beat|0', 'A crotchet is 1 beat; a minim is 2.'],
+      ['How many beats is a quaver?', 'Half a beat', 'One beat|0', 'Two beats|0', 'A quarter of a beat|0', 'A quaver is half a beat.'],
     ], [
       ['A bar in 2 time has a minim. Is the bar full?', 'Yes, a minim is 2 beats', 'No, a minim is 1 beat|0', 'No, it needs a semibreve|1', 'No, it needs 4 beats|2', 'A minim is 2 beats, so the bar is full.'],
       ['A bar in 2 time has two crotchets. What is the total?', '2 beats', '4 beats|2', '1 beat|0', '3 beats|1', 'Two crotchets are 1 + 1 = 2 beats.'],
-      ['Which note lasts the longest?', 'Semibreve', 'Minim|0', 'Crotchet|1', 'Quaver|2', 'A semibreve (4 beats) lasts longest.'],
-      ['A bar in 2 time has one crotchet and two quavers. What is the total?', '2 beats', '3 beats|0', '1 beat|1', '4 beats|2', '1 + half + half = 2 beats.'],
-      ['Which note is worth 2 beats?', 'Minim', 'Crotchet|0', 'Semibreve|1', 'Quaver|2', 'A minim is worth 2 beats.'],
+      ['Which note lasts the longest?', 'Semibreve', 'Minim|1', 'Crotchet|1', 'Quaver|1', 'A semibreve (4 beats) lasts longest.'],
+      ['A bar in 2 time has one crotchet and two quavers. What is the total?', '2 beats', '3 beats|2', '1 beat|2', '4 beats|2', '1 + half + half = 2 beats.'],
+      ['Which note is worth 2 beats?', 'Minim', 'Crotchet|0', 'Semibreve|1', 'Quaver|0', 'A minim is worth 2 beats.'],
     ], [
       ['Which step is the mistake?', 'Step 1: A crotchet is 1 beat.', 'Step 2: Two crotchets are 2 beats.', 'Step 3: So a minim is 1 beat.', 'A minim is 2 beats.', 2],
       ['Which step is the mistake?', 'Step 1: A minim is 2 beats.', 'Step 2: A semibreve is longer.', 'Step 3: So a semibreve is 2 beats.', 'A semibreve is 4 beats.', 2],
@@ -93,7 +93,7 @@ export const FAMILIES = [
   ...T('tp', 'FOUNDA.COMPONENTS_OF_CREATIVE_A.TREBLE_PITCHES', M('TP_LINES', 'TP_SPACES', 'TP_FIRST'),
     ['Lines: E G B D F. Spaces: F A C E.', 'The bottom line is E.'], [
       ['What are the lines of the treble staff from the bottom?', 'E G B D F', 'F A C E|1', 'E F G A B|0', 'G B D F A|2', 'The lines from the bottom are E G B D F.'],
-      ['What are the spaces of the treble staff from the bottom?', 'F A C E', 'E G B D F|0', 'E C A F|1', 'G B D F|2', 'The spaces from the bottom are F A C E.'],
+      ['What are the spaces of the treble staff from the bottom?', 'F A C E', 'E G B D F|0', 'E C A F|1', 'G B D F|0', 'The spaces from the bottom are F A C E.'],
       ['Which note is on the bottom line of the treble staff?', 'E', 'F|1', 'G|0', 'C|2', 'The bottom line is E.'],
       ['Which note is in the first space of the treble staff?', 'F', 'E|2', 'G|0', 'A|1', 'The first space is F.'],
       ['Which note is on the top line of the treble staff?', 'F', 'E|2', 'G|1', 'D|0', 'The top line is F.'],
