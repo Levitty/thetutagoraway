@@ -71,10 +71,12 @@ const polishAll = (v) => {
 // ("Choose the noun.") do not open with a question word and keep their full stop.
 // A question may also follow a closing quotation mark ('..." Which is the polite way to disagree.'), and one that ends
 // with a quoted sentence ('Which word is the conjunction in this sentence: "We ran because it rained."') ends with "?"
-// after the quotation (blind reviews, English Grades 7-8, 28 Nov 2026).
+// after the quotation (blind reviews, English Grades 7-8, 28 Nov 2026). Only a quoted sentence with its own end mark: a quote left
+// without one is a punctuation item ('Which mark ends this sentence: "Look out, the glass is falling"'), and a "?" beside it
+// would read as part of the answer.
 const QW = '(?:Which|What|Whose|Whom|Who|Why|How|Is|Are|Do(?! not\\b)|Does|Did|Can|Will|Would|Should|Has|Have)';
 const Q_WORD = new RegExp(`(^|[.?!]["'”’]?\\s+)(${QW}\\b[^.?!"\\n]*|(?:When|Where)\\b[^.?!",\\n]*)\\.(?=\\s|"|$)`, 'g');
-const Q_QUOTED = new RegExp(`((?:^|[.?!]["'”’]?\\s+)(?:${QW}|When|Where)\\b[^.?!"\\n]*:\\s*"[^"\\n]*["”])\\s*$`);
+const Q_QUOTED = new RegExp(`((?:^|[.?!]["'”’]?\\s+)(?:${QW}|When|Where)\\b[^.?!"\\n]*:\\s*"[^"\\n]*[.!?]["”])\\s*$`);
 export const asQuestion = (t) => (typeof t === 'string' ? t.replace(Q_WORD, '$1$2?').replace(Q_QUOTED, '$1?') : t);
 
 // Turn one draw's make() output into the engine's problem object.

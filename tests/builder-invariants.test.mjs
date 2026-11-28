@@ -362,6 +362,8 @@ test('asQuestion adds "?" after a closing quote and after a quoted sentence that
   assert.equal(asQuestion('Which word is the conjunction in this sentence: "We ran because it rained."'), 'Which word is the conjunction in this sentence: "We ran because it rained."?');
   assert.equal(asQuestion('Type the missing word in the sentence. "How ___ you?"'), 'Type the missing word in the sentence. "How ___ you?"');
   assert.equal(asQuestion('Choose the word: "Mama is cooking."'), 'Choose the word: "Mama is cooking."');
+  // a quote with no end mark of its own is a punctuation item: no "?" beside it (english7.endmark.mark)
+  assert.equal(asQuestion('Which mark ends this sentence: "Look out, the glass is falling"'), 'Which mark ends this sentence: "Look out, the glass is falling"');
   const bad = allDraws().filter(({ f, p }) => f.subject === 'english' && /(^|[.?!]["”]?\s+)(Which|What|Who|Why|How)\b[^.?!"]*\.$/.test(p.question)).map(({ f, p }) => `${f.id}: ${p.question.slice(-70)}`);
   assert.deepEqual(short(bad), []);
 });
