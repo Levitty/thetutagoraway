@@ -25,17 +25,18 @@ const asFraction = (v) => {
 };
 export const FLOAT = /-?\d+\.\d{7,}(?!\d*(?:\.\.\.|…))/g;
 // Only a floating-point artefact is rewritten, never a value the builder meant (28 Nov 2026: 0.0000047 m in standard form
-// became "0 m", and 0.59595959... became "0.59..."). An artefact is a number within 1e-9 of a decimal of 6 places or fewer
-// that it is not (0.30000000000000004 is 0.3), or a full-length float (15 or more decimals, as JavaScript prints 16 / 3)
+// became "0 m", and 0.59595959... became "0.59..."). An artefact is a number within 1e-12 (relative: a few units in the last place, not a digit a builder wrote) of a decimal of 6 places or fewer
+// that it is not (0.30000000000000004 is 0.3), or a full-length float (15 or more significant digits, as JavaScript prints
+// 16 / 3 or 500 / 9: counting decimals alone missed "55.55555555555556 ml" in g5c.capc.mlscale.step)
 // that is a fraction with a denominator of 12 or less (5 1/3), else rounded to 2 places. Anything else is left as written.
 export const kidNumbers = (t) => t.replace(FLOAT, (s) => {
   const v = Number(s);
   if (!Number.isFinite(v)) return s;
   for (let k = 0; k <= 6; k++) {
     const r = Math.round(v * 10 ** k) / 10 ** k;
-    if (Math.abs(r - v) < 1e-9 * Math.max(1, Math.abs(v)) && Math.abs(r - v) > 0) return String(r);
+    if (Math.abs(r - v) < 1e-12 * Math.max(1, Math.abs(v)) && Math.abs(r - v) > 0) return String(r);
   }
-  if (s.split('.')[1].length < 15) return s;
+  if (s.replace(/^-?[0.]*/, '').replace('.', '').length < 15) return s;
   return asFraction(v) ?? String(Math.round(v * 100) / 100);
 });
 

@@ -291,6 +291,9 @@ test('kidNumbers leaves small and recurring numbers the builder meant, and still
   assert.equal(kidNumbers('2.0000000000000004'), '2');
   assert.equal(kidNumbers('0.7000000000000001 m'), '0.7 m');
   assert.equal(kidNumbers('100 ÷ 7 = 14.285714285714286'), '100 ÷ 7 = 14 2/7');
+  assert.equal(kidNumbers('55.55555555555556 ml'), '55 5/9 ml');   // 14 decimals, 16 digits: still a float
+  assert.equal(kidNumbers('166.66666666666666 ml'), '166 2/3 ml');
+  assert.equal(kidNumbers('123456.7890123 m'), '123456.7890123 m');   // a long number written on purpose is not rounded
 });
 
 const supsToInt = (s) => Number(s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => ({ '⁻': '-' }[c] ?? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))));
