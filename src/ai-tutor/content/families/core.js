@@ -127,7 +127,7 @@ function buildProblem(def, d) {
       solution: { ...base.solution, answer: last.answer } };
   }
   if (m.working) {
-    m.working = withOpening(def.id, d, m.working);   // the false step moves (spot_openings.js)
+    m.working = withOpening(def.id, d, m.working, m.opening);   // the false step moves (spot_openings.js)
     // The frame speaks the family's language: a Kiswahili family (lang: 'sw', or subject 'kiswahili') says "Hatua".
     const sw = def.lang === 'sw' || def.subject === 'kiswahili';
     // m.sentences: the working is a child's separate sentences, not the steps of one solution (the Grade 1-3 kits), so the

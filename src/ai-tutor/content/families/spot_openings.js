@@ -34,7 +34,13 @@ export const OPENINGS = {
   'g7.dec.point-spot': ({ a, b }) => `The calculation is ${a / 10} × ${b}.`,
 };
 /** The working, with the family's true opening line in front of it in about half the draws. */
-export const withOpening = (id, d, working) => {
+// A family whose gen() builds its own numbers (the Grade 5 and 6 kits, g5c.* and g6d.*) gives the line itself as
+// `opening` in what gen() returns. Lines written "Step 1: ..." are renumbered when the opening goes in front.
+const STEP = /^Step \d+:\s*/;
+export const withOpening = (id, d, working, own) => {
   const f = OPENINGS[id];
-  return f && Math.random() < 0.5 ? [{ text: f(d || {}), ok: true }, ...working] : working;
+  const line = own || (f && f(d || {}));
+  if (!line || Math.random() >= 0.5) return working;
+  const all = [{ text: line, ok: true }, ...working];
+  return working.some(s => STEP.test(s.text)) ? all.map((s, i) => ({ ...s, text: `Step ${i + 1}: ${s.text.replace(STEP, '')}` })) : all;
 };
