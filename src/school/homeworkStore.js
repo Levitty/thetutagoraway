@@ -26,7 +26,7 @@ export function supabaseStore(admin) {
       }
     },
     async sittingByCode(code) {
-      const { data } = await admin.from('school_homework_sittings').select('*, school_homework(*, school_doors(id, code, secret, active, results_url))').eq('code', code).maybeSingle();
+      const { data } = await admin.from('school_homework_sittings').select('*, school_homework(*, school_doors(id, code, name, secret, active, results_url))').eq('code', code).maybeSingle();
       if (!data || !data.school_homework?.school_doors?.active) return null;
       const { school_homework: hw, ...sitting } = data;
       const { school_doors: door, ...homework } = hw;
@@ -117,15 +117,34 @@ export function supabaseStore(admin) {
       const l = (data || []).find(x => x.school_doors?.active);
       return l ? { door: { id: l.school_doors.id, code: l.school_doors.code, name: l.school_doors.name }, learner_ref: l.learner_ref } : null;
     },
+    // Learners Tuta says have left (exitDoor.js, migration 20261127_school_learner_exits.sql).
+    async saveExits(doorId, rows) {
+      const at = new Date().toISOString();
+      for (let i = 0; i < rows.length; i += 200) {
+        const { error } = await admin.from('school_learner_exits').upsert(rows.slice(i, i + 200).map(r => ({ door_id: doorId, ...r, recorded_at: at })), { onConflict: 'door_id,learner_ref' });
+        if (error) throw new Error('Not saved');
+      }
+    },
+    async clearExits(doorId, refs) {
+      for (let i = 0; i < refs.length; i += 200) {
+        const { error } = await admin.from('school_learner_exits').delete().eq('door_id', doorId).in('learner_ref', refs.slice(i, i + 200));
+        if (error) throw new Error('Not saved');
+      }
+    },
+    async learnerExit(doorId, ref) {
+      const { data, error } = await admin.from('school_learner_exits').select('reason, left_on').eq('door_id', doorId).eq('learner_ref', ref).maybeSingle();
+      if (error) throw new Error('Not read');
+      return data || null;
+    },
   };
 }
 
 export function memoryStore(doors = [], links = []) {
-  const homework = []; const sittings = []; const tries = []; const evidence = []; const practice = [];
+  const homework = []; const sittings = []; const tries = []; const evidence = []; const practice = []; const exits = [];
   let n = 0;
   const id = () => `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`;
   return {
-    homework, sittings, tries, links, practice,
+    homework, sittings, tries, links, practice, exits,
     async getHomework(doorId, ref) { return homework.find(h => h.door_id === doorId && h.homework_ref === ref) || null; },
     async saveHomework(row) { const h = { id: id(), ...row }; homework.push(h); return h; },
     async sittingsOf(homeworkId) { return sittings.filter(s => s.homework_id === homeworkId).map(s => ({ ...s })).sort((a, b) => a.learner_ref.localeCompare(b.learner_ref)); },
@@ -162,5 +181,10 @@ export function memoryStore(doors = [], links = []) {
       const l = links.find(x => x.parent_id === userId && x.child_id === childId); const d = l && doors.find(x => x.id === l.door_id && x.active !== false);
       return d ? { door: { id: d.id, code: d.code, name: d.name }, learner_ref: l.learner_ref } : null;
     },
+    async saveExits(doorId, rows) {
+      for (const r of rows) { const i = exits.findIndex(x => x.door_id === doorId && x.learner_ref === r.learner_ref); const row = { door_id: doorId, ...r }; if (i >= 0) exits[i] = row; else exits.push(row); }
+    },
+    async clearExits(doorId, refs) { for (let i = exits.length - 1; i >= 0; i--) if (exits[i].door_id === doorId && refs.includes(exits[i].learner_ref)) exits.splice(i, 1); },
+    async learnerExit(doorId, ref) { const e = exits.find(x => x.door_id === doorId && x.learner_ref === ref); return e ? { reason: e.reason, left_on: e.left_on } : null; },
   };
 }

@@ -21,6 +21,8 @@
 //   mark_writing { learner_ref, language, grade, type?, prompt, title?, text } -> { success: true, mock, model, suggestion: { total, level, bands, ... },
 //           attention? }   a SUGGESTED mark for one composition or insha, the teacher marks (12 Nov 2026), see src/school/writingDoor.js.
 //           MOCK unless this function has SCHOOL_WRITING_LIVE=1 and ANTHROPIC_API_KEY (secrets); nothing is stored here
+//   learner_exits { exits: [{ learner_ref, reason?: "left" | "revoked", left_on? }], returned?: [...] } -> { success: true, closed, reopened }
+//           learners who left the school (27 Nov 2026): their learner home and homework links close, see src/school/exitDoor.js
 //   homework_preview, homework_set, homework_status, homework_reopen   homework drawn from the curriculum
 //           families (10 Nov 2026), see src/school/homeworkDoor.js
 //
@@ -37,6 +39,7 @@ import { doorEvidence } from "../src/school/evidenceDoor.js";
 import { doorClassRechecks } from "../src/school/recheckDoor.js";
 import { doorLearnerStates } from "../src/school/statesDoor.js";
 import { doorMarkWriting } from "../src/school/writingDoor.js";
+import { doorLearnerExits } from "../src/school/exitDoor.js";
 import { supabaseStore } from "../src/school/homeworkStore.js";
 
 // The child's link: HOREB's own page, keyed by the sitting's code (public/hw/index.html).
@@ -118,6 +121,11 @@ Deno.serve(async (req) => {
 
   if (p.action === "learner_states") {
     const r = await doorLearnerStates(door, p, { store: supabaseStore(admin), now: () => Date.now() }).catch(() => ({ status: 500, body: { success: false, error: "Not read" } }));
+    return json(r.status, r.body);
+  }
+
+  if (p.action === "learner_exits") {
+    const r = await doorLearnerExits(door, p, { store: supabaseStore(admin) }).catch(() => ({ status: 500, body: { success: false, error: "Not saved" } }));
     return json(r.status, r.body);
   }
 

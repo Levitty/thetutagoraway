@@ -97,8 +97,12 @@
   };
   var foot = '<p class="foot">Questions made for you by HOREB, set by your school.</p>';
 
+  // A learner who left the school: a calm page with the school's words, nothing else.
+  var gone = function (r) { return '<p class="brand">HOREB</p><h1>This link no longer works</h1><p class="lead">' + esc(r.error) + '</p>'; };
+
   var render = function (r) {
     state = r; var v = r.view || {};
+    if (r.left) { app.innerHTML = gone(r); return; }
     if (!r.success) { app.innerHTML = '<p class="brand">HOREB</p><h1>This link does not open</h1><p class="lead err">' + esc(r.error || 'Try again.') + '</p>' + foot; return; }
     if (v.status === 'paper') { app.innerHTML = top(v) + '<h1>' + esc(r.title) + '</h1><p class="lead">This homework is on paper. Your teacher has the worksheet.</p>' + back() + foot; return; }
     if (v.status === 'issued') {
@@ -174,6 +178,7 @@
     var data = fetch(FN, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ action: 'learner_home', link: homeCode }) }).then(function (r) { return r.json(); });
     Promise.all([data, drawn]).then(function (x) {
       var r = x[0];
+      if (r.left) { app.innerHTML = gone(r); return; }
       if (!r.success) { app.innerHTML = '<p class="brand">HOREB</p><h1>This link does not open</h1><p class="lead err">' + esc(r.error || 'Try again.') + '</p>'; return; }
       var st = document.createElement('style'); st.textContent = window.HorebHome.HOME_CSS; document.head.appendChild(st);
       app.innerHTML = window.HorebHome.homeHtml(r.home, { hwBase: '' });

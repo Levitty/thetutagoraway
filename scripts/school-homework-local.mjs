@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { verifyCall, signCall } from '../src/school/schoolDoor.js';
 import { doorHomework, makeCodeFrom } from '../src/school/homeworkDoor.js';
 import { doorEvidence } from '../src/school/evidenceDoor.js';
+import { doorLearnerExits } from '../src/school/exitDoor.js';
 import { learnerHomework } from '../src/school/homeworkLearner.js';
 import { memoryStore } from '../src/school/homeworkStore.js';
 
@@ -24,8 +25,8 @@ const door = { id: 'local-door', code: process.env.HW_DOOR_CODE || 'WSL', name: 
 if (door.secret.length < 40) { console.error('HW_DOOR_SECRET (40+ characters) is needed'); process.exit(1); }
 const file = process.env.HW_STATE || resolve(root, '.school-homework-local.json');
 const store = memoryStore([door]);
-if (existsSync(file)) { const s = JSON.parse(readFileSync(file, 'utf8')); store.homework.push(...s.homework); store.sittings.push(...s.sittings); }
-const keep = () => writeFileSync(file, JSON.stringify({ homework: store.homework, sittings: store.sittings }));
+if (existsSync(file)) { const s = JSON.parse(readFileSync(file, 'utf8')); store.homework.push(...s.homework); store.sittings.push(...s.sittings); store.exits.push(...(s.exits || [])); }
+const keep = () => writeFileSync(file, JSON.stringify({ homework: store.homework, sittings: store.sittings, exits: store.exits }));
 
 const push = async (d, body) => {
   const text = JSON.stringify(body); const time = String(Math.floor(Date.now() / 1000));
@@ -54,7 +55,7 @@ createServer(async (req, res) => {
     if ((req.headers['x-door-code'] || '').toUpperCase() !== door.code) { send(res, 401, { success: false, error: 'Not allowed' }); return; }
     const v = await verifyCall(door.secret, req.headers['x-door-time'], body, req.headers['x-door-sign'], Math.floor(Date.now() / 1000));
     if (!v.ok) { send(res, 401, { success: false, error: 'Not allowed' }); return; }
-    const r = (await doorEvidence(door, p, deps)) || (await doorHomework(door, p, deps));
+    const r = (await doorEvidence(door, p, deps)) || (await doorLearnerExits(door, p, deps)) || (await doorHomework(door, p, deps));
     keep(); console.log(`door ${p.action}: ${r ? r.status : 400}`);
     send(res, r ? r.status : 400, r ? r.body : { success: false, error: 'Unknown action' }); return;
   }
