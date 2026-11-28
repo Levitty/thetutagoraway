@@ -77,6 +77,7 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   };
   const items = (cskill, pool) => pool.map(it => parse(cskill, it));
   const blankOf = (t) => t.includes('___');
+  const noCue = (t) => t.replace(/\s*\([^()]*\)/g, '');
   const fillIn = (text, w) => (blankOf(text) ? text.replace('___', w) : w);
 
   // choose: tap one of up to four options.
@@ -109,20 +110,20 @@ export function kit({ grade, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general = {
   const spot = (pool, { topic, hints }) => (cskill) => {
     const four = shuffle(items(cskill, pool.filter(x => x.length > 2))).slice(0, 4);
     if (four.length < 4) return null;
-    const badAt = randInt(0, 3), bad = four[badAt], [wrong, code] = pick(bad.wrongs);
-    const say = (it, w) => fillIn(it.text, w);
+    const badAt = randInt(0, 3), bad = four[badAt], [wrong, code, why] = pick(bad.wrongs);   // why: the item's own line, else the library's
+    const say = (it, w) => noCue(fillIn(it.text, w));   // what a child wrote has no bracket cue in it
     const working = four.map((it, i) => ({ text: say(it, i === badAt ? wrong : it.right), ok: i !== badAt }));
     if (new Set(working.map(w => w.text)).size !== 4) return null;
     const p = person();
-    return { question: `${p.name} aliandika sentensi nne ${topic}. Moja ina kosa. Ni ipi?`, working, mis: [code],
-      fix: `Kosa liko katika sentensi ya ${badAt + 1}. ${feedbackOf(cskill, code)} ${bad.because}`, steps: [`Sentensi sahihi ni: ${say(bad, bad.right)}`], hints };
+    return { question: `${p.name} aliandika sentensi nne ${topic}. Moja ina kosa. Ni ipi?`, working, sentences: true, mis: [code],
+      fix: `Kosa liko katika sentensi ya ${badAt + 1}. ${why} ${bad.because}`, steps: [`Sentensi sahihi ni: ${say(bad, bad.right)}`], hints };
   };
   const kindOf = (name, tag) => (tag ? `${name}-${tag}` : ({ choose: 'choose', gap: 'type', spot: 'spot' })[name]);
   // The tap family and the typed family share no sentence (even and odd items of the pool), so the two never read alike.
   const half = (pool, r) => pool.filter((_, i) => i % 2 === r);
   const trio = (key, cs, pool, { stem, hints, topic, rungs = [1, 2, 3], thinOk = false, oc = outcomeLetters(cs, 3), gapStem, tag }) => [
     kw({ id: `${key}.choose`, cs, oc: oc[0], form: 'direct', rung: rungs[0], kind: kindOf('choose', tag), gen: choose(half(pool, 0), { stem, hints }) }),
-    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), letters: /tahajia/.test(gapStem || ''), hints }) }),   // a spelling gap: the letters are the cue
+    kw({ id: `${key}.gap`, cs, oc: oc[1], form: 'direct', rung: rungs[1], thinOk, kind: kindOf('gap', tag), gen: gap(half(pool, 1), { ...(gapStem ? { stem: gapStem } : {}), closed: pool.closed, letters: /tahajia/.test(gapStem || ''), hints }) }),   // a spelling gap: the letters are the cue; a closed pool (closedPool) stays typed
     kw({ id: `${key}.spot`, cs, oc: oc[2], form: 'spot', rung: rungs[2], kind: kindOf('spot', tag), gen: spot(pool, { topic, hints }) }),
   ];
   const duo = (key, cs, pool, { stem = 'Chagua sentensi sahihi.', hints, topic, oc = outcomeLetters(cs, 2), tag, rung = 1 }) => [

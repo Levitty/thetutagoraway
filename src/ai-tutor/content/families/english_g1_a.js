@@ -137,7 +137,7 @@ export const FAMILIES = [
   ], gap: [
     ['Juma is my best ___.', 'friend', ['rafiki', 'TW_HOME_WORD'], ['fried', 'TW_SOUND_ALIKE'], 'A friend is someone we like.'],
     ['We walk on the side of the ___.', 'road', ['rod', 'TW_SOUND_ALIKE'], ['barabara', 'TW_HOME_WORD'], 'We walk on the side of the road.'],
-    ['I ___ my food with my sister.', 'share', ['chair', 'TW_SOUND_ALIKE'], ['eat', 'TW_SAME_GROUP'], 'To share is to give some to others.'],
+    ['I ___ my food with my sister. I give her half.', 'share', ['chair', 'TW_SOUND_ALIKE'], ['eat', 'TW_SAME_GROUP'], 'To share is to give some to others.'],
     ['I smell with my ___.', 'nose', ['mouth', 'TW_SAME_GROUP'], ['pua', 'TW_HOME_WORD'], 'We smell with our nose.'],
     ['I have ___ hands.', 'two', ['too', 'TW_SOUND_ALIKE'], ['three', 'TW_SAME_GROUP'], 'We have two hands.'],
     ['Mama calls Baba on the ___.', 'phone', ['simu', 'TW_HOME_WORD'], ['bone', 'TW_SOUND_ALIKE'], 'We call on a phone.'],
@@ -196,7 +196,7 @@ export const FAMILIES = [
     ['Read: "Tim will sleep." Which word has the long ee sound?', 'sleep', ['Tim', 'EA_SHIP_SHEEP'], ['will', 'EA_SHIP_SHEEP'], 'Sleep has the long ee.'],
     ['Read: "We hear a bear near." Which word has the same sound as "chair"?', 'bear', ['hear', 'EA_HAIR_HEAR'], ['near', 'EA_HAIR_HEAR'], 'Bear has the air sound.'],
     ['Read: "Mama sat on a chair." How many beats in "chair"?', '1', ['2', 'EA_TWO_BEATS'], ['3', 'EA_TWO_BEATS'], 'Chair has one beat.'],
-    ['Read: "Lee met Neema." Which word has the sound in "bed"?', 'met', ['Lee', 'EA_BED_BEAD'], ['Neema', 'EA_BED_BEAD'], 'Met has the short e.'],
+    ['Read: "Lee met Pete." Which word has the sound in "bed"?', 'met', ['Lee', 'EA_BED_BEAD'], ['Pete', 'EA_BED_BEAD'], 'Met has the short e.'],
   ] }),
 
   ...S('oo-ay', 'OO_AY', { h: ['Say the word slowly. Listen to the vowel.', 'Book has a short oo. Game has a long a.'], ask: [

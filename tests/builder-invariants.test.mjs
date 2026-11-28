@@ -224,10 +224,11 @@ const TAP_ONLY_GAPS = {
   'kiswahili4.vielezi.gap': 'any adverb fits (haraka, mbio, upesi)',
   'kiswahili5.nomino.pekee.gap': 'any name fits',
   'kiswahili5.nomino.kawaida.gap': 'any noun fits',
-  // Grades 1-3 Kiswahili (kiswahili_lower_kit.js): not yet cued
-  ...Object.fromEntries(['kiswahili1.wingi', 'kiswahili1.huyu', 'kiswahili1.wingi2', 'kiswahili1.angu', 'kiswahili1.kanusha', 'kiswahili1.hiki', 'kiswahili1.vitendo', 'kiswahili1.kinyume',
-    'kiswahili2.nafsi.kitenzi', 'kiswahili2.vifungu.milki', 'kiswahili2.huyo', 'kiswahili2.ako', 'kiswahili2.kanusha', 'kiswahili2.huu', 'kiswahili2.vielezi', 'kiswahili2.kinyume',
-    'kiswahili3.nafsi.kitenzi', 'kiswahili3.yule', 'kiswahili3.wingi4.kitenzi', 'kiswahili3.ake', 'kiswahili3.kanusha', 'kiswahili3.hili', 'kiswahili3.mahali', 'kiswahili3.kinyume'].map(k => [`${k}.gap`, 'lower kit, not yet cued'])),
+  // Grades 1-3 Kiswahili (kiswahili_lower_kit.js): not yet cued (the one-answer frames wingi, wingi2, angu, huyo, ako, yule
+  // and ake are closed pools and typed since 28 Nov 2026)
+  ...Object.fromEntries(['kiswahili1.huyu', 'kiswahili1.kanusha', 'kiswahili1.hiki', 'kiswahili1.vitendo', 'kiswahili1.kinyume',
+    'kiswahili2.nafsi.kitenzi', 'kiswahili2.vifungu.milki', 'kiswahili2.kanusha', 'kiswahili2.huu', 'kiswahili2.vielezi', 'kiswahili2.kinyume',
+    'kiswahili3.nafsi.kitenzi', 'kiswahili3.wingi4.kitenzi', 'kiswahili3.kanusha', 'kiswahili3.hili', 'kiswahili3.mahali', 'kiswahili3.kinyume'].map(k => [`${k}.gap`, 'lower kit, not yet cued'])),
 };
 const gapDraws = () => allDraws().filter(({ f, p }) => LANG.has(f.subject) && f.kind === 'type' && /___/.test(p.question));
 

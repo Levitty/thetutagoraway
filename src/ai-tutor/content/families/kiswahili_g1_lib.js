@@ -16,6 +16,7 @@ const VOWEL = 'Sikiliza irabu tena: usiongeze wala usipunguze irabu katika neno.
 const NGAPOS = 'Kibainishi huwekwa pale tu sauti ng\' inaposikika, kama ng\'ombe.';
 const JOIN = 'Angalia neno moja na maneno mawili: "kwa sababu" ni maneno mawili, "ninanawa" ni neno moja.';
 const MIX = 'Kifungu cha Kiswahili hutumia maneno ya Kiswahili tu, si ya Kiingereza.';
+const GUESS = 'Tabiri kwa kutumia dalili za kifungu.';
 const general = {
   M1_TAH_MT_T6: MT, M1_TAH_MT_T7: MT, M1_TAH_MT_T8: MT, M1_TAH_NASAL_T6: NASAL, M1_TAH_NASAL_T7: NASAL, M1_TAH_NASAL_T8: NASAL,
   M1_TAH_VOWEL_T6: VOWEL, M1_TAH_VOWEL_T7: VOWEL, M1_TAH_VOWEL_T8: VOWEL, M1_TAH_NGAPOS_T6: NGAPOS, M1_TAH_NGAPOS_T7: NGAPOS, M1_TAH_NGAPOS_T8: NGAPOS,
@@ -29,5 +30,7 @@ const general = {
   M1_UNG_ORDER_T4: 'Andika silabi kwa mpangilio unaozisikia: ya kwanza kwanza.',
   M1_UNG_DROP_T4: 'Kila silabi huishia kwa irabu; usiiache.',
   M1_UNG_GAPS_T4: 'Herufi za neno moja hukaa pamoja, bila nafasi katikati.',
+  // no passage has a picture: predict from the text (blind reviews, Kiswahili G1-G3, 28 Nov 2026)
+  M1_UFM_GUESS_T7: GUESS, M1_UFM_GUESS_T9: GUESS,
 };
 export const { kw, feedbackOf, mc, choose, gap, spot, trio, duo, one, order, reading, readChoose, readType, outcomeLetters } = kit({ grade: 1, SKILLS, OUTCOMES, MIS_FEEDBACK, SIGNED, general });

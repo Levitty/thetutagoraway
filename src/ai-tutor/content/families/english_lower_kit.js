@@ -25,6 +25,9 @@ export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i >
 const blankOf = (t) => t.includes('___');
 const fillIn = (text, w) => text.replace('___', w);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The jumbled-letter cue of a typed answer, word by word: "a lot of" shows "a / t, l, o / f, o", never a space jumbled in
+// among the letters (blind review, English G3 quantifiers, 28 Nov 2026).
+export const wordsCue = (right) => String(right).trim().split(/\s+/).map(letterCue).join(' / ');
 
 export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const code = (c) => (/^M\d_/.test(c) ? c : `M${grade}_${c}`);
@@ -59,10 +62,19 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const steps = (it) => [it.because, `The answer is "${it.right}".`];
 
   // a tap question: up to three options
-  // lead: words put before a question that starts "Read:" (the in-text family reads a sentence first, then asks)
+  // lead: the in-text family puts a lead before a question that starts "Read:" (it reads a sentence first, then asks).
+  // "then find the answer in it" only when the answer is written there: a prediction, a feeling, a word's meaning or a
+  // lesson is not, so those read "Read this sentence:" (blind reviews, English G1-G3, 28 Nov 2026).
+  const readLead = (text, right) => {
+    const said = (text.match(/^Read: "([^"]*)"/) || [, ''])[1];
+    const many = said.split(/(?<=[.!?])\s+(?=\S)/).length > 1;
+    const word = String(right).trim().replace(/[.!?]+$/, '');
+    const inIt = word && new RegExp(`(^|[^A-Za-z'])${esc(word)}([^A-Za-z']|$)`, 'i').test(said);
+    return `Read ${many ? 'these sentences' : 'this sentence'}${inIt ? `, then find the answer in ${many ? 'them' : 'it'}` : ''}:`;
+  };
   const choose = (pool, { stem, hints, lead }) => (cskill) => {
     const it = pick(pool.map(x => parse(cskill, x)));
-    if (lead && it.text.startsWith('Read: ')) it.text = `${lead} ${it.text.slice(6)}`;
+    if (lead && it.text.startsWith('Read: ')) it.text = `${readLead(it.text, it.right)} ${it.text.slice(6)}`;
     const options = choices(it.right, shuffle(it.wrongs).slice(0, 2));
     if (!options) return null;
     return { question: blankOf(it.text) ? `${stem} "${it.text}"` : it.text, options, instruction: 'Choose the best answer.', hints, steps: steps(it) };
@@ -71,11 +83,13 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   // cue of its own shows the word's letters, jumbled: the child spells a known word, never guesses which word (gap_cue.js).
   const typed = (pool, { hints }) => (cskill) => {
     const raw = pick(pool.map(x => parse(cskill, x)));
-    const it = hasCue(raw) ? raw : { ...raw, cue: letterCue(raw.right) };
+    const it = hasCue(raw) ? raw : { ...raw, cue: wordsCue(raw.right) };
+    const n = it.right.trim().split(/\s+/).length;   // "a lot of": three words, each jumbled on its own
+    const what = n > 1 ? `the ${['', 'one', 'two', 'three', 'four', 'five'][n] || n} missing words` : 'the one missing word';
     const names = (h) => it.right.length >= 3 && new RegExp(`(^|[^A-Za-z])${esc(it.right)}([^A-Za-z]|$)`, 'i').test(h);
     const safe = [...hints, 'Look at the words around the gap.', 'Try each word you know in the gap. Which one fits?', 'Say the sentence out loud, then fill the gap.'].filter(h => !names(h)).slice(0, 2);
-    return { question: `Spell it yourself. Type the one missing word into the box below, then press check. "${showCue(it)}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
-      instruction: 'Type your answer.', hints: [...safe, `The word starts with "${it.right[0]}".`], steps: steps(it), chk: (a) => String(a) === it.right };
+    return { question: `Spell it yourself. Type ${what} into the box below, then press check. "${showCue(it)}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
+      instruction: 'Type your answer.', hints: [...safe, `The ${n > 1 ? 'first word' : 'word'} starts with "${it.right[0]}".`], steps: steps(it), chk: (a) => String(a) === it.right };
   };
   // three short sentences by a child, one with the mistake
   const spot = (pool, { topic, hints }) => (cskill) => {
@@ -83,9 +97,10 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
     if (three.length < 3) return null;
     const at = randInt(0, 2), bad = three[at], [wrong, mis, why] = pick(bad.wrongs);
     const p = person();
-    return { question: `${p.name} wrote three sentences ${topic}. One of them has a mistake. Which one?`,
-      working: three.map((it, i) => ({ text: fillIn(it.text, i === at ? wrong : it.right), ok: i !== at })), mis: [mis],
-      fix: `Sentence ${at + 1} has the mistake. ${why} ${bad.because}`, steps: [`The correct sentence is: ${fillIn(bad.text, bad.right)}`], hints };
+    const say = (it, w) => fillIn(it.text, w).replace(/\s*\([^()]*\)/g, '');   // what a child wrote has no bracket cue in it
+    return { question: `${p.name} wrote three sentences ${topic.replace(/\{her\}/g, p.her)}. One of them has a mistake. Which one?`,
+      working: three.map((it, i) => ({ text: say(it, i === at ? wrong : it.right), ok: i !== at })), sentences: true, mis: [mis],
+      fix: `Sentence ${at + 1} has the mistake. ${why} ${bad.because}`, steps: [`The correct sentence is: ${say(bad, bad.right)}`], hints };
   };
 
   const fam = (id, cskill, kind, form, rung, gen, oi, extra = {}) => {
@@ -100,13 +115,15 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const S = (key, skillId, { h, ask, text, gap, stem = 'Which word fits in the gap?', topic = '', typed: withTyped = false, spot: withSpot = grade >= 2 }) => {
     const cskill = skillCode(skillId);
     if (!h || h.length < 2) throw new Error(`${skillId}: two hints`);
+    // the person who wrote the sentences is a boy or a girl: a topic says {her} (his or her), never her or his
+    if (/\b(her|his|she|he)\b/i.test(topic)) throw new Error(`${skillId}: the spot topic "${topic}" names a pronoun; write {her}`);
     for (const pool of [ask, text, gap].filter(Boolean)) { if (pool.length < 5) throw new Error(`${skillId}: a pool needs at least five items`); pool.forEach(x => parse(cskill, x)); }
     if (gap) for (const it of gap) if (!blankOf(it[0])) throw new Error(`${skillId}: gap item with no ___: ${it[0]}`);
     const id = (s) => `english${grade}.${key}.${s}`;
     const out = [];
     let oi = 0;
     if (ask) out.push(fam(id('choose'), cskill, 'choose', 'direct', 1, choose(ask, { stem, hints: h }), oi++));
-    if (text) out.push(fam(id('text'), cskill, 'in-text', 'word', 2, choose(text, { stem, hints: h, lead: 'Read this sentence, then find the answer in it:' }), oi++));
+    if (text) out.push(fam(id('text'), cskill, 'in-text', 'word', 2, choose(text, { stem, hints: h, lead: true }), oi++));
     if (gap) {
       out.push(fam(id('gap'), cskill, 'gap-choose', 'direct', ask ? 2 : 1, choose(gap, { stem, hints: h }), oi++));
       if (withTyped) out.push(fam(id('type'), cskill, 'type', 'direct', 2, typed(gap, { hints: h }), oi++, { thinOk: true }));

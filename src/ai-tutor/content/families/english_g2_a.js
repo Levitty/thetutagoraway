@@ -35,7 +35,7 @@ export const FAMILIES = [
     ['Mama asked me to ___ the floor.', 'sweep', ['sleep', 'TW_SOUND_ALIKE'], ['cook', 'TW_SAME_GROUP'], 'We sweep the floor.'],
     ['Throw the ___ in the bin.', 'litter', ['letter', 'TW_SOUND_ALIKE'], ['takataka', 'TW_HOME_WORD'], 'Litter goes in the bin.'],
     ['Turn ___ at the gate. Do not go right.', 'left', ['lift', 'TW_SOUND_ALIKE'], ['up', 'TW_SAME_GROUP'], 'Not right, so left.'],
-    ['The ___ sells sugar and salt.', 'shopkeeper', ['shop', 'TW_PERSON_THING'], ['teacher', 'TW_SAME_GROUP'], 'A shopkeeper sells things.'],
+    ['The ___ in the shop sells sugar and salt.', 'shopkeeper', ['shop', 'TW_PERSON_THING'], ['teacher', 'TW_SAME_GROUP'], 'A shopkeeper sells things.'],
     ['After school I do my ___ at home.', 'chores', ['chairs', 'TW_SOUND_ALIKE'], ['kazi', 'TW_HOME_WORD'], 'Chores are jobs at home.'],
     ['Ali stayed home because he was ___.', 'sick', ['sock', 'TW_SOUND_ALIKE'], ['mgonjwa', 'TW_HOME_WORD'], 'He stayed home because he was sick.'],
   ] }),
@@ -175,17 +175,17 @@ export const FAMILIES = [
     ['Read: "The noise woke the dog." Which word has the oi sound?', 'noise', ['woke', 'OI_O'], ['dog', 'OI_O'], 'Noise has the oi sound.'],
   ] }),
 
-  ...S('fr-ow-or', 'FR_OW_OR_SCHWA', { h: ['Say the word slowly. Listen to the sounds.', 'Ow says ow, as in cow. Or says aw, as in forest.'], ask: [
+  ...S('fr-ow-or', 'FR_OW_OR_SCHWA', { h: ['Say the word slowly. Listen to the sounds.', 'Ow says ow, as in cow. Or says aw, as in fort.'], ask: [
     ['Which word has the ow sound, like cow?', 'town', ['tone', 'OW_O'], ['top', 'OW_O'], 'Town has the ow sound.'],
     ['Which word has the same sound as "flower"?', 'shower', ['show', 'OW_O'], ['shop', 'OW_O'], 'Flower and shower have the ow sound.'],
-    ['Which word has the or sound, like forest?', 'port', ['pot', 'OR_SHORT_O'], ['pop', 'OR_SHORT_O'], 'Port has the or sound.'],
+    ['Which word has the or sound, like fort?', 'port', ['pot', 'OR_SHORT_O'], ['pop', 'OR_SHORT_O'], 'Port has the or sound.'],
     ['Which word has the same sound as "warm"?', 'storm', ['stop', 'OR_SHORT_O'], ['sock', 'OR_SHORT_O'], 'Warm and storm have the or sound.'],
     ['Which word starts with fr, like fruit?', 'free', ['flee', 'FR_FL'], ['flag', 'FR_FL'], 'Free starts with fr.'],
     ['Which part of "water" is weak and quick?', 'ter', ['wa', 'ER_END_FULL'], ['w', 'ER_END_FULL'], 'The end of water is weak: wa-tuh.'],
   ], text: [
     ['Read: "Tom\'s cow is slow." Which word has the ow sound, as in "now"?', 'cow', ['slow', 'OW_O'], ["Tom's", 'OW_O'], 'Cow has the ow sound.'],
     ['Read: "Frank found a flower." Which word starts with fr?', 'Frank', ['flower', 'FR_FL'], ['found', 'FR_FL'], 'Frank starts with fr.'],
-    ['Read: "Dot put the pot in the forest." Which word has the or sound?', 'forest', ['pot', 'OR_SHORT_O'], ['Dot', 'OR_SHORT_O'], 'Forest has the or sound.'],
+    ['Read: "Dot put the pot by the fort." Which word has the or sound?', 'fort', ['pot', 'OR_SHORT_O'], ['Dot', 'OR_SHORT_O'], 'Fort has the or sound.'],
     ['Read: "Mama gave the plant water." Which word ends with a weak uh sound?', 'water', ['plant', 'ER_END_FULL'], ['gave', 'ER_END_FULL'], 'Water ends with a weak uh.'],
     ['Read: "Flora ate fresh fish." Which word starts with fr?', 'fresh', ['Flora', 'FR_FL'], ['fish', 'FR_FL'], 'Fresh starts with fr.'],
   ] }),

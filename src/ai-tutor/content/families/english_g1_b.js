@@ -182,11 +182,11 @@ export const FAMILIES = [
     ['It is raining hard. Where should children play?', 'inside', ['outside', 'PP_IN_INSIDE'], ['on the roof', 'PP_IN_ON'], 'In the rain we play inside.'],
   ], gap: [
     ['It is raining. Let us play ___.', 'inside', ['outside', 'PP_IN_INSIDE'], ['on', 'PP_IN_ON'], 'In the rain we play inside.'],
-    ['Stand ___ the line, at the back.', 'behind', ['under', 'PP_UNDER_BEHIND'], ['in', 'PP_IN_ON'], 'At the back is behind.'],
+    ['Juma is first in the line. Stand ___ him.', 'behind', ['under', 'PP_UNDER_BEHIND'], ['in', 'PP_IN_ON'], 'Juma is at the front, so you stand behind him.'],
     ['The fish swim ___ the water.', 'in', ['on', 'PP_IN_ON'], ['behind', 'PP_UNDER_BEHIND'], 'Fish swim in water.'],
     ['The ball rolled ___ the bed. I cannot see it.', 'under', ['on', 'PP_IN_ON'], ['between', 'PP_BETWEEN_ONE'], 'Below the bed is under.'],
     ['Juma sits ___ Amina and Otieno.', 'between', ['behind', 'PP_UNDER_BEHIND'], ['in', 'PP_IN_ON'], 'In the middle of two is between.'],
-    ['The sky is blue and dry. Let us play ___.', 'outside', ['inside', 'PP_IN_INSIDE'], ['between', 'PP_BETWEEN_ONE'], 'On a dry day we can play outside.'],
+    ['The sun is out and it is dry. Let us play ___.', 'outside', ['inside', 'PP_IN_INSIDE'], ['between', 'PP_BETWEEN_ONE'], 'On a dry day we can play outside.'],
   ] }),
 
   ...S('adjectives', 'ADJECTIVES', { h: ['A describing word tells what something is like.', 'It comes before the thing: a red ball. It has no -s.'], ask: [
@@ -245,7 +245,7 @@ export const FAMILIES = [
   ], gap: [
     ['Come ___ and sit by me.', 'here', ['there', 'AP_HERE_THERE'], ['up', 'AP_UP_DOWN'], 'By me is here.'],
     ['The goats sleep ___ the shed at night.', 'inside', ['outside', 'AP_INSIDE_OUTSIDE'], ['up', 'AP_UP_DOWN'], 'At night goats sleep inside.'],
-    ['The cat climbed ___ the tree.', 'up', ['down', 'AP_UP_DOWN'], ['here', 'AP_HERE_THERE'], 'We climb up a tree.'],
+    ['The cat climbed ___ to the top of the tree.', 'up', ['down', 'AP_UP_DOWN'], ['here', 'AP_HERE_THERE'], 'We climb up a tree.'],
     ['The shop is ___. We walk for one hour.', 'far', ['near', 'AP_NEAR_FAR'], ['here', 'AP_HERE_THERE'], 'One hour of walking is far.'],
     ['The shop is ___. We walk for one minute.', 'near', ['far', 'AP_NEAR_FAR'], ['up', 'AP_UP_DOWN'], 'One minute of walking is near.'],
     ['The ball fell ___ from the roof.', 'down', ['up', 'AP_UP_DOWN'], ['near', 'AP_NEAR_FAR'], 'Falling goes down.'],
@@ -262,7 +262,7 @@ export const FAMILIES = [
     ['"___ A big fish!" said Kip.', 'Wow!', ['Ouch!', 'SU_OUCH'], ['Kumbe!', 'SU_HOME_WORD'], 'Kip is surprised: Wow!'],
     ['"___ You are here!" said Mama.', 'Oh!', ['Oh no!', 'SU_SAD'], ['Ouch!', 'SU_OUCH'], 'Mama is surprised: Oh!'],
     ['"___ What a tall tree!" said Amina.', 'Wow!', ['Kumbe!', 'SU_HOME_WORD'], ['Alas!', 'SU_SAD'], 'Amina is surprised: Wow!'],
-    ['"___ The tap has water today!" said Juma.', 'Oh!', ['Ouch!', 'SU_OUCH'], ['Alas!', 'SU_SAD'], 'Juma is surprised: Oh!'],
+    ['"___ The new swing is ready!" said Juma.', 'Oh!', ['Ouch!', 'SU_OUCH'], ['Alas!', 'SU_SAD'], 'Juma is surprised: Oh!'],
     ['"___ So many birds!" said Grandpa.', 'Wow!', ['Oh no!', 'SU_SAD'], ['Kumbe!', 'SU_HOME_WORD'], 'Grandpa is surprised: Wow!'],
   ] }),
 ];

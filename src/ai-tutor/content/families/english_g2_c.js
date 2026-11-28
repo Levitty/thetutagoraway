@@ -158,7 +158,7 @@ export const FAMILIES = [
     ['Which letter is tall: a, k or n?', 'k', ['a', 'AS_WHICH'], ['n', 'AS_WHICH'], 'k reaches up.'],
     ['Which letter is tall: o, d or e?', 'd', ['o', 'AS_WHICH'], ['e', 'AS_WHICH'], 'd reaches up.'],
     ['In "hat", how tall are h and t?', 'taller than a', ['the same as a', 'AS_SHORT'], ['written as capitals', 'AS_CAPITAL'], 'h and t reach up higher than a.'],
-    ['Which way is "bed" written right in a sentence?', 'bed', ['Bed', 'AS_CAPITAL'], ['BeD', 'AS_CAPITAL'], 'We do not use capitals to make letters tall.'],
+    ['Which way is "bed" written right in the middle of a sentence?', 'bed', ['Bed', 'AS_CAPITAL'], ['BeD', 'AS_CAPITAL'], 'We do not use capitals to make letters tall.'],
     ['How tall is t next to l in "little"?', 'a bit shorter than l', ['as tall as l', 'AS_T_LIKE_L'], ['as short as i', 'AS_SHORT'], 't is tall, but a little shorter than l.'],
     ['Which letters reach up tall?', 'b, d, f, h, k, l and t', ['a, c, e, o and s', 'AS_WHICH'], ['g, j, p, q and y', 'AS_WHICH'], 'b, d, f, h, k, l and t reach up.'],
   ], text: [
@@ -183,7 +183,7 @@ export const FAMILIES = [
     ['Kamau wrote: "Wego toschool." What is wrong?', 'the spaces are wrong', ['nothing is wrong', 'HA_NO_SPACE'], ['it needs darker letters', 'HA_DARK'], 'We go to school has four words.'],
   ] }),
 
-  ...S('gl-y-words', 'GL_Y_WORDS', { h: ['Say the word slowly and write each sound.', 'Gl has g and l together. Y at the end says ee.'], typed: true, topic: 'about the months', gap: [
+  ...S('gl-y-words', 'GL_Y_WORDS', { h: ['Say the word slowly and write each sound.', 'Gl has g and l together. Y at the end says ee.'], typed: true, topic: 'about everyday things', gap: [
     ['Today is hot and ___.', 'sunny', ['sunni', 'GY_IE_FOR_Y'], ['sunnie', 'GY_IE_FOR_Y'], 'Sunny ends with y.'],
     ['I am ___ to see you.', 'glad', ['grad', 'GY_GR_FOR_GL'], ['gulad', 'GY_EXTRA_VOWEL'], 'Glad starts with gl.'],
     ['Stick the paper with ___.', 'glue', ['grue', 'GY_GR_FOR_GL'], ['gulue', 'GY_EXTRA_VOWEL'], 'Glue starts with gl.'],
@@ -193,7 +193,7 @@ export const FAMILIES = [
     ['The baby is ___ and wants to sleep.', 'sleepy', ['sleepi', 'GY_IE_FOR_Y'], ['sleepie', 'GY_IE_FOR_Y'], 'Sleepy ends with y.'],
   ] }),
 
-  ...S('plurals', 'IRREGULAR_PLURALS', { h: ['Is it one or more than one?', 'Some words change for more than one: child, children; tooth, teeth. Sheep stays sheep.'], typed: true, topic: 'about shopping', gap: [
+  ...S('plurals', 'IRREGULAR_PLURALS', { h: ['Is it one or more than one?', 'Some words change for more than one: child, children; tooth, teeth. Sheep stays sheep.'], typed: true, topic: 'about people and things', gap: [
     ['The ___ are buying sweets.', 'children', ['childs', 'PL_CHILDS'], ['childrens', 'PL_FEETS'], 'More than one child are children.'],
     ['Wash your ___ before bed.', 'feet', ['feets', 'PL_FEETS'], ['foots', 'PL_CHILDS'], 'More than one foot are feet.'],
     ['The shopkeeper sold three ___.', 'sheep', ['sheeps', 'PL_SHEEPS'], ['sheepes', 'PL_SHEEPS'], 'Sheep stays the same.'],
@@ -203,7 +203,7 @@ export const FAMILIES = [
     ['One ___ bought a pencil.', 'child', ['children', 'PL_ONE_TEETH'], ['childs', 'PL_CHILDS'], 'One is child.'],
   ] }),
 
-  ...S('spell-words', 'SPELL_GRADE_WORDS', { h: ['Say the word slowly. Picture how it looks.', 'Some words are not spelt the way they sound.'], typed: true, topic: 'about shopping', gap: [
+  ...S('spell-words', 'SPELL_GRADE_WORDS', { h: ['Say the word slowly. Picture how it looks.', 'Some words are not spelt the way they sound.'], typed: true, topic: 'about everyday things', gap: [
     ['I save my ___ in a tin.', 'money', ['mani', 'SG_SOUND'], ['mony', 'SG_DROP_LETTER'], 'Money: m-o-n-e-y.'],
     ['We grow sukuma in the ___.', 'garden', ['gardn', 'SG_DROP_LETTER'], ['gaden', 'SG_DROP_LETTER'], 'Garden: g-a-r-d-e-n.'],
     ['Mama ___ hello to the teacher.', 'said', ['siad', 'SG_SWAP'], ['sed', 'SG_SOUND'], 'Said: s-a-i-d.'],
@@ -214,7 +214,7 @@ export const FAMILIES = [
     ['My ___ is Juma.', 'friend', ['freind', 'SG_SWAP'], ['frend', 'SG_DROP_LETTER'], 'Friend: f-r-i-e-n-d.'],
   ] }),
 
-  ...S('spell-th-wh', 'SPELL_TH_WH_TW_EAR', { h: ['Say the word slowly and write each sound.', 'Write th, not t or d. Write wh, not w. Ear says eer.'], typed: true, topic: 'about the garden', gap: [
+  ...S('spell-th-wh', 'SPELL_TH_WH_TW_EAR', { h: ['Say the word slowly and write each sound.', 'Write th, not t or d. Write wh, not w. Ear says eer.'], typed: true, topic: 'about everyday things', gap: [
     ['A rose has a sharp ___.', 'thorn', ['torn', 'SWT_TH_T'], ['dorn', 'SWT_TH_T'], 'Thorn starts with th.'],
     ['The car has a flat ___.', 'wheel', ['weel', 'SWT_WH_W'], ['heel', 'SWT_WH_W'], 'Wheel starts with wh.'],
     ['A small ___ fell from the tree.', 'twig', ['tuig', 'SWT_TW_TU'], ['tuwig', 'SWT_TW_TU'], 'Twig starts with tw.'],
@@ -225,7 +225,7 @@ export const FAMILIES = [
     ['I can ___ the birds sing.', 'hear', ['hia', 'SWT_EAR_IA'], ['hiar', 'SWT_EAR_IA'], 'Hear has ear.'],
   ] }),
 
-  ...S('spell-nk-nd-ar', 'SPELL_NK_ND_AR', { h: ['Say the word slowly. Write both letters at the end.', 'Nk ends with k. Ar is written a and r.'], typed: true, topic: 'about an accident', gap: [
+  ...S('spell-nk-nd-ar', 'SPELL_NK_ND_AR', { h: ['Say the word slowly. Write both letters at the end.', 'Nk ends with k. Ar is written a and r.'], typed: true, topic: 'about home and play', gap: [
     ['My dress is ___.', 'pink', ['ping', 'SNA_NK_NG'], ['pingk', 'SNA_NK_NG'], 'Pink ends with nk.'],
     ['Raise your ___.', 'hand', ['han', 'SNA_ND_N'], ['hant', 'SNA_ND_N'], 'Hand ends with nd.'],
     ['Baba drives a ___.', 'car', ['ca', 'SNA_AR_A'], ['caa', 'SNA_AR_AA'], 'Car ends with ar.'],
@@ -236,7 +236,7 @@ export const FAMILIES = [
     ['Please ___ some water.', 'drink', ['dring', 'SNA_NK_NG'], ['dringk', 'SNA_NK_NG'], 'Drink ends with nk.'],
   ] }),
 
-  ...S('spell-vowel-teams', 'SPELL_VOWEL_TEAMS', { h: ['Say the word slowly. Is the vowel long?', 'A long vowel often needs two letters: read, board. Br has an r.'], typed: true, topic: 'about the classroom', gap: [
+  ...S('spell-vowel-teams', 'SPELL_VOWEL_TEAMS', { h: ['Say the word slowly. Is the vowel long?', 'A long vowel often needs two letters: read, board. Br has an r.'], typed: true, topic: 'about everyday things', gap: [
     ['I like to ___ books.', 'read', ['red', 'SVT_ONE_LETTER'], ['rid', 'SVT_ONE_LETTER'], 'Read has ea.'],
     ['___ your teeth every morning.', 'Brush', ['Blush', 'SVT_BR_BL'], ['Bush', 'SVT_BR_BL'], 'Brush starts with br.'],
     ['Our ___ is kind.', 'teacher', ['ticha', 'SVT_ER_A'], ['teacha', 'SVT_ER_A'], 'Teacher ends with er.'],
@@ -276,7 +276,7 @@ export const FAMILIES = [
     ['Which warning about the dog is written right?', 'Watch out for the dog!', ['Watch out for the dog.', 'XM_NONE'], ['Watch! out for the dog.', 'XM_MIDDLE'], 'A warning ends with !'],
   ] }),
 
-  ...S('picture-names', 'PICTURE_NAMES', { h: ['Think of the English name of the thing.', 'One thing has one name, spelt the way it is written.'], typed: true, topic: 'about technology', ask: [
+  ...S('picture-names', 'PICTURE_NAMES', { h: ['Think of the English name of the thing.', 'One thing has one name, spelt the way it is written.'], typed: true, topic: 'about things we use', ask: [
     ['We listen to music and news on it. What is it called in English?', 'radio', ['redio', 'PN_HOME_WORD'], ['radios', 'PN_PLURAL'], 'Its English name is radio.'],
     ['A picture shows a phone on a table. What is the picture of?', 'a phone', ['a table', 'PN_NEAR'], ['simu', 'PN_HOME_WORD'], 'The picture is of the phone.'],
     ['A picture shows one computer. Which name is written right?', 'computer', ['kompyuta', 'PN_SOUND'], ['computers', 'PN_PLURAL'], 'One computer, spelt c-o-m-p-u-t-e-r.'],
