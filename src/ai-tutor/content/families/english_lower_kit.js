@@ -25,6 +25,9 @@ export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i >
 const blankOf = (t) => t.includes('___');
 const fillIn = (text, w) => text.replace('___', w);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The jumbled-letter cue of a typed answer, word by word: "a lot of" shows "a / t, l, o / f, o", never a space jumbled in
+// among the letters (blind review, English G3 quantifiers, 28 Nov 2026).
+export const wordsCue = (right) => String(right).trim().split(/\s+/).map(letterCue).join(' / ');
 
 export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const code = (c) => (/^M\d_/.test(c) ? c : `M${grade}_${c}`);
@@ -71,11 +74,13 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   // cue of its own shows the word's letters, jumbled: the child spells a known word, never guesses which word (gap_cue.js).
   const typed = (pool, { hints }) => (cskill) => {
     const raw = pick(pool.map(x => parse(cskill, x)));
-    const it = hasCue(raw) ? raw : { ...raw, cue: letterCue(raw.right) };
+    const it = hasCue(raw) ? raw : { ...raw, cue: wordsCue(raw.right) };
+    const n = it.right.trim().split(/\s+/).length;   // "a lot of": three words, each jumbled on its own
+    const what = n > 1 ? `the ${['', 'one', 'two', 'three', 'four', 'five'][n] || n} missing words` : 'the one missing word';
     const names = (h) => it.right.length >= 3 && new RegExp(`(^|[^A-Za-z])${esc(it.right)}([^A-Za-z]|$)`, 'i').test(h);
     const safe = [...hints, 'Look at the words around the gap.', 'Try each word you know in the gap. Which one fits?', 'Say the sentence out loud, then fill the gap.'].filter(h => !names(h)).slice(0, 2);
-    return { question: `Spell it yourself. Type the one missing word into the box below, then press check. "${showCue(it)}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
-      instruction: 'Type your answer.', hints: [...safe, `The word starts with "${it.right[0]}".`], steps: steps(it), chk: (a) => String(a) === it.right };
+    return { question: `Spell it yourself. Type ${what} into the box below, then press check. "${showCue(it)}"`, answer: it.right, accepts: [], wrong: it.wrongs.map(([w, mis, why]) => [w, why, mis]),
+      instruction: 'Type your answer.', hints: [...safe, `The ${n > 1 ? 'first word' : 'word'} starts with "${it.right[0]}".`], steps: steps(it), chk: (a) => String(a) === it.right };
   };
   // three short sentences by a child, one with the mistake
   const spot = (pool, { topic, hints }) => (cskill) => {

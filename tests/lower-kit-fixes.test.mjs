@@ -49,3 +49,24 @@ test('fix 1: every library line of every English G1-3 family fits every item it 
   }
   assert.deepEqual([...bad.values()].slice(0, 20), [], `${bad.size} library lines name words that are not in the item`);
 });
+
+// ---- 2. A several-word typed answer is jumbled word by word, spaces kept
+test('fix 2: a several-word typed answer shows each word jumbled on its own (English G1-3)', async () => {
+  const { wordsCue } = await import('../src/ai-tutor/content/families/english_lower_kit.js');
+  const c = wordsCue('a lot of').split(' / ');
+  assert.equal(c.length, 3);
+  assert.equal(c[0], 'a');
+  assert.deepEqual(c[1].split(', ').sort(), ['l', 'o', 't']);
+  let several = 0;
+  for (const def of ENGLISH.filter(d => d.kind === 'type')) for (const m of draws(def, 60)) {
+    const cue = (m.question.match(/___ \(([^()]*)\)/) || [])[1];
+    assert.ok(!/,\s+,/.test(m.question), `${def.id}: a space jumbled among the letters: ${m.question}`);
+    if (!/\s/.test(m.answer)) { assert.match(m.question, /the one missing word/, def.id); continue; }
+    several++;
+    assert.match(m.question, new RegExp(`the (two|three|four|five) missing words`), def.id);
+    if (!cue) continue;   // the item has its own cue
+    const words = cue.split(' / ').map(w => w.split(', ').sort().join(''));
+    assert.deepEqual(words, m.answer.split(' ').map(w => [...w].sort().join('')), `${def.id}: ${m.question}`);
+  }
+  assert.ok(several > 0, 'no several-word typed answer drawn (english3.quantifiers.type has a lot of, a few)');
+});
