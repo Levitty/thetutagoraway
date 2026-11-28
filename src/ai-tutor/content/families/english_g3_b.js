@@ -8,7 +8,7 @@ import { S } from './english_g3_lib.js';
 
 
 export const FAMILIES = [
-  ...S('be', 'VERB_TO_BE', { h: ['Is it one person or more than one? Is it now or in the past?', 'I am, he is, they are. In the past: I was, we were.'], typed: true, topic: 'about her family', ask: [
+  ...S('be', 'VERB_TO_BE', { h: ['Is it one person or more than one? Is it now or in the past?', 'I am, he is, they are. In the past: I was, we were.'], typed: true, topic: 'about yesterday and today', ask: [
     ['Which sentence about Mama is right?', 'My mother is a teacher.', ['My mother a teacher.', 'BE_DROPPED'], ['My mother are a teacher.', 'BE_CHILDREN_IS'], 'Mother is one person, so we need is.'],
     ['Which sentence about us is right?', 'We are happy today.', ['We happy today.', 'BE_DROPPED'], ['We was happy today.', 'BE_WE_WAS'], 'We goes with are today.'],
     ['Which sentence about Juma is right?', 'Juma was late yesterday.', ['Juma late yesterday.', 'BE_DROPPED'], ['Juma is late yesterday.', 'BE_TIME'], 'Yesterday is past, so Juma was late.'],
@@ -33,7 +33,7 @@ export const FAMILIES = [
     ['Every day you ___ your work well.', 'do', ['does', 'DO_I_DOES'], ['did', 'DO_DOES_PAST'], 'You goes with do.'],
   ] }),
 
-  ...S('have', 'VERB_TO_HAVE', { h: ['Who has it? Is it now or in the past?', 'He, she and it take has. I, you, we and they take have. Had is for the past.'], typed: true, topic: 'about her friends', gap: [
+  ...S('have', 'VERB_TO_HAVE', { h: ['Who has it? Is it now or in the past?', 'He, she and it take has. I, you, we and they take have. Had is for the past.'], typed: true, topic: 'about things people have', gap: [
     ['Akinyi ___ two sisters.', 'has', ['have', 'HV_SHE_HAVE'], ['is having', 'HV_HAVING'], 'Akinyi is she: has.'],
     ['I ___ two brothers.', 'have', ['am having', 'HV_HAVING'], ['has', 'HV_I_HAS'], 'I goes with have.'],
     ['We ___ a new teacher.', 'have', ['has', 'HV_I_HAS'], ['is having', 'HV_HAVING'], 'We goes with have.'],
@@ -43,7 +43,7 @@ export const FAMILIES = [
     ['My father ___ a bicycle.', 'has', ['have', 'HV_SHE_HAVE'], ['is having', 'HV_HAVING'], 'My father is he: has.'],
   ] }),
 
-  ...S('indefinite', 'INDEFINITE_PRONOUNS', { h: ['Is the sentence saying yes or no?', 'Nobody already means not one person. After not we use anybody. Somebody, anybody and nobody take is, has, knows.'], topic: 'about a visitor', gap: [
+  ...S('indefinite', 'INDEFINITE_PRONOUNS', { h: ['Is the sentence saying yes or no?', 'Nobody already means not one person. After not we use anybody. Somebody, anybody and nobody take is, has, knows.'], topic: 'about people', gap: [
     ['Nobody ___ to the meeting.', 'came', ['did not come', 'IN_DOUBLE_NEG'], ['were coming', 'IN_PLURAL_VERB'], 'Nobody already means no one, so we say nobody came.'],
     ['Somebody ___ knocking at the door.', 'is', ['are', 'IN_PLURAL_VERB'], ['were', 'IN_PLURAL_VERB'], 'Somebody is one person: is.'],
     ['I did not see ___ at the gate.', 'anybody', ['somebody', 'IN_ANY_SOME'], ['nobody', 'IN_DOUBLE_NEG'], 'After not we use anybody.'],
@@ -74,7 +74,7 @@ export const FAMILIES = [
     ['Next year Amina will ___ to Grade 4.', 'go', ['went', 'FU_WILL_ED'], ['goes', 'FU_WILL_S'], 'After will we use the plain verb: go.'],
   ] }),
 
-  ...S('but-because', 'CONJ_BUT_BECAUSE', { h: ['Do the two ideas agree, pull different ways, or give a reason?', 'But joins ideas that pull different ways. Because gives the reason.'], topic: 'about keeping safe', ask: [
+  ...S('but-because', 'CONJ_BUT_BECAUSE', { h: ['Do the two ideas agree, pull different ways, or give a reason?', 'But joins ideas that pull different ways. Because gives the reason.'], topic: 'about everyday things', ask: [
     ['Join "I was hungry." and "I ate." with because.', 'I ate because I was hungry.', ['I was hungry because I ate.', 'CJ_REASON_SWAP'], ['I ate. Because I was hungry.', 'CJ_BECAUSE_ALONE'], 'Being hungry is the reason, so it comes after because.'],
     ['Join "We stayed inside." and "It was raining." with because.', 'We stayed inside because it was raining.', ['It was raining because we stayed inside.', 'CJ_REASON_SWAP'], ['We stayed inside. Because it was raining.', 'CJ_BECAUSE_ALONE'], 'The rain is the reason, so it comes after because.'],
     ['Join "The sun was hot." and "We played outside." with but.', 'The sun was hot but we played outside.', ['The sun was hot and we played outside.', 'CJ_AND_FOR_BUT'], ['The sun was hot because we played outside.', 'CJ_REASON_SWAP'], 'A hot sun and playing outside pull different ways: but.'],
@@ -89,7 +89,7 @@ export const FAMILIES = [
     ['The water was cold ___ Neema drank it.', 'but', ['and', 'CJ_AND_FOR_BUT'], ['because', 'CJ_REASON_SWAP'], 'Cold water and drinking it pull different ways: but.'],
   ] }),
 
-  ...S('quantifiers', 'QUANTIFIERS', { h: ['Can you count the thing: one goat, two goats? Or not: milk, water?', 'Many and a few go with things we count. Much goes with things we do not count. A lot of and some go with both.'], typed: true, topic: 'about the farm', gap: [
+  ...S('quantifiers', 'QUANTIFIERS', { h: ['Can you count the thing: one goat, two goats? Or not: milk, water?', 'Many and a few go with things we count. Much goes with things we do not count. A lot of and some go with both.'], typed: true, topic: 'about food and animals', gap: [
     ['There are ___ goats on the farm.', 'many', ['much', 'QT_MUCH_COUNT'], ['a lot', 'QT_LOT_NO_OF'], 'We can count goats: many goats.'],
     ['The cow gives ___ milk.', 'a lot of', ['many', 'QT_MANY_UNCOUNT'], ['a few', 'QT_FEW_UNCOUNT'], 'We do not count milk: a lot of milk.'],
     ['Give the calf ___ water.', 'some', ['a few', 'QT_FEW_UNCOUNT'], ['many', 'QT_MANY_UNCOUNT'], 'We do not count water: some water.'],
@@ -99,7 +99,7 @@ export const FAMILIES = [
     ['Only ___ hens laid eggs today.', 'a few', ['much', 'QT_MUCH_COUNT'], ['a lot', 'QT_LOT_NO_OF'], 'We can count hens: a few hens.'],
   ] }),
 
-  ...S('opposites', 'OPPOSITES', { h: ['An opposite means the other end: big and small.', 'Do not just add not or un-. Find the word that means the other end.'], typed: true, stem: 'Choose the opposite for the gap.', topic: 'about wild animals', ask: [
+  ...S('opposites', 'OPPOSITES', { h: ['An opposite means the other end: big and small.', 'Do not just add not or un-. Find the word that means the other end.'], typed: true, stem: 'Choose the opposite for the gap.', topic: 'about opposites', ask: [
     ['What is the opposite of big?', 'small', ['unbig', 'OP_NOT'], ['huge', 'OP_SAME'], 'Big and small are opposites.'],
     ['What is the opposite of hot?', 'cold', ['warm', 'OP_NEAR'], ['not hot', 'OP_NOT'], 'Hot and cold are opposites. Warm is only a little hot.'],
     ['What is the opposite of wild?', 'tame', ['fierce', 'OP_SAME'], ['unwild', 'OP_NOT'], 'Wild and tame are opposites.'],
@@ -115,7 +115,7 @@ export const FAMILIES = [
     ['My shoes are old. My bag is ___.', 'new', ['young', 'OP_OLD'], ['unold', 'OP_NOT'], 'For things, the opposite of old is new.'],
   ] }),
 
-  ...S('prepositions', 'PREPOSITIONS', { h: ['Where is it? On top, inside, at the back or in the middle?', 'On means touching the top. Above means higher, not touching. Between needs two things.'], topic: 'about a festival', gap: [
+  ...S('prepositions', 'PREPOSITIONS', { h: ['Where is it? On top, inside, at the back or in the middle?', 'On means touching the top. Above means higher, not touching. Between needs two things.'], topic: 'about where things are', gap: [
     ['The book is ___ the table.', 'on', ['in', 'PP_IN_ON'], ['above', 'PP_ABOVE_ON'], 'The book touches the top of the table: on.'],
     ['The cat sits ___ the chair, next to it.', 'beside', ['between', 'PP_BETWEEN_ONE'], ['in', 'PP_IN_ON'], 'Next to one thing is beside. Between needs two things.'],
     ['A boy hides ___ the tree, so we cannot see him.', 'behind', ['in front of', 'PP_BEHIND_FRONT'], ['on', 'PP_IN_ON'], 'The tree hides him, so he is behind it.'],
@@ -125,7 +125,7 @@ export const FAMILIES = [
     ['The bird flies high ___ the trees.', 'above', ['on', 'PP_ABOVE_ON'], ['in', 'PP_IN_ON'], 'Flying higher, not touching: above.'],
   ] }),
 
-  ...S('compare', 'COMPARE_ER_EST', { h: ['Are you comparing two things, or more than two?', 'Two things: -er and than. Three or more: the -est. Never more with -er.'], typed: true, topic: 'about sports day', gap: [
+  ...S('compare', 'COMPARE_ER_EST', { h: ['Are you comparing two things, or more than two?', 'Two things: -er and than. Three or more: the -est. Never more with -er.'], typed: true, topic: 'about people, animals and things', gap: [
     ['A giraffe is ___ than a zebra.', 'taller', ['more taller', 'CM_MORE_ER'], ['tallest', 'CM_ER_FOR_EST'], 'Two animals with than: taller.'],
     ['Akinyi is the ___ runner in the class. (fast)', 'fastest', ['faster', 'CM_ER_FOR_EST'], ['more fastest', 'CM_MORE_ER'], 'The whole class is more than two: the fastest.'],
     ['An elephant is ___ than a lion. (big)', 'bigger', ['biger', 'CM_NO_DOUBLE'], ['more bigger', 'CM_MORE_ER'], 'Big doubles the g: bigger.'],
@@ -135,7 +135,7 @@ export const FAMILIES = [
     ['Today is ___ than yesterday. (hot)', 'hotter', ['hoter', 'CM_NO_DOUBLE'], ['more hotter', 'CM_MORE_ER'], 'Hot doubles the t: hotter.'],
   ] }),
 
-  ...S('possessive', 'POSSESSIVE_PRONOUNS', { h: ['Who does it belong to? Is a noun after the gap?', 'My comes before a noun: my book. Mine stands alone: it is mine. No apostrophe in yours, hers, ours or theirs.'], typed: true, topic: 'about her things', gap: [
+  ...S('possessive', 'POSSESSIVE_PRONOUNS', { h: ['Who does it belong to? Is a noun after the gap?', 'My comes before a noun: my book. Mine stands alone: it is mine. No apostrophe in yours, hers, ours or theirs.'], typed: true, topic: 'about things and who owns them', gap: [
     ['Amina lost a pencil. The pencil is ___.', 'hers', ['his', 'PO_HIS_HER'], ["her's", 'PO_APOSTROPHE'], 'Amina is a girl: hers, with no apostrophe.'],
     ['This is ___ book. I wrote my name on it.', 'my', ['mine', 'PO_MINE_NOUN'], ['me', 'PO_OBJECT_FORM'], 'Book comes after the gap, so we use my.'],
     ['Whose bag is this? It is ___.', 'mine', ['me', 'PO_OBJECT_FORM'], ['my', 'PO_MINE_NOUN'], 'No noun follows, so we use mine.'],
@@ -145,7 +145,7 @@ export const FAMILIES = [
     ['They have a farm. The farm is ___.', 'theirs', ["their's", 'PO_APOSTROPHE'], ['them', 'PO_OBJECT_FORM'], 'Theirs has no apostrophe.'],
   ] }),
 
-  ...S('wh', 'WH_WHY_WHOM_HOW', { h: ['Look at the answer. Does it give a person, a reason or a way?', 'Why asks for a reason. How asks for a way. Who does the action; whom has it done to them.'], topic: 'about saving money', ask: [
+  ...S('wh', 'WH_WHY_WHOM_HOW', { h: ['Look at the answer. Does it give a person, a reason or a way?', 'Why asks for a reason. How asks for a way. Who does the action; whom has it done to them.'], topic: 'about questions and answers', ask: [
     ['Which question to Ali is written right?', 'Why are you late?', ['Why you are late?', 'WH_NO_INVERSION'], ['Why are you late.', 'WH_NO_MARK'], 'A question puts are before you and ends with a question mark.'],
     ['Which question to Wanjiru is written right?', 'How did you save the money?', ['How you saved the money?', 'WH_NO_INVERSION'], ['How did you save the money.', 'WH_NO_MARK'], 'A question puts did before you and ends with a question mark.'],
     ['Which question to a visitor is written right?', 'Whom did you meet?', ['Whom you met?', 'WH_NO_INVERSION'], ['Whom did you meet.', 'WH_NO_MARK'], 'A question puts did before you and ends with a question mark.'],
@@ -160,7 +160,7 @@ export const FAMILIES = [
     ['___ is crying outside? Baby Neema.', 'Who', ['Whom', 'WH_WHOM_SUBJECT'], ['How', 'WH_WRONG_WORD'], 'Baby Neema is doing the crying: who.'],
   ] }),
 
-  ...S('adverbs', 'ADVERBS_MANNER', { h: ['The word tells how the action is done.', 'Most words that tell how end in -ly: slowly, carefully. Good becomes well.'], typed: true, topic: 'about talents', ask: [
+  ...S('adverbs', 'ADVERBS_MANNER', { h: ['The word tells how the action is done.', 'Most words that tell how end in -ly: slowly, carefully. Good becomes well.'], typed: true, topic: 'about how people do things', ask: [
     ['Which word tells how? "The quick boy ran slowly."', 'slowly', ['quick', 'AD_NOUN'], ['boy', 'AD_NOUN'], 'Slowly tells how he ran. Quick tells about the boy.'],
     ['Which word tells how? "The tall girl sang loudly."', 'loudly', ['tall', 'AD_NOUN'], ['girl', 'AD_NOUN'], 'Loudly tells how she sang.'],
     ['Which word tells how? "The kind nurse spoke gently."', 'gently', ['kind', 'AD_NOUN'], ['nurse', 'AD_NOUN'], 'Gently tells how she spoke.'],
@@ -175,7 +175,7 @@ export const FAMILIES = [
     ['Halima dances ___.', 'well', ['good', 'AD_GOOD'], ['nice', 'AD_ADJECTIVE'], 'To tell how she dances: well.'],
   ] }),
 
-  ...S('displeasure', 'DISPLEASURE_WORDS', { h: ['How does the person feel: happy, hurt or upset?', 'Oh no, Ugh, Yuck and Alas show we are not pleased. Put ! after them.'], topic: 'about the environment', ask: [
+  ...S('displeasure', 'DISPLEASURE_WORDS', { h: ['How does the person feel: happy, hurt or upset?', 'Oh no, Ugh, Yuck and Alas show we are not pleased. Put ! after them.'], topic: 'about bad news', ask: [
     ['The rain spoilt our clean clothes. What did Mama say?', '"Oh no!"', ['"Hurray!"', 'DS_HAPPY_WORD'], ['"Wow!"', 'DS_HAPPY_WORD'], 'Mama is not pleased, so she says Oh no!'],
     ['The milk has gone bad and smells. What do you say?', '"Yuck!"', ['"Ouch!"', 'DS_PAIN_DISGUST'], ['"Hurray!"', 'DS_HAPPY_WORD'], 'Yuck is for something nasty. Ouch is for pain.'],
     ['Ali dropped his lunch in the mud. What does he say?', '"Oh no!"', ['"Hurray!"', 'DS_HAPPY_WORD'], ['"Wueh!"', 'DS_HOME_WORD'], 'In English we say Oh no!'],

@@ -102,3 +102,22 @@ test('fix 4: the English G1-3 reading lead fits the question (predictions, feeli
   const q = (id) => draws(ENGLISH.find(d => d.id === id), 40).map(m => m.question);
   for (const id of ['english1.predict.text', 'english1.word-context.text']) assert.ok(q(id).every(t => !/find the answer/.test(t)), id);
 });
+
+// ---- 5. Find-the-mistake in the lower kits: a child's sentences, not steps; no cue in them; a topic that fits
+import { drawFamily } from '../src/ai-tutor/content/families/core.js';
+test('fix 5: a G1-3 find-the-mistake shows a child\'s sentences: labelled sentences, no bracket cue, no pronoun in the stem', () => {
+  let n = 0;
+  for (const def of [...ENGLISH, ...KISWAHILI].filter(d => d.kind === 'spot' || d.form === 'spot')) for (let i = 0; i < 40; i++) {
+    const { p } = drawFamily(def); if (!p.shownSteps) continue; n++;
+    const sw = def.subject === 'kiswahili';
+    assert.ok(p.mc.every(l => l.startsWith(sw ? 'Sentensi ' : 'Sentence ')), `${def.id}: ${p.mc}`);
+    const said = [p.instruction, ...p.misconceptions.map(m => m.feedback)].join(' ');
+    assert.doesNotMatch(said, sw ? /hatua|mapema zaidi/i : /\bsteps?\b|earlier/i, def.id);
+    for (const s of p.shownSteps) assert.doesNotMatch(s, /\([^()]*\)/, `${def.id}: a cue inside a child's sentence: ${s}`);
+    if (!sw) assert.doesNotMatch(p.question, /\b(her|his)\b/, `${def.id}: ${p.question}`);
+  }
+  assert.ok(n > 1000, `${n} draws`);
+  // the review's mismatched topics are gone
+  const topics = ENGLISH.filter(d => d.kind === 'spot').flatMap(d => draws(d, 30).map(m => `${d.id} ${m.question}`)).join('\n');
+  for (const t of ['about a festival', 'about sports day', 'about safety', 'about animals.', 'about an accident']) assert.ok(!topics.includes(t), t);
+});

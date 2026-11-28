@@ -128,10 +128,16 @@ function buildProblem(def, d) {
     m.working = withOpening(def.id, d, m.working);   // the false step moves (spot_openings.js)
     // The frame speaks the family's language: a Kiswahili family (lang: 'sw', or subject 'kiswahili') says "Hatua".
     const sw = def.lang === 'sw' || def.subject === 'kiswahili';
-    const word = sw ? 'Hatua' : 'Step';
+    // m.sentences: the working is a child's separate sentences, not the steps of one solution (the Grade 1-3 kits), so the
+    // options say "Sentensi 2" / "Sentence 2" and no line talks of a later step following from an earlier one (blind
+    // reviews, Kiswahili and English G1-G3, 28 Nov 2026).
+    const sent = !!m.sentences;
+    const word = sent ? (sw ? 'Sentensi' : 'Sentence') : (sw ? 'Hatua' : 'Step');
     const labels = m.working.map((_, i) => `${word} ${i + 1}`);
     const bad = m.working.findIndex(s => !s.ok);
-    const L = sw
+    const L = sent && sw ? { instruction: 'Sentensi moja ina kosa. Itafute.', right: l => `${l} ni sahihi. Soma sentensi nyingine.`, later: l => `${l} ni sahihi. Soma sentensi nyingine.` }
+      : sent ? { instruction: 'One sentence has a mistake. Find it.', right: l => `${l} is right. Read the other sentences.`, later: l => `${l} is right. Read the other sentences.` }
+      : sw
       ? { instruction: 'Hatua moja ina kosa. Itafute.', right: l => `${l} ni sahihi. Endelea kukagua hatua zinazofuata.`, later: l => `${l} inafuata vizuri kutoka hatua iliyotangulia. Kosa lilitokea mapema zaidi.` }
       : { instruction: isMaths(def) ? 'Find the first step that has a mistake. A mistake can make later steps wrong too.' : 'One step has a mistake. Find it.', right: l => `${l} is right. Keep checking the steps after it.`, later: l => `${l} follows on correctly from the step before it. The mistake happens earlier.` };
     return { ...base, ...(sw ? { lang: 'sw' } : {}), type: 'spot-mistake', instruction: L.instruction,

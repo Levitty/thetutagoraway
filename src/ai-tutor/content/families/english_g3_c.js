@@ -185,7 +185,7 @@ export const FAMILIES = [
     ["The teacher looks at Kioko's book. His g sits on the line with no tail. What should he do?", 'take the tail of g below the line', ['leave the g sitting on the line', 'LL_TAIL_UP'], ['float the g above the line', 'LL_FLOAT'], 'g has a tail below the line.'],
   ] }),
 
-  ...S('bdpq', 'B_D_P_Q', { h: ['Look at which way the letter faces.', 'b has its tummy on the right, d on the left. p and q hang down.'], typed: true, topic: 'about home', gap: [
+  ...S('bdpq', 'B_D_P_Q', { h: ['Look at which way the letter faces.', 'b has its tummy on the right, d on the left. p and q hang down.'], typed: true, topic: 'about everyday things', gap: [
     ['I sleep in my ___.', 'bed', ['ded', 'BD_B_D'], ['beb', 'BD_B_D'], 'Bed starts with b and ends with d.'],
     ['The ___ is the wife of the king.', 'queen', ['pueen', 'BD_P_Q'], ['gueen', 'BD_P_Q'], 'Queen starts with q.'],
     ['A ___ says oink.', 'pig', ['big', 'BD_B_P'], ['qig', 'BD_P_Q'], 'The animal is a pig, with p.'],
@@ -196,7 +196,7 @@ export const FAMILIES = [
     ['The ducks swim in the ___.', 'pond', ['bond', 'BD_B_P'], ['qond', 'BD_P_Q'], 'Pond starts with p.'],
   ] }),
 
-  ...S('spell-dr-gr-shr', 'SPELL_DR_GR_SHR', { h: ['Say the word slowly and write each sound.', 'Dr, gr and shr have no vowel between the letters.'], typed: true, topic: 'about the garden', gap: [
+  ...S('spell-dr-gr-shr', 'SPELL_DR_GR_SHR', { h: ['Say the word slowly and write each sound.', 'Dr, gr and shr have no vowel between the letters.'], typed: true, topic: 'about everyday things', gap: [
     ['A small ___ grows by the gate.', 'shrub', ['srub', 'SP_SHR_SR'], ['shurub', 'SP_EXTRA_VOWEL'], 'Shrub starts with shr.'],
     ['Papa can ___ a car.', 'drive', ['jrive', 'SP_DR_JR'], ['durive', 'SP_EXTRA_VOWEL'], 'Drive starts with dr.'],
     ['The cows eat green ___.', 'grass', ['glass', 'SP_GR_GL'], ['garass', 'SP_EXTRA_VOWEL'], 'Grass starts with gr.'],
@@ -207,7 +207,7 @@ export const FAMILIES = [
     ['Please ___ your water.', 'drink', ['jrink', 'SP_DR_JR'], ['dirink', 'SP_EXTRA_VOWEL'], 'Drink starts with dr.'],
   ] }),
 
-  ...S('spell-dw-tw-nk-sq', 'SPELL_DW_TW_NK_SQ', { h: ['Say the word slowly and write each sound.', 'q is always followed by u. Nk ends with k.'], typed: true, topic: 'about safety', gap: [
+  ...S('spell-dw-tw-nk-sq', 'SPELL_DW_TW_NK_SQ', { h: ['Say the word slowly and write each sound.', 'q is always followed by u. Nk ends with k.'], typed: true, topic: 'about things around us', gap: [
     ['A ___ has four equal sides.', 'square', ['sqare', 'SP_SQ_NO_U'], ['skware', 'SP_SQ_SKW'], 'Square has q and u: squ.'],
     ['We keep money in a ___.', 'bank', ['bang', 'SP_NK_NG'], ['bangk', 'SP_NK_NG'], 'Bank ends with nk.'],
     ['Akinyi and Atieno are ___.', 'twins', ['tuins', 'SP_TW_TU'], ['tuwins', 'SP_TW_TU'], 'Twins starts with tw.'],
@@ -217,7 +217,7 @@ export const FAMILIES = [
     ['Wash the cups in the ___.', 'sink', ['sing', 'SP_NK_NG'], ['sinng', 'SP_NK_NG'], 'Sink ends with nk.'],
   ] }),
 
-  ...S('spell-ft-ct-lt-rd', 'SPELL_FT_CT_LT_RD', { h: ['Say the word slowly. Write both letters at the end.', 'Do not add a vowel at the end.'], typed: true, topic: 'about animals', gap: [
+  ...S('spell-ft-ct-lt-rd', 'SPELL_FT_CT_LT_RD', { h: ['Say the word slowly. Write both letters at the end.', 'Do not add a vowel at the end.'], typed: true, topic: 'about things around us', gap: [
     ['Grandma gave me a ___.', 'gift', ['gif', 'SP_DROP_LAST'], ['gifti', 'SP_END_VOWEL'], 'Gift ends with ft.'],
     ['An ant is an ___.', 'insect', ['inseck', 'SP_CT_CK'], ['insec', 'SP_DROP_LAST'], 'Insect ends with ct.'],
     ['Papa wears a ___.', 'belt', ['belti', 'SP_END_VOWEL'], ['bel', 'SP_DROP_LAST'], 'Belt ends with lt.'],

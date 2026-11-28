@@ -97,9 +97,10 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
     if (three.length < 3) return null;
     const at = randInt(0, 2), bad = three[at], [wrong, mis, why] = pick(bad.wrongs);
     const p = person();
-    return { question: `${p.name} wrote three sentences ${topic}. One of them has a mistake. Which one?`,
-      working: three.map((it, i) => ({ text: fillIn(it.text, i === at ? wrong : it.right), ok: i !== at })), mis: [mis],
-      fix: `Sentence ${at + 1} has the mistake. ${why} ${bad.because}`, steps: [`The correct sentence is: ${fillIn(bad.text, bad.right)}`], hints };
+    const say = (it, w) => fillIn(it.text, w).replace(/\s*\([^()]*\)/g, '');   // what a child wrote has no bracket cue in it
+    return { question: `${p.name} wrote three sentences ${topic.replace(/\{her\}/g, p.her)}. One of them has a mistake. Which one?`,
+      working: three.map((it, i) => ({ text: say(it, i === at ? wrong : it.right), ok: i !== at })), sentences: true, mis: [mis],
+      fix: `Sentence ${at + 1} has the mistake. ${why} ${bad.because}`, steps: [`The correct sentence is: ${say(bad, bad.right)}`], hints };
   };
 
   const fam = (id, cskill, kind, form, rung, gen, oi, extra = {}) => {
@@ -114,6 +115,8 @@ export function lowerKit({ grade, SKILLS, MIS_FEEDBACK, SIGNED }) {
   const S = (key, skillId, { h, ask, text, gap, stem = 'Which word fits in the gap?', topic = '', typed: withTyped = false, spot: withSpot = grade >= 2 }) => {
     const cskill = skillCode(skillId);
     if (!h || h.length < 2) throw new Error(`${skillId}: two hints`);
+    // the person who wrote the sentences is a boy or a girl: a topic says {her} (his or her), never her or his
+    if (/\b(her|his|she|he)\b/i.test(topic)) throw new Error(`${skillId}: the spot topic "${topic}" names a pronoun; write {her}`);
     for (const pool of [ask, text, gap].filter(Boolean)) { if (pool.length < 5) throw new Error(`${skillId}: a pool needs at least five items`); pool.forEach(x => parse(cskill, x)); }
     if (gap) for (const it of gap) if (!blankOf(it[0])) throw new Error(`${skillId}: gap item with no ___: ${it[0]}`);
     const id = (s) => `english${grade}.${key}.${s}`;

@@ -7,7 +7,7 @@
 import { S } from './english_g2_lib.js';
 
 export const FAMILIES = [
-  ...S('was-were', 'WAS_WERE', { h: ['Is it one or more than one? It happened in the past.', 'I, he, she and it take was. We, you, they and many things take were.'], typed: true, topic: 'about school', gap: [
+  ...S('was-were', 'WAS_WERE', { h: ['Is it one or more than one? It happened in the past.', 'I, he, she and it take was. We, you, they and many things take were.'], typed: true, topic: 'about things that happened', gap: [
     ['Yesterday we ___ in the library.', 'were', ['was', 'WW_WE_WAS'], ['are', 'WW_IS_PAST'], 'We goes with were.'],
     ['Juma ___ late for school yesterday.', 'was', ['were', 'WW_I_WERE'], ['is', 'WW_IS_PAST'], 'Juma is one person: was.'],
     ['Last week the classroom ___ dirty.', 'was', ['is', 'WW_IS_PAST'], ['were', 'WW_I_WERE'], 'Last week is past, and the classroom is one: was.'],
@@ -17,7 +17,7 @@ export const FAMILIES = [
     ['Yesterday the books ___ on the desk.', 'were', ['was', 'WW_CHILDREN_WAS'], ['is', 'WW_IS_PAST'], 'Books are many: were.'],
   ] }),
 
-  ...S('object-pronouns', 'OBJECT_PRONOUNS', { h: ['Does the word come after a doing word or after with or to?', 'After a doing word we use us and them, not we and they.'], typed: true, topic: 'about her friends', gap: [
+  ...S('object-pronouns', 'OBJECT_PRONOUNS', { h: ['Does the word come after a doing word or after with or to?', 'After a doing word we use us and them, not we and they.'], typed: true, topic: 'about people', gap: [
     ['The teacher gave ___ sweets. (my class and me)', 'us', ['we', 'OP_WE_FOR_US'], ['they', 'OP_THEY_FOR_THEM'], 'After gave we use us.'],
     ['I saw ___ at the market. (Ali and Tom)', 'them', ['they', 'OP_THEY_FOR_THEM'], ['we', 'OP_WE_FOR_US'], 'After saw we use them.'],
     ['___ went to the field. (my friends and I)', 'We', ['Us', 'OP_US_SUBJECT'], ['Them', 'OP_US_SUBJECT'], 'We start the sentence and do the going: we.'],
@@ -52,7 +52,7 @@ export const FAMILIES = [
     ['Every evening we ___ our chores.', 'do', ['does', 'DO_THEY_DOES'], ['did', 'DO_DOES_PAST'], 'We goes with do.'],
   ] }),
 
-  ...S('have', 'VERB_HAVE', { h: ['Who has it? Is it now or in the past?', 'He, she and it take has. I, we and they take have. Had is for the past.'], typed: true, topic: 'about transport', gap: [
+  ...S('have', 'VERB_HAVE', { h: ['Who has it? Is it now or in the past?', 'He, she and it take has. I, we and they take have. Had is for the past.'], typed: true, topic: 'about things people have', gap: [
     ['Baraka ___ a bicycle.', 'has', ['have', 'HV_HE_HAVE'], ['is having', 'HV_HAVING'], 'Baraka is he: has.'],
     ['I ___ a new pencil.', 'have', ['am having', 'HV_HAVING'], ['has', 'HV_WE_HAS'], 'I goes with have.'],
     ['Last year we ___ a cow.', 'had', ['has', 'HV_PAST'], ['have', 'HV_PAST'], 'Last year is past: had.'],
@@ -62,7 +62,7 @@ export const FAMILIES = [
     ['Yesterday Amina ___ a ride on a boda boda.', 'had', ['has', 'HV_PAST'], ['have', 'HV_PAST'], 'Yesterday is past: had.'],
   ] }),
 
-  ...S('simple-past', 'SIMPLE_PAST', { h: ['Look for yesterday, last week or last month.', 'Most past words end in -ed. Some change: go, went; eat, ate; see, saw.'], typed: true, topic: 'about last month', gap: [
+  ...S('simple-past', 'SIMPLE_PAST', { h: ['Look for yesterday, last week or last month.', 'Most past words end in -ed. Some change: go, went; eat, ate; see, saw.'], typed: true, topic: 'about things that happened', gap: [
     ['Yesterday we ___ to Kisumu. (go)', 'went', ['goed', 'PA_GOED'], ['go', 'PA_PRESENT'], 'Go changes to went.'],
     ['Last month I ___ my grandmother. (visit)', 'visited', ['visit', 'PA_PRESENT'], ['did visited', 'PA_DID_PAST'], 'Visit takes -ed: visited.'],
     ['Yesterday the bus ___ at the gate. (stop)', 'stopped', ['stoped', 'PA_SPELL'], ['stop', 'PA_PRESENT'], 'Stop doubles the p: stopped.'],
@@ -72,7 +72,7 @@ export const FAMILIES = [
     ['Yesterday Mama ___ the baby. (carry)', 'carried', ['carryed', 'PA_SPELL'], ['carry', 'PA_PRESENT'], 'Carry changes y to i: carried.'],
   ] }),
 
-  ...S('past-continuous', 'PAST_CONTINUOUS', { h: ['The action was going on at a time in the past.', 'Use was or were with an -ing word: I was digging, they were digging.'], topic: 'about the garden', ask: [
+  ...S('past-continuous', 'PAST_CONTINUOUS', { h: ['The action was going on at a time in the past.', 'Use was or were with an -ing word: I was digging, they were digging.'], topic: 'about what people were doing', ask: [
     ['Which sentence about the garden is right?', 'We were digging when it rained.', ['We digging when it rained.', 'PC_NO_BE'], ['We was digging when it rained.', 'PC_THEY_WAS'], 'We needs were before digging.'],
     ['Which sentence about Mama is right?', 'Mama was cooking at six.', ['Mama cooking at six.', 'PC_NO_BE'], ['Mama is cooking at six yesterday.', 'PC_IS_ING'], 'In the past, Mama was cooking.'],
     ['Which sentence about the boys is right?', 'The boys were playing.', ['The boys playing.', 'PC_NO_BE'], ['The boys was playing.', 'PC_THEY_WAS'], 'The boys are many: were playing.'],
@@ -102,7 +102,7 @@ export const FAMILIES = [
     ['Is your bag red ___ blue?', 'or', ['and', 'OR_AND'], ['but', 'OR_AND'], 'A choice of colour needs or.'],
   ] }),
 
-  ...S('numbers', 'CARDINAL_ORDINAL', { h: ['Are you counting, or telling a place in order?', 'Counting: one, two, three. Order: first, second, third, fourth, fifth.'], typed: true, topic: 'about the classroom', gap: [
+  ...S('numbers', 'CARDINAL_ORDINAL', { h: ['Are you counting, or telling a place in order?', 'Counting: one, two, three. Order: first, second, third, fourth, fifth.'], typed: true, topic: 'about numbers and order', gap: [
     ['Akinyi came ___ in the race. She won. (1)', 'first', ['oneth', 'CO_ONETH'], ['one', 'CO_POSITION_TWO'], 'The winner comes first.'],
     ['May is the ___ month of the year. (5)', 'fifth', ['fiveth', 'CO_FIVETH'], ['five', 'CO_POSITION_TWO'], 'The order word for five is fifth.'],
     ['I came ___ in the race. (2)', 'second', ['twoth', 'CO_ONETH'], ['two', 'CO_POSITION_TWO'], 'The order word for two is second.'],
@@ -112,7 +112,7 @@ export const FAMILIES = [
     ['Thursday is the ___ school day. (4)', 'fourth', ['four', 'CO_POSITION_TWO'], ['fourt', 'CO_FIVETH'], 'The order word for four is fourth.'],
   ] }),
 
-  ...S('these-those', 'THESE_THOSE', { h: ['Are the things near you or far away? Is it one or many?', 'These: many, near. Those: many, far. The thing word ends in -s.'], typed: true, topic: 'about the classroom', gap: [
+  ...S('these-those', 'THESE_THOSE', { h: ['Are the things near you or far away? Is it one or many?', 'These: many, near. Those: many, far. The thing word ends in -s.'], typed: true, topic: 'about things near and far', gap: [
     ['___ books on my desk are new.', 'These', ['This', 'TT_THIS_PLURAL'], ['Them', 'TT_THEM'], 'Many books, near me: these.'],
     ['Look at ___ birds on the far tree.', 'those', ['these', 'TT_NEAR_FAR'], ['them', 'TT_THEM'], 'Many birds, far away: those.'],
     ['Those ___ are tall. (tree)', 'trees', ['tree', 'TT_SINGULAR_NOUN'], ['a tree', 'TT_SINGULAR_NOUN'], 'Those needs many: trees.'],
@@ -122,7 +122,7 @@ export const FAMILIES = [
     ['Can you see ___ cows across the river?', 'those', ['these', 'TT_NEAR_FAR'], ['them', 'TT_THEM'], 'Cows across the river are far: those.'],
   ] }),
 
-  ...S('gender-pairs', 'GENDER_PAIRS', { h: ['Is it the male or the female?', 'Many pairs have two different words: cock and hen, bull and cow, uncle and aunt.'], typed: true, topic: 'about the farm', ask: [
+  ...S('gender-pairs', 'GENDER_PAIRS', { h: ['Is it the male or the female?', 'Many pairs have two different words: cock and hen, bull and cow, uncle and aunt.'], typed: true, topic: 'about families and animals', ask: [
     ['A female chicken is a ...', 'hen', ['cock', 'GP_SWAP'], ['girl chicken', 'GP_BOY_COW'], 'A female chicken is a hen.'],
     ['A male cow is a ...', 'bull', ['boy cow', 'GP_BOY_COW'], ['cow', 'GP_SAME_WORD'], 'A male cow is a bull.'],
     ['A female lion is a ...', 'lioness', ['lion', 'GP_SAME_WORD'], ['girl lion', 'GP_BOY_COW'], 'A female lion is a lioness.'],
@@ -138,7 +138,7 @@ export const FAMILIES = [
     ['The ram and the ___ ate grass.', 'ewe', ['ram', 'GP_SAME_WORD'], ['girl sheep', 'GP_BOY_COW'], 'The female sheep is a ewe.'],
   ] }),
 
-  ...S('prepositions', 'PREPOSITIONS', { h: ['Where is it, or where is it going?', 'On touches, above is higher. Behind is at the back. Along goes the long way, across goes to the other side.'], topic: 'about directions', gap: [
+  ...S('prepositions', 'PREPOSITIONS', { h: ['Where is it, or where is it going?', 'On touches, above is higher. Behind is at the back. Along goes the long way, across goes to the other side.'], topic: 'about where things are', gap: [
     ['The cup is ___ the table.', 'on', ['above', 'PP_ABOVE_ON'], ['at', 'PP_TO_AT'], 'The cup touches the table: on.'],
     ['The boy hid ___ the door.', 'behind', ['below', 'PP_BELOW_BEHIND'], ['above', 'PP_ABOVE_ON'], 'At the back of the door: behind.'],
     ['We walked ___ the river bank for an hour.', 'along', ['across', 'PP_ACROSS_ALONG'], ['at', 'PP_TO_AT'], 'Walking the long way beside the river: along.'],
@@ -148,7 +148,7 @@ export const FAMILIES = [
     ['The bird flew ___ the house.', 'over', ['on', 'PP_ABOVE_ON'], ['at', 'PP_TO_AT'], 'Flying above and past it: over.'],
   ] }),
 
-  ...S('compare', 'COMPARE_ER_EST', { h: ['Two things or more than two?', 'Two: -er than. More than two: the -est. Never more with -er.'], typed: true, topic: 'about the environment', gap: [
+  ...S('compare', 'COMPARE_ER_EST', { h: ['Two things or more than two?', 'Two: -er than. More than two: the -est. Never more with -er.'], typed: true, topic: 'about animals, people and places', gap: [
     ['The river is ___ than the pond. (clean)', 'cleaner', ['more cleaner', 'CM_MORE_ER'], ['cleanest', 'CM_ER_FOR_EST'], 'Two things: cleaner than.'],
     ['This is the ___ tree in the forest. (tall)', 'tallest', ['taller', 'CM_ER_FOR_EST'], ['more tallest', 'CM_MORE_ER'], 'All the trees in the forest: the tallest.'],
     ['A cow is ___ than a goat. (big)', 'bigger', ['biger', 'CM_BIGER'], ['more bigger', 'CM_MORE_ER'], 'Big doubles the g: bigger.'],
@@ -158,7 +158,7 @@ export const FAMILIES = [
     ['Mount Kenya is the ___ mountain in Kenya. (high)', 'highest', ['higher', 'CM_ER_FOR_EST'], ['more highest', 'CM_MORE_ER'], 'All the mountains in Kenya: the highest.'],
   ] }),
 
-  ...S('possessive', 'POSSESSIVE_PRONOUNS', { h: ['Who does it belong to? Is a thing word after the gap?', 'My comes before a thing: my radio. Mine stands alone. No apostrophe in yours, ours or hers.'], typed: true, topic: 'about technology', gap: [
+  ...S('possessive', 'POSSESSIVE_PRONOUNS', { h: ['Who does it belong to? Is a thing word after the gap?', 'My comes before a thing: my radio. Mine stands alone. No apostrophe in yours, ours or hers.'], typed: true, topic: 'about things and who owns them', gap: [
     ['That phone belongs to Mary. It is ___.', 'hers', ['his', 'PO_HIS_HERS'], ["her's", 'PO_APOSTROPHE'], 'Mary is a girl: hers.'],
     ['This is ___ radio. I listen to it.', 'my', ['mine', 'PO_MINE_NOUN'], ['mines', 'PO_MINE_NOUN'], 'Radio comes after the gap: my radio.'],
     ['Is this book ___, Ali?', 'yours', ["your's", 'PO_APOSTROPHE'], ['you', 'PO_US'], 'Yours has no apostrophe.'],
@@ -168,7 +168,7 @@ export const FAMILIES = [
     ['Amina has a tablet. It is ___.', 'hers', ['his', 'PO_HIS_HERS'], ['her', 'PO_US'], 'Amina is a girl: hers.'],
   ] }),
 
-  ...S('wh', 'WH_QUESTIONS', { h: ['Look at the answer: a thing, a place, a time or a person?', 'What for a thing, where for a place, when for a time, who for a person.'], topic: 'about a festival', ask: [
+  ...S('wh', 'WH_QUESTIONS', { h: ['Look at the answer: a thing, a place, a time or a person?', 'What for a thing, where for a place, when for a time, who for a person.'], topic: 'about questions and answers', ask: [
     ['Which question about Juma is written right?', 'Where is Juma going?', ['Where Juma is going?', 'WH_ORDER'], ['Where is Juma going.', 'WH_NO_MARK'], 'Is comes before Juma, and a question ends with ?'],
     ['Which question about the drum is written right?', 'Who beat the drum?', ['Who beat the drum.', 'WH_NO_MARK'], ['Who the drum beat?', 'WH_ORDER'], 'A question ends with a question mark.'],
     ['Which question about the dance is written right?', 'When is the dance?', ['When the dance is?', 'WH_ORDER'], ['When is the dance.', 'WH_NO_MARK'], 'Is comes before the dance.'],
@@ -183,7 +183,7 @@ export const FAMILIES = [
     ['___ is your teacher? Mrs Otieno.', 'Who', ['What', 'WH_WHO_WHAT'], ['Where', 'WH_WHERE_WHEN'], 'Mrs Otieno is a person: who.'],
   ] }),
 
-  ...S('time-words', 'ADVERBS_TIME', { h: ['Is it in the past, now, or later?', 'Yesterday goes with the past, tomorrow with will. Soon means in a short time, not now.'], topic: 'about the week', ask: [
+  ...S('time-words', 'ADVERBS_TIME', { h: ['Is it in the past, now, or later?', 'Yesterday goes with the past, tomorrow with will. Soon means in a short time, not now.'], topic: 'about time', ask: [
     ['Which sentence about today is right?', 'Today I am helping my mother.', ['Today I helped my mother now.', 'AT_TODAY_TENSE'], ['Today I will helped my mother.', 'AT_TODAY_TENSE'], 'Now and today go with am helping.'],
     ['Which sentence about tomorrow is right?', 'Tomorrow I will visit Grandma.', ['Tomorrow I visited Grandma.', 'AT_TOMORROW_PAST'], ['Tomorrow I am visit Grandma.', 'AT_TODAY_TENSE'], 'Tomorrow goes with will.'],
     ['Which sentence about yesterday is right?', 'Yesterday we went to church.', ['Yesterday we will go to church.', 'AT_TOMORROW_PAST'], ['Tomorrow we went to church.', 'AT_TOMORROW_PAST'], 'Yesterday goes with went.'],
@@ -198,7 +198,7 @@ export const FAMILIES = [
     ['Look! It is raining ___.', 'now', ['soon', 'AT_SOON_NOW'], ['yesterday', 'AT_TODAY_TENSE'], 'Is raining is happening at this time: now.'],
   ] }),
 
-  ...S('commands', 'COMMANDS', { h: ['A command tells someone what to do.', 'Start with the plain doing word: Sit down. Add please, most of all for an adult.'], topic: 'about caring for others', ask: [
+  ...S('commands', 'COMMANDS', { h: ['A command tells someone what to do.', 'Start with the plain doing word: Sit down. Add please, most of all for an adult.'], topic: 'about things to do', ask: [
     ['Tell your friend to sit down. What do you say?', 'Sit down, please.', ['You sit down.', 'IM_YOU'], ['Sitting down.', 'IM_ING'], 'A command starts with the doing word.'],
     ['Tell your friend to close the door. What do you say?', 'Close the door, please.', ['Closing the door.', 'IM_ING'], ['Closes the door.', 'IM_S'], 'Start with close, with no -s or -ing.'],
     ['Ask the teacher to open the window. What do you say?', 'Please open the window.', ['Open the window.', 'IM_NO_PLEASE'], ['You open the window.', 'IM_YOU'], 'To an adult we add please.'],
@@ -213,7 +213,7 @@ export const FAMILIES = [
     ['Please ___ me a cup of water, Mama.', 'give', ['gives', 'IM_S'], ['giving', 'IM_ING'], 'A command uses the plain doing word.'],
   ] }),
 
-  ...S('joy-words', 'EXCITEMENT_WORDS', { h: ['Is the person happy or excited?', 'Hurray, Wow and Yes show joy. Put ! after them.'], topic: 'about a festival', ask: [
+  ...S('joy-words', 'EXCITEMENT_WORDS', { h: ['Is the person happy or excited?', 'Hurray, Wow and Yes show joy. Put ! after them.'], topic: 'about happy news', ask: [
     ['We won the dance competition! What do we shout?', '"Hurray!"', ['"Oh no!"', 'EX_SAD_WORD'], ['"Aii!"', 'EX_HOME_WORD'], 'Winning is happy: Hurray!'],
     ['Which sentence about the drum is written right?', 'Wow! What a big drum!', ['Wow what a big drum.', 'EX_NO_MARK'], ['Oh no! What a big drum!', 'EX_SAD_WORD'], 'Wow needs ! after it.'],
     ['You see a beautiful dance. What do you say in English?', '"Wow!"', ['"Aii!"', 'EX_HOME_WORD'], ['"Alas!"', 'EX_SAD_WORD'], 'In English we say Wow!'],
