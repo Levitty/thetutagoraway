@@ -1,0 +1,759 @@
+{
+ "subject": "maths",
+ "grade": 8,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, a wrong option that is a true equation (equation_check.js from qa/builder-fixes), computer floats, unit symbols used as words, the Whitestar audience rule and where the false step sits; no author notes read first; no paid calls)",
+ "scope": "All 178 Grade 8 Mathematics families: 141 g8.*, 35 coverage families g8c.* and the 2 g9.construct.* families tagged to Grade 8 outcomes (none had a blind review). Families are judged as they are on main; where qa/builder-fixes already mends the problem the note says \"fixed by builder-fixes\".",
+ "notes": [
+  "Keys: all 178 fixed-seed draws were solved independently and all 178 agreed with the key. No draw in 40 per family had a wrong option equal in value to the key or a wrong option that is a true equation.",
+  "Eight of the 15 find-the-mistake families put the false step in the same place in all 40 draws (g8.eq.substitute-spot always Step 4, g8.fact.hcf-spot always Step 1). qa/builder-fixes did not change the Maths spot builders.",
+  "REGRESSION on qa/builder-fixes, not on main: child_text.js kidNumbers() treats any number with 7 or more decimals as a float. In g8c.dec.to-standard-form it turns \"0.0000047 m\" into \"0 m\" (the question then has no right answer), and in g8c.dec.recurring-to-fraction \"0.59595959...\" becomes \"0.59...\". Any small measurement or recurring decimal with 7+ digits after the point is hit. kidNumbers should touch only numbers that are exactly a binary float of a short decimal or fraction (e.g. 26.666666666666668, 0.30000000000000004), not a number the template wrote on purpose.",
+  "Contexts are Kenyan and fit a fee-paying school (SACCO interest, hire purchase, boda boda fares, harambee, maps of Nakuru, Eldoret and Kitale). No hungry or deprived child anywhere. One family has an impossible fact: a single hen laying 30 eggs a day."
+ ],
+ "families": [
+  {
+   "id": "g8.scale.real-length",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.on-paper",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.ratio-map",
+   "verdict": "fix",
+   "reason": "Part 1 asks \"How many cm of real distance does 1 cm on the map stand for?\": the unit symbol stands as a word.",
+   "fix": "\"How many centimetres of real distance does 1 cm on the map stand for?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g8.graphs.table-complete",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.fare-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.meet",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.cylinder-tin",
+   "verdict": "fix",
+   "reason": "Some draws call a cylinder of radius 7 cm and height 15 cm a \"drum\"; a drum is far bigger than that.",
+   "fix": "Use \"tin\" (tin of cooking fat, paint tin) for radius 7 cm or 14 cm, and keep \"drum\" only with a radius of 28 cm or more and a height of 80 cm or more."
+  },
+  {
+   "id": "g8.prob.tree-two-stage",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.construct.polygon-angle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g9.construct.circum-centre",
+   "verdict": "fix",
+   "reason": "\"a triangle with sides 9 cm and 5 cm and a third side\" is clumsy and the lengths play no part.",
+   "fix": "\"To draw a circle through all three corners of triangle ABC, you bisect two of its sides at right angles and use the point where the two bisectors meet as the centre. Why does this work?\""
+  },
+  {
+   "id": "g8.int.lift-floors",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.int.order-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.int.distance-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.int.balance-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.int.mountain-rate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.int.borehole-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.frac.shamba-share",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.frac.tank-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.frac.divide-first-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 1 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.frac.day-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.dec.recurring-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.dec.recurring-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.dec.cloth-profit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.dec.point-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.dec.sf-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 2 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.dec.sf-product-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sq.table-shift",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sq.root-table-shift",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sq.between-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sq.tiles-cost",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.rates.boda-same-rate",
+   "verdict": "fix",
+   "reason": "\"At the same rate, how many km does he cover in 6 hours?\": the unit symbol stands as a word.",
+   "fix": "\"At the same rate, how many kilometres does he cover in 6 hours?\"",
+   "note": "fixed by builder-fixes (child_text.js writes unit symbols that stand as words in full)"
+  },
+  {
+   "id": "g8.rates.pump-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.rates.sugar-table",
+   "verdict": "fix",
+   "reason": "\"Which shop sells sugar at the lowest price per kg?\": the unit symbol stands as a word, and builder-fixes does not change \"per kg\".",
+   "fix": "\"Which shop sells sugar at the lowest price for each kilogram?\""
+  },
+  {
+   "id": "g8.ratio.class-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.mix-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.rope-units",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.three-way-share",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.one-part-known",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.increase-flour",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.decrease-rent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.fare-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.ratio.increase-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.pct.fare-change",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.pct.before-change",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.pct.enrolment-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prop.workers-days",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prop.which-inverse",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prop.wall-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.fact.fully-outside",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.fact.rectangle-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.fact.hcf-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 1 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.algfrac.divide-top-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.algfrac.add-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.algfrac.shamba-solve",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.subst.boda-fare",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.subst.negative-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.subst.sign-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.form-prices",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.form-sign-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 3 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.eq.eliminate-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.substitute-spot",
+   "verdict": "fix",
+   "reason": "The false step is Step 4 in every draw (40 of 40), so a child who has done it once can answer by position.",
+   "fix": "Draw the false step at random among the steps after Step 1 (as subject_kit.js arrange() now does on qa/builder-fixes) and renumber the steps; the Maths spot builders were not changed there."
+  },
+  {
+   "id": "g8.eq.museum-tickets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.coins",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.hens-goats-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.eq.eliminate-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.circ.wheel-distance",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.circ.radius-slip",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.circ.track-laps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.arc.flowerbed",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.arc.minute-hand",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.arc.table-angles",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.arc.spot-fraction",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sector.fence",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sector.semicircle-radius",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.area.path-round-field",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.area.arched-window",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.area.double-radius",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sector.sprinkler-area",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sector.find-angle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.sector.fraction-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.carton-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.classroom-paint",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.spot-cuboid",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.open-water-tank",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.surface.tin-label",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prism.tent",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prism.table-faces",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prism.spot-working",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.grid.count-squares",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.grid.scaled-plot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.grid.compare-fields",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.compound-two-years",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.compound-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.compound-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.depreciate-motorcycle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.depreciate-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.depreciate-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.hp-extra",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.hp-plans",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.construct.ray-parts",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.construct.divide-fence",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.construct.parallel-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.construct.circle-right-triangle",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.construct.which-centre-lines",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.shop-point",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.rectangle-corners",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.table-pattern",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.spot-negative-x",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.scale-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.scale-number",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.scale-choose",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.hall-hire-graph",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.table-meet",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.graphs.cross-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.plan-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.ratio-to-km",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.spot-ratio",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.more-detail-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.find-scale-route",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.two-legs",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.scale.shamba-area",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.edges-euler",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.cylinder-net",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.cube-net-yes-no",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.cylinder-net-steps",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.tray-volume",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.double-edge-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.ant-two-faces",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.solids.beetle-tin",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.bar-top-two",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.line-biggest-rise",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.table-bar-squares",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.which-graph-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.table-mean",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.table-median",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.new-mean",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.seven-days",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.data.which-average-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prob.bottle-top-table",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prob.spinner-expected",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prob.expected-times",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.prob.more-tosses-why",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.int.number-line-lift",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.dec.recurring-to-fraction",
+   "verdict": "keep",
+   "note": "On main it is right. On qa/builder-fixes \"0.59595959...\" becomes \"0.59...\" (see notes)."
+  },
+  {
+   "id": "g8c.dec.significant-figures",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.dec.to-standard-form",
+   "verdict": "keep",
+   "note": "On main it is right. On qa/builder-fixes it breaks: child_text.js turns 0.0000047 m into \"0 m\" (see notes); do not merge that branch before kidNumbers is narrowed."
+  },
+  {
+   "id": "g8c.dec.combined-operations",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.dec.shopping-change",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.sq.root-plot",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.sq.square-decimal",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.rate.per-unit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.ratio.compare-two",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.pct.change-amount",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.pct.which-method",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.prop.direct-or-inverse",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.eq.eliminate-subtract",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.eq.eliminate-add",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.data.line-difference",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.data.line-fall",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.data.mean-of-scores",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.data.mean-missing-value",
+   "verdict": "fix",
+   "reason": "\"The mean number of eggs a hen laid in 4 days was 29. In 3 of the days it laid 35, 23, 37 eggs\" is impossible: a hen lays at most one egg a day. The tail \"for Wanjiru's farm?\" is tacked on.",
+   "fix": "\"The hens on Wanjiru's farm laid a mean of 29 eggs a day over 4 days. On 3 of the days they laid 35, 23 and 37 eggs. How many eggs did they lay on the fourth day?\""
+  },
+  {
+   "id": "g8c.data.median-of-list",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.data.median-spot-reason",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.prob.experimental",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.prob.fraction-to-decimal",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.prob.as-percentage",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.prob.by-chance",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.graph.point-description",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.graph.point-after-moves",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.graph.boda-meet",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.represent-length",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.map-to-actual",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.write-statement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.ratio-to-ground",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.write-ratio",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.statement-to-ratio",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8c.scale.ratio-to-statement",
+   "verdict": "keep"
+  },
+  {
+   "id": "g8.money.interest-table",
+   "verdict": "keep"
+  }
+ ]
+}

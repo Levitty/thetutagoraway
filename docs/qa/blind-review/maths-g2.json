@@ -1,0 +1,139 @@
+{
+ "subject": "maths",
+ "grade": 2,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, computer floats, unit symbols used as words and the Whitestar audience rule, and up to 6 more draws read where a story could break; no author notes read first; no paid calls)",
+ "scope": "All 31 Grade 2 Mathematics families: 13 older g2.* and 18 coverage families g2c.* (mass and lines). None had a blind review.",
+ "notes": [
+  "Keys: all 31 fixed-seed draws were solved independently and all agreed with the key; no draw in 40 had a wrong option equal to the key.",
+  "The g2c mass families teach balance and the kilogram well (fewer heavier units, same-size units, 1 kg of cotton wool). One asks a child to judge an object she cannot weigh."
+ ],
+ "families": [
+  {
+   "id": "g2c.mass.fixed.level",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.fixed.down-side",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.fixed.heavier-unit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.fixed.same-units",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.kg.short",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.kg.same-kg",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.kg.big-box",
+   "verdict": "fix",
+   "reason": "\"Is the big empty basket heavier than 1 kg?\" keys \"No\", but a big woven basket can weigh more than 1 kg; the child has nothing in the question to decide from (cartons and sacks are fine).",
+   "fix": "Drop \"basket\" from the items, or give the evidence: \"The packet of sugar pulls her hand down more than the basket does. Is the big empty basket heavier than 1 kg?\""
+  },
+  {
+   "id": "g2c.mass.kg.sold-by",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.inkg.read",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.mass.inkg.heaviest",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.straight.slanting",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.straight.zigzag",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.straight.wobbly",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.straight.ruler-slips",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.curved.plate",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.curved.corner",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.curved.rainbow",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2c.lines.curved.road",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.add.make-100",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.sub.how-many-fewer",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.counting.skip-gap",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.place.tens-and-ones",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.mul.rows",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.mul.legs",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.div.benches",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.frac.half-of",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.length.which-unit",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.cap.buckets-fill",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.time.weeks-days",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.money.two-things",
+   "verdict": "keep"
+  },
+  {
+   "id": "g2.shapes.tile-pattern",
+   "verdict": "keep"
+  }
+ ]
+}

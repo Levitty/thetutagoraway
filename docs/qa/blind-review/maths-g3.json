@@ -1,0 +1,115 @@
+{
+ "subject": "maths",
+ "grade": 3,
+ "date": "2026-11-28",
+ "reviewer": "Claude (blind pass, 28 Nov 2026: one fixed-seed draw of every family solved in Python before its key was read, then 40 random draws per family checked by script for a wrong option equal in value to the key, computer floats, unit symbols used as words and the Whitestar audience rule, and up to 6 more draws read where a story could break; no author notes read first; no paid calls)",
+ "scope": "All 25 Grade 3 Mathematics families: 14 older g3.* and 11 coverage families g3c.* (mass). None had a blind review.",
+ "notes": [
+  "Keys: all 25 fixed-seed draws were solved independently and all agreed with the key; no draw in 40 had a wrong option equal to the key.",
+  "Kenyan contexts throughout (posho mill, mandazi, a 50 kg sack of maize flour). One family draws the number of items and the mass apart, so 3 potatoes weigh 6 kg."
+ ],
+ "families": [
+  {
+   "id": "g3c.mass.kg.level",
+   "verdict": "fix",
+   "reason": "The count and the mass are drawn separately, so a bag of 3 potatoes weighs 6 kg and a bag of 9 cabbages weighs 4 kg; a Grade 3 child who knows potatoes and cabbages sees a wrong story.",
+   "fix": "Tie the count to the mass: about 6 potatoes or 1 cabbage to each kilogram (e.g. \"a bag of 24 potatoes ... 4 kg\", \"a bag of 5 cabbages ... 5 kg\"), or leave the count out: \"Omondi has a bag of potatoes.\""
+  },
+  {
+   "id": "g3c.mass.kg.up-side",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.kg.big-small",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.add.shopping",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.add.basket",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.sub.heavier",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.sub.left",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.sub.lighter",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.est.sensible",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.est.five",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3c.mass.est.close",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.count.build-number",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.count.greatest-of-three",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.add.two-days",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.sub.trip",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.mul.shelves",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.mul.buy-many",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.div.rope-pieces",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.frac.biggest-piece",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.length.cut-rope",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.cap.pour-buckets",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.time.weeks-and-days",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.money.bread-and-milk",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.position.turn",
+   "verdict": "keep"
+  },
+  {
+   "id": "g3.shapes.name-by-count",
+   "verdict": "keep"
+  }
+ ]
+}
