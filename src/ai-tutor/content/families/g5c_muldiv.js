@@ -39,7 +39,7 @@ export const FAMILIES = [
       const n = randInt(150, 999), m = randInt(3, 9), t = n * m, p = person();
       if (n % 10 === 0 || carryFirst(n, m) === t) return null;
       return { question: `${p.name} multiplies ${n} × ${m}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Multiply the ones: ${n % 10} × ${m} = ${(n % 10) * m}. Write ${((n % 10) * m) % 10} and carry ${Math.floor(((n % 10) * m) / 10)}.`, ok: true }, { text: `Step 2: Tens: add the carry to the tens digit first, then multiply by ${m}.`, ok: false }, { text: `Step 3: The answer is ${commas(carryFirst(n, m))}.`, ok: true }],
+        opening: `The calculation is ${n} × ${m}.`, working: [{ text: `Step 1: Multiply the ones: ${n % 10} × ${m} = ${(n % 10) * m}. Write ${((n % 10) * m) % 10} and carry ${Math.floor(((n % 10) * m) / 10)}.`, ok: true }, { text: `Step 2: Tens: add the carry to the tens digit first, then multiply by ${m}.`, ok: false }, { text: `Step 3: The answer is ${commas(carryFirst(n, m))}.`, ok: true }],
         fix: `Multiply the digit by ${m} first, then add the carry. The correct answer is ${commas(t)}.`, mis: 'M_ADD_CARRY_BEFORE_MULTIPLY', hints: ['Which comes first, multiplying or adding the carry?'], steps: [`${n} × ${m} = ${commas(t)}.`] };
     } }),
 
@@ -68,7 +68,7 @@ export const FAMILIES = [
       const n = randInt(120, 499), m = randInt(12, 48), p = person();
       if (n % 10 === 0 || m % 10 === 0) return null;
       return { question: `${p.name} works out ${n} × ${m}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${n} × ${m % 10} = ${commas(n * (m % 10))}.`, ok: true }, { text: `Step 2: For the tens digit, ${n} × ${Math.floor(m / 10)} = ${commas(n * Math.floor(m / 10))}, written without a zero.`, ok: false }, { text: `Step 3: ${commas(n * (m % 10))} + ${commas(n * Math.floor(m / 10))} = ${commas(noShift(n, m))}.`, ok: true }],
+        opening: `The calculation is ${n} × ${m}.`, working: [{ text: `Step 1: ${n} × ${m % 10} = ${commas(n * (m % 10))}.`, ok: true }, { text: `Step 2: For the tens digit, ${n} × ${Math.floor(m / 10)} = ${commas(n * Math.floor(m / 10))}, written without a zero.`, ok: false }, { text: `Step 3: ${commas(n * (m % 10))} + ${commas(n * Math.floor(m / 10))} = ${commas(noShift(n, m))}.`, ok: true }],
         fix: `The tens row is ${n} × ${Math.floor(m / 10) * 10} = ${commas(n * Math.floor(m / 10) * 10)}. The correct product is ${commas(n * m)}.`, mis: 'M_NO_PLACEHOLDER_ZERO', hints: ['What is the tens digit really worth?'], steps: [`${n} × ${m} = ${commas(n * m)}.`] };
     } }),
 
@@ -117,7 +117,7 @@ export const FAMILIES = [
     gen: () => {
       const a = randInt(2, 8) * 100 + randInt(4, 9) * 10 + randInt(5, 9), b = randInt(1, 6) * 10 + randInt(5, 9), p = person();
       return { question: `${p.name} estimates ${a} × ${b} by rounding to the nearest ten. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${a} rounds to ${rnd(a, 10)}.`, ok: true }, { text: `Step 2: ${b} has ones digit ${b % 10}, so it rounds down to ${fl(b, 10)}.`, ok: false }, { text: `Step 3: Estimate ${rnd(a, 10)} × ${fl(b, 10)} = ${commas(rnd(a, 10) * fl(b, 10))}.`, ok: true }],
+        opening: `Round each number to the nearest ten, then multiply.`, working: [{ text: `Step 1: ${a} rounds to ${rnd(a, 10)}.`, ok: true }, { text: `Step 2: ${b} has ones digit ${b % 10}, so it rounds down to ${fl(b, 10)}.`, ok: false }, { text: `Step 3: Estimate ${rnd(a, 10)} × ${fl(b, 10)} = ${commas(rnd(a, 10) * fl(b, 10))}.`, ok: true }],
         fix: `A ones digit of 5 or more rounds up, so ${b} rounds to ${rnd(b, 10)}. The estimate is ${commas(rnd(a, 10) * rnd(b, 10))}.`, mis: 'M_TRUNCATE_NOT_ROUND', hints: ['Which way does 5 or more round?'], steps: [`Estimate ${commas(rnd(a, 10) * rnd(b, 10))}.`] };
     } }),
 
@@ -200,7 +200,7 @@ export const FAMILIES = [
     gen: () => {
       const r = pick([2, 3]), s = pick([2, 3, 4]), g = [0, 1, 2, 3].map(i => s * r ** i), p = person();
       return { question: `${p.name} writes a pattern that starts at ${s} with the rule multiply by ${r}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${s} × ${r} = ${g[1]}.`, ok: true }, { text: `Step 2: Next, add ${g[1] - s} to ${g[1]} to get ${g[1] + g[1] - s}.`, ok: false }, { text: `Step 3: So the pattern is ${s}, ${g[1]}, ${2 * g[1] - s}.`, ok: true }],
+        opening: `The pattern starts at ${s}, and each number is the one before it times ${r}.`, working: [{ text: `Step 1: ${s} × ${r} = ${g[1]}.`, ok: true }, { text: `Step 2: Next, add ${g[1] - s} to ${g[1]} to get ${g[1] + g[1] - s}.`, ok: false }, { text: `Step 3: So the pattern is ${s}, ${g[1]}, ${2 * g[1] - s}.`, ok: true }],
         fix: `The rule is multiply by ${r} every time. The pattern is ${g.join(', ')}.`, mis: 'M_RULE_CHANGES_MIDWAY', hints: ['Does the same rule hold between every pair of terms?'], steps: [`Correct pattern: ${g.join(', ')}.`] };
     } }),
 
@@ -229,7 +229,7 @@ export const FAMILIES = [
       const wrongQ = Number(dg(n).map(x => Math.floor(x / d)).join(''));
       if (wrongQ === q || n > 999 || wrongQ < 10) return null;
       return { question: `${p.name} uses short division to work out ${n} ÷ ${d}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Divide each digit of ${n} by ${d} in turn.`, ok: true }, { text: 'Step 2: When a digit does not divide exactly, drop the leftover and move to the next digit without carrying it.', ok: false }, { text: `Step 3: The quotient is ${wrongQ}.`, ok: true }],
+        opening: `The calculation is ${n} ÷ ${d}.`, working: [{ text: `Step 1: Divide each digit of ${n} by ${d} in turn.`, ok: true }, { text: 'Step 2: When a digit does not divide exactly, drop the leftover and move to the next digit without carrying it.', ok: false }, { text: `Step 3: The quotient is ${wrongQ}.`, ok: true }],
         fix: `The leftover from one digit must be carried to the next. The correct quotient is ${q}.`, mis: 'M_SHORT_DIV_NO_CARRY', hints: ['What should happen to a remainder in short division?'], steps: [`${n} ÷ ${d} = ${q}.`] };
     } }),
 
@@ -255,7 +255,7 @@ export const FAMILIES = [
       const d = randInt(12, 40), q = randInt(12, 30), n = q * d, p = person();
       if (n > 999) return null;
       return { question: `${p.name} works out ${n} ÷ ${d} by long division. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${d} × ${q - 1} = ${d * (q - 1)}, which is close to ${n}.`, ok: true }, { text: `Step 2: The remainder is ${d}, and that is allowed.`, ok: false }, { text: `Step 3: So ${n} ÷ ${d} = ${q - 1} remainder ${d}.`, ok: true }],
+        opening: `The calculation is ${n} ÷ ${d}.`, working: [{ text: `Step 1: ${d} × ${q - 1} = ${d * (q - 1)}, which is close to ${n}.`, ok: true }, { text: `Step 2: The remainder is ${d}, and that is allowed.`, ok: false }, { text: `Step 3: So ${n} ÷ ${d} = ${q - 1} remainder ${d}.`, ok: true }],
         fix: `A remainder cannot equal the divisor. One more group of ${d} fits, so ${n} ÷ ${d} = ${q}.`, mis: 'M_TRIAL_DIGIT_TOO_SMALL', hints: ['Is the remainder smaller than the divisor?'], steps: [`${n} ÷ ${d} = ${q}.`] };
     } }),
 
@@ -406,7 +406,7 @@ export const FAMILIES = [
     gen: () => {
       const c = randInt(2, 6), b = c * randInt(2, 6), a = randInt(10, 40), p = person();
       return { question: `${p.name} works out ${a} + ${b} ÷ ${c}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Work from left to right.`, ok: false }, { text: `Step 2: ${a} + ${b} = ${a + b}.`, ok: true }, { text: `Step 3: ${a + b} ÷ ${c} = ${(a + b) / c}.`, ok: true }],
+        opening: `The calculation is ${a} + ${b} ÷ ${c}.`, working: [{ text: `Step 1: Work from left to right.`, ok: false }, { text: `Step 2: ${a} + ${b} = ${a + b}.`, ok: true }, { text: `Step 3: ${a + b} ÷ ${c} = ${(a + b) / c}.`, ok: true }],
         fix: `Division comes before addition. ${b} ÷ ${c} = ${b / c}, then ${a} + ${b / c} = ${a + b / c}.`, mis: 'M_LEFT_TO_RIGHT_ALL', hints: ['Which operation should be done first?'], steps: [`${a} + ${b / c} = ${a + b / c}.`] };
     } }),
 
