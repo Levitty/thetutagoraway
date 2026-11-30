@@ -78,7 +78,7 @@ var KIND_GROUPS = [
   ["arc", "sector"],
   ["hire purchase", "vat", "paye", "commission", "discount", "standing charge"],
   ["p\\.m\\.", "a\\.m\\."]
-].map((g) => g.map((w14) => [w14, new RegExp(`\\b${w14}\\b`)]));
+].map((g) => g.map((w24) => [w24, new RegExp(`\\b${w24}\\b`)]));
 
 // src/ai-tutor/content/schema.js
 var randInt = (lo2, hi) => lo2 + Math.floor(Math.random() * (hi - lo2 + 1));
@@ -121,11 +121,20 @@ var OPENINGS = {
   "g7.money.spot-commission-decimal": ({ r, S: S19 }) => `The rate is ${r}% and the sales are sh ${commas(S19)}.`,
   "g7.angles.polygon-spot": () => "A regular polygon has equal sides and equal angles.",
   "g7.construct.spot-plan": ({ total }) => `The angle to construct is ${total}\xB0.`,
-  "g7.dec.point-spot": ({ a, b }) => `The calculation is ${a / 10} \xD7 ${b}.`
+  "g7.dec.point-spot": ({ a, b }) => `The calculation is ${a / 10} \xD7 ${b}.`,
+  "g6.whole.round-spot": ({ N: N4 }) => `The number is ${commas(N4)}.`,
+  "g6.fsub.spot": ({ n1, d1, n2, d2 }) => `The calculation is ${n1}/${d1} \u2212 ${n2}/${d2}.`,
+  "g6.mixed.convert-spot": ({ w: w24, n, d }) => `The mixed number is ${w24} ${n}/${d}.`,
+  "g6.dec.round-carry": ({ a, b, c: c8, d }) => `The number is ${a}.${b}${c8}9${d}.`,
+  "g6.ineq.spot-solve": ({ m: m9, c: c8, rhs }) => `The inequality is ${m9}x + ${c8} \u2264 ${rhs}.`
 };
-var withOpening = (id5, d, working) => {
+var STEP = /^Step \d+:\s*/;
+var withOpening = (id5, d, working, own) => {
   const f = OPENINGS[id5];
-  return f && Math.random() < 0.5 ? [{ text: f(d || {}), ok: true }, ...working] : working;
+  const line = own || f && f(d || {});
+  if (!line || Math.random() >= 0.5) return working;
+  const all = [{ text: line, ok: true }, ...working];
+  return working.some((s) => STEP.test(s.text)) ? all.map((s, i) => ({ ...s, text: `Step ${i + 1}: ${s.text.replace(STEP, "")}` })) : all;
 };
 
 // src/ai-tutor/content/families/equation_check.js
@@ -355,7 +364,7 @@ function buildProblem(def, d) {
     };
   }
   if (m9.working) {
-    m9.working = withOpening(def.id, d, m9.working);
+    m9.working = withOpening(def.id, d, m9.working, m9.opening);
     const sw = def.lang === "sw" || def.subject === "kiswahili";
     const sent = !!m9.sentences;
     const word = sent ? sw ? "Sentensi" : "Sentence" : sw ? "Hatua" : "Step";
@@ -5642,7 +5651,7 @@ var FAMILIES11 = [
 
 // src/ai-tutor/content/families/agriculture_g6_d.js
 var M = (...s) => s.map((x4) => `M_AG6_${x4}`);
-var STEP = "Which step is wrong?";
+var STEP2 = "Which step is wrong?";
 var FAMILIES12 = [
   ...T(
     "ds",
@@ -5664,11 +5673,11 @@ var FAMILIES12 = [
       ["A school puts a scarecrow in the middle of its garden, far from where birds land. What is wrong?", "It is not where the birds come in", "Nothing, the middle is best|3", "It needs gaps at the bottom|0", "It must never be moved|1"]
     ],
     [
-      ["Chebet explains how she fenced her vegetables. " + STEP, "She used wire mesh and poles.", "She dug the poles in firmly.", "She left a gap along the bottom because it does not matter.", "Close the bottom; animals push or dig under any gap.", 0],
-      ["Otieno explains his scarecrow. " + STEP, "He made it from old clothes and sticks.", "He put it where birds land.", "He left it in the same place all season because it works for ever.", "Move or change it so the birds do not get used to it.", 1],
-      ["Nyambura explains her live fence. " + STEP, "She planted kei apple seedlings close together.", "She watered them.", "She removed her old fence the same day, sure the hedge kept goats out.", "A live fence works only when it has grown thick; protect the crop meanwhile.", 2],
-      ["Kamau explains where he put his tins. " + STEP, "Baboons come in along the river path.", "Tins that rattle scare them.", "So he hung the tins in the middle of the farm.", "Hang them along the path where the animals come in.", 3],
-      ["Rehema explains her checks. " + STEP, "She walks round her fence each week.", "She mends broken wires.", "Once a fence is up it never needs checking again.", "Deterrents are checked, repaired and changed when needed.", 1]
+      ["Chebet explains how she fenced her vegetables. " + STEP2, "She used wire mesh and poles.", "She dug the poles in firmly.", "She left a gap along the bottom because it does not matter.", "Close the bottom; animals push or dig under any gap.", 0],
+      ["Otieno explains his scarecrow. " + STEP2, "He made it from old clothes and sticks.", "He put it where birds land.", "He left it in the same place all season because it works for ever.", "Move or change it so the birds do not get used to it.", 1],
+      ["Nyambura explains her live fence. " + STEP2, "She planted kei apple seedlings close together.", "She watered them.", "She removed her old fence the same day, sure the hedge kept goats out.", "A live fence works only when it has grown thick; protect the crop meanwhile.", 2],
+      ["Kamau explains where he put his tins. " + STEP2, "Baboons come in along the river path.", "Tins that rattle scare them.", "So he hung the tins in the middle of the farm.", "Hang them along the path where the animals come in.", 3],
+      ["Rehema explains her checks. " + STEP2, "She walks round her fence each week.", "She mends broken wires.", "Once a fence is up it never needs checking again.", "Deterrents are checked, repaired and changed when needed.", 1]
     ]
   ),
   ...T(
@@ -5691,11 +5700,11 @@ var FAMILIES12 = [
       ["A school wants healthy rabbits. Which plan is best?", "A raised hutch with room and water", "A hutch on the ground to save wood|0", "All rabbits in one small box|2", "Wet greens straight after rain|1"]
     ],
     [
-      ["Kioko explains his hutch. " + STEP, "He made it airy with wire mesh.", "He gave it a roof against rain.", "He set it on the bare ground so it is easy to reach.", "Raise the hutch to keep it dry and safe from predators.", 0],
-      ["Atieno explains feeding. " + STEP, "She cuts fresh greens each morning.", "She gives dry feed too.", "After rain she feeds the leaves while they are still wet.", "Wilt greens slightly in the shade; never feed them wet.", 1],
-      ["Brian explains space. " + STEP, "His rabbits each have room to move.", "He removes droppings daily.", "He put all the new rabbits into one small hutch to keep them warm.", "Crowded rabbits fight and spread disease.", 2],
-      ["Mumbi explains health checks. " + STEP, "She looks at her rabbits every day.", "She saw one scratching and losing hair.", "She left it with the others because rabbits often do that.", "Check for mites, separate it and ask an adult or vet.", 3],
-      ["Omondi explains cleaning. " + STEP, "He removes droppings every day.", "He gives fresh water.", "He keeps the hutch on the ground so it is easier to sweep.", "A raised hutch stays dry and safe.", 0]
+      ["Kioko explains his hutch. " + STEP2, "He made it airy with wire mesh.", "He gave it a roof against rain.", "He set it on the bare ground so it is easy to reach.", "Raise the hutch to keep it dry and safe from predators.", 0],
+      ["Atieno explains feeding. " + STEP2, "She cuts fresh greens each morning.", "She gives dry feed too.", "After rain she feeds the leaves while they are still wet.", "Wilt greens slightly in the shade; never feed them wet.", 1],
+      ["Brian explains space. " + STEP2, "His rabbits each have room to move.", "He removes droppings daily.", "He put all the new rabbits into one small hutch to keep them warm.", "Crowded rabbits fight and spread disease.", 2],
+      ["Mumbi explains health checks. " + STEP2, "She looks at her rabbits every day.", "She saw one scratching and losing hair.", "She left it with the others because rabbits often do that.", "Check for mites, separate it and ask an adult or vet.", 3],
+      ["Omondi explains cleaning. " + STEP2, "He removes droppings every day.", "He gives fresh water.", "He keeps the hutch on the ground so it is easier to sweep.", "A raised hutch stays dry and safe.", 0]
     ]
   ),
   ...T(
@@ -5718,11 +5727,11 @@ var FAMILIES12 = [
       ["Mama Akoth wants her dried kale to keep long. Which plan is best?", "Dry it until crisp, then seal it", "Store it after one sunny day|3", "Dry it on the bare ground|0", "Leave it out every night|2"]
     ],
     [
-      ["Faith explains how she dried mangoes. " + STEP, "She washed and peeled the mangoes.", "She cut them in thin, even slices.", "She spread them on the bare ground in the sun.", "Dry on a clean raised rack covered with a net.", 0],
-      ["Musa explains cutting. " + STEP, "He chose fresh carrots.", "He washed them.", "He cut thick and thin pieces, as size does not matter.", "Cut evenly so all pieces dry together.", 1],
-      ["Lilian explains her evenings. " + STEP, "She turns the slices in the day.", "She keeps the net on.", "At night she leaves the rack outside to keep drying.", "Take it in or cover it; night air is damp.", 2],
-      ["Daudi explains storing. " + STEP, "He dried the vegetables in the sun.", "He let them cool.", "He stored them after one day, still soft inside.", "Store only when crisp and breaking easily.", 3],
-      ["Neema explains the net. " + STEP, "She put the slices on a raised tray.", "She covered them with a net.", "She left them in a heap so they dried faster.", "Spread them in one even layer so all dry together.", 1]
+      ["Faith explains how she dried mangoes. " + STEP2, "She washed and peeled the mangoes.", "She cut them in thin, even slices.", "She spread them on the bare ground in the sun.", "Dry on a clean raised rack covered with a net.", 0],
+      ["Musa explains cutting. " + STEP2, "He chose fresh carrots.", "He washed them.", "He cut thick and thin pieces, as size does not matter.", "Cut evenly so all pieces dry together.", 1],
+      ["Lilian explains her evenings. " + STEP2, "She turns the slices in the day.", "She keeps the net on.", "At night she leaves the rack outside to keep drying.", "Take it in or cover it; night air is damp.", 2],
+      ["Daudi explains storing. " + STEP2, "He dried the vegetables in the sun.", "He let them cool.", "He stored them after one day, still soft inside.", "Store only when crisp and breaking easily.", 3],
+      ["Neema explains the net. " + STEP2, "She put the slices on a raised tray.", "She covered them with a net.", "She left them in a heap so they dried faster.", "Spread them in one even layer so all dry together.", 1]
     ]
   ),
   ...T(
@@ -5745,11 +5754,11 @@ var FAMILIES12 = [
       ["Mama Wanjiku makes a vegetable stew. Which step is right?", "Cover and simmer it gently", "Boil fast on high to save time|2", "Rub the vegetables with her palms|0", "Open the oven to check it|1"]
     ],
     [
-      ["Achieng explains her scones. " + STEP, "She sifted the flour.", "She cut the fat into small pieces.", "She rubbed it in with her palms, pressing hard.", "Rub in lightly with cool fingertips, lifting the flour.", 0],
-      ["Barasa explains baking. " + STEP, "He shaped the dough.", "He put it in a hot oven.", "He opened the door often to help the scones cook.", "Keep the door shut; heat escapes and they sink.", 1],
-      ["Zawadi explains stewing. " + STEP, "She fried the onions lightly.", "She added the meat and a little water.", "She cooked it on a high flame so it was ready quickly.", "Simmer a stew gently on low heat.", 2],
-      ["Kibet explains mixing. " + STEP, "He weighed the flour.", "He weighed the fat.", "He skipped sifting because it is not needed.", "Sift to remove lumps and add air.", 3],
-      ["Esther explains a bean stew. " + STEP, "She covered the pot.", "She stirred it now and then.", "She turned the heat up high to cook it faster.", "A stew simmers on low heat.", 2]
+      ["Achieng explains her scones. " + STEP2, "She sifted the flour.", "She cut the fat into small pieces.", "She rubbed it in with her palms, pressing hard.", "Rub in lightly with cool fingertips, lifting the flour.", 0],
+      ["Barasa explains baking. " + STEP2, "He shaped the dough.", "He put it in a hot oven.", "He opened the door often to help the scones cook.", "Keep the door shut; heat escapes and they sink.", 1],
+      ["Zawadi explains stewing. " + STEP2, "She fried the onions lightly.", "She added the meat and a little water.", "She cooked it on a high flame so it was ready quickly.", "Simmer a stew gently on low heat.", 2],
+      ["Kibet explains mixing. " + STEP2, "He weighed the flour.", "He weighed the fat.", "He skipped sifting because it is not needed.", "Sift to remove lumps and add air.", 3],
+      ["Esther explains a bean stew. " + STEP2, "She covered the pot.", "She stirred it now and then.", "She turned the heat up high to cook it faster.", "A stew simmers on low heat.", 2]
     ]
   ),
   ...T(
@@ -5772,11 +5781,11 @@ var FAMILIES12 = [
       ["A school cloth has a fresh grass stain. Which plan is right?", "Treat it now, from the edge inwards", "Iron it, then wash|2", "Rub it in with water|1", "Rub from the middle outwards|0"]
     ],
     [
-      ["Wangari explains removing a grass stain. " + STEP, "She treated it while fresh.", "She used soap.", "She rubbed from the middle of the stain outwards.", "Work from the outside edge towards the middle.", 0],
-      ["Kiprono explains removing mud. " + STEP, "He waited for the mud to dry a little.", "He then washed the cloth.", "Before that he rubbed the wet mud in with water.", "Scrape or lift off the loose part first.", 1],
-      ["Nduta explains finishing. " + STEP, "She rinsed the cloth.", "She dried it.", "She ironed it before checking the stain was gone.", "Check first; heat sets a stain.", 2],
-      ["Salim explains a blood stain. " + STEP, "He treated it while it was fresh.", "He then washed as usual.", "First he used hot water and hard rubbing.", "Soak blood in cold salty water.", 3],
-      ["Joy explains the order. " + STEP, "She lifted off the loose dirt.", "She worked from the edge inwards.", "She ironed the cloth while the stain was still there.", "Check the stain is gone before ironing.", 2]
+      ["Wangari explains removing a grass stain. " + STEP2, "She treated it while fresh.", "She used soap.", "She rubbed from the middle of the stain outwards.", "Work from the outside edge towards the middle.", 0],
+      ["Kiprono explains removing mud. " + STEP2, "He waited for the mud to dry a little.", "He then washed the cloth.", "Before that he rubbed the wet mud in with water.", "Scrape or lift off the loose part first.", 1],
+      ["Nduta explains finishing. " + STEP2, "She rinsed the cloth.", "She dried it.", "She ironed it before checking the stain was gone.", "Check first; heat sets a stain.", 2],
+      ["Salim explains a blood stain. " + STEP2, "He treated it while it was fresh.", "He then washed as usual.", "First he used hot water and hard rubbing.", "Soak blood in cold salty water.", 3],
+      ["Joy explains the order. " + STEP2, "She lifted off the loose dirt.", "She worked from the edge inwards.", "She ironed the cloth while the stain was still there.", "Check the stain is gone before ironing.", 2]
     ]
   ),
   ...T(
@@ -5799,11 +5808,11 @@ var FAMILIES12 = [
       ["Rose is making a doily. Which plan is right?", "Slip knot, count the chain, rows, fasten off", "Chain without counting, cut and leave|1", "Tight stitches and no turning chain|2", "Rows with no turning chain|0"]
     ],
     [
-      ["Wafula explains his crochet. " + STEP, "He made a slip knot.", "He made a chain.", "At the row ends he skipped the turning chain.", "Make a turning chain so the edges stay straight.", 0],
-      ["Halima explains her start. " + STEP, "She held the hook and yarn.", "She made a slip knot.", "She made a chain without counting it.", "Count the chain; it sets the width.", 1],
-      ["Peter explains tension. " + STEP, "He worked rows of single crochet.", "He made a turning chain each row.", "He pulled each stitch as tight as he could.", "Keep the tension even so the hook goes in.", 2],
-      ["Grace explains finishing. " + STEP, "She finished the last row.", "She cut the yarn.", "She left the cut end without pulling it through.", "Pull the end through the last loop and weave it in.", 3],
-      ["Musa explains his rows. " + STEP, "He counted the chain.", "He kept his tension even.", "He started each new row without a turning chain.", "The turning chain lifts the yarn to the next row height.", 0]
+      ["Wafula explains his crochet. " + STEP2, "He made a slip knot.", "He made a chain.", "At the row ends he skipped the turning chain.", "Make a turning chain so the edges stay straight.", 0],
+      ["Halima explains her start. " + STEP2, "She held the hook and yarn.", "She made a slip knot.", "She made a chain without counting it.", "Count the chain; it sets the width.", 1],
+      ["Peter explains tension. " + STEP2, "He worked rows of single crochet.", "He made a turning chain each row.", "He pulled each stitch as tight as he could.", "Keep the tension even so the hook goes in.", 2],
+      ["Grace explains finishing. " + STEP2, "She finished the last row.", "She cut the yarn.", "She left the cut end without pulling it through.", "Pull the end through the last loop and weave it in.", 3],
+      ["Musa explains his rows. " + STEP2, "He counted the chain.", "He kept his tension even.", "He started each new row without a turning chain.", "The turning chain lifts the yarn to the next row height.", 0]
     ]
   )
 ];
@@ -7112,7 +7121,7 @@ var FAMILIES13 = [
 
 // src/ai-tutor/content/families/agriculture_g7_b.js
 var M3 = (...s) => s.map((x4) => `M_AG7_${x4}`);
-var STEP2 = "Which step is wrong?";
+var STEP3 = "Which step is wrong?";
 var FAMILIES14 = [
   ...T2(
     "rb",
@@ -7134,11 +7143,11 @@ var FAMILIES14 = [
       ["A school marks a retention ditch with pegs. Where should the pegs go?", "Along the contour line", "In a line down the slope|0", "Only at the top of the hill|0", "Inside the old ditch|3"]
     ],
     [
-      ["Otieno explains how he made a retention ditch. " + STEP2, "He marked a line along the contour with pegs.", "He dug the ditch along that line.", "He threw the soil on the uphill side to make the bank.", "The soil goes on the downhill side as a bank that holds the water.", 1],
-      ["Nekesa explains how her retention pit is used. " + STEP2, "She mixed manure with topsoil in the pit.", "She chose a crop that likes wet soil.", "She planted maize because it grows well in waterlogged soil.", "Bananas, arrowroots or napier suit the wet pit; maize does not.", 2],
-      ["Kamau explains where to site a ditch. " + STEP2, "He watched where the run-off flowed in the rain.", "He chose a place where the water could be caught.", "He dug the ditch straight down the slope to follow the water.", "The ditch runs across the slope, on the contour, to catch the water.", 0],
-      ["Chebet explains how she keeps her ditch working. " + STEP2, "She checks the ditch after heavy rain.", "She repairs any break in the bank.", "She leaves the silt in because a ditch never needs clearing.", "Silt fills the ditch; clear it so it keeps holding water.", 3],
-      ["Juma explains the parts of a retention ditch. " + STEP2, "The ditch catches the run-off.", "The soil bank stops the water flowing on.", "The bank is best made on the uphill side of the ditch.", "The bank is made on the downhill side.", 1]
+      ["Otieno explains how he made a retention ditch. " + STEP3, "He marked a line along the contour with pegs.", "He dug the ditch along that line.", "He threw the soil on the uphill side to make the bank.", "The soil goes on the downhill side as a bank that holds the water.", 1],
+      ["Nekesa explains how her retention pit is used. " + STEP3, "She mixed manure with topsoil in the pit.", "She chose a crop that likes wet soil.", "She planted maize because it grows well in waterlogged soil.", "Bananas, arrowroots or napier suit the wet pit; maize does not.", 2],
+      ["Kamau explains where to site a ditch. " + STEP3, "He watched where the run-off flowed in the rain.", "He chose a place where the water could be caught.", "He dug the ditch straight down the slope to follow the water.", "The ditch runs across the slope, on the contour, to catch the water.", 0],
+      ["Chebet explains how she keeps her ditch working. " + STEP3, "She checks the ditch after heavy rain.", "She repairs any break in the bank.", "She leaves the silt in because a ditch never needs clearing.", "Silt fills the ditch; clear it so it keeps holding water.", 3],
+      ["Juma explains the parts of a retention ditch. " + STEP3, "The ditch catches the run-off.", "The soil bank stops the water flowing on.", "The bank is best made on the uphill side of the ditch.", "The bank is made on the downhill side.", 1]
     ]
   ),
   ...T2(
@@ -7161,11 +7170,11 @@ var FAMILIES14 = [
       ["After planting, Lilian puts dry grass around her seedling and a small fence. Why?", "To keep moisture in and animals away", "So she need not water it again|2", "To make the sleeve rot faster|0", "So it can grow close to the wall|1"]
     ],
     [
-      ["Achieng explains how she planted a seedling. " + STEP2, "She dug the hole early and kept the topsoil apart.", "She mixed the topsoil with manure.", "She planted the seedling with its polythene sleeve still on.", "Remove the sleeve carefully; roots cannot grow through it.", 0],
-      ["Kibet explains where he planted a cypress. " + STEP2, "He chose a tree that grows well in his area.", "He thought about how big it would grow.", "He planted it right beside the house wall for shade.", "Plant it away from buildings, power lines and latrines.", 1],
-      ["Wairimu explains how she cares for a new tree. " + STEP2, "She mulched around the seedling.", "She put a fence round it against goats.", "She stopped watering after the first day.", "Water and weed it until it is established.", 2],
-      ["Ouma explains which tree to plant by a spring. " + STEP2, "Different trees need different amounts of water.", "A spring needs its water kept.", "So eucalyptus is a good tree beside the spring.", "Eucalyptus uses a lot of water and can dry the spring.", 3],
-      ["Njeri explains the planting depth. " + STEP2, "She removed the sleeve gently.", "She kept the ball of soil whole.", "She buried the stem deeper than it grew in the nursery.", "Plant at the same depth it grew in the nursery.", 3]
+      ["Achieng explains how she planted a seedling. " + STEP3, "She dug the hole early and kept the topsoil apart.", "She mixed the topsoil with manure.", "She planted the seedling with its polythene sleeve still on.", "Remove the sleeve carefully; roots cannot grow through it.", 0],
+      ["Kibet explains where he planted a cypress. " + STEP3, "He chose a tree that grows well in his area.", "He thought about how big it would grow.", "He planted it right beside the house wall for shade.", "Plant it away from buildings, power lines and latrines.", 1],
+      ["Wairimu explains how she cares for a new tree. " + STEP3, "She mulched around the seedling.", "She put a fence round it against goats.", "She stopped watering after the first day.", "Water and weed it until it is established.", 2],
+      ["Ouma explains which tree to plant by a spring. " + STEP3, "Different trees need different amounts of water.", "A spring needs its water kept.", "So eucalyptus is a good tree beside the spring.", "Eucalyptus uses a lot of water and can dry the spring.", 3],
+      ["Njeri explains the planting depth. " + STEP3, "She removed the sleeve gently.", "She kept the ball of soil whole.", "She buried the stem deeper than it grew in the nursery.", "Plant at the same depth it grew in the nursery.", 3]
     ]
   ),
   ...T2(
@@ -7188,11 +7197,11 @@ var FAMILIES14 = [
       ["Omondi is planting sweet potato vines. Which tilth should he prepare?", "Coarse", "Very fine, raked many times|0", "Muddy and wet|1", "Fine, with roots left in|2"]
     ],
     [
-      ["Atieno explains her seedbed. " + STEP2, "She cleared the site of bush.", "She dug with a forked jembe.", "She left the weed roots in to rot as manure.", "Remove roots; they grow again and compete with the crop.", 2],
-      ["Kariuki explains when he dug. " + STEP2, "He waited for rain to soften the ground.", "He wanted the soil easy to work.", "He dug while the soil was soaking wet and sticky.", "Dig when the soil is moist, not wet.", 1],
-      ["Rehema explains the steps. " + STEP2, "She broke the clods to a fine tilth for kale seeds.", "She removed stones and roots.", "Her first step was raking before any clearing or digging.", "Clear and dig first; raking comes at the end.", 0],
-      ["Kimani explains his tools. " + STEP2, "He used a jembe for digging.", "He used a rake to level the bed.", "He broke the hard ground first with a rake.", "Primary cultivation uses a jembe or forked jembe.", 3],
-      ["Zawadi explains tilth. " + STEP2, "Small seeds need a fine tilth.", "Maize and beans need a medium tilth.", "So cassava cuttings also need a very fine, raked tilth.", "Tubers, vines and cuttings grow in a coarse tilth.", 0]
+      ["Atieno explains her seedbed. " + STEP3, "She cleared the site of bush.", "She dug with a forked jembe.", "She left the weed roots in to rot as manure.", "Remove roots; they grow again and compete with the crop.", 2],
+      ["Kariuki explains when he dug. " + STEP3, "He waited for rain to soften the ground.", "He wanted the soil easy to work.", "He dug while the soil was soaking wet and sticky.", "Dig when the soil is moist, not wet.", 1],
+      ["Rehema explains the steps. " + STEP3, "She broke the clods to a fine tilth for kale seeds.", "She removed stones and roots.", "Her first step was raking before any clearing or digging.", "Clear and dig first; raking comes at the end.", 0],
+      ["Kimani explains his tools. " + STEP3, "He used a jembe for digging.", "He used a rake to level the bed.", "He broke the hard ground first with a rake.", "Primary cultivation uses a jembe or forked jembe.", 3],
+      ["Zawadi explains tilth. " + STEP3, "Small seeds need a fine tilth.", "Maize and beans need a medium tilth.", "So cassava cuttings also need a very fine, raked tilth.", "Tubers, vines and cuttings grow in a coarse tilth.", 0]
     ]
   ),
   ...T2(
@@ -7215,11 +7224,11 @@ var FAMILIES14 = [
       ["Wafula heaps soil round his potato stems. Why?", "To cover tubers and hold the plant up", "To fill the gaps left in the rows|0", "To thin out the weakest plants in the row|1", "To cut the weeds' roots deep|3"]
     ],
     [
-      ["Hassan explains his gapping. " + STEP2, "He found places where seeds did not come up.", "He planted the same crop in the gaps.", "He waited a month after germination before gapping.", "Gap within about two weeks so the new plants keep up.", 0],
-      ["Grace explains her thinning. " + STEP2, "She watered the bed first.", "She thinned while the soil was moist.", "She pulled out the strongest seedlings and left the small ones.", "Leave the strongest and healthiest at the right spacing.", 1],
-      ["Kioko explains when he thins. " + STEP2, "Thinning gives each plant space.", "It is done soon after the crop comes up.", "It is best done when the soil is dry and hard.", "Thin when the soil is moist, so the plants left are not disturbed.", 2],
-      ["Auma explains her weeding. " + STEP2, "She weeds before the weeds make seeds.", "She pulls weeds by hand near the crop.", "She digs deep with a jembe right next to each stem.", "Weed shallowly near the crop so its roots are not cut.", 3],
-      ["Tom explains earthing-up. " + STEP2, "He heaps soil round the maize stems.", "This helps hold the plants up in the wind.", "He did it by pulling out the biggest plants first.", "Earthing-up heaps soil; it does not remove plants.", 1]
+      ["Hassan explains his gapping. " + STEP3, "He found places where seeds did not come up.", "He planted the same crop in the gaps.", "He waited a month after germination before gapping.", "Gap within about two weeks so the new plants keep up.", 0],
+      ["Grace explains her thinning. " + STEP3, "She watered the bed first.", "She thinned while the soil was moist.", "She pulled out the strongest seedlings and left the small ones.", "Leave the strongest and healthiest at the right spacing.", 1],
+      ["Kioko explains when he thins. " + STEP3, "Thinning gives each plant space.", "It is done soon after the crop comes up.", "It is best done when the soil is dry and hard.", "Thin when the soil is moist, so the plants left are not disturbed.", 2],
+      ["Auma explains her weeding. " + STEP3, "She weeds before the weeds make seeds.", "She pulls weeds by hand near the crop.", "She digs deep with a jembe right next to each stem.", "Weed shallowly near the crop so its roots are not cut.", 3],
+      ["Tom explains earthing-up. " + STEP3, "He heaps soil round the maize stems.", "This helps hold the plants up in the wind.", "He did it by pulling out the biggest plants first.", "Earthing-up heaps soil; it does not remove plants.", 1]
     ]
   ),
   ...T2(
@@ -7242,11 +7251,11 @@ var FAMILIES14 = [
       ["A farmer candles eggs before packing them. Why?", "To find cracked or bad eggs", "To make them heavier|1", "To add water inside|2", "To mix them all together|0"]
     ],
     [
-      ["Kerubo explains how she prepares eggs. " + STEP2, "She collects eggs often.", "She wipes them clean and dry.", "She packs the cracked ones in the same tray to sell.", "Remove cracked eggs and use them first at home.", 0],
-      ["Simon explains how eggs are packed. " + STEP2, "He grades eggs by size.", "He keeps the trays in a cool place.", "He puts each egg pointed end up.", "Eggs are packed broad end up.", 1],
-      ["Mueni explains how she prepares honey. " + STEP2, "She crushes the ripe comb.", "She strains it through a clean cloth.", "She adds water so there is more to sell.", "Never add water; watered honey ferments.", 2],
-      ["Daudi explains how he stores honey. " + STEP2, "He lets the honey settle.", "He labels each container.", "He keeps it in an open basin so it can breathe.", "Keep honey in a clean, dry, airtight container.", 3],
-      ["Neema explains honey hygiene. " + STEP2, "Her hands and tools are clean.", "The containers are dry.", "Rinsing the jars and filling them wet is fine.", "Wet jars add water and the honey can ferment.", 2]
+      ["Kerubo explains how she prepares eggs. " + STEP3, "She collects eggs often.", "She wipes them clean and dry.", "She packs the cracked ones in the same tray to sell.", "Remove cracked eggs and use them first at home.", 0],
+      ["Simon explains how eggs are packed. " + STEP3, "He grades eggs by size.", "He keeps the trays in a cool place.", "He puts each egg pointed end up.", "Eggs are packed broad end up.", 1],
+      ["Mueni explains how she prepares honey. " + STEP3, "She crushes the ripe comb.", "She strains it through a clean cloth.", "She adds water so there is more to sell.", "Never add water; watered honey ferments.", 2],
+      ["Daudi explains how he stores honey. " + STEP3, "He lets the honey settle.", "He labels each container.", "He keeps it in an open basin so it can breathe.", "Keep honey in a clean, dry, airtight container.", 3],
+      ["Neema explains honey hygiene. " + STEP3, "Her hands and tools are clean.", "The containers are dry.", "Rinsing the jars and filling them wet is fine.", "Wet jars add water and the honey can ferment.", 2]
     ]
   ),
   ...T2(
@@ -7269,11 +7278,11 @@ var FAMILIES14 = [
       ["Mama Akoth roasts maize over coals and keeps turning it. Why?", "So it cooks evenly without burning", "So it stays raw inside|2", "Turning is not needed|1", "To boil the water dry|0"]
     ],
     [
-      ["Imani explains steaming. " + STEP2, "She puts the food above boiling water.", "She keeps the lid on.", "She never checks the water because steaming looks after itself.", "Check the water and top it up with boiling water.", 0],
-      ["Brian explains grilling. " + STEP2, "He heats the grill first.", "He lets the fat drip away.", "He leaves the meat on one side until it is done.", "Turn the food so both sides cook evenly.", 1],
-      ["Wambui explains how she knows chicken is cooked. " + STEP2, "She cuts into the thickest part.", "She looks at the juices.", "If the outside is brown, she says it is cooked.", "Juices run clear and the inside is not pink.", 2],
-      ["Salim explains safety at the grill. " + STEP2, "He wears an apron.", "He uses tongs to turn the food.", "His long sleeves can hang loose over the coals.", "Roll sleeves up and tie hair back.", 3],
-      ["Lucy explains roasting. " + STEP2, "Roasting uses dry heat.", "Food can be roasted over coals or in ashes.", "Roasted food is cooked when the skin looks brown, whatever the inside.", "Check the inside is cooked, not only the outside.", 2]
+      ["Imani explains steaming. " + STEP3, "She puts the food above boiling water.", "She keeps the lid on.", "She never checks the water because steaming looks after itself.", "Check the water and top it up with boiling water.", 0],
+      ["Brian explains grilling. " + STEP3, "He heats the grill first.", "He lets the fat drip away.", "He leaves the meat on one side until it is done.", "Turn the food so both sides cook evenly.", 1],
+      ["Wambui explains how she knows chicken is cooked. " + STEP3, "She cuts into the thickest part.", "She looks at the juices.", "If the outside is brown, she says it is cooked.", "Juices run clear and the inside is not pink.", 2],
+      ["Salim explains safety at the grill. " + STEP3, "He wears an apron.", "He uses tongs to turn the food.", "His long sleeves can hang loose over the coals.", "Roll sleeves up and tie hair back.", 3],
+      ["Lucy explains roasting. " + STEP3, "Roasting uses dry heat.", "Food can be roasted over coals or in ashes.", "Roasted food is cooked when the skin looks brown, whatever the inside.", "Check the inside is cooked, not only the outside.", 2]
     ]
   ),
   ...T2(
@@ -7296,11 +7305,11 @@ var FAMILIES14 = [
       ["A school cleans its poultry house. Which order is right?", "Remove litter, scrub, disinfect, dry", "Disinfect, then remove the litter|3", "Scrub, add bedding, then dry|0", "Add bedding, then scrub|0"]
     ],
     [
-      ["Waweru explains cleaning a poultry house. " + STEP2, "He moved the birds out.", "He scrubbed the walls and floor.", "He put the new bedding down while the floor was still wet.", "Let the house dry before adding clean bedding.", 0],
-      ["Fatuma explains her daily routine. " + STEP2, "She feeds the rabbits every morning.", "She checks they look healthy.", "She only tops up the waterers without washing them.", "Wash and dry feeders and waterers every day before refilling.", 1],
-      ["Kamau explains what he wears. " + STEP2, "He wears gumboots.", "He wears an apron.", "He removes the droppings with bare hands to work faster.", "Wear gloves and a mask when handling droppings.", 2],
-      ["Moraa explains the order. " + STEP2, "She put on her protective clothing.", "She moved the goats out.", "She sprayed disinfectant before removing the old bedding.", "Remove bedding and droppings and scrub first; then disinfect.", 3],
-      ["Onyango explains the end of cleaning. " + STEP2, "He opened the windows to air the house.", "He waited for the floor to dry.", "He left the feeders dirty because the house was clean.", "Feeders and waterers are washed too.", 1]
+      ["Waweru explains cleaning a poultry house. " + STEP3, "He moved the birds out.", "He scrubbed the walls and floor.", "He put the new bedding down while the floor was still wet.", "Let the house dry before adding clean bedding.", 0],
+      ["Fatuma explains her daily routine. " + STEP3, "She feeds the rabbits every morning.", "She checks they look healthy.", "She only tops up the waterers without washing them.", "Wash and dry feeders and waterers every day before refilling.", 1],
+      ["Kamau explains what he wears. " + STEP3, "He wears gumboots.", "He wears an apron.", "He removes the droppings with bare hands to work faster.", "Wear gloves and a mask when handling droppings.", 2],
+      ["Moraa explains the order. " + STEP3, "She put on her protective clothing.", "She moved the goats out.", "She sprayed disinfectant before removing the old bedding.", "Remove bedding and droppings and scrub first; then disinfect.", 3],
+      ["Onyango explains the end of cleaning. " + STEP3, "He opened the windows to air the house.", "He waited for the floor to dry.", "He left the feeders dirty because the house was clean.", "Feeders and waterers are washed too.", 1]
     ]
   ),
   ...T2(
@@ -7323,11 +7332,11 @@ var FAMILIES14 = [
       ["Wangari rinses her coloured blouse in cool water until the water is clear. Why?", "To remove soap and loose dye", "To make the colour run more|1", "Rinsing is not needed|3", "To test it after washing|0"]
     ],
     [
-      ["Mwende explains how she launders a coloured skirt. " + STEP2, "She sorted it apart from the white clothes.", "She used lukewarm soapy water.", "She skipped the colour test because the skirt was new.", "Test for colour fastness first, especially on a new item.", 0],
-      ["Juma explains the water he uses. " + STEP2, "He makes soapy water.", "He washes quickly.", "He uses hot water to get loose colours cleaner.", "Use cool or lukewarm water for loose colours.", 1],
-      ["Achieng explains how she washes. " + STEP2, "She kneads the article in the water.", "She squeezes it gently.", "She then scrubs it hard on a board for a long time.", "Wash quickly by kneading and squeezing, not scrubbing.", 2],
-      ["Nduta explains drying. " + STEP2, "She rinsed until the water was clear.", "She squeezed out the water gently.", "She folded it wet and left it to dry later.", "Dry it at once, inside out in the shade.", 3],
-      ["Cheruiyot explains ironing. " + STEP2, "He let the shirt dry in the shade.", "He turned it inside out.", "He tested for colour after ironing it.", "The colour test comes first, before washing.", 0]
+      ["Mwende explains how she launders a coloured skirt. " + STEP3, "She sorted it apart from the white clothes.", "She used lukewarm soapy water.", "She skipped the colour test because the skirt was new.", "Test for colour fastness first, especially on a new item.", 0],
+      ["Juma explains the water he uses. " + STEP3, "He makes soapy water.", "He washes quickly.", "He uses hot water to get loose colours cleaner.", "Use cool or lukewarm water for loose colours.", 1],
+      ["Achieng explains how she washes. " + STEP3, "She kneads the article in the water.", "She squeezes it gently.", "She then scrubs it hard on a board for a long time.", "Wash quickly by kneading and squeezing, not scrubbing.", 2],
+      ["Nduta explains drying. " + STEP3, "She rinsed until the water was clear.", "She squeezed out the water gently.", "She folded it wet and left it to dry later.", "Dry it at once, inside out in the shade.", 3],
+      ["Cheruiyot explains ironing. " + STEP3, "He let the shirt dry in the shade.", "He turned it inside out.", "He tested for colour after ironing it.", "The colour test comes first, before washing.", 0]
     ]
   ),
   ...T2(
@@ -7350,11 +7359,11 @@ var FAMILIES14 = [
       ["Esther knits every row to make garter stitch. What else keeps her work neat?", "Even tension in every row", "Very tight casting on|1", "Skipping dropped stitches|0", "Guessing the width|3"]
     ],
     [
-      ["Akinyi explains her knitting. " + STEP2, "She made a slip knot.", "She cast on the stitches.", "When a stitch dropped, she kept knitting and left it.", "Pick up a dropped stitch, or it runs into a hole.", 0],
-      ["Kiprop explains casting on. " + STEP2, "He chose needles to suit the yarn.", "He made a slip knot on one needle.", "He cast on as tightly as he could so stitches would not slide.", "Cast on evenly, not too tight, so the needle goes in.", 1],
-      ["Rose explains finishing. " + STEP2, "She cast off the last row.", "She pressed the article.", "She cut the yarn ends short and left them loose.", "Sew the ends in along the edge.", 2],
-      ["Daniel explains how wide his scarf will be. " + STEP2, "He decided how wide it should be.", "He chose his yarn and needles.", "He cast on until it looked wide enough without counting.", "Knit a test square, measure it and cast on the number needed.", 3],
-      ["Mumbi explains stocking stitch. " + STEP2, "She knits one row.", "She purls the next row.", "When a stitch drops she leaves it, as it does not matter.", "A dropped stitch runs down; pick it up.", 0]
+      ["Akinyi explains her knitting. " + STEP3, "She made a slip knot.", "She cast on the stitches.", "When a stitch dropped, she kept knitting and left it.", "Pick up a dropped stitch, or it runs into a hole.", 0],
+      ["Kiprop explains casting on. " + STEP3, "He chose needles to suit the yarn.", "He made a slip knot on one needle.", "He cast on as tightly as he could so stitches would not slide.", "Cast on evenly, not too tight, so the needle goes in.", 1],
+      ["Rose explains finishing. " + STEP3, "She cast off the last row.", "She pressed the article.", "She cut the yarn ends short and left them loose.", "Sew the ends in along the edge.", 2],
+      ["Daniel explains how wide his scarf will be. " + STEP3, "He decided how wide it should be.", "He chose his yarn and needles.", "He cast on until it looked wide enough without counting.", "Knit a test square, measure it and cast on the number needed.", 3],
+      ["Mumbi explains stocking stitch. " + STEP3, "She knits one row.", "She purls the next row.", "When a stitch drops she leaves it, as it does not matter.", "A dropped stitch runs down; pick it up.", 0]
     ]
   ),
   ...T2(
@@ -7377,11 +7386,11 @@ var FAMILIES14 = [
       ["Mutiso waters the top containers of his frame. Why does this work well?", "Water drains down to the lower ones", "The top row shades the rest of them|1", "The frame needs no posts|2", "Wet soil is very light|0"]
     ],
     [
-      ["Wambui explains the materials. " + STEP2, "She chose local poles and wire.", "She thought about the weight to be carried.", "She used thin sticks because the garden does not carry much.", "Wet soil in many containers is heavy; use strong poles.", 0],
-      ["Otieno explains hanging the containers. " + STEP2, "He made drainage holes in each container.", "He filled them with soil and manure.", "He hung them as close together as possible to save space.", "Space or stagger them so every plant gets light.", 1],
-      ["Lilian explains the uprights. " + STEP2, "She measured where each post would go.", "She joined the cross bars level.", "She stood the posts on the ground without fixing them.", "Dig the uprights in or brace them firmly.", 2],
-      ["Barasa explains how he started. " + STEP2, "He chose a sunny place.", "He collected strong poles.", "He started cutting and joining without a sketch.", "Sketch the frame and measure before cutting.", 3],
-      ["Jane explains planting. " + STEP2, "She planted kale in the containers.", "She watered from the top.", "She hung the big sacks so they shaded the small ones below.", "Upper containers must not shade the lower ones.", 1]
+      ["Wambui explains the materials. " + STEP3, "She chose local poles and wire.", "She thought about the weight to be carried.", "She used thin sticks because the garden does not carry much.", "Wet soil in many containers is heavy; use strong poles.", 0],
+      ["Otieno explains hanging the containers. " + STEP3, "He made drainage holes in each container.", "He filled them with soil and manure.", "He hung them as close together as possible to save space.", "Space or stagger them so every plant gets light.", 1],
+      ["Lilian explains the uprights. " + STEP3, "She measured where each post would go.", "She joined the cross bars level.", "She stood the posts on the ground without fixing them.", "Dig the uprights in or brace them firmly.", 2],
+      ["Barasa explains how he started. " + STEP3, "He chose a sunny place.", "He collected strong poles.", "He started cutting and joining without a sketch.", "Sketch the frame and measure before cutting.", 3],
+      ["Jane explains planting. " + STEP3, "She planted kale in the containers.", "She watered from the top.", "She hung the big sacks so they shaded the small ones below.", "Upper containers must not shade the lower ones.", 1]
     ]
   ),
   ...T2(
@@ -7404,11 +7413,11 @@ var FAMILIES14 = [
       ["A group compares raw potatoes with packed crisps. What do they find?", "Crisps keep longer and sell for more", "Raw potatoes keep longer and sell for more|0", "There is no difference|2", "Crisps need no packing|0"]
     ],
     [
-      ["Mwende explains how she makes cassava crisps. " + STEP2, "She chose sound cassava.", "She peeled and washed it.", "She sliced it in thick, uneven pieces because size does not matter.", "Slice evenly so the pieces cook or dry evenly.", 1],
-      ["Hassan explains packing. " + STEP2, "He fried the slices with an adult.", "He drained off the oil.", "He packed them warm in an open bag.", "Cool them, then pack in a clean sealed packet.", 0],
-      ["Nanjala explains labelling. " + STEP2, "She packed the crisps in sealed packets.", "She weighed each packet.", "She left out the label because it is only decoration.", "A label tells the buyer what it is, its weight, the date and the maker.", 2],
-      ["Peter explains sorting. " + STEP2, "He washed the potatoes.", "He checked each one.", "He kept the rotten ones to save money.", "Sort out rotten produce; it spoils the batch.", 3],
-      ["Joy explains drying simsim snacks. " + STEP2, "She dried them well in the sun.", "She let them cool.", "She packed them still warm so they stay crisp.", "Warm packing traps steam and makes them soft.", 0]
+      ["Mwende explains how she makes cassava crisps. " + STEP3, "She chose sound cassava.", "She peeled and washed it.", "She sliced it in thick, uneven pieces because size does not matter.", "Slice evenly so the pieces cook or dry evenly.", 1],
+      ["Hassan explains packing. " + STEP3, "He fried the slices with an adult.", "He drained off the oil.", "He packed them warm in an open bag.", "Cool them, then pack in a clean sealed packet.", 0],
+      ["Nanjala explains labelling. " + STEP3, "She packed the crisps in sealed packets.", "She weighed each packet.", "She left out the label because it is only decoration.", "A label tells the buyer what it is, its weight, the date and the maker.", 2],
+      ["Peter explains sorting. " + STEP3, "He washed the potatoes.", "He checked each one.", "He kept the rotten ones to save money.", "Sort out rotten produce; it spoils the batch.", 3],
+      ["Joy explains drying simsim snacks. " + STEP3, "She dried them well in the sun.", "She let them cool.", "She packed them still warm so they stay crisp.", "Warm packing traps steam and makes them soft.", 0]
     ]
   ),
   ...T2(
@@ -7431,11 +7440,11 @@ var FAMILIES14 = [
       ["A school makes soap from goat fat and ash water. How long do the bars rest before use?", "Some weeks, to cure", "One minute|1", "No time at all|1", "Until they cool only|1"]
     ],
     [
-      ["Wanjiru explains soap ingredients. " + STEP2, "Water is passed through wood ashes to make lye.", "The teacher handles the lye.", "Nothing else is needed: ash water alone makes soap.", "Soap needs animal fat or plant oil as well.", 0],
-      ["Odera explains using the soap. " + STEP2, "The mixture is poured into moulds.", "It is left to harden.", "It can be used on the day it is poured.", "It must cure for some weeks before use.", 1],
-      ["Kendi explains the pots. " + STEP2, "The lye and fat are heated in a pot.", "An adult stirs it.", "The same pot is rinsed and used for cooking supper.", "Keep a separate pot only for soap making.", 2],
-      ["Baraka explains salt. " + STEP2, "Salt is added near the end.", "It is stirred in.", "It is there to give the soap a good taste.", "Salt helps the soap separate and set hard.", 3],
-      ["Sharon explains when the soap is ready. " + STEP2, "The soap was poured into moulds.", "It cooled and became firm.", "Once it was cool it was ready to use that day.", "Cool is not cured; it must cure for some weeks.", 1]
+      ["Wanjiru explains soap ingredients. " + STEP3, "Water is passed through wood ashes to make lye.", "The teacher handles the lye.", "Nothing else is needed: ash water alone makes soap.", "Soap needs animal fat or plant oil as well.", 0],
+      ["Odera explains using the soap. " + STEP3, "The mixture is poured into moulds.", "It is left to harden.", "It can be used on the day it is poured.", "It must cure for some weeks before use.", 1],
+      ["Kendi explains the pots. " + STEP3, "The lye and fat are heated in a pot.", "An adult stirs it.", "The same pot is rinsed and used for cooking supper.", "Keep a separate pot only for soap making.", 2],
+      ["Baraka explains salt. " + STEP3, "Salt is added near the end.", "It is stirred in.", "It is there to give the soap a good taste.", "Salt helps the soap separate and set hard.", 3],
+      ["Sharon explains when the soap is ready. " + STEP3, "The soap was poured into moulds.", "It cooled and became firm.", "Once it was cool it was ready to use that day.", "Cool is not cured; it must cure for some weeks.", 1]
     ]
   )
 ];
@@ -8706,7 +8715,7 @@ var FAMILIES15 = [
 
 // src/ai-tutor/content/families/agriculture_g8_b.js
 var M5 = (...s) => s.map((x4) => `M_AG8_${x4}`);
-var STEP3 = "Which step is wrong?";
+var STEP4 = "Which step is wrong?";
 var FAMILIES16 = [
   ...T3(
     "ca2",
@@ -8728,11 +8737,11 @@ var FAMILIES16 = [
       ["A school wants to stop soil washing off its sloping garden. Which plan is best?", "Contour lines with grass strips across", "Lines laid by eye, roughly|0", "Strips running down the slope|2", "A bare waterway, never checked|1"]
     ],
     [
-      ["Kariuki explains laying stone lines. " + STEP3, "He collected stones from the field.", "He laid them in a line across the slope.", "He placed the line by eye, without marking the contour.", "Mark the contour with an A-frame or line level first.", 0],
-      ["Achieng explains her waterway. " + STEP3, "It carries extra water off the farm.", "It runs to a safe place.", "She keeps it bare so water flows freely.", "Grass holds the soil while the water flows over it.", 1],
-      ["Musa explains strip cropping. " + STEP3, "He alternates crops with grass.", "This slows the water down.", "He lays the strips running down the slope.", "Strips run across the slope.", 2],
-      ["Nekesa explains her bunds. " + STEP3, "She built the bunds along the contour.", "She planted grass on them.", "She never checks them, as bunds last for ever.", "Check and repair breaks after heavy rain.", 3],
-      ["Juma explains the A-frame. " + STEP3, "An A-frame finds points at the same level.", "Pegs mark those points.", "Then he lays the stone line between the pegs, but down the slope.", "The line follows the pegs across the slope, on the contour.", 2]
+      ["Kariuki explains laying stone lines. " + STEP4, "He collected stones from the field.", "He laid them in a line across the slope.", "He placed the line by eye, without marking the contour.", "Mark the contour with an A-frame or line level first.", 0],
+      ["Achieng explains her waterway. " + STEP4, "It carries extra water off the farm.", "It runs to a safe place.", "She keeps it bare so water flows freely.", "Grass holds the soil while the water flows over it.", 1],
+      ["Musa explains strip cropping. " + STEP4, "He alternates crops with grass.", "This slows the water down.", "He lays the strips running down the slope.", "Strips run across the slope.", 2],
+      ["Nekesa explains her bunds. " + STEP4, "She built the bunds along the contour.", "She planted grass on them.", "She never checks them, as bunds last for ever.", "Check and repair breaks after heavy rain.", 3],
+      ["Juma explains the A-frame. " + STEP4, "An A-frame finds points at the same level.", "Pegs mark those points.", "Then he lays the stone line between the pegs, but down the slope.", "The line follows the pegs across the slope, on the contour.", 2]
     ]
   ),
   ...T3(
@@ -8755,11 +8764,11 @@ var FAMILIES16 = [
       ["Peter is setting up a water tank at home. Which plan is right?", "Sloping gutters, a mesh and a first flush", "Flat gutters and a tap at the bottom|1", "No mesh and no cleaning|3", "First rain straight into the tank|0"]
     ],
     [
-      ["Faith explains her rain tank. " + STEP3, "Her gutters slope to the down pipe.", "A mesh keeps leaves out.", "She lets the first dirty rain run straight into the tank.", "Let the first flush run away, then collect the cleaner water.", 0],
-      ["Otieno explains fixing gutters. " + STEP3, "He fixed brackets along the roof edge.", "He joined the gutter to the down pipe.", "He fixed the gutter flat so water stays level.", "Gutters slope gently towards the down pipe and tank.", 1],
-      ["Wairimu explains the tank. " + STEP3, "The tank stands on a firm base.", "It has a cover.", "The tap is at the very bottom to use every drop.", "Fit the tap above the bottom so settled dirt stays in.", 2],
-      ["Kioko explains care of the system. " + STEP3, "The tank is covered.", "The tap is above the bottom.", "Once it is built it never needs cleaning.", "Clean the roof, gutters and tank before the rains and regularly.", 3],
-      ["Esther explains run-off harvesting. " + STEP3, "She dug a shallow pan where run-off flows.", "She lined it to hold water.", "Her roof water goes into the tank with no first flush.", "Let the first dirty roof water run away.", 0]
+      ["Faith explains her rain tank. " + STEP4, "Her gutters slope to the down pipe.", "A mesh keeps leaves out.", "She lets the first dirty rain run straight into the tank.", "Let the first flush run away, then collect the cleaner water.", 0],
+      ["Otieno explains fixing gutters. " + STEP4, "He fixed brackets along the roof edge.", "He joined the gutter to the down pipe.", "He fixed the gutter flat so water stays level.", "Gutters slope gently towards the down pipe and tank.", 1],
+      ["Wairimu explains the tank. " + STEP4, "The tank stands on a firm base.", "It has a cover.", "The tap is at the very bottom to use every drop.", "Fit the tap above the bottom so settled dirt stays in.", 2],
+      ["Kioko explains care of the system. " + STEP4, "The tank is covered.", "The tap is above the bottom.", "Once it is built it never needs cleaning.", "Clean the roof, gutters and tank before the rains and regularly.", 3],
+      ["Esther explains run-off harvesting. " + STEP4, "She dug a shallow pan where run-off flows.", "She lined it to hold water.", "Her roof water goes into the tank with no first flush.", "Let the first dirty roof water run away.", 0]
     ]
   ),
   ...T3(
@@ -8782,11 +8791,11 @@ var FAMILIES16 = [
       ["A family in a small compound wants vegetables all year. Which plan is best?", "A fenced keyhole garden near the tap", "One big planting far from the house|1", "An open plot where goats walk|2", "Everything planted in one day|0"]
     ],
     [
-      ["Kimani explains his kitchen garden. " + STEP3, "He chose a sunny place.", "He fenced it.", "He put it far from the house and the water point.", "Site it near the house and water so it is easy to care for.", 1],
-      ["Nanjala explains her planting. " + STEP3, "She prepared beds with manure.", "She chose a mix of vegetables.", "She planted them all on the same day.", "Plant small amounts every two or three weeks for a steady supply.", 0],
-      ["Ali explains his garden. " + STEP3, "It is near the kitchen.", "It gets the morning sun.", "He left it unfenced because the goats are tied up sometimes.", "Fence it to keep chickens, goats and other animals out.", 2],
-      ["Moraa explains her crops. " + STEP3, "She grows kale and tomatoes.", "She grows onions.", "She buys all her herbs because herbs cannot grow at home.", "Dhania, mint and rosemary grow well at home.", 3],
-      ["Omar explains a keyhole garden. " + STEP3, "It is a raised round bed with a path to the centre.", "Kitchen water goes into a basket in the middle.", "It is best built far from the house.", "It is built near the house so kitchen water reaches it.", 1]
+      ["Kimani explains his kitchen garden. " + STEP4, "He chose a sunny place.", "He fenced it.", "He put it far from the house and the water point.", "Site it near the house and water so it is easy to care for.", 1],
+      ["Nanjala explains her planting. " + STEP4, "She prepared beds with manure.", "She chose a mix of vegetables.", "She planted them all on the same day.", "Plant small amounts every two or three weeks for a steady supply.", 0],
+      ["Ali explains his garden. " + STEP4, "It is near the kitchen.", "It gets the morning sun.", "He left it unfenced because the goats are tied up sometimes.", "Fence it to keep chickens, goats and other animals out.", 2],
+      ["Moraa explains her crops. " + STEP4, "She grows kale and tomatoes.", "She grows onions.", "She buys all her herbs because herbs cannot grow at home.", "Dhania, mint and rosemary grow well at home.", 3],
+      ["Omar explains a keyhole garden. " + STEP4, "It is a raised round bed with a path to the centre.", "Kitchen water goes into a basket in the middle.", "It is best built far from the house.", "It is built near the house so kitchen water reaches it.", 1]
     ]
   ),
   ...T3(
@@ -8809,11 +8818,11 @@ var FAMILIES16 = [
       ["A school is building a fold for eight hens. Which plan is right?", "A light frame, small mesh and a roof", "Heavy iron sheets, too heavy to move|0", "All mesh, no roof|1", "Large mesh with gaps|2"]
     ],
     [
-      ["Hassan explains his fold. " + STEP3, "He sketched the fold first.", "He made handles for carrying.", "He used heavy timber and iron sheets so it is strong.", "Use light materials so two people can move it.", 0],
-      ["Grace explains the shelter. " + STEP3, "The run is made of wire mesh.", "There is a door for feeding.", "She left out the roof because the birds are outside.", "A roofed part gives shelter and a place to lay and roost.", 1],
-      ["Daudi explains the mesh. " + STEP3, "He used a light wooden frame.", "He added a roofed part.", "He chose mesh with big holes for more air.", "Small mesh with no gaps keeps out mongooses and snakes.", 2],
-      ["Rose explains the size. " + STEP3, "She counted her ten birds.", "She chose light materials.", "She made the fold as small as possible.", "Make it big enough for each bird to move, eat and rest.", 3],
-      ["Kevin explains finishing. " + STEP3, "He fitted handles at each end.", "He made a door.", "He left gaps at the joints of the mesh.", "Gaps at joints let predators in.", 2]
+      ["Hassan explains his fold. " + STEP4, "He sketched the fold first.", "He made handles for carrying.", "He used heavy timber and iron sheets so it is strong.", "Use light materials so two people can move it.", 0],
+      ["Grace explains the shelter. " + STEP4, "The run is made of wire mesh.", "There is a door for feeding.", "She left out the roof because the birds are outside.", "A roofed part gives shelter and a place to lay and roost.", 1],
+      ["Daudi explains the mesh. " + STEP4, "He used a light wooden frame.", "He added a roofed part.", "He chose mesh with big holes for more air.", "Small mesh with no gaps keeps out mongooses and snakes.", 2],
+      ["Rose explains the size. " + STEP4, "She counted her ten birds.", "She chose light materials.", "She made the fold as small as possible.", "Make it big enough for each bird to move, eat and rest.", 3],
+      ["Kevin explains finishing. " + STEP4, "He fitted handles at each end.", "He made a door.", "He left gaps at the joints of the mesh.", "Gaps at joints let predators in.", 2]
     ]
   ),
   ...T3(
@@ -8836,11 +8845,11 @@ var FAMILIES16 = [
       ["A school rears chicks in a fold. Which plan is right?", "Move it often and keep water and shade", "Leave it a term and water it once|1", "Sweep droppings away daily|0", "Full sun all afternoon|3"]
     ],
     [
-      ["Atieno explains rearing in her fold. " + STEP3, "She feeds the birds every morning.", "She gives clean water.", "She sweeps the droppings away as rubbish after moving the fold.", "Leave the droppings to manure the grass or garden.", 0],
-      ["Kamau explains moving the fold. " + STEP3, "Two people lift it by the handles.", "They put it on fresh grass.", "They do this once a term.", "Move it every few days to fresh ground.", 1],
-      ["Lilian explains watering. " + STEP3, "She washes the waterer.", "She fills it with clean water.", "She fills it only once, in the morning.", "Give clean water all day, refilled as needed.", 2],
-      ["Barasa explains where he puts the fold. " + STEP3, "He looks for fresh grass.", "He checks there are no gaps for predators.", "At midday he moves it into full sun.", "Keep it where the roof or a tree gives shade.", 3],
-      ["Joyce explains her checks. " + STEP3, "She watches for sick birds.", "She separates any sick bird.", "She leaves the fold on the same patch for weeks.", "Move it every few days so the ground stays fresh.", 1]
+      ["Atieno explains rearing in her fold. " + STEP4, "She feeds the birds every morning.", "She gives clean water.", "She sweeps the droppings away as rubbish after moving the fold.", "Leave the droppings to manure the grass or garden.", 0],
+      ["Kamau explains moving the fold. " + STEP4, "Two people lift it by the handles.", "They put it on fresh grass.", "They do this once a term.", "Move it every few days to fresh ground.", 1],
+      ["Lilian explains watering. " + STEP4, "She washes the waterer.", "She fills it with clean water.", "She fills it only once, in the morning.", "Give clean water all day, refilled as needed.", 2],
+      ["Barasa explains where he puts the fold. " + STEP4, "He looks for fresh grass.", "He checks there are no gaps for predators.", "At midday he moves it into full sun.", "Keep it where the roof or a tree gives shade.", 3],
+      ["Joyce explains her checks. " + STEP4, "She watches for sick birds.", "She separates any sick bird.", "She leaves the fold on the same patch for weeks.", "Move it every few days so the ground stays fresh.", 1]
     ]
   ),
   ...T3(
@@ -8863,11 +8872,11 @@ var FAMILIES16 = [
       ["A school garden has a few aphids on kale. Which plan is best?", "Act now with ash or a natural spray", "Wait until most kale is spoilt|2", "Learners mix a chemical spray|3", "Grow kale in the same bed for ever|1"]
     ],
     [
-      ["Kiprono explains how he deals with disease. " + STEP3, "He found plants with blight.", "He uprooted them.", "He put them on the compost heap.", "Burn or bury diseased plants away from the garden.", 0],
-      ["Nyambura explains her beds. " + STEP3, "Diseases can stay in the soil.", "Some attack only one crop.", "So she grows tomatoes in the same bed every season.", "Rotate crops so soil diseases die out.", 1],
-      ["Peter explains timing. " + STEP3, "He checks his crops often.", "He saw the first holes in the leaves.", "He decided to wait until most plants were damaged.", "Act as soon as the first signs are seen.", 2],
-      ["Amina explains spraying. " + STEP3, "Some pests need a chemical spray.", "Chemicals can harm people.", "So learners can mix and spray them carefully.", "Only a trained adult with protective clothing sprays.", 3],
-      ["Daniel explains handpicking. " + STEP3, "He picks caterpillars off by hand.", "He drops them into soapy water.", "He puts the infested leaves on the compost heap.", "Burn or bury infested parts away from the garden.", 0]
+      ["Kiprono explains how he deals with disease. " + STEP4, "He found plants with blight.", "He uprooted them.", "He put them on the compost heap.", "Burn or bury diseased plants away from the garden.", 0],
+      ["Nyambura explains her beds. " + STEP4, "Diseases can stay in the soil.", "Some attack only one crop.", "So she grows tomatoes in the same bed every season.", "Rotate crops so soil diseases die out.", 1],
+      ["Peter explains timing. " + STEP4, "He checks his crops often.", "He saw the first holes in the leaves.", "He decided to wait until most plants were damaged.", "Act as soon as the first signs are seen.", 2],
+      ["Amina explains spraying. " + STEP4, "Some pests need a chemical spray.", "Chemicals can harm people.", "So learners can mix and spray them carefully.", "Only a trained adult with protective clothing sprays.", 3],
+      ["Daniel explains handpicking. " + STEP4, "He picks caterpillars off by hand.", "He drops them into soapy water.", "He puts the infested leaves on the compost heap.", "Burn or bury infested parts away from the garden.", 0]
     ]
   ),
   ...T3(
@@ -8890,11 +8899,11 @@ var FAMILIES16 = [
       ["Mumbi's grandmother is unwell. Which meal should Mumbi plan?", "Soft porridge, soup and fruit juice", "Fried chips and sausages|3", "Heavy stew with fried meat|3", "Whatever cooks fastest first|0"]
     ],
     [
-      ["Kevin explains his meal plan. " + STEP3, "He chose foods from all the food groups.", "He listed the ingredients.", "He cooked the cabbage first and the beans last.", "Cook the slowest food (beans) first and the cabbage last.", 0],
-      ["Faith explains serving. " + STEP3, "She set the table.", "She put the dishes in the middle for all to share.", "She called it blue plate style.", "That is family style; blue plate is filled in the kitchen.", 1],
-      ["Ouma explains his budget. " + STEP3, "He has little money for the meal.", "He needs protein.", "So a balanced meal is impossible without meat.", "Beans, ndengu, eggs or omena give protein cheaply.", 2],
-      ["Halima explains a meal for her sick brother. " + STEP3, "She thought about his health.", "She planned plenty of fluids.", "She cooked him the usual heavy fried meal.", "A sick person needs light, soft, easy food.", 3],
-      ["Zainabu explains timing. " + STEP3, "She wants everything ready together.", "She knows beans take longest.", "So she starts the beans last.", "Start the beans first so all is ready together.", 0]
+      ["Kevin explains his meal plan. " + STEP4, "He chose foods from all the food groups.", "He listed the ingredients.", "He cooked the cabbage first and the beans last.", "Cook the slowest food (beans) first and the cabbage last.", 0],
+      ["Faith explains serving. " + STEP4, "She set the table.", "She put the dishes in the middle for all to share.", "She called it blue plate style.", "That is family style; blue plate is filled in the kitchen.", 1],
+      ["Ouma explains his budget. " + STEP4, "He has little money for the meal.", "He needs protein.", "So a balanced meal is impossible without meat.", "Beans, ndengu, eggs or omena give protein cheaply.", 2],
+      ["Halima explains a meal for her sick brother. " + STEP4, "She thought about his health.", "She planned plenty of fluids.", "She cooked him the usual heavy fried meal.", "A sick person needs light, soft, easy food.", 3],
+      ["Zainabu explains timing. " + STEP4, "She wants everything ready together.", "She knows beans take longest.", "So she starts the beans last.", "Start the beans first so all is ready together.", 0]
     ],
     ["b", "c", "b"]
   ),
@@ -8918,11 +8927,11 @@ var FAMILIES16 = [
       ["A school kitchen is being cleaned. Which order is right?", "Shelves, stove, then floor", "Floor, then shelves|0", "Mix all cleaners first|1", "Only add food to the store|2"]
     ],
     [
-      ["Brian explains daily cleaning. " + STEP3, "He washes the dishes.", "He wipes the stove.", "He mops the floor before wiping the shelves.", "Work top to bottom: shelves first, floor last.", 0],
-      ["Akinyi explains cleaners. " + STEP3, "She reads the label on each cleaner.", "She uses the right one for each surface.", "She mixes bleach with other cleaners to make them stronger.", "Never mix bleach; some mixtures give off poisonous gases.", 1],
-      ["Kioko explains the food store. " + STEP3, "He checks dates on packets.", "He keeps the store dry.", "He never empties it, only adds new food.", "Empty, scrub, check for pests and throw out spoilt food.", 2],
-      ["Esther explains the end of the day. " + STEP3, "She wipes the surfaces.", "She empties the waste bin.", "She leaves the sponge wet in the sink overnight.", "Wash, rinse and dry sponges and cloths.", 3],
-      ["Salim explains weekly cleaning. " + STEP3, "He cleans the cupboards.", "He wipes the windows.", "He mops the floor first and then cleans the shelves.", "The floor is cleaned last.", 0]
+      ["Brian explains daily cleaning. " + STEP4, "He washes the dishes.", "He wipes the stove.", "He mops the floor before wiping the shelves.", "Work top to bottom: shelves first, floor last.", 0],
+      ["Akinyi explains cleaners. " + STEP4, "She reads the label on each cleaner.", "She uses the right one for each surface.", "She mixes bleach with other cleaners to make them stronger.", "Never mix bleach; some mixtures give off poisonous gases.", 1],
+      ["Kioko explains the food store. " + STEP4, "He checks dates on packets.", "He keeps the store dry.", "He never empties it, only adds new food.", "Empty, scrub, check for pests and throw out spoilt food.", 2],
+      ["Esther explains the end of the day. " + STEP4, "She wipes the surfaces.", "She empties the waste bin.", "She leaves the sponge wet in the sink overnight.", "Wash, rinse and dry sponges and cloths.", 3],
+      ["Salim explains weekly cleaning. " + STEP4, "He cleans the cupboards.", "He wipes the windows.", "He mops the floor first and then cleans the shelves.", "The floor is cleaned last.", 0]
     ]
   ),
   ...T3(
@@ -8945,11 +8954,11 @@ var FAMILIES16 = [
       ["A class is making bags with plain seams. Which plan is right?", "Right sides together, neatened, pressed", "Wrong sides together, stitched at the edge|0", "Stitch at the edge, leave raw|1", "No neatening, no pressing|2"]
     ],
     [
-      ["Nekesa explains her plain seam. " + STEP3, "She pinned the two pieces.", "She tacked on the fitting line.", "She had put the wrong sides together first.", "Place the right sides together.", 0],
-      ["Juma explains stitching. " + STEP3, "He used small running stitches.", "He removed the tacking after.", "He stitched right at the raw edge.", "Stitch about 1.5 cm in, on the fitting line.", 1],
-      ["Mercy explains the edges. " + STEP3, "She stitched the seam.", "She pressed it to one side.", "She left the raw edges, as neatening is not needed.", "Neaten raw edges to stop fraying.", 2],
-      ["Ochieng explains finishing. " + STEP3, "He stitched with back stitch.", "He neatened the edges.", "He did not press the seam, since it only looks nice.", "Press so the seam lies flat and the item takes shape.", 3],
-      ["Joy explains making a cushion cover. " + STEP3, "She cut two pieces the same size.", "She neatened the edges.", "She sewed the pieces wrong sides together and turned it.", "Sew right sides together so the seam is inside.", 0]
+      ["Nekesa explains her plain seam. " + STEP4, "She pinned the two pieces.", "She tacked on the fitting line.", "She had put the wrong sides together first.", "Place the right sides together.", 0],
+      ["Juma explains stitching. " + STEP4, "He used small running stitches.", "He removed the tacking after.", "He stitched right at the raw edge.", "Stitch about 1.5 cm in, on the fitting line.", 1],
+      ["Mercy explains the edges. " + STEP4, "She stitched the seam.", "She pressed it to one side.", "She left the raw edges, as neatening is not needed.", "Neaten raw edges to stop fraying.", 2],
+      ["Ochieng explains finishing. " + STEP4, "He stitched with back stitch.", "He neatened the edges.", "He did not press the seam, since it only looks nice.", "Press so the seam lies flat and the item takes shape.", 3],
+      ["Joy explains making a cushion cover. " + STEP4, "She cut two pieces the same size.", "She neatened the edges.", "She sewed the pieces wrong sides together and turned it.", "Sew right sides together so the seam is inside.", 0]
     ],
     ["b", "c", "b"]
   ),
@@ -8973,11 +8982,11 @@ var FAMILIES16 = [
       ["A school designs a waterer for rabbits. Which plan is right?", "Problem, design, safe materials, test", "Build, then give it out untested|0", "Pesticide can, sealed shut|1", "Start with no problem named|3"]
     ],
     [
-      ["Achieng explains her waterer design. " + STEP3, "She sketched an upturned bottle in a dish.", "She built it at the hens' height.", "She gave it to the hens without testing it.", "Test it for leaks and spills, watch it used, then adjust.", 0],
-      ["Baraka explains his materials. " + STEP3, "He looked for reused containers.", "He found an old pesticide can.", "He rinsed it and used it for the calves.", "Never use a pesticide container; poison stays in it.", 1],
-      ["Lucy explains her design. " + STEP3, "It stops spilling.", "It keeps out dirt.", "It is sealed and never needs cleaning.", "It must open so slime and germs can be washed out daily.", 2],
-      ["Omari explains his start. " + STEP3, "He gathered bottles and wire.", "He began cutting at once.", "He thought about the problem only after building.", "Name the problem with the old waterer first.", 3],
-      ["Wanjala explains testing. " + STEP3, "He filled it with water.", "He checked for leaks.", "Then he left it with the animals and never checked it again.", "Watch the animals use it and adjust it.", 0]
+      ["Achieng explains her waterer design. " + STEP4, "She sketched an upturned bottle in a dish.", "She built it at the hens' height.", "She gave it to the hens without testing it.", "Test it for leaks and spills, watch it used, then adjust.", 0],
+      ["Baraka explains his materials. " + STEP4, "He looked for reused containers.", "He found an old pesticide can.", "He rinsed it and used it for the calves.", "Never use a pesticide container; poison stays in it.", 1],
+      ["Lucy explains her design. " + STEP4, "It stops spilling.", "It keeps out dirt.", "It is sealed and never needs cleaning.", "It must open so slime and germs can be washed out daily.", 2],
+      ["Omari explains his start. " + STEP4, "He gathered bottles and wire.", "He began cutting at once.", "He thought about the problem only after building.", "Name the problem with the old waterer first.", 3],
+      ["Wanjala explains testing. " + STEP4, "He filled it with water.", "He checked for leaks.", "Then he left it with the animals and never checked it again.", "Watch the animals use it and adjust it.", 0]
     ]
   ),
   ...T3(
@@ -9000,11 +9009,11 @@ var FAMILIES16 = [
       ["A farmer wants tomorrow's weather by SMS. Which plan is right?", "Use the official service and check it", "Trust any message that says weather|0", "Dial random numbers|3", "Share the account with all|2"]
     ],
     [
-      ["Grace explains how she used a vet advice service. " + STEP3, "She found the official number on the county website.", "She sent her question by SMS.", "Then she sent money to a stranger who said he was the vet.", "Do not send money to an unknown sender; it may be a scam.", 0],
-      ["Hassan explains market prices. " + STEP3, "He opened a market price app.", "He found today's price for beans.", "He sold all his beans without checking any other source.", "Check the price against another source first.", 1],
-      ["Mumbi explains using a shared computer. " + STEP3, "She logged in to the service.", "She found the information.", "She closed the window without logging out.", "Log out on a shared computer.", 2],
-      ["Daniel explains reaching a service. " + STEP3, "He wanted a weather forecast.", "He did not know the code.", "He dialled random codes until one worked.", "Use the official code from the provider or a trusted source.", 3],
-      ["Neema explains keeping safe. " + STEP3, "She keeps her PIN private.", "She logs out after use.", "She replies to every SMS that claims to be a bank.", "Messages claiming to be a service may be scams; check first.", 0]
+      ["Grace explains how she used a vet advice service. " + STEP4, "She found the official number on the county website.", "She sent her question by SMS.", "Then she sent money to a stranger who said he was the vet.", "Do not send money to an unknown sender; it may be a scam.", 0],
+      ["Hassan explains market prices. " + STEP4, "He opened a market price app.", "He found today's price for beans.", "He sold all his beans without checking any other source.", "Check the price against another source first.", 1],
+      ["Mumbi explains using a shared computer. " + STEP4, "She logged in to the service.", "She found the information.", "She closed the window without logging out.", "Log out on a shared computer.", 2],
+      ["Daniel explains reaching a service. " + STEP4, "He wanted a weather forecast.", "He did not know the code.", "He dialled random codes until one worked.", "Use the official code from the provider or a trusted source.", 3],
+      ["Neema explains keeping safe. " + STEP4, "She keeps her PIN private.", "She logs out after use.", "She replies to every SMS that claims to be a bank.", "Messages claiming to be a service may be scams; check first.", 0]
     ]
   )
 ];
@@ -9776,7 +9785,7 @@ var T4 = (tag, cs, codes, h, direct, story, spots, oc) => {
 
 // src/ai-tutor/content/families/agriculture_g9_a.js
 var M6 = (...s) => s.map((x4) => `M_AG9_${x4}`);
-var STEP4 = "Which step is wrong?";
+var STEP5 = "Which step is wrong?";
 var FAMILIES17 = [
   ...T4(
     "hm",
@@ -9798,11 +9807,11 @@ var FAMILIES17 = [
       ["A school dairy unit wants feed for January, the driest month. Which plan is best?", "Make hay in the long rains", "Cut grass in January|0", "Burn the stalks in December|2", "Stand cut grass in heaps|1"]
     ],
     [
-      ["Kamau explains conserving feed. " + STEP4, "Droughts leave little grass.", "Animals need feed all year.", "So feed is best conserved during the drought.", "Conserve it in the rainy season, when grass is plentiful.", 0],
-      ["Achieng explains standing forage. " + STEP4, "It is a way of conserving feed.", "It is used in the dry season.", "It means grass cut and stood in heaps.", "It is grass left uncut in a fenced paddock.", 1],
-      ["Otieno explains crop residues. " + STEP4, "After harvest maize stalks are left.", "Animals can eat them.", "So he burns them to clear the shamba.", "Store stover dry as animal feed.", 2],
-      ["Mumbi explains drought plans. " + STEP4, "Her family keeps goats.", "Droughts come every few years.", "They need not store feed; they can always move.", "Moving is far and risky; stored feed keeps animals strong.", 3],
-      ["Juma explains hay. " + STEP4, "Hay is dried grass.", "It is fed in the dry season.", "It is best made once the drought has started.", "Make hay in the rainy season, when grass is plentiful.", 0]
+      ["Kamau explains conserving feed. " + STEP5, "Droughts leave little grass.", "Animals need feed all year.", "So feed is best conserved during the drought.", "Conserve it in the rainy season, when grass is plentiful.", 0],
+      ["Achieng explains standing forage. " + STEP5, "It is a way of conserving feed.", "It is used in the dry season.", "It means grass cut and stood in heaps.", "It is grass left uncut in a fenced paddock.", 1],
+      ["Otieno explains crop residues. " + STEP5, "After harvest maize stalks are left.", "Animals can eat them.", "So he burns them to clear the shamba.", "Store stover dry as animal feed.", 2],
+      ["Mumbi explains drought plans. " + STEP5, "Her family keeps goats.", "Droughts come every few years.", "They need not store feed; they can always move.", "Moving is far and risky; stored feed keeps animals strong.", 3],
+      ["Juma explains hay. " + STEP5, "Hay is dried grass.", "It is fed in the dry season.", "It is best made once the drought has started.", "Make hay in the rainy season, when grass is plentiful.", 0]
     ]
   ),
   ...T4(
@@ -9825,11 +9834,11 @@ var FAMILIES17 = [
       ["A school cuts Rhodes grass at flowering and turns it in the sun for two days. What comes next?", "Bale it and store it dry", "Leave the bales outside|1", "Wait until it turns brown|0", "Stack it flat on the soil|3"]
     ],
     [
-      ["Faith explains cutting grass for hay. " + STEP4, "She chose a good grass.", "She planned to dry it in the sun.", "She cut it when it was old, dry and brown.", "Cut it at flowering, still green and leafy.", 0],
-      ["Brian explains storing bales. " + STEP4, "He baled the dry hay.", "He counted the bales.", "He left them in the field until needed.", "Store them under a roof, off the ground.", 1],
-      ["Nekesa explains drying. " + STEP4, "She cut the grass at flowering.", "She spread it in the sun.", "She baled it at once while still wet.", "Dry and turn it until dry but still green, then bale.", 2],
-      ["Kioko explains a haystack. " + STEP4, "He collected the dry hay.", "He chose a dry place.", "He stacked it on the bare ground with a flat top.", "Stack it on a raised base with a sloping, covered top.", 3],
-      ["Halima explains feeding hay. " + STEP4, "She made hay in the long rains.", "She stored it dry.", "She keeps it in the open so the cows can reach it.", "Keep it covered and off the ground until fed.", 1]
+      ["Faith explains cutting grass for hay. " + STEP5, "She chose a good grass.", "She planned to dry it in the sun.", "She cut it when it was old, dry and brown.", "Cut it at flowering, still green and leafy.", 0],
+      ["Brian explains storing bales. " + STEP5, "He baled the dry hay.", "He counted the bales.", "He left them in the field until needed.", "Store them under a roof, off the ground.", 1],
+      ["Nekesa explains drying. " + STEP5, "She cut the grass at flowering.", "She spread it in the sun.", "She baled it at once while still wet.", "Dry and turn it until dry but still green, then bale.", 2],
+      ["Kioko explains a haystack. " + STEP5, "He collected the dry hay.", "He chose a dry place.", "He stacked it on the bare ground with a flat top.", "Stack it on a raised base with a sloping, covered top.", 3],
+      ["Halima explains feeding hay. " + STEP5, "She made hay in the long rains.", "She stored it dry.", "She keeps it in the open so the cows can reach it.", "Keep it covered and off the ground until fed.", 1]
     ]
   ),
   // FOOD SAFETY, FOR A TEACHER (blind review 28 Nov 2026): with no fridge, leftovers are eaten within two hours, or cooled,
@@ -9854,11 +9863,11 @@ var FAMILIES17 = [
       ["A school has leftover ugali and beans after lunch. Which plan is best?", "Cool, cover, keep it cool and use it the same day", "Leave it in the warm pot|0", "Throw it all away|2", "Keep it for the next week|3"]
     ],
     [
-      ["Atieno explains keeping leftovers. " + STEP4, "She saves leftovers to avoid waste.", "She wants them to stay safe.", "She leaves them in the warm pot, uncovered.", "Cool them quickly, cover them and keep them cool.", 0],
-      ["Kevin explains safety. " + STEP4, "Germs grow in food left too long.", "Some germs cause food poisoning.", "If the food smells fine, it is always safe.", "Germs may grow without changing the smell.", 1],
-      ["Rose explains why conserve leftovers. " + STEP4, "Food costs money.", "Waste fills the bin.", "There is no reason to keep leftovers.", "Keeping them saves food and money and cuts waste.", 2],
-      ["Peter explains storing without a fridge. " + STEP4, "He cools the food fast.", "He covers it.", "He keeps it for a week in the cupboard.", "Use it by the next meal or next day.", 3],
-      ["Lilian explains food poisoning. " + STEP4, "Leftovers can grow germs.", "Covering and cooling slow them down.", "Uncovered food in a warm pot is the safest.", "Warm, uncovered food grows germs fastest.", 0]
+      ["Atieno explains keeping leftovers. " + STEP5, "She saves leftovers to avoid waste.", "She wants them to stay safe.", "She leaves them in the warm pot, uncovered.", "Cool them quickly, cover them and keep them cool.", 0],
+      ["Kevin explains safety. " + STEP5, "Germs grow in food left too long.", "Some germs cause food poisoning.", "If the food smells fine, it is always safe.", "Germs may grow without changing the smell.", 1],
+      ["Rose explains why conserve leftovers. " + STEP5, "Food costs money.", "Waste fills the bin.", "There is no reason to keep leftovers.", "Keeping them saves food and money and cuts waste.", 2],
+      ["Peter explains storing without a fridge. " + STEP5, "He cools the food fast.", "He covers it.", "He keeps it for a week in the cupboard.", "Use it by the next meal or next day.", 3],
+      ["Lilian explains food poisoning. " + STEP5, "Leftovers can grow germs.", "Covering and cooling slow them down.", "Uncovered food in a warm pot is the safest.", "Warm, uncovered food grows germs fastest.", 0]
     ]
   ),
   ...T4(
@@ -9881,11 +9890,11 @@ var FAMILIES17 = [
       ["Leftover mashed potatoes and peas are in the fridge. Which plan is best?", "Make mukimo, steaming hot", "Warm them a little|0", "Reheat them three times|2", "Stir them into fresh food|1"]
     ],
     [
-      ["Omondi explains reheating. " + STEP4, "He checked the food smelt and looked fine.", "He put it in a pan.", "He warmed it until just warm and served it.", "Reheat until steaming hot all the way through.", 0],
-      ["Esther explains using leftovers. " + STEP4, "She had leftover chicken stew.", "She was cooking fresh stew.", "She mixed the old stew into the fresh to use it up.", "Keep them apart and use the leftovers first.", 1],
-      ["Musa explains reheating rules. " + STEP4, "Reheat until steaming hot.", "Serve at once.", "The same food can be reheated again and again.", "Reheat leftovers once only.", 2],
-      ["Mueni explains new dishes. " + STEP4, "She had leftover rice.", "She did not want to waste it.", "Leftovers can only be reheated, not changed.", "Make a new dish, such as fried rice.", 3],
-      ["Daudi explains serving. " + STEP4, "He made soup from leftover vegetables.", "He heated it until steaming hot.", "He kept the rest to reheat again tomorrow.", "Food reheated once is not reheated again.", 2]
+      ["Omondi explains reheating. " + STEP5, "He checked the food smelt and looked fine.", "He put it in a pan.", "He warmed it until just warm and served it.", "Reheat until steaming hot all the way through.", 0],
+      ["Esther explains using leftovers. " + STEP5, "She had leftover chicken stew.", "She was cooking fresh stew.", "She mixed the old stew into the fresh to use it up.", "Keep them apart and use the leftovers first.", 1],
+      ["Musa explains reheating rules. " + STEP5, "Reheat until steaming hot.", "Serve at once.", "The same food can be reheated again and again.", "Reheat leftovers once only.", 2],
+      ["Mueni explains new dishes. " + STEP5, "She had leftover rice.", "She did not want to waste it.", "Leftovers can only be reheated, not changed.", "Make a new dish, such as fried rice.", 3],
+      ["Daudi explains serving. " + STEP5, "He made soup from leftover vegetables.", "He heated it until steaming hot.", "He kept the rest to reheat again tomorrow.", "Food reheated once is not reheated again.", 2]
     ]
   ),
   ...T4(
@@ -9908,11 +9917,11 @@ var FAMILIES17 = [
       ["A school has a poultry house, a pond and a garden. Which link makes the farm integrated?", "Poultry droppings into the pond", "Each part fenced off alone|0", "Pond water poured away|2", "Droppings burnt in a pit|1"]
     ],
     [
-      ["Kendi explains integrated farming. " + STEP4, "Her farm has fish, rabbits and vegetables.", "They are on one plot.", "Each part is kept on its own with no links.", "The parts feed each other; one part's waste is another's input.", 0],
-      ["Barasa explains droppings. " + STEP4, "His goats make a lot of droppings.", "His vegetables need manure.", "He throws the droppings away as waste.", "Use them to manure the vegetables or feed the pond.", 1],
-      ["Wairimu explains the pond. " + STEP4, "Her fish pond water is rich in nutrients.", "Her kale needs water.", "Pond water is useless for crops.", "Pond water is rich in nutrients and waters the vegetables.", 2],
-      ["Ouma explains land. " + STEP4, "His plot is small.", "He wants more food from it.", "Integrated farming needs more land, so he cannot.", "The parts share space and inputs; a small plot gives more.", 3],
-      ["Joy explains crop waste. " + STEP4, "Her kale leaves feed her rabbits.", "Rabbit droppings manure her kale.", "Her fish pond is kept apart and linked to nothing.", "Link the pond too: droppings feed fish, pond water waters crops.", 0]
+      ["Kendi explains integrated farming. " + STEP5, "Her farm has fish, rabbits and vegetables.", "They are on one plot.", "Each part is kept on its own with no links.", "The parts feed each other; one part's waste is another's input.", 0],
+      ["Barasa explains droppings. " + STEP5, "His goats make a lot of droppings.", "His vegetables need manure.", "He throws the droppings away as waste.", "Use them to manure the vegetables or feed the pond.", 1],
+      ["Wairimu explains the pond. " + STEP5, "Her fish pond water is rich in nutrients.", "Her kale needs water.", "Pond water is useless for crops.", "Pond water is rich in nutrients and waters the vegetables.", 2],
+      ["Ouma explains land. " + STEP5, "His plot is small.", "He wants more food from it.", "Integrated farming needs more land, so he cannot.", "The parts share space and inputs; a small plot gives more.", 3],
+      ["Joy explains crop waste. " + STEP5, "Her kale leaves feed her rabbits.", "Rabbit droppings manure her kale.", "Her fish pond is kept apart and linked to nothing.", "Link the pond too: droppings feed fish, pond water waters crops.", 0]
     ]
   ),
   ...T4(
@@ -9935,11 +9944,11 @@ var FAMILIES17 = [
       ["A group is making a model for the science fair. Which order is right?", "Sketch, place, arrows, label", "Build first, sketch later|3", "Arrows from pond to hutch|0", "No labels needed|1"]
     ],
     [
-      ["Hassan explains his model. " + STEP4, "He sketched the plot first.", "He put the hutch over the pond.", "He drew the arrow from the pond to the hutch.", "Droppings go from the hutch to the pond: draw it that way.", 0],
-      ["Grace explains finishing her model. " + STEP4, "She placed each part.", "She drew the arrows.", "She left out labels as they are not needed.", "Label each part so others can see the links.", 1],
-      ["Kiprono explains placing parts. " + STEP4, "Compost feeds the garden.", "Animal houses give waste for compost.", "So he put the compost pit far from the garden.", "Put it near the garden and the animal houses.", 2],
-      ["Zawadi explains starting. " + STEP4, "She collected boxes and clay.", "She chose the parts.", "She started building at once with no sketch.", "Sketch the plot and plan where each part goes.", 3],
-      ["Peter explains links. " + STEP4, "Pond water goes to the crops.", "Crop waste goes to the rabbits.", "Rabbit droppings come from the pond.", "Droppings go from the hutch to the pond or garden.", 0]
+      ["Hassan explains his model. " + STEP5, "He sketched the plot first.", "He put the hutch over the pond.", "He drew the arrow from the pond to the hutch.", "Droppings go from the hutch to the pond: draw it that way.", 0],
+      ["Grace explains finishing her model. " + STEP5, "She placed each part.", "She drew the arrows.", "She left out labels as they are not needed.", "Label each part so others can see the links.", 1],
+      ["Kiprono explains placing parts. " + STEP5, "Compost feeds the garden.", "Animal houses give waste for compost.", "So he put the compost pit far from the garden.", "Put it near the garden and the animal houses.", 2],
+      ["Zawadi explains starting. " + STEP5, "She collected boxes and clay.", "She chose the parts.", "She started building at once with no sketch.", "Sketch the plot and plan where each part goes.", 3],
+      ["Peter explains links. " + STEP5, "Pond water goes to the crops.", "Crop waste goes to the rabbits.", "Rabbit droppings come from the pond.", "Droppings go from the hutch to the pond or garden.", 0]
     ]
   ),
   ...T4(
@@ -9962,11 +9971,11 @@ var FAMILIES17 = [
       ["A school wants an organic garden. Which plan fits?", "Compost, mulch and organic sprays", "No inputs and no weeding|0", "Chemical fertiliser and spray|2", "One crop for ever|3"]
     ],
     [
-      ["Kioko explains organic gardening. " + STEP4, "It avoids synthetic chemicals.", "It aims for healthy food.", "It means doing nothing: no manure and no pest control.", "It uses natural inputs such as compost and organic sprays.", 0],
-      ["Halima explains yields. " + STEP4, "Organic gardens use compost.", "They use foliar feeds.", "But organic crops cannot grow well at all.", "With good compost and care, organic crops grow well.", 1],
-      ["Ali explains health. " + STEP4, "Synthetic chemicals can leave residues.", "Organic gardening avoids them.", "So there is no difference for health or the soil.", "Organic food has no harmful residues; soil and water stay healthy.", 2],
-      ["Nduta explains organic practices. " + STEP4, "She uses compost.", "She weeds by hand.", "Crop rotation is not part of organic gardening.", "Rotation breaks pest and disease cycles without chemicals.", 3],
-      ["Brian explains mulching. " + STEP4, "Mulch keeps moisture in.", "It adds organic matter.", "An organic garden needs no inputs at all.", "It uses natural inputs such as mulch and compost.", 0]
+      ["Kioko explains organic gardening. " + STEP5, "It avoids synthetic chemicals.", "It aims for healthy food.", "It means doing nothing: no manure and no pest control.", "It uses natural inputs such as compost and organic sprays.", 0],
+      ["Halima explains yields. " + STEP5, "Organic gardens use compost.", "They use foliar feeds.", "But organic crops cannot grow well at all.", "With good compost and care, organic crops grow well.", 1],
+      ["Ali explains health. " + STEP5, "Synthetic chemicals can leave residues.", "Organic gardening avoids them.", "So there is no difference for health or the soil.", "Organic food has no harmful residues; soil and water stay healthy.", 2],
+      ["Nduta explains organic practices. " + STEP5, "She uses compost.", "She weeds by hand.", "Crop rotation is not part of organic gardening.", "Rotation breaks pest and disease cycles without chemicals.", 3],
+      ["Brian explains mulching. " + STEP5, "Mulch keeps moisture in.", "It adds organic matter.", "An organic garden needs no inputs at all.", "It uses natural inputs such as mulch and compost.", 0]
     ]
   ),
   ...T4(
@@ -9989,11 +9998,11 @@ var FAMILIES17 = [
       ["A school wants to feed its tomatoes organically. Which plan is right?", "Rotted compost and a diluted feed", "Fresh dung and undiluted feed|3", "A one-day soak, used neat|1", "Spraying at midday|2"]
     ],
     [
-      ["Wairimu explains her foliar feed. " + STEP4, "She chopped Mexican sunflower.", "She soaked it in water for two weeks.", "She poured it on the crop without diluting it.", "Dilute it with water before spraying or watering.", 0],
-      ["Kibet explains soaking. " + STEP4, "He put manure in a sack.", "He hung it in a drum of water.", "He used the liquid the next day.", "Soak it about two weeks, stirring now and then.", 1],
-      ["Rehema explains spraying. " + STEP4, "She made a chilli and garlic spray.", "She strained it.", "She sprayed it at midday in the hot sun.", "Spray in the early morning or evening.", 2],
-      ["Musa explains manuring. " + STEP4, "He collected manure from the cow shed.", "He wanted to feed his crops.", "He put the fresh manure straight on the crops.", "Use well-rotted manure or compost.", 3],
-      ["Esther explains weed control. " + STEP4, "She pulls weeds by hand.", "She uses a jembe between rows.", "She sprays her organic pesticide undiluted at noon.", "Dilute sprays and use them early morning or evening.", 2]
+      ["Wairimu explains her foliar feed. " + STEP5, "She chopped Mexican sunflower.", "She soaked it in water for two weeks.", "She poured it on the crop without diluting it.", "Dilute it with water before spraying or watering.", 0],
+      ["Kibet explains soaking. " + STEP5, "He put manure in a sack.", "He hung it in a drum of water.", "He used the liquid the next day.", "Soak it about two weeks, stirring now and then.", 1],
+      ["Rehema explains spraying. " + STEP5, "She made a chilli and garlic spray.", "She strained it.", "She sprayed it at midday in the hot sun.", "Spray in the early morning or evening.", 2],
+      ["Musa explains manuring. " + STEP5, "He collected manure from the cow shed.", "He wanted to feed his crops.", "He put the fresh manure straight on the crops.", "Use well-rotted manure or compost.", 3],
+      ["Esther explains weed control. " + STEP5, "She pulls weeds by hand.", "She uses a jembe between rows.", "She sprays her organic pesticide undiluted at noon.", "Dilute sprays and use them early morning or evening.", 2]
     ]
   ),
   ...T4(
@@ -10016,11 +10025,11 @@ var FAMILIES17 = [
       ["A school prepares its store for maize. Which order is right?", "Clean, seal, repair, then store", "Store, then repair|1", "Leave cracks for air|0", "Use the cat instead of guards|2"]
     ],
     [
-      ["Kariuki explains preparing his store. " + STEP4, "He emptied last season's maize.", "He swept and dusted.", "He left the small cracks because they do not matter.", "Seal cracks; weevils hide and breed in them.", 0],
-      ["Akinyi explains the roof. " + STEP4, "She cleaned the store.", "She sealed the cracks.", "She stored the beans and will fix the leak later.", "Repair leaks before storing.", 1],
-      ["Otieno explains rats. " + STEP4, "Rats eat stored grain.", "They climb the granary legs.", "His cat is enough, so he fitted no guards.", "Fit rat guards so rats cannot climb in.", 2],
-      ["Mumbi explains sacks. " + STEP4, "She keeps last year's sacks.", "She wants to save money.", "She uses them as they are.", "Shake out, clean, dry and check them for holes and pests.", 3],
-      ["Juma explains pallets. " + STEP4, "He put pallets on the floor.", "Sacks will sit on them, off the ground.", "He then stored before the floor had dried.", "Let the store dry and air before storing.", 1]
+      ["Kariuki explains preparing his store. " + STEP5, "He emptied last season's maize.", "He swept and dusted.", "He left the small cracks because they do not matter.", "Seal cracks; weevils hide and breed in them.", 0],
+      ["Akinyi explains the roof. " + STEP5, "She cleaned the store.", "She sealed the cracks.", "She stored the beans and will fix the leak later.", "Repair leaks before storing.", 1],
+      ["Otieno explains rats. " + STEP5, "Rats eat stored grain.", "They climb the granary legs.", "His cat is enough, so he fitted no guards.", "Fit rat guards so rats cannot climb in.", 2],
+      ["Mumbi explains sacks. " + STEP5, "She keeps last year's sacks.", "She wants to save money.", "She uses them as they are.", "Shake out, clean, dry and check them for holes and pests.", 3],
+      ["Juma explains pallets. " + STEP5, "He put pallets on the floor.", "Sacks will sit on them, off the ground.", "He then stored before the floor had dried.", "Let the store dry and air before storing.", 1]
     ],
     ["a", "b", "b"]
   ),
@@ -10044,11 +10053,11 @@ var FAMILIES17 = [
       ["A school stores 20 bags of maize. Which plan is right?", "Check often, air it, remove spoilt", "Store and never check|0", "Seal out all air|3", "Keep spoilt bags in|2"]
     ],
     [
-      ["Mwangi explains his store. " + STEP4, "He dried the maize well.", "He stored it in clean bags.", "Once stored, it needs no more checking.", "Check it every week or two.", 0],
-      ["Esther explains warm grain. " + STEP4, "She checks her store often.", "She found a warm patch.", "Warm patches are normal, so she left it.", "Damp or pests are spoiling it; dry and check it.", 1],
-      ["Omondi explains spoilt produce. " + STEP4, "He found mouldy beans.", "He wanted to avoid waste.", "He left them with the good beans.", "Remove spoilt produce and dispose of it away from the store.", 2],
-      ["Faith explains air. " + STEP4, "Air helps keep grain cool.", "Rats must be kept out.", "So she closed the store completely so no air enters.", "Keep air moving; screen the openings against rats.", 3],
-      ["Kevin explains rodent control. " + STEP4, "He fitted rat guards.", "He keeps the surroundings clean.", "He never checks the store after that.", "Check stored produce regularly.", 0]
+      ["Mwangi explains his store. " + STEP5, "He dried the maize well.", "He stored it in clean bags.", "Once stored, it needs no more checking.", "Check it every week or two.", 0],
+      ["Esther explains warm grain. " + STEP5, "She checks her store often.", "She found a warm patch.", "Warm patches are normal, so she left it.", "Damp or pests are spoiling it; dry and check it.", 1],
+      ["Omondi explains spoilt produce. " + STEP5, "He found mouldy beans.", "He wanted to avoid waste.", "He left them with the good beans.", "Remove spoilt produce and dispose of it away from the store.", 2],
+      ["Faith explains air. " + STEP5, "Air helps keep grain cool.", "Rats must be kept out.", "So she closed the store completely so no air enters.", "Keep air moving; screen the openings against rats.", 3],
+      ["Kevin explains rodent control. " + STEP5, "He fitted rat guards.", "He keeps the surroundings clean.", "He never checks the store after that.", "Check stored produce regularly.", 0]
     ]
   ),
   ...T4(
@@ -10071,11 +10080,11 @@ var FAMILIES17 = [
       ["Mama Akinyi pours a thin mixture into a pan for crepes. Which type is it?", "A batter", "A dough|0", "A kneaded mixture|0", "A stiff mixture|1"]
     ],
     [
-      ["Joy explains flour mixtures. " + STEP4, "Chapati mixture is kneaded.", "It has more flour than water.", "So chapati mixture is a batter.", "It is a dough.", 0],
-      ["Kibet explains batters. " + STEP4, "A batter is poured.", "It is used for pancakes.", "It has more flour than liquid.", "A batter has more liquid than flour.", 1],
-      ["Zawadi explains mandazi. " + STEP4, "Mandazi are fried.", "They are rolled and cut first.", "So they come from a batter.", "They come from a soft dough.", 2],
-      ["Ouma explains flours. " + STEP4, "Wheat flour makes chapati.", "Maize flour is used in Kenya too.", "Only wheat flour makes flour mixtures.", "Maize, millet, sorghum and cassava flours are used too.", 3],
-      ["Mercy explains bread. " + STEP4, "Bread dough is kneaded.", "It is shaped into loaves.", "Bread is made from a runny batter.", "Bread is made from a dough.", 0]
+      ["Joy explains flour mixtures. " + STEP5, "Chapati mixture is kneaded.", "It has more flour than water.", "So chapati mixture is a batter.", "It is a dough.", 0],
+      ["Kibet explains batters. " + STEP5, "A batter is poured.", "It is used for pancakes.", "It has more flour than liquid.", "A batter has more liquid than flour.", 1],
+      ["Zawadi explains mandazi. " + STEP5, "Mandazi are fried.", "They are rolled and cut first.", "So they come from a batter.", "They come from a soft dough.", 2],
+      ["Ouma explains flours. " + STEP5, "Wheat flour makes chapati.", "Maize flour is used in Kenya too.", "Only wheat flour makes flour mixtures.", "Maize, millet, sorghum and cassava flours are used too.", 3],
+      ["Mercy explains bread. " + STEP5, "Bread dough is kneaded.", "It is shaped into loaves.", "Bread is made from a runny batter.", "Bread is made from a dough.", 0]
     ]
   ),
   ...T4(
@@ -10098,11 +10107,11 @@ var FAMILIES17 = [
       ["A class is making chapati dough. Which order is right?", "Measure, sift, add slowly, knead", "Pour in all the water, skip kneading|0", "Guess amounts, stir once|3", "Leave lumps, no rest|2"]
     ],
     [
-      ["Atieno explains making dough. " + STEP4, "She measured the flour.", "She sifted it.", "She poured all the water in at once.", "Add the water a little at a time while mixing.", 0],
-      ["Hassan explains chapati dough. " + STEP4, "He mixed flour, salt and water.", "He formed a ball.", "He did not knead it, as it does not need it.", "Knead until smooth and stretchy so the chapati is soft.", 1],
-      ["Lucy explains her batter. " + STEP4, "She measured flour, eggs and milk.", "She mixed them in a bowl.", "She stirred once and left the lumps.", "Sift the flour and beat in the liquid gradually.", 2],
-      ["Kamau explains amounts. " + STEP4, "He wants soft chapatis every time.", "He uses the same recipe.", "He guesses the flour and water each day.", "Measure so the dough is the same every time.", 3],
-      ["Neema explains resting. " + STEP4, "She kneaded the dough well.", "She covered it.", "She then added more water all at once.", "Rest it covered; do not pour in more water.", 0]
+      ["Atieno explains making dough. " + STEP5, "She measured the flour.", "She sifted it.", "She poured all the water in at once.", "Add the water a little at a time while mixing.", 0],
+      ["Hassan explains chapati dough. " + STEP5, "He mixed flour, salt and water.", "He formed a ball.", "He did not knead it, as it does not need it.", "Knead until smooth and stretchy so the chapati is soft.", 1],
+      ["Lucy explains her batter. " + STEP5, "She measured flour, eggs and milk.", "She mixed them in a bowl.", "She stirred once and left the lumps.", "Sift the flour and beat in the liquid gradually.", 2],
+      ["Kamau explains amounts. " + STEP5, "He wants soft chapatis every time.", "He uses the same recipe.", "He guesses the flour and water each day.", "Measure so the dough is the same every time.", 3],
+      ["Neema explains resting. " + STEP5, "She kneaded the dough well.", "She covered it.", "She then added more water all at once.", "Rest it covered; do not pour in more water.", 0]
     ]
   ),
   ...T4(
@@ -10125,18 +10134,18 @@ var FAMILIES17 = [
       ["A class makes chapati with the teacher. Which steps are right?", "Roll thin, cook both sides hot", "Roll thick, cold pan|2", "Turn at once, cold pan|1", "Cook in cool oil|3"]
     ],
     [
-      ["Imani explains pancakes. " + STEP4, "She made a smooth batter.", "She greased the pan.", "She poured the batter into the cold pan.", "Pour the batter when the greased pan is hot.", 0],
-      ["Kibet explains turning. " + STEP4, "He poured a thin layer of batter.", "He watched the edges.", "He turned it at once before any bubbles.", "Turn when bubbles appear and burst and the edges set.", 1],
-      ["Mumbi explains chapati. " + STEP4, "She oiled and folded the dough.", "She rolled it out.", "She left it thick so it is more filling.", "Roll it thin so it cooks through and stays soft.", 2],
-      ["Otieno explains mandazi. " + STEP4, "He cut the dough into triangles.", "The teacher fried them.", "The oil temperature does not matter.", "Hot oil is needed; in cool oil mandazi go greasy.", 3],
-      ["Faith explains cooking chapati. " + STEP4, "She heated the pan.", "She cooked one side, then the other.", "She rolled the next one thick to save time.", "Roll each one thin so it cooks through.", 2]
+      ["Imani explains pancakes. " + STEP5, "She made a smooth batter.", "She greased the pan.", "She poured the batter into the cold pan.", "Pour the batter when the greased pan is hot.", 0],
+      ["Kibet explains turning. " + STEP5, "He poured a thin layer of batter.", "He watched the edges.", "He turned it at once before any bubbles.", "Turn when bubbles appear and burst and the edges set.", 1],
+      ["Mumbi explains chapati. " + STEP5, "She oiled and folded the dough.", "She rolled it out.", "She left it thick so it is more filling.", "Roll it thin so it cooks through and stays soft.", 2],
+      ["Otieno explains mandazi. " + STEP5, "He cut the dough into triangles.", "The teacher fried them.", "The oil temperature does not matter.", "Hot oil is needed; in cool oil mandazi go greasy.", 3],
+      ["Faith explains cooking chapati. " + STEP5, "She heated the pan.", "She cooked one side, then the other.", "She rolled the next one thick to save time.", "Roll each one thin so it cooks through.", 2]
     ]
   )
 ];
 
 // src/ai-tutor/content/families/agriculture_g9_b.js
 var M7 = (...s) => s.map((x4) => `M_AG9_${x4}`);
-var STEP5 = "Which step is wrong?";
+var STEP6 = "Which step is wrong?";
 var FAMILIES18 = [
   ...T4(
     "wf",
@@ -10158,11 +10167,11 @@ var FAMILIES18 = [
       ["A school wants to cut malaria cases. Which job helps most?", "Clearing blocked drains", "Leaving drains for rain|0", "Removing bin lids|1", "Pouring fat in sinks|3"]
     ],
     [
-      ["Kibet explains open drains. " + STEP5, "Drains carry dirty water away.", "Rubbish can block them.", "Rain will always clean a blocked drain.", "Blocked drains hold water that breeds mosquitoes and floods.", 0],
-      ["Halima explains bins. " + STEP5, "Bins hold kitchen waste.", "Waste attracts flies and rats.", "So a bin is fine without a lid.", "A lid keeps out flies, rats and rain and keeps smells in.", 1],
-      ["Ochieng explains disease. " + STEP5, "Flies land on rubbish.", "Then they land on food.", "Dirty bins cause only bad smells, not disease.", "They spread diseases such as cholera and typhoid.", 2],
-      ["Esther explains the sink. " + STEP5, "She scrapes plates before washing.", "She washes with soap.", "She pours the leftover fat down the sink.", "Fat blocks the pipe; put it in the bin.", 3],
-      ["Moses explains typhoid. " + STEP5, "Typhoid germs live in dirty water and waste.", "Flies carry germs to food.", "So clean bins and drains make no difference.", "Clean bins and drains cut the spread of disease.", 2]
+      ["Kibet explains open drains. " + STEP6, "Drains carry dirty water away.", "Rubbish can block them.", "Rain will always clean a blocked drain.", "Blocked drains hold water that breeds mosquitoes and floods.", 0],
+      ["Halima explains bins. " + STEP6, "Bins hold kitchen waste.", "Waste attracts flies and rats.", "So a bin is fine without a lid.", "A lid keeps out flies, rats and rain and keeps smells in.", 1],
+      ["Ochieng explains disease. " + STEP6, "Flies land on rubbish.", "Then they land on food.", "Dirty bins cause only bad smells, not disease.", "They spread diseases such as cholera and typhoid.", 2],
+      ["Esther explains the sink. " + STEP6, "She scrapes plates before washing.", "She washes with soap.", "She pours the leftover fat down the sink.", "Fat blocks the pipe; put it in the bin.", 3],
+      ["Moses explains typhoid. " + STEP6, "Typhoid germs live in dirty water and waste.", "Flies carry germs to food.", "So clean bins and drains make no difference.", "Clean bins and drains cut the spread of disease.", 2]
     ]
   ),
   ...T4(
@@ -10185,11 +10194,11 @@ var FAMILIES18 = [
       ["A school cleaning day includes bins, sinks and drains. Which plan is right?", "Gloves, scrub, dry, clear silt", "Bare hands and wet bins|0", "Silt on the drain edge|2", "Rinse sinks only|3"]
     ],
     [
-      ["Brian explains cleaning a bin. " + STEP5, "He emptied it into the pit.", "He scrubbed it with soap and water.", "He did it with bare hands and did not wash after.", "Wear gloves and an apron and wash hands after.", 0],
-      ["Grace explains drying. " + STEP5, "She scrubbed the bin.", "She rinsed it.", "She closed the lid while it was still wet.", "Dry it in the sun with the lid open.", 1],
-      ["Kiprop explains the drain. " + STEP5, "He removed the rubbish from the drain.", "He dug out the silt.", "He left the silt on the edge of the drain.", "Take silt away from the drain to a safe place.", 2],
-      ["Nanjala explains the sink. " + STEP5, "She scraped food into the bin.", "She washed the dishes.", "She only rinses the strainer, never empties it.", "Empty the strainer into the bin and scrub the sink.", 3],
-      ["Daniel explains the order. " + STEP5, "He put on gloves.", "He cleaned the bin and the sink.", "He put the wet bin back with the lid shut.", "Sun-dry the bin with the lid open first.", 1]
+      ["Brian explains cleaning a bin. " + STEP6, "He emptied it into the pit.", "He scrubbed it with soap and water.", "He did it with bare hands and did not wash after.", "Wear gloves and an apron and wash hands after.", 0],
+      ["Grace explains drying. " + STEP6, "She scrubbed the bin.", "She rinsed it.", "She closed the lid while it was still wet.", "Dry it in the sun with the lid open.", 1],
+      ["Kiprop explains the drain. " + STEP6, "He removed the rubbish from the drain.", "He dug out the silt.", "He left the silt on the edge of the drain.", "Take silt away from the drain to a safe place.", 2],
+      ["Nanjala explains the sink. " + STEP6, "She scraped food into the bin.", "She washed the dishes.", "She only rinses the strainer, never empties it.", "Empty the strainer into the bin and scrub the sink.", 3],
+      ["Daniel explains the order. " + STEP6, "He put on gloves.", "He cleaned the bin and the sink.", "He put the wet bin back with the lid shut.", "Sun-dry the bin with the lid open first.", 1]
     ]
   ),
   ...T4(
@@ -10212,11 +10221,11 @@ var FAMILIES18 = [
       ["Handkerchiefs used during a cold need disinfecting. They are white cotton. Which method suits them?", "Boiling", "Folding them|0", "Drying in shade|2", "A cool iron only for creases|3"]
     ],
     [
-      ["Shiru explains disinfecting. " + STEP5, "Germs cannot be seen.", "Some clothes carry germs after illness.", "If a shirt looks clean, it is free of germs.", "A clean-looking article may still need disinfecting.", 0],
-      ["Kamau explains boiling. " + STEP5, "Boiling kills germs.", "White cotton can be boiled.", "So every article can be boiled.", "Boil white cotton only; use sun or ironing for others.", 1],
-      ["Lilian explains sunlight. " + STEP5, "She hangs clothes in the sun.", "They dry quickly.", "The sun only dries; it does not disinfect.", "The sun's rays help kill germs.", 2],
-      ["Ouma explains ironing. " + STEP5, "He irons his cotton shirts.", "They look neat.", "Ironing is only for removing creases.", "The heat also kills germs and lice eggs.", 3],
-      ["Zainabu explains choosing a method. " + STEP5, "Her towels are white cotton.", "Her jumper is wool.", "She boils both to be safe.", "Boil the cotton; use sun or ironing for the wool.", 1]
+      ["Shiru explains disinfecting. " + STEP6, "Germs cannot be seen.", "Some clothes carry germs after illness.", "If a shirt looks clean, it is free of germs.", "A clean-looking article may still need disinfecting.", 0],
+      ["Kamau explains boiling. " + STEP6, "Boiling kills germs.", "White cotton can be boiled.", "So every article can be boiled.", "Boil white cotton only; use sun or ironing for others.", 1],
+      ["Lilian explains sunlight. " + STEP6, "She hangs clothes in the sun.", "They dry quickly.", "The sun only dries; it does not disinfect.", "The sun's rays help kill germs.", 2],
+      ["Ouma explains ironing. " + STEP6, "He irons his cotton shirts.", "They look neat.", "Ironing is only for removing creases.", "The heat also kills germs and lice eggs.", 3],
+      ["Zainabu explains choosing a method. " + STEP6, "Her towels are white cotton.", "Her jumper is wool.", "She boils both to be safe.", "Boil the cotton; use sun or ironing for the wool.", 1]
     ]
   ),
   ...T4(
@@ -10239,11 +10248,11 @@ var FAMILIES18 = [
       ["A family disinfects bedding after chickenpox. Which plan is right?", "Wash, disinfect right, dry in sun", "Neat disinfectant on dirty bedding|1", "One-minute boil, dry in shade|2", "Skip washing, fold it|0"]
     ],
     [
-      ["Achieng explains disinfecting a towel. " + STEP5, "She chose a method for cotton.", "She planned to dry it in the sun.", "She disinfected it before washing off the dirt.", "Wash it clean first, then disinfect.", 0],
-      ["Barasa explains chemical disinfectant. " + STEP5, "An adult reads the label.", "It is used on washed clothes.", "It is best undiluted, as strong as possible.", "It is diluted as the label says, then rinsed out.", 1],
-      ["Neema explains boiling. " + STEP5, "She washed the handkerchiefs.", "She put them in boiling water.", "She took them out after one minute.", "Boil them about 10 to 15 minutes.", 2],
-      ["Kimani explains drying. " + STEP5, "He disinfected the sheets.", "He rinsed them.", "He dried them in a damp shaded corner.", "Dry them in full sun where air moves.", 3],
-      ["Salma explains storing. " + STEP5, "She dried the clothes in full sun.", "She ironed them.", "She left the disinfectant in to keep them germ-free.", "Rinse chemical disinfectant out before drying.", 1]
+      ["Achieng explains disinfecting a towel. " + STEP6, "She chose a method for cotton.", "She planned to dry it in the sun.", "She disinfected it before washing off the dirt.", "Wash it clean first, then disinfect.", 0],
+      ["Barasa explains chemical disinfectant. " + STEP6, "An adult reads the label.", "It is used on washed clothes.", "It is best undiluted, as strong as possible.", "It is diluted as the label says, then rinsed out.", 1],
+      ["Neema explains boiling. " + STEP6, "She washed the handkerchiefs.", "She put them in boiling water.", "She took them out after one minute.", "Boil them about 10 to 15 minutes.", 2],
+      ["Kimani explains drying. " + STEP6, "He disinfected the sheets.", "He rinsed them.", "He dried them in a damp shaded corner.", "Dry them in full sun where air moves.", 3],
+      ["Salma explains storing. " + STEP6, "She dried the clothes in full sun.", "She ironed them.", "She left the disinfectant in to keep them germ-free.", "Rinse chemical disinfectant out before drying.", 1]
     ]
   ),
   ...T4(
@@ -10266,11 +10275,11 @@ var FAMILIES18 = [
       ["A farmer has a hardy lemon seedling and a sweet orange tree. Which is the rootstock?", "The hardy lemon seedling", "The sweet orange shoot|0", "The tape|3", "Any bean plant|1"]
     ],
     [
-      ["Mwangi explains grafting. " + STEP5, "Grafting joins two plants.", "The scion comes from a good plant.", "The rootstock is the shoot on top.", "The rootstock is the strong rooted plant below.", 0],
-      ["Lucy explains which plants. " + STEP5, "Mango is often grafted.", "Avocado and citrus are too.", "Any two plants can be grafted together.", "They must be the same or a closely related kind.", 1],
-      ["Kiprono explains why graft. " + STEP5, "He has a mango tree with sweet fruit.", "He wants more trees like it.", "Its seeds give the same fruit, just as fast.", "A graft gives the parent's fruit exactly and fruits sooner.", 2],
-      ["Faith explains the union. " + STEP5, "She joined a scion to a rootstock.", "She wrapped the join.", "The union is the grafting tape.", "The union is where scion and rootstock grow together.", 3],
-      ["Omar explains the parts. " + STEP5, "The scion gives the good fruit.", "The rootstock gives roots.", "He calls the rooted seedling the scion.", "The rooted seedling is the rootstock.", 0]
+      ["Mwangi explains grafting. " + STEP6, "Grafting joins two plants.", "The scion comes from a good plant.", "The rootstock is the shoot on top.", "The rootstock is the strong rooted plant below.", 0],
+      ["Lucy explains which plants. " + STEP6, "Mango is often grafted.", "Avocado and citrus are too.", "Any two plants can be grafted together.", "They must be the same or a closely related kind.", 1],
+      ["Kiprono explains why graft. " + STEP6, "He has a mango tree with sweet fruit.", "He wants more trees like it.", "Its seeds give the same fruit, just as fast.", "A graft gives the parent's fruit exactly and fruits sooner.", 2],
+      ["Faith explains the union. " + STEP6, "She joined a scion to a rootstock.", "She wrapped the join.", "The union is the grafting tape.", "The union is where scion and rootstock grow together.", 3],
+      ["Omar explains the parts. " + STEP6, "The scion gives the good fruit.", "The rootstock gives roots.", "He calls the rooted seedling the scion.", "The rooted seedling is the rootstock.", 0]
     ]
   ),
   ...T4(
@@ -10293,11 +10302,11 @@ var FAMILIES18 = [
       ["A class grafts mango seedlings with the teacher. Which steps are right?", "Clean cuts, cambium, firm wrap", "Ragged cuts, loose wrap|1", "Any part touching, no tape|0", "Scion left in the sun|3"]
     ],
     [
-      ["Hassan explains his graft. " + STEP5, "He chose a healthy rootstock.", "The teacher made matching cuts.", "He fitted any part of the cuts together.", "Fit the green cambium layers together.", 0],
-      ["Wanjiku explains the knife. " + STEP5, "Cuts must be smooth.", "They must be clean.", "So any knife will do, blunt or dirty.", "A sharp, clean knife makes cuts that heal and join.", 1],
-      ["Odhiambo explains wrapping. " + STEP5, "He matched the cambium layers.", "He held them together.", "He wrapped them loosely with tape.", "Wrap firmly so the cuts stay together and dry.", 2],
-      ["Rehema explains the scion. " + STEP5, "She cut a scion from a good mother tree.", "She would graft it later.", "She left it lying in the sun meanwhile.", "Keep the scion fresh and shaded; in the sun it dies.", 3],
-      ["Kiptoo explains labelling. " + STEP5, "He wrapped the graft firmly.", "He covered the scion top.", "He matched only the bark, not the green layer.", "The green cambium layers must touch.", 0]
+      ["Hassan explains his graft. " + STEP6, "He chose a healthy rootstock.", "The teacher made matching cuts.", "He fitted any part of the cuts together.", "Fit the green cambium layers together.", 0],
+      ["Wanjiku explains the knife. " + STEP6, "Cuts must be smooth.", "They must be clean.", "So any knife will do, blunt or dirty.", "A sharp, clean knife makes cuts that heal and join.", 1],
+      ["Odhiambo explains wrapping. " + STEP6, "He matched the cambium layers.", "He held them together.", "He wrapped them loosely with tape.", "Wrap firmly so the cuts stay together and dry.", 2],
+      ["Rehema explains the scion. " + STEP6, "She cut a scion from a good mother tree.", "She would graft it later.", "She left it lying in the sun meanwhile.", "Keep the scion fresh and shaded; in the sun it dies.", 3],
+      ["Kiptoo explains labelling. " + STEP6, "He wrapped the graft firmly.", "He covered the scion top.", "He matched only the bark, not the green layer.", "The green cambium layers must touch.", 0]
     ]
   ),
   ...T4(
@@ -10320,11 +10329,11 @@ var FAMILIES18 = [
       ["A school has 20 grafted orange seedlings. Which care plan is right?", "Shade, water, remove suckers, fence", "Full sun, no water|2", "Leave suckers, tape for ever|0", "Let animals pass|3"]
     ],
     [
-      ["Nekesa explains caring for her graft. " + STEP5, "She waters it regularly.", "She keeps it in light shade.", "She leaves the shoots growing from the rootstock.", "Remove shoots below the union so the scion gets the food.", 0],
-      ["Simon explains the tape. " + STEP5, "The tape holds the join while it heals.", "The union heals in a few weeks.", "So the tape is never removed.", "Remove it after the union heals, about 6 to 8 weeks.", 1],
-      ["Wairimu explains placement. " + STEP5, "Her graft is new.", "It needs care.", "She put it in full sun and did not water it.", "Keep it in light shade and water it regularly.", 2],
-      ["Daudi explains protection. " + STEP5, "He watched for the scion to sprout.", "He removed rootstock shoots.", "He let children brush past it, since unions are strong.", "A knock can break the union before it heals.", 3],
-      ["Zawadi explains success. " + STEP5, "The scion sprouted leaves.", "The union healed.", "She left the rootstock suckers to make the plant bushy.", "Remove rootstock shoots below the union.", 0]
+      ["Nekesa explains caring for her graft. " + STEP6, "She waters it regularly.", "She keeps it in light shade.", "She leaves the shoots growing from the rootstock.", "Remove shoots below the union so the scion gets the food.", 0],
+      ["Simon explains the tape. " + STEP6, "The tape holds the join while it heals.", "The union heals in a few weeks.", "So the tape is never removed.", "Remove it after the union heals, about 6 to 8 weeks.", 1],
+      ["Wairimu explains placement. " + STEP6, "Her graft is new.", "It needs care.", "She put it in full sun and did not water it.", "Keep it in light shade and water it regularly.", 2],
+      ["Daudi explains protection. " + STEP6, "He watched for the scion to sprout.", "He removed rootstock shoots.", "He let children brush past it, since unions are strong.", "A knock can break the union before it heals.", 3],
+      ["Zawadi explains success. " + STEP6, "The scion sprouted leaves.", "The union healed.", "She left the rootstock suckers to make the plant bushy.", "Remove rootstock shoots below the union.", 0]
     ]
   ),
   ...T4(
@@ -10347,11 +10356,11 @@ var FAMILIES18 = [
       ["A county gives farmers grafted mango seedlings on hardy rootstocks. Which purpose is this?", "Improvement", "Only repair|0", "Only beauty|2", "Replacing with seedlings|1"]
     ],
     [
-      ["Musa explains repairing trees. " + STEP5, "His tree trunk was damaged.", "The tree was otherwise healthy.", "A damaged trunk means the tree must be cut down.", "A bridge graft over the damage can repair it.", 0],
-      ["Kendi explains old trees. " + STEP5, "Her orange tree is old.", "It gives poor fruit.", "The only way is to cut it down and plant a seed.", "Topwork it: cut back and graft a good variety on the stump.", 1],
-      ["Baraka explains beauty. " + STEP5, "Grafting improves fruit.", "It repairs damaged trees.", "It is never used for beauty.", "It can give several flower colours on one plant.", 2],
-      ["Mercy explains improvement. " + STEP5, "The rootstock is hardy.", "The scion comes from a tree with good fruit.", "The rootstock decides what fruit grows.", "The scion gives the fruit; the rootstock gives strength.", 3],
-      ["Juma appraises a graft. " + STEP5, "His avocado was grafted for improvement.", "It fruited in three years.", "The good fruit came from the rootstock.", "The good fruit comes from the scion.", 3]
+      ["Musa explains repairing trees. " + STEP6, "His tree trunk was damaged.", "The tree was otherwise healthy.", "A damaged trunk means the tree must be cut down.", "A bridge graft over the damage can repair it.", 0],
+      ["Kendi explains old trees. " + STEP6, "Her orange tree is old.", "It gives poor fruit.", "The only way is to cut it down and plant a seed.", "Topwork it: cut back and graft a good variety on the stump.", 1],
+      ["Baraka explains beauty. " + STEP6, "Grafting improves fruit.", "It repairs damaged trees.", "It is never used for beauty.", "It can give several flower colours on one plant.", 2],
+      ["Mercy explains improvement. " + STEP6, "The rootstock is hardy.", "The scion comes from a tree with good fruit.", "The rootstock decides what fruit grows.", "The scion gives the fruit; the rootstock gives strength.", 3],
+      ["Juma appraises a graft. " + STEP6, "His avocado was grafted for improvement.", "It fruited in three years.", "The good fruit came from the rootstock.", "The good fruit comes from the scion.", 3]
     ]
   ),
   ...T4(
@@ -10374,11 +10383,11 @@ var FAMILIES18 = [
       ["A youth group designs a dryer for sukuma. Which design is right?", "Clear cover, black inside, vents", "Dark cover, no vents|2", "White inside, sealed|0", "An open mat on soil|3"]
     ],
     [
-      ["Kibet explains his sun dryer. " + STEP5, "He used a box with mesh trays.", "He fitted a clear cover.", "He painted the inside white to keep it clean.", "Paint it black; black absorbs more heat.", 0],
-      ["Wanjiru explains the air holes. " + STEP5, "Warm air rises.", "It carries moisture.", "So the dryer should be sealed with no holes.", "Inlets low and outlets high let moist air out.", 1],
-      ["Omar explains the cover. " + STEP5, "The cover keeps out dust.", "It keeps out rain.", "A dark sheet that blocks the sun is best.", "A clear cover lets sunlight in to trap heat.", 2],
-      ["Grace explains why use a dryer. " + STEP5, "Mats are cheap.", "Dryers take time to build.", "A dryer is no better than a mat.", "It dries faster and keeps out dust, flies, rain and animals.", 3],
-      ["Peter explains the base. " + STEP5, "He raised the dryer off the ground.", "He used local materials.", "He left out the air inlets to keep heat in.", "Air must enter low and leave high to carry moisture away.", 1]
+      ["Kibet explains his sun dryer. " + STEP6, "He used a box with mesh trays.", "He fitted a clear cover.", "He painted the inside white to keep it clean.", "Paint it black; black absorbs more heat.", 0],
+      ["Wanjiru explains the air holes. " + STEP6, "Warm air rises.", "It carries moisture.", "So the dryer should be sealed with no holes.", "Inlets low and outlets high let moist air out.", 1],
+      ["Omar explains the cover. " + STEP6, "The cover keeps out dust.", "It keeps out rain.", "A dark sheet that blocks the sun is best.", "A clear cover lets sunlight in to trap heat.", 2],
+      ["Grace explains why use a dryer. " + STEP6, "Mats are cheap.", "Dryers take time to build.", "A dryer is no better than a mat.", "It dries faster and keeps out dust, flies, rain and animals.", 3],
+      ["Peter explains the base. " + STEP6, "He raised the dryer off the ground.", "He used local materials.", "He left out the air inlets to keep heat in.", "Air must enter low and leave high to carry moisture away.", 1]
     ]
   ),
   ...T4(
@@ -10401,11 +10410,11 @@ var FAMILIES18 = [
       ["A school dries cowpea leaves in its dryer. Which plan is right?", "Thin layer, full sun, store sealed", "Thick pile, shade|0", "Never clean trays|2", "Leave them in for days|3"]
     ],
     [
-      ["Achieng explains loading the dryer. " + STEP5, "She washed the vegetables.", "She sliced them thinly.", "She piled them thickly on one tray to save time.", "Spread them in one thin layer with space between.", 0],
-      ["Otieno explains placing the dryer. " + STEP5, "He raised it off the ground.", "He tilted it.", "He put it in the shade so the food would not burn.", "Put it in full sun, facing the sun.", 1],
-      ["Lucy explains between batches. " + STEP5, "She took out the dried slices.", "She loaded the next batch.", "She never cleans the trays; there is no need.", "Clean the trays; old bits grow mould and attract pests.", 2],
-      ["Brian explains storing. " + STEP5, "His spinach was crisp.", "It was ready.", "He left it in the dryer for days until needed.", "Cool it and store it in a sealed, dry container.", 3],
-      ["Esther explains turning. " + STEP5, "She turns the slices once a day.", "She closes the cover after.", "She moves the dryer into shade at noon.", "Keep it in full sun all day.", 1]
+      ["Achieng explains loading the dryer. " + STEP6, "She washed the vegetables.", "She sliced them thinly.", "She piled them thickly on one tray to save time.", "Spread them in one thin layer with space between.", 0],
+      ["Otieno explains placing the dryer. " + STEP6, "He raised it off the ground.", "He tilted it.", "He put it in the shade so the food would not burn.", "Put it in full sun, facing the sun.", 1],
+      ["Lucy explains between batches. " + STEP6, "She took out the dried slices.", "She loaded the next batch.", "She never cleans the trays; there is no need.", "Clean the trays; old bits grow mould and attract pests.", 2],
+      ["Brian explains storing. " + STEP6, "His spinach was crisp.", "It was ready.", "He left it in the dryer for days until needed.", "Cool it and store it in a sealed, dry container.", 3],
+      ["Esther explains turning. " + STEP6, "She turns the slices once a day.", "She closes the cover after.", "She moves the dryer into shade at noon.", "Keep it in full sun all day.", 1]
     ]
   )
 ];
@@ -23674,7 +23683,7 @@ var FAMILIES39 = [
 
 // src/ai-tutor/content/families/cre_g7_d.js
 var M12 = (...s) => s.map((x4) => `M_CR7_${x4}`);
-var STEP6 = "Which step is wrong?";
+var STEP7 = "Which step is wrong?";
 var FAMILIES40 = [
   ...T7(
     "mr",
@@ -23696,11 +23705,11 @@ var FAMILIES40 = [
       ["Achieng saves a little from her mandazi business every week. What does Proverbs 13:11 say will happen?", "Her money will grow", "It is wasted effort, too slow|1", "It will make her evil|0", "It only counts if kept in a bank|2"]
     ],
     [
-      ["Faith explains 1 Timothy 6:10 to her class. " + STEP6, "The verse speaks of money.", "It warns about loving money.", "So money itself is evil and a Christian should have none.", "The love of money is a root of evil; money itself is not.", 0],
-      ["Brian explains Proverbs 13:11. " + STEP6, "Dishonest money dwindles away.", "Money gathered little by little grows.", "So saving slowly is wasted effort, and betting is better.", "Honest saving little by little makes money grow.", 1],
-      ["Grace explains Matthew 6:19-21. " + STEP6, "Moths and thieves can destroy earthly riches.", "Jesus says store treasures in heaven.", "Treasures in heaven means money kept safely in a bank.", "Treasures in heaven are good deeds and a life given to God.", 2],
-      ["Peter explains Ephesians 4:28. " + STEP6, "A thief must stop stealing.", "He must work with his own hands.", "After that he owes nothing to anyone else.", "He works so that he has something to share with the needy.", 3],
-      ["Nekesa explains 1 Timothy 6:17-19. " + STEP6, "The rich should not hope in wealth.", "They should hope in God.", "Being rich in good deeds means having a lot of money saved.", "Being rich in good deeds means doing good, being generous and sharing.", 2]
+      ["Faith explains 1 Timothy 6:10 to her class. " + STEP7, "The verse speaks of money.", "It warns about loving money.", "So money itself is evil and a Christian should have none.", "The love of money is a root of evil; money itself is not.", 0],
+      ["Brian explains Proverbs 13:11. " + STEP7, "Dishonest money dwindles away.", "Money gathered little by little grows.", "So saving slowly is wasted effort, and betting is better.", "Honest saving little by little makes money grow.", 1],
+      ["Grace explains Matthew 6:19-21. " + STEP7, "Moths and thieves can destroy earthly riches.", "Jesus says store treasures in heaven.", "Treasures in heaven means money kept safely in a bank.", "Treasures in heaven are good deeds and a life given to God.", 2],
+      ["Peter explains Ephesians 4:28. " + STEP7, "A thief must stop stealing.", "He must work with his own hands.", "After that he owes nothing to anyone else.", "He works so that he has something to share with the needy.", 3],
+      ["Nekesa explains 1 Timothy 6:17-19. " + STEP7, "The rich should not hope in wealth.", "They should hope in God.", "Being rich in good deeds means having a lot of money saved.", "Being rich in good deeds means doing good, being generous and sharing.", 2]
     ],
     ["c", "e", "c"]
   )
@@ -25487,7 +25496,7 @@ var FAMILIES42 = [
 
 // src/ai-tutor/content/families/cre_g8_c.js
 var M15 = (...s) => s.map((x4) => `M_CR8_${x4}`);
-var STEP7 = "Which step is wrong?";
+var STEP8 = "Which step is wrong?";
 var FAMILIES43 = [
   ...T8(
     "st",
@@ -25509,11 +25518,11 @@ var FAMILIES43 = [
       ["Before the class trip, Kiprop knows some boys will bring alcohol. What does Matthew 26:41 tell him to do?", "Watch and pray", "Give in, it cannot be resisted|2", "Blame the devil afterwards|1", "Accept that God is testing him|0"]
     ],
     [
-      ["Grace explains James 1:13-15. " + STEP7, "Temptation comes to everyone.", "Each person is tempted by his own desire.", "God sends temptations to make people fall.", "God tempts no one (James 1:13).", 0],
-      ["Kevin explains who is to blame for sin. " + STEP7, "The devil tempts people.", "People still choose what they do.", "So the devil is fully to blame and the person is not.", "Each person is responsible for his choice.", 1],
-      ["Atieno explains 1 Corinthians 10:13. " + STEP7, "Temptation comes to all people.", "God is faithful.", "Some temptations are too strong, so giving in cannot be helped.", "God gives a way out so we can stand.", 2],
-      ["Daniel explains temptation and sin. " + STEP7, "Jesus was tempted in the wilderness.", "He answered with the word of God.", "Being tempted is already a sin.", "Jesus was tempted and did not sin; sin is giving in.", 3],
-      ["Neema explains overcoming temptation. " + STEP7, "She keeps good company.", "She prays and stays watchful.", "If she is tempted, she says God is testing her to fall.", "God tempts no one; he helps us stand.", 0]
+      ["Grace explains James 1:13-15. " + STEP8, "Temptation comes to everyone.", "Each person is tempted by his own desire.", "God sends temptations to make people fall.", "God tempts no one (James 1:13).", 0],
+      ["Kevin explains who is to blame for sin. " + STEP8, "The devil tempts people.", "People still choose what they do.", "So the devil is fully to blame and the person is not.", "Each person is responsible for his choice.", 1],
+      ["Atieno explains 1 Corinthians 10:13. " + STEP8, "Temptation comes to all people.", "God is faithful.", "Some temptations are too strong, so giving in cannot be helped.", "God gives a way out so we can stand.", 2],
+      ["Daniel explains temptation and sin. " + STEP8, "Jesus was tempted in the wilderness.", "He answered with the word of God.", "Being tempted is already a sin.", "Jesus was tempted and did not sin; sin is giving in.", 3],
+      ["Neema explains overcoming temptation. " + STEP8, "She keeps good company.", "She prays and stays watchful.", "If she is tempted, she says God is testing her to fall.", "God tempts no one; he helps us stand.", 0]
     ],
     ["c", "d", "c"]
   ),
@@ -25537,11 +25546,11 @@ var FAMILIES43 = [
       ["A couple make their wedding vows before God and the church. Why is this covenant important?", "It binds them to love and be faithful", "It is not a covenant today|1", "It matters only if kept secret|2", "It matters only if it brings money|3"]
     ],
     [
-      ["Peter explains covenants today. " + STEP7, "God made covenants with Noah and Abraham.", "A covenant is a binding agreement.", "So there are no covenants in modern life.", "Marriage vows and work contracts are covenants today.", 1],
-      ["Faith explains a covenant offered to her. " + STEP7, "A group asked her to swear loyalty.", "She agreed to it.", "Because she agreed, the covenant is good.", "Agreeing does not make it good if it breaks God's law.", 0],
-      ["Kamau explains secret oaths. " + STEP7, "The group wanted him to swear an oath.", "They said nobody must know.", "Secret covenants are safer because no one can interfere.", "Secrecy, even from parents and church, marks an ungodly covenant.", 2],
-      ["Nekesa explains discerning a covenant. " + STEP7, "She read 1 John 4:1 about testing spirits.", "She talked to her pastor.", "She decided it was good because it felt exciting.", "Test it by God's word and godly advice, not by feelings.", 3],
-      ["Ouma explains Matthew 5:37. " + STEP7, "Jesus said let your yes be yes.", "An honest person keeps promises openly.", "So secret oaths are the best kind of promise.", "Open, honest promises are godly; secret oaths are a warning sign.", 2]
+      ["Peter explains covenants today. " + STEP8, "God made covenants with Noah and Abraham.", "A covenant is a binding agreement.", "So there are no covenants in modern life.", "Marriage vows and work contracts are covenants today.", 1],
+      ["Faith explains a covenant offered to her. " + STEP8, "A group asked her to swear loyalty.", "She agreed to it.", "Because she agreed, the covenant is good.", "Agreeing does not make it good if it breaks God's law.", 0],
+      ["Kamau explains secret oaths. " + STEP8, "The group wanted him to swear an oath.", "They said nobody must know.", "Secret covenants are safer because no one can interfere.", "Secrecy, even from parents and church, marks an ungodly covenant.", 2],
+      ["Nekesa explains discerning a covenant. " + STEP8, "She read 1 John 4:1 about testing spirits.", "She talked to her pastor.", "She decided it was good because it felt exciting.", "Test it by God's word and godly advice, not by feelings.", 3],
+      ["Ouma explains Matthew 5:37. " + STEP8, "Jesus said let your yes be yes.", "An honest person keeps promises openly.", "So secret oaths are the best kind of promise.", "Open, honest promises are godly; secret oaths are a warning sign.", 2]
     ],
     ["a", "e", "f"]
   ),
@@ -25565,11 +25574,11 @@ var FAMILIES43 = [
       ["Which consequence of irresponsible sexual behaviour can follow a single act?", "HIV or another infection", "None, the first time is safe|2", "None, if a gift was given|1", "Only the girl is affected|0"]
     ],
     [
-      ["Joy explains a cause of teenage pregnancy. " + STEP7, "Poverty can push some girls to accept gifts.", "An older person may expect sex for them.", "So the girl alone is to blame.", "Both are responsible; an adult who exploits a child commits a crime.", 0],
-      ["Kibet explains gifts. " + STEP7, "Some older people give students money.", "They may expect something in return.", "But gifts are always only kindness.", "Gifts for sex are exploitation; tell a trusted adult.", 1],
-      ["Wairimu explains risks. " + STEP7, "Sex before marriage carries risks.", "Pregnancy and infections are two of them.", "They cannot happen the first time.", "Pregnancy and infection can happen the first time.", 2],
-      ["Omar explains the future of a pregnant girl. " + STEP7, "She faces many challenges.", "Her family and church should support her.", "She can never go back to school.", "The school re-entry policy lets her return.", 3],
-      ["Lucy explains how to avoid it. " + STEP7, "Keep good company.", "Refuse gifts that come with demands.", "Only girls need to take care, since they alone are to blame.", "Boys and girls are both responsible for their choices.", 0]
+      ["Joy explains a cause of teenage pregnancy. " + STEP8, "Poverty can push some girls to accept gifts.", "An older person may expect sex for them.", "So the girl alone is to blame.", "Both are responsible; an adult who exploits a child commits a crime.", 0],
+      ["Kibet explains gifts. " + STEP8, "Some older people give students money.", "They may expect something in return.", "But gifts are always only kindness.", "Gifts for sex are exploitation; tell a trusted adult.", 1],
+      ["Wairimu explains risks. " + STEP8, "Sex before marriage carries risks.", "Pregnancy and infections are two of them.", "They cannot happen the first time.", "Pregnancy and infection can happen the first time.", 2],
+      ["Omar explains the future of a pregnant girl. " + STEP8, "She faces many challenges.", "Her family and church should support her.", "She can never go back to school.", "The school re-entry policy lets her return.", 3],
+      ["Lucy explains how to avoid it. " + STEP8, "Keep good company.", "Refuse gifts that come with demands.", "Only girls need to take care, since they alone are to blame.", "Boys and girls are both responsible for their choices.", 0]
     ],
     ["b", "c", "b"]
   ),
@@ -25593,11 +25602,11 @@ var FAMILIES43 = [
       ["A matatu driver overtakes on a blind corner. Which right does reckless driving threaten?", "The right to life", "None, only murder counts|3", "None, nothing follows|2", "Only weak passengers' rights|1"]
     ],
     [
-      ["Shiru explains helping a friend. " + STEP7, "Her friend said she wanted to die.", "Shiru took it seriously.", "She said nothing to anyone, so as not to put ideas in her head.", "Listen and tell a trusted adult or counsellor at once.", 0],
-      ["Juma explains hopeless feelings. " + STEP7, "Elijah once asked God to take his life.", "God cared for him and gave him rest and food.", "So only weak people ever feel hopeless.", "Anyone can feel this; it can be helped.", 1],
-      ["Halima explains abortion. " + STEP7, "Some girls fear shame or rejection.", "Some are pressured by others.", "An unsafe abortion has no effects afterwards.", "It carries serious health risks, even death, and lasting trauma.", 2],
-      ["Otieno explains the right to life. " + STEP7, "Life is a gift from God.", "The law protects the right to life.", "Only murder violates the right to life.", "Mob justice, suicide, unsafe abortion and reckless driving also violate it.", 3],
-      ["Mumbi explains upholding life. " + STEP7, "She shows empathy to friends in pain.", "She knows Childline 116 is free.", "If a friend says she wants to die, Mumbi keeps it secret.", "Tell a trusted adult at once; this is not a secret to keep.", 0]
+      ["Shiru explains helping a friend. " + STEP8, "Her friend said she wanted to die.", "Shiru took it seriously.", "She said nothing to anyone, so as not to put ideas in her head.", "Listen and tell a trusted adult or counsellor at once.", 0],
+      ["Juma explains hopeless feelings. " + STEP8, "Elijah once asked God to take his life.", "God cared for him and gave him rest and food.", "So only weak people ever feel hopeless.", "Anyone can feel this; it can be helped.", 1],
+      ["Halima explains abortion. " + STEP8, "Some girls fear shame or rejection.", "Some are pressured by others.", "An unsafe abortion has no effects afterwards.", "It carries serious health risks, even death, and lasting trauma.", 2],
+      ["Otieno explains the right to life. " + STEP8, "Life is a gift from God.", "The law protects the right to life.", "Only murder violates the right to life.", "Mob justice, suicide, unsafe abortion and reckless driving also violate it.", 3],
+      ["Mumbi explains upholding life. " + STEP8, "She shows empathy to friends in pain.", "She knows Childline 116 is free.", "If a friend says she wants to die, Mumbi keeps it secret.", "Tell a trusted adult at once; this is not a secret to keep.", 0]
     ],
     ["f", "g", "d"]
   )
@@ -27992,7 +28001,9 @@ var FAMILIES45 = [
     sp4("Rehema says non-melodic means bad. Which step has the mistake?", ["Step 1: Rehema shakes a kayamba.", "Step 2: It has one kind of sound.", "Step 3: She says non-melodic means it sounds bad."], 2, "Non-melodic means it cannot play a tune. It can still sound good.", "M_CA4_PC_NONMEL_MEANS"),
     sp4("Otieno says a kayamba is melodic. Which step has the mistake?", ["Step 1: Otieno shakes the kayamba.", "Step 2: He hears one kind of sound.", "Step 3: He says it is melodic."], 2, "One kind of sound means non-melodic.", "M_CA4_PC_ALL_MELODIC"),
     sp4("Wanjiru says every instrument is melodic. Which step has the mistake?", ["Step 1: Wanjiru plays a xylophone and a shaker.", "Step 2: Both make a sound.", "Step 3: She says both are melodic."], 2, "Only the xylophone can play different notes. The shaker is non-melodic.", "M_CA4_PC_ALL_MELODIC"),
-    sp4("Dennis says quiet instruments are non-melodic. Which step has the mistake?", ["Step 1: Dennis plays a quiet set of tuned bars.", "Step 2: He plays a tune on it.", "Step 3: He says it is non-melodic because it is quiet."], 2, "It plays a tune, so it is melodic. Quiet does not matter.", "M_CA4_PC_LOUD_MELODIC")
+    sp4("Dennis says quiet instruments are non-melodic. Which step has the mistake?", ["Step 1: Dennis plays a quiet set of tuned bars.", "Step 2: He plays a tune on it.", "Step 3: He says it is non-melodic because it is quiet."], 2, "It plays a tune, so it is melodic. Quiet does not matter.", "M_CA4_PC_LOUD_MELODIC"),
+    sp4("Wanjiru sorts instruments. Which step has the mistake?", ["Step 1: Wanjiru hits a drum and hears one kind of sound.", "Step 2: She says the drum is melodic because it is loud.", "Step 3: She plays a tune on a nyatiti and hears different notes."], 1, "Melodic means it can play different notes for a tune. Loudness does not decide it.", "M_CA4_PC_LOUD_MELODIC"),
+    sp4("Odera sorts instruments. Which step has the mistake?", ["Step 1: Odera shakes a kayamba.", "Step 2: He says non-melodic means the kayamba sounds bad.", "Step 3: He uses it to keep the beat for a song."], 1, "Non-melodic means it cannot play a tune. It still sounds good and keeps the beat.", "M_CA4_PC_NONMEL_MEANS")
   ], { h: ["Melodic means different notes for a tune.", "Cross out the answers that cannot be right, then pick from the rest."], s1: "Check each step against what melodic means." })),
   // ---------------------------------------------------------------- PC.DRUMPARTS
   fam9("pc.pt.job", `${PC}DRUMPARTS`, "direct", 1, choose16([
@@ -28014,7 +28025,9 @@ var FAMILIES45 = [
     sp4("Lilian says a looser skin gives a higher sound. Which step has the mistake?", ["Step 1: Lilian loosens a drum skin.", "Step 2: She hits it.", "Step 3: She says the sound is higher."], 2, "A looser skin gives a lower sound.", "M_CA4_PC_LOOSE_HIGHER"),
     sp4("Peter says a big drum sounds higher. Which step has the mistake?", ["Step 1: Peter hits a small drum and a big drum.", "Step 2: He hears both.", "Step 3: He says the big drum is higher."], 2, "A big drum has a lower sound.", "M_CA4_PC_BIG_HIGHER"),
     sp4("Sofia says the stick makes the sound alone. Which step has the mistake?", ["Step 1: Sofia lifts a stick.", "Step 2: She hits it on a drum.", "Step 3: She says the stick makes the sound alone."], 2, "The stick hits the skin and the skin vibrates to make the sound.", "M_CA4_PC_STICK_SOUND"),
-    sp4("Tom tightens the ropes on his drum. Which step has the mistake?", ["Step 1: Tom pulls the ropes tight.", "Step 2: The skin gets tighter.", "Step 3: He says the sound gets lower."], 2, "A tighter skin gives a higher sound.", "M_CA4_PC_LOOSE_HIGHER")
+    sp4("Tom tightens the ropes on his drum. Which step has the mistake?", ["Step 1: Tom pulls the ropes tight.", "Step 2: The skin gets tighter.", "Step 3: He says the sound gets lower."], 2, "A tighter skin gives a higher sound.", "M_CA4_PC_LOOSE_HIGHER"),
+    sp4("Kiprop tests a drum. Which step has the mistake?", ["Step 1: Kiprop tightens the drum skin.", "Step 2: He says a tighter skin gives a lower sound.", "Step 3: He hits it and listens."], 1, "A tighter skin gives a higher sound. A looser skin gives a lower one.", "M_CA4_PC_LOOSE_HIGHER"),
+    sp4("Nafula plays two drums. Which step has the mistake?", ["Step 1: Nafula hits a big drum and a small drum.", "Step 2: She says the big drum gives the higher sound.", "Step 3: She listens to the two sounds again."], 1, "A bigger drum gives a lower sound. A small drum gives a higher one.", "M_CA4_PC_BIG_HIGHER")
   ], { h: ["Which part vibrates?", "Cross out the answers that cannot be right, then pick from the rest."], s1: "Check each step against how a drum works." })),
   // ---------------------------------------------------------------- PC.CHARCOAL
   fam9("pc.ch.how", `${PC}CHARCOAL`, "direct", 1, choose16([
@@ -28102,7 +28115,9 @@ var FAMILIES45 = [
     sp4("Hamza says black is a primary colour. Which step has the mistake?", ["Step 1: Hamza looks at the paint box.", "Step 2: He sees black paint.", "Step 3: He says black is primary."], 2, "Black is not a primary colour. It makes colours darker.", "M_CA4_PM_BLACK_PRIMARY"),
     sp4("Lucy says orange is a primary colour. Which step has the mistake?", ["Step 1: Lucy mixes red and yellow.", "Step 2: She gets orange.", "Step 3: She says orange is primary."], 2, "Orange is made by mixing, so it is secondary.", "M_CA4_PM_ORANGE_PRIMARY"),
     sp4("Brian says white is primary. Which step has the mistake?", ["Step 1: Brian adds white to red.", "Step 2: The red gets lighter.", "Step 3: He says white is a primary colour."], 2, "White makes colours lighter. It is not primary.", "M_CA4_PM_BLACK_PRIMARY"),
-    sp4("Rose says purple is primary. Which step has the mistake?", ["Step 1: Rose mixes red and blue.", "Step 2: She gets purple.", "Step 3: She says purple is primary."], 2, "Purple is made by mixing, so it is secondary.", "M_CA4_PM_GREEN_PRIMARY")
+    sp4("Rose says purple is primary. Which step has the mistake?", ["Step 1: Rose mixes red and blue.", "Step 2: She gets purple.", "Step 3: She says purple is primary."], 2, "Purple is made by mixing, so it is secondary.", "M_CA4_PM_GREEN_PRIMARY"),
+    sp4("Achieng mixes paint. Which step has the mistake?", ["Step 1: Achieng mixes red and yellow.", "Step 2: She says orange is a primary colour.", "Step 3: She paints a sunset with it."], 1, "Orange is made by mixing red and yellow, so it is secondary.", "M_CA4_PM_ORANGE_PRIMARY"),
+    sp4("Musa paints a picture. Which step has the mistake?", ["Step 1: Musa looks for the primary colours in his box.", "Step 2: He picks black as one of them.", "Step 3: He also picks red and yellow."], 1, "The primary colours are red, yellow and blue. Black is not primary.", "M_CA4_PM_BLACK_PRIMARY")
   ], { h: ["Primary colours cannot be mixed from other colours.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- PM.MIX
   fam9("pm.mx.which", `${PM}MIX`, "direct", 1, choose16([
@@ -28168,7 +28183,9 @@ var FAMILIES45 = [
     sp4("Dina says the pieces must not overlap. Which step has the mistake?", ["Step 1: Dina cuts pictures.", "Step 2: She places them with gaps.", "Step 3: She says they must not overlap."], 2, "In a montage the pieces overlap.", "M_CA4_PM_MONT_GAPS"),
     sp4("Edwin pastes a bus into a ball games montage. Which step has the mistake?", ["Step 1: Edwin has the theme ball games.", "Step 2: He pastes a picture of a bus.", "Step 3: He says it belongs."], 2, "A bus is not about ball games.", "M_CA4_PM_MONT_RANDOM"),
     sp4("Gladys says neatness does not matter. Which step has the mistake?", ["Step 1: Gladys pastes quickly.", "Step 2: Glue shows and edges are rough.", "Step 3: She says it does not matter."], 2, "A neat montage has clean edges and little glue showing.", "M_CA4_PM_MONT_MESSY"),
-    sp4("Ian makes a montage by painting. Which step has the mistake?", ["Step 1: Ian has a theme.", "Step 2: He paints a picture.", "Step 3: He calls it a montage."], 2, "A montage is made by pasting cut-out pictures.", "M_CA4_PM_MONT_PAINT")
+    sp4("Ian makes a montage by painting. Which step has the mistake?", ["Step 1: Ian has a theme.", "Step 2: He paints a picture.", "Step 3: He calls it a montage."], 2, "A montage is made by pasting cut-out pictures.", "M_CA4_PM_MONT_PAINT"),
+    sp4("Wangari makes a montage. Which step has the mistake?", ["Step 1: Wangari collects pictures from old magazines.", "Step 2: She paints the pictures onto the card with a brush.", "Step 3: She sticks the card on the classroom wall."], 1, "A montage is made by cutting out pictures and pasting them, not painting.", "M_CA4_PM_MONT_PAINT"),
+    sp4("Kamau makes a montage. Which step has the mistake?", ["Step 1: Kamau cuts out pictures of animals.", "Step 2: He sticks them far apart with gaps between.", "Step 3: He gives it a title."], 1, "In a montage the pictures overlap.", "M_CA4_PM_MONT_GAPS")
   ], { h: ["Montage: cut, overlap, paste, neat.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." }))
 ];
 
@@ -28241,7 +28258,9 @@ var FAMILIES46 = [
     sp4("Amy says a good pattern never repeats. Which step has the mistake?", ["Step 1: Amy composes a pattern.", "Step 2: She removes every repeated part.", "Step 3: She says repeating is wrong."], 2, "Repetition helps people remember the pattern.", "M_CA4_RH_NO_REPEAT"),
     sp4("Fred ends his pattern on a short note. Which step has the mistake?", ["Step 1: Fred claps taa ta-te taa.", "Step 2: He ends on ta-te.", "Step 3: He says it ends well."], 2, "A good pattern ends on a long note.", "M_CA4_RH_END_SHORT"),
     sp4("Sara says repeating a part makes the pattern wrong. Which step has the mistake?", ["Step 1: Sara repeats a short part.", "Step 2: People remember it easily.", "Step 3: She says it is wrong."], 2, "Repetition is a good quality.", "M_CA4_RH_NO_REPEAT"),
-    sp4("Karim says ta-te ta-te ta-te ta-te has variation. Which step has the mistake?", ["Step 1: Karim claps four ta-te.", "Step 2: Every note value is the same.", "Step 3: He says it has variation."], 2, "Variation means different note values.", "M_CA4_RH_ALL_SAME")
+    sp4("Karim says ta-te ta-te ta-te ta-te has variation. Which step has the mistake?", ["Step 1: Karim claps four ta-te.", "Step 2: Every note value is the same.", "Step 3: He says it has variation."], 2, "Variation means different note values.", "M_CA4_RH_ALL_SAME"),
+    sp4("Wekesa composes a rhythm. Which step has the mistake?", ["Step 1: Wekesa claps taa taa ta-te taa.", "Step 2: He removes every part that repeats.", "Step 3: He claps it for the class."], 1, "Repeating parts help people remember a rhythm. A good pattern can repeat.", "M_CA4_RH_NO_REPEAT"),
+    sp4("Moraa composes a rhythm. Which step has the mistake?", ["Step 1: Moraa writes four beats.", "Step 2: She uses taa on every beat.", "Step 3: She claps it for the class."], 1, "A good pattern mixes note values, such as taa and ta-te.", "M_CA4_RH_ALL_SAME")
   ], { h: ["Variation, repetition, a long ending.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- RH.LETTERING
   fam9("rh.le.which", `${RH}LETTERING`, "direct", 1, choose16([
@@ -28264,7 +28283,9 @@ var FAMILIES46 = [
     sp4("Abby says b has a descender. Which step has the mistake?", ["Step 1: Abby writes b on a ruled line.", "Step 2: The tall stem goes above the body.", "Step 3: She says b has a descender."], 2, "A tall stem above the body is an ascender.", "M_CA4_RH_B_DESC"),
     sp4("Oscar says every letter has an ascender or a descender. Which step has the mistake?", ["Step 1: Oscar writes the word ace.", "Step 2: All three letters stay in the main body.", "Step 3: He says each has an ascender or descender."], 2, "Letters like a, c and e have neither.", "M_CA4_RH_ALL_ASC"),
     sp4("Hanna says d has a descender. Which step has the mistake?", ["Step 1: Hanna writes d.", "Step 2: The stem goes up above the body.", "Step 3: She says d has a descender."], 2, "A stem going up is an ascender.", "M_CA4_RH_B_DESC"),
-    sp4("Elias says y has an ascender. Which step has the mistake?", ["Step 1: Elias writes y on a ruled line.", "Step 2: The tail goes below the line.", "Step 3: He says y has an ascender."], 2, "A tail below the line is a descender.", "M_CA4_RH_G_ASC")
+    sp4("Elias says y has an ascender. Which step has the mistake?", ["Step 1: Elias writes y on a ruled line.", "Step 2: The tail goes below the line.", "Step 3: He says y has an ascender."], 2, "A tail below the line is a descender.", "M_CA4_RH_G_ASC"),
+    sp4("Nekesa writes the letter d. Which step has the mistake?", ["Step 1: Nekesa writes d on a ruled line.", "Step 2: She says d has a descender.", "Step 3: She writes the word dog."], 1, "The tall stem of d goes up. It is an ascender.", "M_CA4_RH_B_DESC"),
+    sp4("Juma writes the letter g. Which step has the mistake?", ["Step 1: Juma writes g on a ruled line.", "Step 2: He says the tail of g is an ascender.", "Step 3: He writes the word egg."], 1, "The tail of g goes below the line. It is a descender.", "M_CA4_RH_G_ASC")
   ], { h: ["Up is ascender. Down is descender.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- ML.SOLFA
   fam9("ml.sf.order", `${ML}SOLFA`, "direct", 1, choose16([
@@ -28330,7 +28351,9 @@ var FAMILIES46 = [
     sp4("Hope ends her melody on m. Which step has the mistake?", ["Step 1: Hope composes d r m r m.", "Step 2: She ends on m.", "Step 3: She says it ends well."], 2, "A good melody ends on d.", "M_CA4_ML_END_NOT_D"),
     sp4("Ivan says stepwise motion is big jumps. Which step has the mistake?", ["Step 1: Ivan sings d r m.", "Step 2: Each note is next to the last.", "Step 3: He says these are big jumps."], 2, "Moving to the next syllable is stepwise motion.", "M_CA4_ML_STEP_JUMPS"),
     sp4("Jill says ending on any syllable is fine. Which step has the mistake?", ["Step 1: Jill sings d r m r.", "Step 2: She stops on r.", "Step 3: She says it is finished."], 2, "A good melody ends on d.", "M_CA4_ML_END_NOT_D"),
-    sp4("Kai says d d d d is varied. Which step has the mistake?", ["Step 1: Kai sings d d d d.", "Step 2: Every syllable is the same.", "Step 3: He says it is varied."], 2, "Variation means different syllables.", "M_CA4_ML_ONE_SYLLABLE")
+    sp4("Kai says d d d d is varied. Which step has the mistake?", ["Step 1: Kai sings d d d d.", "Step 2: Every syllable is the same.", "Step 3: He says it is varied."], 2, "Variation means different syllables.", "M_CA4_ML_ONE_SYLLABLE"),
+    sp4("Halima composes a melody. Which step has the mistake?", ["Step 1: Halima sings d r m f s.", "Step 2: She ends the melody on s.", "Step 3: She sings it to her group."], 1, "A good melody ends on d.", "M_CA4_ML_END_NOT_D"),
+    sp4("Kibet composes a melody. Which step has the mistake?", ["Step 1: Kibet starts on d.", "Step 2: He sings d d d d all through.", "Step 3: He ends on d."], 1, "A good melody varies its syllables.", "M_CA4_ML_ONE_SYLLABLE")
   ], { h: ["Steps, variety, end on d.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- ML.CLAY
   fam9("ml.cl.how", `${ML}CLAY`, "direct", 1, choose16([
@@ -28405,7 +28428,9 @@ var FAMILIES47 = [
     sp4("Xena says a sprinter runs on the heels. Which step has the mistake?", ["Step 1: Xena watches the sprinters legs.", "Step 2: The sprinter touches the track with the toes.", "Step 3: She says the sprinter runs on the heels."], 2, "Sprinters run on the ball of each foot.", "M_CA4_AT_HEELS"),
     sp4("Yaw says a sprinter stops at the line. Which step has the mistake?", ["Step 1: Yaw watches the finish.", "Step 2: The sprinter runs through the line.", "Step 3: He says the sprinter stops at the line."], 2, "A sprinter runs through the finish line.", "M_CA4_AT_STOP_LINE"),
     sp4("Zoe says a sprinter looks at the ground by the toes. Which step has the mistake?", ["Step 1: Zoe watches a sprinter.", "Step 2: The head is up and the eyes look ahead.", "Step 3: She says the sprinter looks at the ground by the toes."], 2, "A sprinter looks ahead.", "M_CA4_AT_LOOK_DOWN"),
-    sp4("Abel runs on his heels and says it is the best. Which step has the mistake?", ["Step 1: Abel runs the 100 metres.", "Step 2: He lands on his heels.", "Step 3: He says heels are best."], 2, "Run on the ball of each foot.", "M_CA4_AT_HEELS")
+    sp4("Abel runs on his heels and says it is the best. Which step has the mistake?", ["Step 1: Abel runs the 100 metres.", "Step 2: He lands on his heels.", "Step 3: He says heels are best."], 2, "Run on the ball of each foot.", "M_CA4_AT_HEELS"),
+    sp4("Akinyi runs a sprint. Which step has the mistake?", ["Step 1: Akinyi starts on the signal.", "Step 2: She runs on her heels.", "Step 3: She runs past the finish line."], 1, "Sprinters run on the balls of their feet.", "M_CA4_AT_HEELS"),
+    sp4("Otieno runs a sprint. Which step has the mistake?", ["Step 1: Otieno starts on the signal.", "Step 2: He slows down and stops at the finish line.", "Step 3: He looks straight ahead."], 1, "Run through the finish line, do not stop at it.", "M_CA4_AT_STOP_LINE")
   ], { h: ["Think of a fast runner.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- AT.FLAG
   fam9("at.fl.which", `${AT}FLAG`, "direct", 1, choose16([
@@ -28516,7 +28541,9 @@ var FAMILIES47 = [
     sp4("Bo says dynamics are how fast. Which step has the mistake?", ["Step 1: Bo sings loud and soft.", "Step 2: The loudness changes.", "Step 3: He says dynamics are speed."], 2, "Dynamics are loud and soft.", "M_CA4_SG_DYNAMICS_FAST"),
     sp4("Cy says unison means different parts. Which step has the mistake?", ["Step 1: Cy sings with the class.", "Step 2: Everyone sings the same notes.", "Step 3: He says unison means different parts."], 2, "Unison is the same notes together.", "M_CA4_SG_UNISON_PARTS"),
     sp4("Di says pitch means speed. Which step has the mistake?", ["Step 1: Di sings a high note.", "Step 2: She sings a low note.", "Step 3: She says pitch is speed."], 2, "Pitch is high or low.", "M_CA4_SG_PITCH_SPEED"),
-    sp4("Ed says loud singing is a fast tempo. Which step has the mistake?", ["Step 1: Ed sings loud.", "Step 2: The speed stays the same.", "Step 3: He says the tempo is fast."], 2, "Loudness is dynamics. The speed did not change.", "M_CA4_SG_TEMPO_LOUD")
+    sp4("Ed says loud singing is a fast tempo. Which step has the mistake?", ["Step 1: Ed sings loud.", "Step 2: The speed stays the same.", "Step 3: He says the tempo is fast."], 2, "Loudness is dynamics. The speed did not change.", "M_CA4_SG_TEMPO_LOUD"),
+    sp4("Grade 4 sings a song. Which step has the mistake?", ["Step 1: The class sings softly and then loudly.", "Step 2: Wanza says the tempo changed.", "Step 3: The teacher says the speed stayed the same."], 1, "Loud and soft is dynamics. Tempo is the speed.", "M_CA4_SG_TEMPO_LOUD"),
+    sp4("Grade 4 sings a song. Which step has the mistake?", ["Step 1: The class sings fast and then slowly.", "Step 2: Mutai says the dynamics changed.", "Step 3: The loudness stayed the same."], 1, "Fast and slow is tempo. Dynamics are loud and soft.", "M_CA4_SG_DYNAMICS_FAST")
   ], { h: ["Tempo speed, dynamics loud or soft, pitch high or low.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- SG.EAC
   fam9("sg.ea.which", `${SG}EAC`, "direct", 1, choose16([
@@ -28560,7 +28587,9 @@ var FAMILIES47 = [
     sp4("Leo says a baby welcome song is a marriage song. Which step has the mistake?", ["Step 1: Leo hears a song for a new baby.", "Step 2: The family is happy.", "Step 3: He says it is a marriage song."], 2, "A song for a new baby is a naming song.", "M_CA4_SG_FOLK_NAMING"),
     sp4("Mia says all communities sing the same songs. Which step has the mistake?", ["Step 1: Mia hears songs from two communities.", "Step 2: The words are different.", "Step 3: She says they are the same."], 2, "Each community has its own songs.", "M_CA4_SG_FOLK_ALL_SAME"),
     sp4("Ned says a wedding song is a naming song. Which step has the mistake?", ["Step 1: Ned goes to a wedding.", "Step 2: People sing for the new couple.", "Step 3: He says it is a naming song."], 2, "A wedding song is a marriage song.", "M_CA4_SG_FOLK_NAMING"),
-    sp4("Ona says a harvest song is a funeral song. Which step has the mistake?", ["Step 1: Ona hears a harvest song.", "Step 2: People sing as they harvest.", "Step 3: She says it is a funeral song."], 2, "A harvest song is a work song.", "M_CA4_SG_FOLK_FUNERAL_WORK")
+    sp4("Ona says a harvest song is a funeral song. Which step has the mistake?", ["Step 1: Ona hears a harvest song.", "Step 2: People sing as they harvest.", "Step 3: She says it is a funeral song."], 2, "A harvest song is a work song.", "M_CA4_SG_FOLK_FUNERAL_WORK"),
+    sp4("Kerubo hears a song. Which step has the mistake?", ["Step 1: Kerubo hears women sing while they weed a shamba.", "Step 2: She says it is a funeral song.", "Step 3: The women keep time with their hoes."], 1, "A song sung while working is a work song.", "M_CA4_SG_FOLK_FUNERAL_WORK"),
+    sp4("Lekishon hears a song. Which step has the mistake?", ["Step 1: Lekishon hears a song sung when a baby is named.", "Step 2: He says all folk songs are the same.", "Step 3: He hears a different song at a wedding."], 1, "Folk songs differ by occasion: naming, wedding, work and more.", "M_CA4_SG_FOLK_ALL_SAME")
   ], { h: ["Ask: when is the song sung?", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- PH.DEVICES
   fam9("ph.de.which", `${PH}DEVICES`, "direct", 1, choose16([
@@ -28604,7 +28633,9 @@ var FAMILIES47 = [
     sp4("Amy says the centre of interest can be tiny. Which step has the mistake?", ["Step 1: Amy photographs a dog.", "Step 2: The dog is a tiny dot.", "Step 3: She says the photograph is good."], 2, "The centre of interest should be clear.", "M_CA4_PH_CENTRE_SMALL"),
     sp4("Ben says the centre of interest is the middle of the room. Which step has the mistake?", ["Step 1: Ben takes a photograph.", "Step 2: He points to the middle of the room.", "Step 3: He says that is the centre of interest."], 2, "The centre of interest is the main thing the photograph is about.", "M_CA4_PH_CENTRE_MEANING"),
     sp4("Cara says shooting into the sun gives a good face photograph. Which step has the mistake?", ["Step 1: Cara faces the sun.", "Step 2: Her friend stands in front of the sun.", "Step 3: She says the face will be bright."], 2, "The face will be dark. Put the sun behind the photographer.", "M_CA4_PH_SUN_BEHIND_SUBJECT"),
-    sp4("Dru stands far from a goat and says it is clear. Which step has the mistake?", ["Step 1: Dru wants a photograph of a goat.", "Step 2: He stands very far away.", "Step 3: He says the goat is clear."], 2, "Move closer so the goat is clear.", "M_CA4_PH_CENTRE_SMALL")
+    sp4("Dru stands far from a goat and says it is clear. Which step has the mistake?", ["Step 1: Dru wants a photograph of a goat.", "Step 2: He stands very far away.", "Step 3: He says the goat is clear."], 2, "Move closer so the goat is clear.", "M_CA4_PH_CENTRE_SMALL"),
+    sp4("Wambui takes a photograph of her friend. Which step has the mistake?", ["Step 1: Wambui stands facing her friend.", "Step 2: She puts the sun behind her friend.", "Step 3: She presses the button."], 1, "Keep the sun behind you, so light falls on your friend's face.", "M_CA4_PH_SUN_BEHIND_SUBJECT"),
+    sp4("Baraka photographs a cow. Which step has the mistake?", ["Step 1: Baraka sees a cow in a field.", "Step 2: He stands so far away that the cow is a tiny dot.", "Step 3: He takes the photograph."], 1, "The centre of interest should be big and clear in the picture.", "M_CA4_PH_CENTRE_SMALL")
   ], { h: ["Light on the subject, clear main thing.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." }))
 ];
 
@@ -28655,7 +28686,9 @@ var FAMILIES48 = [
     sp4("Gio shares a recorder without cleaning it. Which step has the mistake?", ["Step 1: Gio finishes playing.", "Step 2: He hands it to a friend at once.", "Step 3: He says it is fine."], 1, "Clean the mouthpiece before sharing.", "M_CA4_DR_SHARE"),
     sp4("Hana leaves her recorder in the sun. Which step has the mistake?", ["Step 1: Hana finishes playing.", "Step 2: She puts the recorder in the sun.", "Step 3: She says it is safe."], 1, "Keep it away from heat.", "M_CA4_DR_STORE"),
     sp4("Ibra says he does not need to wash his hands. Which step has the mistake?", ["Step 1: Ibra comes from the playground.", "Step 2: He does not wash his hands.", "Step 3: He plays the recorder."], 1, "Wash hands before playing to keep the recorder clean.", "M_CA4_DR_SHARE"),
-    sp4("Jada packs her recorder wet. Which step has the mistake?", ["Step 1: Jada finishes a song.", "Step 2: She packs the wet recorder.", "Step 3: She says that is fine."], 1, "Dry it before putting it away.", "M_CA4_DR_STORE")
+    sp4("Jada packs her recorder wet. Which step has the mistake?", ["Step 1: Jada finishes a song.", "Step 2: She packs the wet recorder.", "Step 3: She says that is fine."], 1, "Dry it before putting it away.", "M_CA4_DR_STORE"),
+    sp4("Njeri finishes playing her recorder. Which step has the mistake?", ["Step 1: Njeri plays her recorder in class.", "Step 2: Her friend asks to play it next.", "Step 3: She hands it over without cleaning the mouthpiece."], 2, "Clean the mouthpiece every time before sharing.", "M_CA4_DR_SHARE"),
+    sp4("Mohamed cares for his recorder. Which step has the mistake?", ["Step 1: Mohamed plays his recorder.", "Step 2: He wipes it dry.", "Step 3: He leaves it on a hot windowsill in the sun."], 2, "Store a recorder in its case in a cool place.", "M_CA4_DR_STORE")
   ], { h: ["Clean, dry, away from heat.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- DR.NOTES
   fam9("dr.no.which", `${DR}NOTES`, "direct", 1, choose16([
@@ -28722,7 +28755,9 @@ var FAMILIES48 = [
     sp4("Gus runs on the pool side. Which step has the mistake?", ["Step 1: Gus is late.", "Step 2: He runs to the water.", "Step 3: He gets to the water in time."], 1, "Walk on the pool side. It is wet and slippery.", "M_CA4_SW_RUN_SIDE"),
     sp4("Hana says she can swim alone because she is good. Which step has the mistake?", ["Step 1: Hana swims well.", "Step 2: She goes to the pool with no adult.", "Step 3: She says she is safe."], 1, "Never swim alone. Always have a teacher or lifeguard.", "M_CA4_SW_ALONE"),
     sp4("Ian pushes a friend at the edge. Which step has the mistake?", ["Step 1: Ian is at the pool.", "Step 2: He pushes a friend in.", "Step 3: He says it is a joke."], 1, "Never push others at the pool.", "M_CA4_SW_PUSH"),
-    sp4("Jia jumps in head first at the shallow end. Which step has the mistake?", ["Step 1: Jia sees the shallow end.", "Step 2: She jumps in head first.", "Step 3: She says it is safe."], 1, "Enter feet first.", "M_CA4_SW_DIVE_SHALLOW")
+    sp4("Jia jumps in head first at the shallow end. Which step has the mistake?", ["Step 1: Jia sees the shallow end.", "Step 2: She jumps in head first.", "Step 3: She says it is safe."], 1, "Enter feet first.", "M_CA4_SW_DIVE_SHALLOW"),
+    sp4("Kendi goes swimming. Which step has the mistake?", ["Step 1: Kendi showers before swimming.", "Step 2: She walks to the pool side.", "Step 3: She swims while no adult is watching."], 2, "Swim only when an adult is watching.", "M_CA4_SW_ALONE"),
+    sp4("Mutiso goes swimming. Which step has the mistake?", ["Step 1: Mutiso showers.", "Step 2: He walks to the shallow end.", "Step 3: He pushes his friend into the water for fun."], 2, "Never push anyone into the water.", "M_CA4_SW_PUSH")
   ], { h: ["Feet first, walk, never alone, never push.", "Read each step on its own and ask whether it is true."], s1: "Read each step and find the one that is not true." })),
   // ---------------------------------------------------------------- SW.FLOAT
   fam9("sw.fl.which", `${SW}FLOAT`, "direct", 1, choose16([
@@ -30255,7 +30290,9 @@ var FAMILIES49 = [
     sp5("Amina explains the step trap. Which step has the mistake?", ["Step 1: The ball rolls to her.", "Step 2: She stops it with the inside of her foot.", "Step 3: She calls it a step trap."], 1, "A step trap puts the sole on top of the ball.", "M_FB_TRAP_SWAP"),
     sp5("Kamau explains dribbling. Which step has the mistake?", ["Step 1: He pushes the ball.", "Step 2: He kicks it far ahead.", "Step 3: He chases it."], 1, "In a dribble the touches are small so the ball stays close.", "M_FB_DRIBBLE_FAR"),
     sp5("Chebet describes a pass. Which step has the mistake?", ["Step 1: She places her standing foot beside the ball.", "Step 2: She kicks with her toes for power.", "Step 3: She follows through."], 1, "Use the laces for a strong kick.", "M_FB_TOE_POKE"),
-    sp5("Juma explains stopping. Which step has the mistake?", ["Step 1: He watches the ball.", "Step 2: He puts the sole on top and calls it an inside stop.", "Step 3: The ball stops."], 1, "The sole on top is a step trap. The inside stop uses the side of the foot.", "M_FB_TRAP_SWAP")
+    sp5("Juma explains stopping. Which step has the mistake?", ["Step 1: He watches the ball.", "Step 2: He puts the sole on top and calls it an inside stop.", "Step 3: The ball stops."], 1, "The sole on top is a step trap. The inside stop uses the side of the foot.", "M_FB_TRAP_SWAP"),
+    sp5("Kiprop explains dribbling. Which step has the mistake?", ["Step 1: He keeps the ball close to his feet.", "Step 2: He uses small touches.", "Step 3: He kicks the ball far ahead of him."], 2, "In dribbling the ball stays close, with small touches.", "M_FB_DRIBBLE_FAR"),
+    sp5("Wanjiru explains the instep kick. Which step has the mistake?", ["Step 1: She places her other foot beside the ball.", "Step 2: She keeps her eyes on the ball.", "Step 3: She kicks with her toes."], 2, "An instep kick uses the laces, not the toes.", "M_FB_TOE_POKE")
   ], { h: ["Check each step against the right part of the foot.", "Laces kick, inside stops, sole traps."], s1: "Find the step that is not true." })),
   // ---------------------------------------------------------------- FB.PAPIER_MACHE
   fam10("fb.pm.order", `${FB}PAPIER_MACHE`, "steps", 1, choose17([
@@ -30893,7 +30930,9 @@ var FAMILIES52 = [
     sp5("Chebet explains holes. Which step has the mistake?", ["Step 1: B covers the thumb and one finger.", "Step 2: G covers more holes than B.", "Step 3: So G is higher than B."], 2, "More holes covered gives a lower note.", "M_DR_MORE_HOLES_HIGHER"),
     sp5("Juma orders notes. Which step has the mistake?", ["Step 1: G, A, B go up.", "Step 2: Then comes high C.", "Step 3: He says high C is lower than G."], 2, "High C is above G.", "M_DR_HIGH_C_LOW"),
     sp5("Njeri explains pitch. Which step has the mistake?", ["Step 1: She covers more holes.", "Step 2: The air column gets longer.", "Step 3: She says the note gets higher."], 2, "A longer air column gives a lower note.", "M_DR_MORE_HOLES_HIGHER"),
-    sp5("Amina lists notes. Which step has the mistake?", ["Step 1: G is lowest.", "Step 2: A is next.", "Step 3: High D is lower than B."], 2, "High D is above B.", "M_DR_HIGH_C_LOW")
+    sp5("Amina lists notes. Which step has the mistake?", ["Step 1: G is lowest.", "Step 2: A is next.", "Step 3: High D is lower than B."], 2, "High D is above B.", "M_DR_HIGH_C_LOW"),
+    sp5("Musa orders recorder notes. Which step has the mistake?", ["Step 1: G is the lowest of G, A and B.", "Step 2: A is lower than B because A comes first in the alphabet.", "Step 3: B is the highest of the three."], 1, "Pitch is not set by the alphabet. A is lower than B because more holes are covered.", "M_DR_ALPHABET_ORDER"),
+    sp5("Nafula explains holes. Which step has the mistake?", ["Step 1: A covers the thumb and two fingers.", "Step 2: Covering more holes gives a higher note.", "Step 3: B covers fewer holes than A."], 1, "More holes covered gives a lower note.", "M_DR_MORE_HOLES_HIGHER")
   ], { h: ["Check each step.", "More holes covered, lower note."], s1: "Find the step that is not true." })),
   // ---------------------------------------------------------------- DR.TECHNIQUE
   fam10("dr.tq.which", `${DR2}TECHNIQUE`, "direct", 1, choose17([
@@ -30959,7 +30998,9 @@ var FAMILIES52 = [
     sp5("Chebet plans a swim. Which step has the mistake?", ["Step 1: She goes to the pool.", "Step 2: She swims alone because she is good.", "Step 3: She enjoys it."], 1, "Swim only when an adult is watching.", "M_SW_SWIM_ALONE"),
     sp5("Juma gets in. Which step has the mistake?", ["Step 1: He changes.", "Step 2: He skips the shower.", "Step 3: He gets in."], 1, "Shower first.", "M_SW_NO_SHOWER"),
     sp5("Njeri enters the water. Which step has the mistake?", ["Step 1: She does not know the depth.", "Step 2: She dives in head first.", "Step 3: She hits the bottom."], 1, "Enter legs first.", "M_SW_DIVE_SHALLOW"),
-    sp5("Amina walks to the pool. Which step has the mistake?", ["Step 1: She puts on her costume.", "Step 2: She runs along the wet side.", "Step 3: She slips."], 1, "Walk on the pool side.", "M_SW_RUN_POOL")
+    sp5("Amina walks to the pool. Which step has the mistake?", ["Step 1: She puts on her costume.", "Step 2: She runs along the wet side.", "Step 3: She slips."], 1, "Walk on the pool side.", "M_SW_RUN_POOL"),
+    sp5("Kerubo plans a swim. Which step has the mistake?", ["Step 1: She walks to the pool.", "Step 2: She waits for the teacher.", "Step 3: She skips the shower because she will get wet anyway."], 2, "Shower before swimming to keep the pool water clean.", "M_SW_NO_SHOWER"),
+    sp5("Otieno plans a swim. Which step has the mistake?", ["Step 1: He showers.", "Step 2: He walks to the shallow end.", "Step 3: He dives in head first."], 2, "Never dive into shallow water. Enter feet first.", "M_SW_DIVE_SHALLOW")
   ], { h: ["Check each step.", "Walk, shower, adult watching, legs first."], s1: "Find the step that is not safe." })),
   // ---------------------------------------------------------------- SW.COUNTING_GAMES
   fam10("sw.cg.which", `${SW2}COUNTING_GAMES`, "direct", 1, choose17([
@@ -31025,7 +31066,9 @@ var FAMILIES52 = [
     sp5("Chebet discusses a dance. Which step has the mistake?", ["Step 1: One singer led.", "Step 2: She calls the leader the chorus.", "Step 3: The group answered."], 1, "The leader is the soloist.", "M_AP_TERM_SOLOIST_CHORUS"),
     sp5("Juma discusses a dance. Which step has the mistake?", ["Step 1: It was a wedding.", "Step 2: He calls the wedding the community.", "Step 3: The dancers wore beads."], 1, "A wedding is the occasion.", "M_AP_TERM_OCCASION_COMMUNITY"),
     sp5("Njeri discusses a dance. Which step has the mistake?", ["Step 1: The dancers wore skirts.", "Step 2: She calls the skirts formation.", "Step 3: They sang."], 1, "Clothes are costume.", "M_AP_TERM_FORMATION_COSTUME"),
-    sp5("Amina discusses a dance. Which step has the mistake?", ["Step 1: The Maasai are the community.", "Step 2: She says the community is when it is done.", "Step 3: Ceremonies are occasions."], 1, "The community is the people.", "M_AP_TERM_OCCASION_COMMUNITY")
+    sp5("Amina discusses a dance. Which step has the mistake?", ["Step 1: The Maasai are the community.", "Step 2: She says the community is when it is done.", "Step 3: Ceremonies are occasions."], 1, "The community is the people.", "M_AP_TERM_OCCASION_COMMUNITY"),
+    sp5("Achieng discusses a dance. Which step has the mistake?", ["Step 1: One singer led the song.", "Step 2: The group answered her.", "Step 3: She calls the group the soloist."], 2, "The group that answers is the chorus. The leader is the soloist.", "M_AP_TERM_SOLOIST_CHORUS"),
+    sp5("Wafula discusses a dance. Which step has the mistake?", ["Step 1: The dancers wore sisal skirts.", "Step 2: They stood in two lines.", "Step 3: He calls the sisal skirts a formation."], 2, "The sisal skirts are costume. The two lines are a formation.", "M_AP_TERM_FORMATION_COSTUME")
   ], { h: ["Check each step.", "Formation shape, costume clothes, occasion when, community who."], s1: "Find the step that uses a word wrongly." })),
   // ---------------------------------------------------------------- AP.ANTHEM
   fam10("ap.an.which", `${AP2}ANTHEM`, "direct", 1, choose17([
@@ -33728,7 +33771,7 @@ var FAMILIES57 = [
 
 // src/ai-tutor/content/families/creativearts_g7_c.js
 var M18 = (...s) => s.map((x4) => `M_CA7_${x4}`);
-var STEP8 = "Which step is wrong?";
+var STEP9 = "Which step is wrong?";
 var FAMILIES58 = [
   ...T9(
     "an",
@@ -33750,11 +33793,11 @@ var FAMILIES58 = [
       ["A Kamba song is sung to welcome a newborn baby. What helps Kioko name its type?", "The occasion: welcoming a baby", "Only its speed|2", "Only that he enjoyed it|0", "The events of a folk tale|1"]
     ],
     [
-      ["Wanjiru analyses a folk song. " + STEP8, "It is sung by the Kikuyu at a wedding.", "A soloist leads and the chorus replies.", "It is very fast, so it must be a dance song.", "Name the type from the occasion and words, not only the speed.", 2],
-      ["Otieno writes about a story. " + STEP8, "The characters are the tortoise and the birds.", "The narrator used gestures for flying.", "The theme is that the tortoise borrowed feathers and fell.", "That is the plot; the theme is the lesson, such as greed brings a fall.", 1],
-      ["Chebet analyses a storyteller. " + STEP8, "The story is about a greedy hyena.", "Its lesson is that greed is punished.", "Her technique was that the story is about a hyena.", "A technique is how it is told: voice, gesture, pause or audience participation.", 3],
-      ["Hassan reviews a folk song. " + STEP8, "It is a Mijikenda song for a harvest.", "Drums and shakers keep the beat.", "My final point is that it was nice, with no reason given.", "Back each point with something heard or seen.", 0],
-      ["Nduta analyses a lullaby. " + STEP8, "It is sung to put a baby to sleep.", "It is soft and slow.", "Its theme is that the mother sang and the baby slept.", "That is what happens; the message is love and care for the child.", 1]
+      ["Wanjiru analyses a folk song. " + STEP9, "It is sung by the Kikuyu at a wedding.", "A soloist leads and the chorus replies.", "It is very fast, so it must be a dance song.", "Name the type from the occasion and words, not only the speed.", 2],
+      ["Otieno writes about a story. " + STEP9, "The characters are the tortoise and the birds.", "The narrator used gestures for flying.", "The theme is that the tortoise borrowed feathers and fell.", "That is the plot; the theme is the lesson, such as greed brings a fall.", 1],
+      ["Chebet analyses a storyteller. " + STEP9, "The story is about a greedy hyena.", "Its lesson is that greed is punished.", "Her technique was that the story is about a hyena.", "A technique is how it is told: voice, gesture, pause or audience participation.", 3],
+      ["Hassan reviews a folk song. " + STEP9, "It is a Mijikenda song for a harvest.", "Drums and shakers keep the beat.", "My final point is that it was nice, with no reason given.", "Back each point with something heard or seen.", 0],
+      ["Nduta analyses a lullaby. " + STEP9, "It is sung to put a baby to sleep.", "It is soft and slow.", "Its theme is that the mother sang and the baby slept.", "That is what happens; the message is love and care for the child.", 1]
     ],
     ["b", "c", "b"]
   )
@@ -35291,7 +35334,7 @@ var FAMILIES59 = [
 
 // src/ai-tutor/content/families/creativearts_g8_b.js
 var M20 = (...s) => s.map((x4) => `M_CA8_${x4}`);
-var STEP9 = "Which step is wrong?";
+var STEP10 = "Which step is wrong?";
 var FAMILIES60 = [
   ...T10(
     "tf",
@@ -35313,11 +35356,11 @@ var FAMILIES60 = [
       ["A choir sings a slow waltz-like lullaby. The conductor counts ONE two three. Which time is it?", "Three-four time", "Four-four march time|1", "Time with the stress on three|0", "Time where bars can change|2"]
     ],
     [
-      ["Wekesa explains three-four time. " + STEP9, "There are three beats in a bar.", "Each beat is a crotchet.", "The strong beat is the third.", "The first beat of each bar is strong.", 0],
-      ["Mwende explains where three-four is used. " + STEP9, "It has a STRONG weak weak pattern.", "It sways like a waltz.", "So it is best for a march.", "It suits a waltz; marches use two or four beats.", 1],
-      ["Ali checks his rhythm. " + STEP9, "He wrote it in three-four.", "Bar 1 has three beats.", "Bar 2 may have four beats, since bars can change.", "Every bar in three-four has three beats.", 2],
-      ["Esther reads a time signature. " + STEP9, "The time signature is 3 over 4.", "The lower 4 means the beat is a crotchet.", "The top number is the note value.", "The top 3 is the number of beats in each bar.", 3],
-      ["Kibet fills a bar. " + STEP9, "A bar of three-four holds three crotchets.", "A dotted minim lasts three beats.", "So a semibreve also fits one bar.", "A semibreve has four beats; it is too long.", 2]
+      ["Wekesa explains three-four time. " + STEP10, "There are three beats in a bar.", "Each beat is a crotchet.", "The strong beat is the third.", "The first beat of each bar is strong.", 0],
+      ["Mwende explains where three-four is used. " + STEP10, "It has a STRONG weak weak pattern.", "It sways like a waltz.", "So it is best for a march.", "It suits a waltz; marches use two or four beats.", 1],
+      ["Ali checks his rhythm. " + STEP10, "He wrote it in three-four.", "Bar 1 has three beats.", "Bar 2 may have four beats, since bars can change.", "Every bar in three-four has three beats.", 2],
+      ["Esther reads a time signature. " + STEP10, "The time signature is 3 over 4.", "The lower 4 means the beat is a crotchet.", "The top number is the note value.", "The top 3 is the number of beats in each bar.", 3],
+      ["Kibet fills a bar. " + STEP10, "A bar of three-four holds three crotchets.", "A dotted minim lasts three beats.", "So a semibreve also fits one bar.", "A semibreve has four beats; it is too long.", 2]
     ]
   ),
   ...T10(
@@ -35340,11 +35383,11 @@ var FAMILIES60 = [
       ['A verse says "my mother is a candle in the dark". Which feature should Halima name?', "A metaphor", "A costume|1", "The topic only|2", "It was lovely|0"]
     ],
     [
-      ["Faith analyses a verse. " + STEP9, "Its topic is clean water.", "The line we need water is repeated.", "My last point is simply that it was good.", "Back each point with evidence, not only praise.", 0],
-      ["Kioko analyses a dance. " + STEP9, "It is performed at a harvest.", "Drums keep the beat.", "The dancers' costume is a moving circle.", "The circle is the formation; the costume is what they wear.", 1],
-      ["Rehema writes about a verse. " + STEP9, "The reciter used gestures.", "She changed her voice for the sad part.", "The message of the verse is trees.", "Trees is the topic; the message is we must plant and protect them.", 2],
-      ["Daudi identifies a dance. " + STEP9, "He watched the steps.", "He listened to the song.", "He named the community from the costume colour only.", "Use the steps, songs, instruments, language and occasion together.", 3],
-      ["Joy analyses a verse. " + STEP9, "It uses the simile as tall as a tree.", "It repeats one line for stress.", "Its message is simply the word hope.", "A message is a statement, such as never give up hope.", 2]
+      ["Faith analyses a verse. " + STEP10, "Its topic is clean water.", "The line we need water is repeated.", "My last point is simply that it was good.", "Back each point with evidence, not only praise.", 0],
+      ["Kioko analyses a dance. " + STEP10, "It is performed at a harvest.", "Drums keep the beat.", "The dancers' costume is a moving circle.", "The circle is the formation; the costume is what they wear.", 1],
+      ["Rehema writes about a verse. " + STEP10, "The reciter used gestures.", "She changed her voice for the sad part.", "The message of the verse is trees.", "Trees is the topic; the message is we must plant and protect them.", 2],
+      ["Daudi identifies a dance. " + STEP10, "He watched the steps.", "He listened to the song.", "He named the community from the costume colour only.", "Use the steps, songs, instruments, language and occasion together.", 3],
+      ["Joy analyses a verse. " + STEP10, "It uses the simile as tall as a tree.", "It repeats one line for stress.", "Its message is simply the word hope.", "A message is a statement, such as never give up hope.", 2]
     ],
     ["b", "d", "b"]
   )
@@ -36359,7 +36402,7 @@ var T11 = (tag, cs, codes, h, direct, story, spots, oc) => {
 
 // src/ai-tutor/content/families/creativearts_g9_a.js
 var M21 = (...s) => s.map((x4) => `M_CA9_${x4}`);
-var STEP10 = "Which step is wrong?";
+var STEP11 = "Which step is wrong?";
 var FAMILIES61 = [
   ...T11(
     "cr",
@@ -36381,11 +36424,11 @@ var FAMILIES61 = [
       ["Odhiambo wants to work in music but does not sing. Which career could suit him?", "Sound engineer", "Only a lead singer|0", "None, music is a hobby|1", "A physiotherapist in music|2"]
     ],
     [
-      ["Achieng explains careers. " + STEP10, "Singers and actors perform.", "Athletes compete.", "These performing careers are the only ones.", "There are many more, such as sound engineers and referees.", 0],
-      ["Brian explains earning a living. " + STEP10, "People pay for art at events.", "Businesses hire designers.", "Still, the arts and sport cannot pay a steady living.", "They can earn a living at events, for businesses and in media.", 1],
-      ["Faith sorts careers by area. " + STEP10, "A graphic designer is in visual arts.", "A sound engineer is in music.", "A physiotherapist is in music.", "A physiotherapist is in physical education and sports.", 2],
-      ["Juma explains entrepreneurship. " + STEP10, "He makes beaded crafts.", "He sells them at the market.", "Entrepreneurship means working for a big company.", "It means starting your own business, like his craft stall.", 3],
-      ["Neema explains theatre careers. " + STEP10, "Actors perform on stage.", "Directors guide them.", "Nobody else works in theatre.", "Set designers and others work behind the stage.", 0]
+      ["Achieng explains careers. " + STEP11, "Singers and actors perform.", "Athletes compete.", "These performing careers are the only ones.", "There are many more, such as sound engineers and referees.", 0],
+      ["Brian explains earning a living. " + STEP11, "People pay for art at events.", "Businesses hire designers.", "Still, the arts and sport cannot pay a steady living.", "They can earn a living at events, for businesses and in media.", 1],
+      ["Faith sorts careers by area. " + STEP11, "A graphic designer is in visual arts.", "A sound engineer is in music.", "A physiotherapist is in music.", "A physiotherapist is in physical education and sports.", 2],
+      ["Juma explains entrepreneurship. " + STEP11, "He makes beaded crafts.", "He sells them at the market.", "Entrepreneurship means working for a big company.", "It means starting your own business, like his craft stall.", 3],
+      ["Neema explains theatre careers. " + STEP11, "Actors perform on stage.", "Directors guide them.", "Nobody else works in theatre.", "Set designers and others work behind the stage.", 0]
     ],
     ["a", "b", "a"]
   ),
@@ -36409,11 +36452,11 @@ var FAMILIES61 = [
       ["A play is set in a busy matatu stage in Nairobi at dusk. Which element is this?", "The setting", "The conflict|0", "The theme|2", "The resolution|1"]
     ],
     [
-      ["Otieno explains conflict. " + STEP10, "Every play has a problem.", "The characters struggle with it.", "So conflict always means a physical fight.", "Conflict is the struggle or problem, not only a fight.", 0],
-      ["Grace explains plot order. " + STEP10, "The play opens with the setting.", "The conflict builds.", "The resolution comes at the start.", "The resolution comes near the end, when the conflict is settled.", 1],
-      ["Kevin explains theme. " + STEP10, "The play is about two brothers.", "One forgives the other.", "The theme is: they quarrel, then make up.", "That is the plot; the theme is forgiveness.", 2],
-      ["Lucy explains stage directions. " + STEP10, "They are written in brackets.", "They tell actors what to do.", "The actors speak them aloud.", "They are acted, not spoken.", 3],
-      ["Peter explains dialogue. " + STEP10, "Dialogue is what characters say.", "It shows their feelings.", "Stage directions are also spoken dialogue.", "Stage directions are acted, not spoken.", 3]
+      ["Otieno explains conflict. " + STEP11, "Every play has a problem.", "The characters struggle with it.", "So conflict always means a physical fight.", "Conflict is the struggle or problem, not only a fight.", 0],
+      ["Grace explains plot order. " + STEP11, "The play opens with the setting.", "The conflict builds.", "The resolution comes at the start.", "The resolution comes near the end, when the conflict is settled.", 1],
+      ["Kevin explains theme. " + STEP11, "The play is about two brothers.", "One forgives the other.", "The theme is: they quarrel, then make up.", "That is the plot; the theme is forgiveness.", 2],
+      ["Lucy explains stage directions. " + STEP11, "They are written in brackets.", "They tell actors what to do.", "The actors speak them aloud.", "They are acted, not spoken.", 3],
+      ["Peter explains dialogue. " + STEP11, "Dialogue is what characters say.", "It shows their feelings.", "Stage directions are also spoken dialogue.", "Stage directions are acted, not spoken.", 3]
     ]
   ),
   ...T11(
@@ -36436,11 +36479,11 @@ var FAMILIES61 = [
       ["A shot putter trains to push the shot fast and far. Which component is this?", "Power", "Only strength|0", "Reaction to a gun|1", "Endurance|3"]
     ],
     [
-      ["Atieno explains power. " + STEP10, "Strength is how much force you can make.", "Power uses that force.", "So power is the same as strength.", "Power is strength used quickly.", 0],
-      ["Kamau explains reaction time. " + STEP10, "The starter fires the gun.", "Runners leave the blocks.", "Reaction time is how fast you run the race.", "It is how quickly the body responds to the signal.", 1],
-      ["Esther plans power training. " + STEP10, "She wants to jump further.", "She needs power.", "She chooses a long, slow jog.", "Standing long jumps or vertical jumps train power.", 2],
-      ["Baraka explains a sprint start. " + STEP10, "He crouches in the blocks.", "He waits for the gun.", "This trains his endurance.", "A sprint start trains reaction time.", 3],
-      ["Joy explains her jumps. " + STEP10, "Jumping needs force.", "It must be quick.", "So jumping trains reaction time, not power.", "Quick force is power.", 0]
+      ["Atieno explains power. " + STEP11, "Strength is how much force you can make.", "Power uses that force.", "So power is the same as strength.", "Power is strength used quickly.", 0],
+      ["Kamau explains reaction time. " + STEP11, "The starter fires the gun.", "Runners leave the blocks.", "Reaction time is how fast you run the race.", "It is how quickly the body responds to the signal.", 1],
+      ["Esther plans power training. " + STEP11, "She wants to jump further.", "She needs power.", "She chooses a long, slow jog.", "Standing long jumps or vertical jumps train power.", 2],
+      ["Baraka explains a sprint start. " + STEP11, "He crouches in the blocks.", "He waits for the gun.", "This trains his endurance.", "A sprint start trains reaction time.", 3],
+      ["Joy explains her jumps. " + STEP11, "Jumping needs force.", "It must be quick.", "So jumping trains reaction time, not power.", "Quick force is power.", 0]
     ]
   ),
   ...T11(
@@ -36463,11 +36506,11 @@ var FAMILIES61 = [
       ["Mary names the top line of the bass staff F. What is it?", "A", "F|1", "E|1", "C|0"]
     ],
     [
-      ["Hassan reads the bass staff. " + STEP10, "He saw the bass clef.", "He found the bottom line.", "He named it E, as on the treble staff.", "The bottom line of the bass staff is G.", 1],
-      ["Zawadi explains middle C. " + STEP10, "It sits on a ledger line.", "It can be written from either staff.", "So there are two different middle Cs.", "It is the same note, written from either staff.", 0],
-      ["Kevin explains the grand stave. " + STEP10, "It has a treble staff on top.", "It has a bass staff below.", "The brace joins two different songs.", "The brace shows the staves are played together.", 2],
-      ["Rose explains high and low. " + STEP10, "The treble staff is on top.", "The bass staff is below.", "The bass staff is for the high notes.", "The bass staff is for the low notes.", 3],
-      ["Daudi names the bass spaces. " + STEP10, "The bass staff has four spaces.", "He counts from the bottom.", "He names them F A C E, as on the treble.", "The bass spaces are A C E G.", 1]
+      ["Hassan reads the bass staff. " + STEP11, "He saw the bass clef.", "He found the bottom line.", "He named it E, as on the treble staff.", "The bottom line of the bass staff is G.", 1],
+      ["Zawadi explains middle C. " + STEP11, "It sits on a ledger line.", "It can be written from either staff.", "So there are two different middle Cs.", "It is the same note, written from either staff.", 0],
+      ["Kevin explains the grand stave. " + STEP11, "It has a treble staff on top.", "It has a bass staff below.", "The brace joins two different songs.", "The brace shows the staves are played together.", 2],
+      ["Rose explains high and low. " + STEP11, "The treble staff is on top.", "The bass staff is below.", "The bass staff is for the high notes.", "The bass staff is for the low notes.", 3],
+      ["Daudi names the bass spaces. " + STEP11, "The bass staff has four spaces.", "He counts from the bottom.", "He names them F A C E, as on the treble.", "The bass spaces are A C E G.", 1]
     ]
   ),
   ...T11(
@@ -36490,11 +36533,11 @@ var FAMILIES61 = [
       ["A bar has a dotted crotchet, a quaver and a minim. Is it a full bar of four-four?", "Yes, 1.5 + 0.5 + 2 = 4", "No, a dot doubles it|0", "No, it has five beats|2", "Only if tied to a new pitch|1"]
     ],
     [
-      ["Ali works out a dotted crotchet. " + STEP10, "A crotchet is one beat.", "A dot adds to it.", "A dot doubles it, so it is two beats.", "A dot adds half: one and a half beats.", 0],
-      ["Grace explains ties. " + STEP10, "A tie is a curved line.", "It joins two notes into one sound.", "It can join a C to a D.", "A tie joins two notes of the same pitch.", 1],
-      ["Kibet checks a bar. " + STEP10, "The time is four-four.", "He wrote a minim, a crotchet and a minim.", "That is four beats, so the bar is full.", "It is five beats; take one beat away.", 2],
-      ["Mumbi explains stress. " + STEP10, "Four-four has four beats.", "They are crotchets.", "All four beats are stressed equally.", "Beat 1 is strongest and beat 3 medium.", 3],
-      ["Otieno works out a dotted minim. " + STEP10, "A minim is two beats.", "A dot adds to it.", "So a dotted minim is four beats.", "A dot adds half: three beats.", 0]
+      ["Ali works out a dotted crotchet. " + STEP11, "A crotchet is one beat.", "A dot adds to it.", "A dot doubles it, so it is two beats.", "A dot adds half: one and a half beats.", 0],
+      ["Grace explains ties. " + STEP11, "A tie is a curved line.", "It joins two notes into one sound.", "It can join a C to a D.", "A tie joins two notes of the same pitch.", 1],
+      ["Kibet checks a bar. " + STEP11, "The time is four-four.", "He wrote a minim, a crotchet and a minim.", "That is four beats, so the bar is full.", "It is five beats; take one beat away.", 2],
+      ["Mumbi explains stress. " + STEP11, "Four-four has four beats.", "They are crotchets.", "All four beats are stressed equally.", "Beat 1 is strongest and beat 3 medium.", 3],
+      ["Otieno works out a dotted minim. " + STEP11, "A minim is two beats.", "A dot adds to it.", "So a dotted minim is four beats.", "A dot adds half: three beats.", 0]
     ]
   ),
   ...T11(
@@ -36517,11 +36560,11 @@ var FAMILIES61 = [
       ["A melody uses F G A B-flat C D E. Which key is it most likely in?", "F major", "A key with a sharp|0", "A key with E flat|1", "A key ending on C|2"]
     ],
     [
-      ["Faith builds F major. " + STEP10, "She starts on F.", "She writes the notes up to F.", "She adds a sharp to the B.", "F major has a flat, B flat.", 0],
-      ["Brian explains the key signature. " + STEP10, "F major has one flat.", "The flat is on one note.", "The flat note is E.", "The flat note is B.", 1],
-      ["Lilian writes the scale. " + STEP10, "She starts on F.", "She writes F G A B-flat C D E.", "She ends on C.", "The scale ends on F, its home note.", 2],
-      ["Omar plays a piece in F major. " + STEP10, "He reads the key signature.", "He sees one flat on B.", "He flattens only the first B.", "Every B in the piece is flattened.", 3],
-      ["Nekesa checks her scale. " + STEP10, "It runs F G A.", "Then it has B.", "Plain B is right in F major.", "It must be B flat.", 1]
+      ["Faith builds F major. " + STEP11, "She starts on F.", "She writes the notes up to F.", "She adds a sharp to the B.", "F major has a flat, B flat.", 0],
+      ["Brian explains the key signature. " + STEP11, "F major has one flat.", "The flat is on one note.", "The flat note is E.", "The flat note is B.", 1],
+      ["Lilian writes the scale. " + STEP11, "She starts on F.", "She writes F G A B-flat C D E.", "She ends on C.", "The scale ends on F, its home note.", 2],
+      ["Omar plays a piece in F major. " + STEP11, "He reads the key signature.", "He sees one flat on B.", "He flattens only the first B.", "Every B in the piece is flattened.", 3],
+      ["Nekesa checks her scale. " + STEP11, "It runs F G A.", "Then it has B.", "Plain B is right in F major.", "It must be B flat.", 1]
     ]
   ),
   ...T11(
@@ -36544,11 +36587,11 @@ var FAMILIES61 = [
       ["Wambui paints every leaf in a tree exactly the same size and colour. Is this needed for harmony?", "No, similar is enough", "Yes, all must match|0", "Yes, plus one stand-out|2", "No, use clashing colours|1"]
     ],
     [
-      ["Kibet explains harmony. " + STEP10, "Harmony means parts belong together.", "It is also called unity.", "So every part must be exactly the same.", "Parts are similar enough to belong, not identical.", 0],
-      ["Zainabu chooses colours. " + STEP10, "She wants a calm, unified picture.", "She picks colours for harmony.", "She picks red and green.", "Similar colours, such as yellow and orange, give harmony.", 1],
-      ["Juma explains principles. " + STEP10, "Contrast puts opposites together.", "Harmony makes parts belong.", "Harmony is when one feature stands out.", "One feature standing out is dominance.", 2],
-      ["Esther designs a pattern. " + STEP10, "She wants harmony.", "She uses similar colours.", "She never repeats a shape, as it is boring.", "Repeating similar shapes builds harmony.", 3],
-      ["Peter explains texture. " + STEP10, "Repeated textures can unite a picture.", "Similar lines can too.", "Harmony needs strong clashing colours.", "Clashing colours give contrast, not harmony.", 1]
+      ["Kibet explains harmony. " + STEP11, "Harmony means parts belong together.", "It is also called unity.", "So every part must be exactly the same.", "Parts are similar enough to belong, not identical.", 0],
+      ["Zainabu chooses colours. " + STEP11, "She wants a calm, unified picture.", "She picks colours for harmony.", "She picks red and green.", "Similar colours, such as yellow and orange, give harmony.", 1],
+      ["Juma explains principles. " + STEP11, "Contrast puts opposites together.", "Harmony makes parts belong.", "Harmony is when one feature stands out.", "One feature standing out is dominance.", 2],
+      ["Esther designs a pattern. " + STEP11, "She wants harmony.", "She uses similar colours.", "She never repeats a shape, as it is boring.", "Repeating similar shapes builds harmony.", 3],
+      ["Peter explains texture. " + STEP11, "Repeated textures can unite a picture.", "Similar lines can too.", "Harmony needs strong clashing colours.", "Clashing colours give contrast, not harmony.", 1]
     ]
   ),
   ...T11(
@@ -36571,11 +36614,11 @@ var FAMILIES61 = [
       ["Kibet says analogous colours look loud and clashing. What is true?", "They look calm and harmonious", "He is right|3", "They are opposite|0", "Any colours do that|2"]
     ],
     [
-      ["Otieno explains analogous colours. " + STEP10, "The colour wheel shows colours in order.", "Some colours are close together.", "Analogous colours sit opposite each other.", "Analogous colours sit next to each other.", 0],
-      ["Lucy chooses an analogous set. " + STEP10, "She looks at the colour wheel.", "She starts with blue.", "She adds orange.", "Orange is opposite; add blue-green and green.", 1],
-      ["Kamau explains. " + STEP10, "Analogous colours sit together.", "He picks three colours.", "Any three colours are analogous.", "Only neighbours on the wheel are analogous.", 2],
-      ["Halima explains mood. " + STEP10, "She used yellow and orange.", "They sit side by side.", "They give a loud, clashing effect.", "Analogous colours are calm and harmonious.", 3],
-      ["Daniel explains complementary colours. " + STEP10, "Complementary colours are opposite.", "Red and green are an example.", "So red and green are analogous too.", "Analogous colours are neighbours, not opposites.", 0]
+      ["Otieno explains analogous colours. " + STEP11, "The colour wheel shows colours in order.", "Some colours are close together.", "Analogous colours sit opposite each other.", "Analogous colours sit next to each other.", 0],
+      ["Lucy chooses an analogous set. " + STEP11, "She looks at the colour wheel.", "She starts with blue.", "She adds orange.", "Orange is opposite; add blue-green and green.", 1],
+      ["Kamau explains. " + STEP11, "Analogous colours sit together.", "He picks three colours.", "Any three colours are analogous.", "Only neighbours on the wheel are analogous.", 2],
+      ["Halima explains mood. " + STEP11, "She used yellow and orange.", "They sit side by side.", "They give a loud, clashing effect.", "Analogous colours are calm and harmonious.", 3],
+      ["Daniel explains complementary colours. " + STEP11, "Complementary colours are opposite.", "Red and green are an example.", "So red and green are analogous too.", "Analogous colours are neighbours, not opposites.", 0]
     ]
   ),
   ...T11(
@@ -36598,11 +36641,11 @@ var FAMILIES61 = [
       ["A drummer plays a dotted pattern for a lively dance. What does the dotting add?", "A long-short swing", "Even notes|0", "Silences|2", "Nothing|3"]
     ],
     [
-      ["Kiprono claps a pattern. " + STEP10, "He sees a dotted crotchet and a quaver.", "Together they make two beats.", "He claps them as two even notes.", "Clap long, then short.", 0],
-      ["Mumbi plays a tie. " + STEP10, "Two notes are joined by a curve.", "They are the same pitch.", "She sounds each note separately.", "Sound it once and hold it for both values.", 1],
-      ["Baraka reads a dotted note. " + STEP10, "He sees a minim with a dot.", "He knows a dot changes the length.", "He adds a short silence after it.", "The dot makes the note longer by half its value.", 2],
-      ["Esther explains rhythm. " + STEP10, "Dots and ties lengthen notes.", "They change the pattern.", "But they do not change the feel of the rhythm.", "They give long-short patterns and move the stress.", 3],
-      ["Joy explains a tied crotchet and quaver. " + STEP10, "The tie joins them.", "Together they last one and a half beats.", "The quaver is sounded again separately.", "A tied note is sounded once.", 1]
+      ["Kiprono claps a pattern. " + STEP11, "He sees a dotted crotchet and a quaver.", "Together they make two beats.", "He claps them as two even notes.", "Clap long, then short.", 0],
+      ["Mumbi plays a tie. " + STEP11, "Two notes are joined by a curve.", "They are the same pitch.", "She sounds each note separately.", "Sound it once and hold it for both values.", 1],
+      ["Baraka reads a dotted note. " + STEP11, "He sees a minim with a dot.", "He knows a dot changes the length.", "He adds a short silence after it.", "The dot makes the note longer by half its value.", 2],
+      ["Esther explains rhythm. " + STEP11, "Dots and ties lengthen notes.", "They change the pattern.", "But they do not change the feel of the rhythm.", "They give long-short patterns and move the stress.", 3],
+      ["Joy explains a tied crotchet and quaver. " + STEP11, "The tie joins them.", "Together they last one and a half beats.", "The quaver is sounded again separately.", "A tied note is sounded once.", 1]
     ]
   ),
   ...T11(
@@ -36625,11 +36668,11 @@ var FAMILIES61 = [
       ["Mutua's step lands on the same foot as his hop. What is right?", "The step lands on the other foot", "The same foot again|0", "Both feet|2", "It does not matter|3"]
     ],
     [
-      ["Kamau explains the triple jump. " + STEP10, "He runs up fast.", "He takes off from the board on his left foot.", "He lands his hop on his right foot.", "The hop lands on the same foot he took off from.", 0],
-      ["Atieno explains the phases. " + STEP10, "The approach run builds speed.", "Then come three phases.", "They are jump, step, hop.", "They are hop, step, jump.", 1],
-      ["Brian explains effort. " + STEP10, "He wants a long total distance.", "He has three phases.", "He puts all his effort into a huge hop.", "Balance the phases so energy is left for the jump.", 2],
-      ["Nduta measures a jump. " + STEP10, "The jumper lands in the pit.", "She finds the nearest mark.", "She measures from where the jump phase started.", "Measure from the take-off board.", 3],
-      ["Salim explains landing. " + STEP10, "The hop lands on the take-off foot.", "The step lands on the other foot.", "The jump lands on the take-off foot again.", "The jump ends in the pit on both feet.", 0]
+      ["Kamau explains the triple jump. " + STEP11, "He runs up fast.", "He takes off from the board on his left foot.", "He lands his hop on his right foot.", "The hop lands on the same foot he took off from.", 0],
+      ["Atieno explains the phases. " + STEP11, "The approach run builds speed.", "Then come three phases.", "They are jump, step, hop.", "They are hop, step, jump.", 1],
+      ["Brian explains effort. " + STEP11, "He wants a long total distance.", "He has three phases.", "He puts all his effort into a huge hop.", "Balance the phases so energy is left for the jump.", 2],
+      ["Nduta measures a jump. " + STEP11, "The jumper lands in the pit.", "She finds the nearest mark.", "She measures from where the jump phase started.", "Measure from the take-off board.", 3],
+      ["Salim explains landing. " + STEP11, "The hop lands on the take-off foot.", "The step lands on the other foot.", "The jump lands on the take-off foot again.", "The jump ends in the pit on both feet.", 0]
     ]
   ),
   ...T11(
@@ -36652,11 +36695,11 @@ var FAMILIES61 = [
       ["Kenyan marathon runners often run each kilometre in almost the same time. Why?", "An even pace saves energy", "They start as fast as possible|1", "Long strides are best|2", "They avoid water|3"]
     ],
     [
-      ["Mercy explains long distance races. " + STEP10, "The marathon is long distance.", "The 10 000 m is long distance.", "The 800 m is long distance too.", "The 800 m is a middle distance race.", 0],
-      ["Kiptoo explains pace. " + STEP10, "A long race needs energy to the end.", "Pacing saves energy.", "So he starts as fast as he can.", "Start at an even pace you can keep.", 1],
-      ["Wanjiku explains her stride. " + STEP10, "She keeps her arms relaxed.", "She breathes steadily.", "She uses long bounding strides.", "Use a short, relaxed, economical stride.", 2],
-      ["Ouma explains water. " + STEP10, "Long races are tiring.", "The body loses water in sweat.", "Runners should not drink during the race.", "Small sips at water points help.", 3],
-      ["Rehema explains the finish. " + STEP10, "She runs at an even pace.", "She saves a finishing kick.", "She sprints the whole first half.", "Keep an even pace until the finishing kick.", 1]
+      ["Mercy explains long distance races. " + STEP11, "The marathon is long distance.", "The 10 000 m is long distance.", "The 800 m is long distance too.", "The 800 m is a middle distance race.", 0],
+      ["Kiptoo explains pace. " + STEP11, "A long race needs energy to the end.", "Pacing saves energy.", "So he starts as fast as he can.", "Start at an even pace you can keep.", 1],
+      ["Wanjiku explains her stride. " + STEP11, "She keeps her arms relaxed.", "She breathes steadily.", "She uses long bounding strides.", "Use a short, relaxed, economical stride.", 2],
+      ["Ouma explains water. " + STEP11, "Long races are tiring.", "The body loses water in sweat.", "Runners should not drink during the race.", "Small sips at water points help.", 3],
+      ["Rehema explains the finish. " + STEP11, "She runs at an even pace.", "She saves a finishing kick.", "She sprints the whole first half.", "Keep an even pace until the finishing kick.", 1]
     ]
   ),
   ...T11(
@@ -36679,11 +36722,11 @@ var FAMILIES61 = [
       ["A class makes a mosaic of a lion from coloured eggshells. Which plan is right?", "Sketch, then small pieces, even gaps", "Big pieces, no plan|3", "Paint dots, mix materials|0", "Place them anywhere|1"]
     ],
     [
-      ["Achieng explains a mosaic. " + STEP10, "A mosaic is a picture.", "It shows shapes with colour.", "It is made by painting small dots.", "It is made by placing small pieces close together.", 0],
-      ["Kevin explains planning. " + STEP10, "He chose seeds of three colours.", "He prepared the glue.", "He placed the seeds anywhere, with no plan.", "Sketch the design and plan the colours first.", 1],
-      ["Grace explains materials. " + STEP10, "She chose bottle tops.", "She sorted them by colour.", "She added cloth and paper scraps like a collage.", "A mosaic uses one kind of material in different colours.", 2],
-      ["Peter explains piece size. " + STEP10, "He planned a face.", "He chose stones.", "He used a few big stones to save time.", "Small pieces show shape and detail.", 3],
-      ["Lilian explains gaps. " + STEP10, "She placed pieces close together.", "She left small even gaps.", "She then painted dots between them.", "The gaps stay as grout lines; it is not painted.", 0]
+      ["Achieng explains a mosaic. " + STEP11, "A mosaic is a picture.", "It shows shapes with colour.", "It is made by painting small dots.", "It is made by placing small pieces close together.", 0],
+      ["Kevin explains planning. " + STEP11, "He chose seeds of three colours.", "He prepared the glue.", "He placed the seeds anywhere, with no plan.", "Sketch the design and plan the colours first.", 1],
+      ["Grace explains materials. " + STEP11, "She chose bottle tops.", "She sorted them by colour.", "She added cloth and paper scraps like a collage.", "A mosaic uses one kind of material in different colours.", 2],
+      ["Peter explains piece size. " + STEP11, "He planned a face.", "He chose stones.", "He used a few big stones to save time.", "Small pieces show shape and detail.", 3],
+      ["Lilian explains gaps. " + STEP11, "She placed pieces close together.", "She left small even gaps.", "She then painted dots between them.", "The gaps stay as grout lines; it is not painted.", 0]
     ]
   ),
   ...T11(
@@ -36706,18 +36749,18 @@ var FAMILIES61 = [
       ["Faith moves her whole phrase two steps higher and plays it again. What is this?", "A sequence, a kind of variation", "An exact copy|0", "A new tune|1", "Not a variation|2"]
     ],
     [
-      ["Otieno explains variation. " + STEP10, "He wrote a four-bar phrase.", "He repeated it.", "He kept every note the same and called it a variation.", "A variation repeats the phrase with a change.", 0],
-      ["Halima explains her answer phrase. " + STEP10, "Her opening phrase is simple.", "She wants an answering phrase.", "She changed every single note.", "Change only some notes so the link stays.", 1],
-      ["Musa explains ways to vary. " + STEP10, "Pitches can be changed.", "He wants more ideas.", "Only pitches can ever be varied.", "Rhythm can change, or it can move higher or lower.", 2],
-      ["Lucy finishes her melody. " + STEP10, "It is in F major.", "It uses variation.", "It ends on C.", "A melody in F major ends on F.", 3],
-      ["Daudi explains a sequence. " + STEP10, "He plays his phrase.", "He plays it again a step higher.", "This is an exact copy, not a variation.", "Moving it higher is a sequence, a kind of variation.", 0]
+      ["Otieno explains variation. " + STEP11, "He wrote a four-bar phrase.", "He repeated it.", "He kept every note the same and called it a variation.", "A variation repeats the phrase with a change.", 0],
+      ["Halima explains her answer phrase. " + STEP11, "Her opening phrase is simple.", "She wants an answering phrase.", "She changed every single note.", "Change only some notes so the link stays.", 1],
+      ["Musa explains ways to vary. " + STEP11, "Pitches can be changed.", "He wants more ideas.", "Only pitches can ever be varied.", "Rhythm can change, or it can move higher or lower.", 2],
+      ["Lucy finishes her melody. " + STEP11, "It is in F major.", "It uses variation.", "It ends on C.", "A melody in F major ends on F.", 3],
+      ["Daudi explains a sequence. " + STEP11, "He plays his phrase.", "He plays it again a step higher.", "This is an exact copy, not a variation.", "Moving it higher is a sequence, a kind of variation.", 0]
     ]
   )
 ];
 
 // src/ai-tutor/content/families/creativearts_g9_b.js
 var M22 = (...s) => s.map((x4) => `M_CA9_${x4}`);
-var STEP11 = "Which step is wrong?";
+var STEP12 = "Which step is wrong?";
 var FAMILIES62 = [
   ...T11(
     "ru",
@@ -36739,11 +36782,11 @@ var FAMILIES62 = [
       ["A winger is 15 m away across the field. Which pass reaches him best?", "A spin pass", "A pop pass|1", "A forward pass|0", "A place kick|2"]
     ],
     [
-      ["Grace explains passing. " + STEP11, "She holds the ball in two hands.", "She looks at the catcher.", "She passes the ball forward to gain ground.", "Pass only sideways or backwards.", 0],
-      ["Juma explains the pop pass. " + STEP11, "His team mate is running close.", "He needs a short, soft pass.", "He chooses a long spin pass.", "A close team mate needs a pop pass.", 1],
-      ["Esther explains kicks. " + STEP11, "The kicker places the ball on a tee.", "She kicks it at the posts.", "This is called a drop kick.", "A kick off a tee is a place kick.", 2],
-      ["Moses explains aiming. " + STEP11, "He swings his arms across his body.", "He follows through.", "He keeps his eyes on the ball in his hands.", "Look at the target, the catcher's hands.", 3],
-      ["Nekesa explains a drop kick. " + STEP11, "She drops the ball.", "She kicks it as it bounces.", "This is a place kick.", "Kicking off the bounce is a drop kick.", 2]
+      ["Grace explains passing. " + STEP12, "She holds the ball in two hands.", "She looks at the catcher.", "She passes the ball forward to gain ground.", "Pass only sideways or backwards.", 0],
+      ["Juma explains the pop pass. " + STEP12, "His team mate is running close.", "He needs a short, soft pass.", "He chooses a long spin pass.", "A close team mate needs a pop pass.", 1],
+      ["Esther explains kicks. " + STEP12, "The kicker places the ball on a tee.", "She kicks it at the posts.", "This is called a drop kick.", "A kick off a tee is a place kick.", 2],
+      ["Moses explains aiming. " + STEP12, "He swings his arms across his body.", "He follows through.", "He keeps his eyes on the ball in his hands.", "Look at the target, the catcher's hands.", 3],
+      ["Nekesa explains a drop kick. " + STEP12, "She drops the ball.", "She kicks it as it bounces.", "This is a place kick.", "Kicking off the bounce is a drop kick.", 2]
     ]
   ),
   ...T11(
@@ -36766,11 +36809,11 @@ var FAMILIES62 = [
       ["A newspaper wants a picture that makes the new national champion look strong. Which viewpoint?", "Worm's eye view", "Bird's eye view|1", "Eye level only|2", "A zoom from far|3"]
     ],
     [
-      ["Wekesa explains a worm's eye view. " + STEP11, "It is named after a worm on the ground.", "The camera is near the ground.", "It looks down on the subject.", "It looks up at the subject.", 0],
-      ["Achieng explains a bird's eye view. " + STEP11, "The camera is high.", "It looks down.", "It makes the subject look tall and powerful.", "It makes the subject look small.", 1],
-      ["Kamau explains eye level. " + STEP11, "The camera is level with the subject.", "It shows things as we see them.", "It is the worst viewpoint and never used.", "It is used when the subject should look natural.", 2],
-      ["Lucy explains zooming. " + STEP11, "She stands in one place.", "She zooms in on a flower.", "Zooming changed her viewpoint.", "The viewpoint is where the camera is; it did not move.", 3],
-      ["Daniel explains a sports photo. " + STEP11, "He crouched low by the track.", "He pointed the camera up.", "He calls it a bird's eye view.", "Low, looking up, is a worm's eye view.", 0]
+      ["Wekesa explains a worm's eye view. " + STEP12, "It is named after a worm on the ground.", "The camera is near the ground.", "It looks down on the subject.", "It looks up at the subject.", 0],
+      ["Achieng explains a bird's eye view. " + STEP12, "The camera is high.", "It looks down.", "It makes the subject look tall and powerful.", "It makes the subject look small.", 1],
+      ["Kamau explains eye level. " + STEP12, "The camera is level with the subject.", "It shows things as we see them.", "It is the worst viewpoint and never used.", "It is used when the subject should look natural.", 2],
+      ["Lucy explains zooming. " + STEP12, "She stands in one place.", "She zooms in on a flower.", "Zooming changed her viewpoint.", "The viewpoint is where the camera is; it did not move.", 3],
+      ["Daniel explains a sports photo. " + STEP12, "He crouched low by the track.", "He pointed the camera up.", "He calls it a bird's eye view.", "Low, looking up, is a worm's eye view.", 0]
     ]
   ),
   ...T11(
@@ -36793,11 +36836,11 @@ var FAMILIES62 = [
       ["Before playing an F major scale, which check helps most?", "Read the key signature: B flat", "Plan to blow low F hard|3", "Plan left hand only|1", "Use the B fingering for B flat|0"]
     ],
     [
-      ["Shiru plays F major. " + STEP11, "She starts on low F.", "She plays G and A.", "She plays the B with the B fingering.", "B flat has its own cross-fingering.", 0],
-      ["Peter plays low F. " + STEP11, "He covers the thumb hole.", "He covers all the left-hand holes.", "He leaves the right hand off the recorder.", "Low F needs most right-hand holes too.", 1],
-      ["Atieno reads a piece. " + STEP11, "She sees one flat in the key signature.", "She starts to play.", "She plays every B as B natural.", "The flat makes every B a B flat.", 2],
-      ["Kevin plays low notes. " + STEP11, "He covers the holes fully.", "He keeps his fingers flat on the holes.", "He blows hard for low F.", "Blow very gently for low notes.", 3],
-      ["Wairimu plays the scale down. " + STEP11, "She plays F, E, D, C.", "Next comes B flat.", "She uses the fingering for B.", "Use the B flat cross-fingering.", 0]
+      ["Shiru plays F major. " + STEP12, "She starts on low F.", "She plays G and A.", "She plays the B with the B fingering.", "B flat has its own cross-fingering.", 0],
+      ["Peter plays low F. " + STEP12, "He covers the thumb hole.", "He covers all the left-hand holes.", "He leaves the right hand off the recorder.", "Low F needs most right-hand holes too.", 1],
+      ["Atieno reads a piece. " + STEP12, "She sees one flat in the key signature.", "She starts to play.", "She plays every B as B natural.", "The flat makes every B a B flat.", 2],
+      ["Kevin plays low notes. " + STEP12, "He covers the holes fully.", "He keeps his fingers flat on the holes.", "He blows hard for low F.", "Blow very gently for low notes.", 3],
+      ["Wairimu plays the scale down. " + STEP12, "She plays F, E, D, C.", "Next comes B flat.", "She uses the fingering for B.", "Use the B flat cross-fingering.", 0]
     ]
   ),
   ...T11(
@@ -36820,11 +36863,11 @@ var FAMILIES62 = [
       ["A drama club types its script. Which layout is right?", "Title, cast list, Act 1 Scene 1, NAME: speech", "Speech in quotes like a story|0", "Directions as plain lines|1", "No cast list|2"]
     ],
     [
-      ["Kioko explains dialogue. " + STEP11, "Each speech starts with a name.", "A colon follows the name.", "The words spoken go in quotation marks.", "Script dialogue has no quotation marks.", 0],
-      ["Halima explains directions. " + STEP11, "Directions tell actors what to do.", "They are not spoken.", "They are written as ordinary lines like speech.", "Write them in brackets or italics.", 1],
-      ["Musa explains the start of a script. " + STEP11, "It has a title.", "It names the setting.", "It begins with the first line of dialogue, with no cast list.", "A cast list of characters comes first.", 2],
-      ["Rose explains acts and scenes. " + STEP11, "A play can have acts.", "Each part has a number.", "A scene is bigger than an act.", "An act is bigger and is made of scenes.", 3],
-      ["Daudi writes a scene. " + STEP11, "He writes ACT 1, SCENE 1.", "He writes MAMA: Where were you?", "He writes the next speech in quotation marks.", "Each speech follows the name with no quotation marks.", 0]
+      ["Kioko explains dialogue. " + STEP12, "Each speech starts with a name.", "A colon follows the name.", "The words spoken go in quotation marks.", "Script dialogue has no quotation marks.", 0],
+      ["Halima explains directions. " + STEP12, "Directions tell actors what to do.", "They are not spoken.", "They are written as ordinary lines like speech.", "Write them in brackets or italics.", 1],
+      ["Musa explains the start of a script. " + STEP12, "It has a title.", "It names the setting.", "It begins with the first line of dialogue, with no cast list.", "A cast list of characters comes first.", 2],
+      ["Rose explains acts and scenes. " + STEP12, "A play can have acts.", "Each part has a number.", "A scene is bigger than an act.", "An act is bigger and is made of scenes.", 3],
+      ["Daudi writes a scene. " + STEP12, "He writes ACT 1, SCENE 1.", "He writes MAMA: Where were you?", "He writes the next speech in quotation marks.", "Each speech follows the name with no quotation marks.", 0]
     ]
   ),
   ...T11(
@@ -36847,11 +36890,11 @@ var FAMILIES62 = [
       ["Odera has an open court in front of him on a fast break. Which dribble suits?", "A high dribble", "A low dribble|2", "Stopping and restarting|1", "Walking with the ball|0"]
     ],
     [
-      ["Grace explains moving with the ball. " + STEP11, "She catches a pass.", "She wants to move towards the basket.", "She walks with the ball without dribbling.", "That is travelling; she must dribble to move.", 0],
-      ["Barasa explains dribbling. " + STEP11, "He dribbles up the court.", "He stops and holds the ball.", "He starts dribbling again.", "That is a double dribble; he must pass or shoot.", 1],
-      ["Lilian explains protecting the ball. " + STEP11, "A defender is close.", "She keeps her body between them.", "She uses a high dribble.", "Use a low dribble near a defender.", 2],
-      ["Ouma explains passing. " + STEP11, "His team mate is behind a defender.", "The defender's arms are raised.", "He chooses a chest pass.", "Use an overhead pass over raised arms.", 3],
-      ["Joy explains the bounce pass. " + STEP11, "It bounces once before the catcher.", "It goes under a defender's arms.", "After catching, she walks with the ball to shoot.", "Walking with the ball is travelling.", 0]
+      ["Grace explains moving with the ball. " + STEP12, "She catches a pass.", "She wants to move towards the basket.", "She walks with the ball without dribbling.", "That is travelling; she must dribble to move.", 0],
+      ["Barasa explains dribbling. " + STEP12, "He dribbles up the court.", "He stops and holds the ball.", "He starts dribbling again.", "That is a double dribble; he must pass or shoot.", 1],
+      ["Lilian explains protecting the ball. " + STEP12, "A defender is close.", "She keeps her body between them.", "She uses a high dribble.", "Use a low dribble near a defender.", 2],
+      ["Ouma explains passing. " + STEP12, "His team mate is behind a defender.", "The defender's arms are raised.", "He chooses a chest pass.", "Use an overhead pass over raised arms.", 3],
+      ["Joy explains the bounce pass. " + STEP12, "It bounces once before the catcher.", "It goes under a defender's arms.", "After catching, she walks with the ball to shoot.", "Walking with the ball is travelling.", 0]
     ],
     ["a", "b", "a"]
   ),
@@ -36875,11 +36918,11 @@ var FAMILIES62 = [
       ["A class designs a logo for the school's Cheetahs team. Which plan is best?", "A simple cheetah, two colours", "A full savannah scene|0", "Ten bright colours|1", "A copied club badge|3"]
     ],
     [
-      ["Kibet explains his logo. " + STEP11, "His team is the Sharks.", "He chose a shark shape.", "He filled it with tiny waves and fish details.", "Keep it simple so it is easy to recognise.", 0],
-      ["Akinyi explains colours. " + STEP11, "She chose blue for her team.", "She chose white too.", "She then added eight more colours to make it bright.", "Use a few colours, often two or three.", 1],
-      ["Wafula explains meaning. " + STEP11, "His team is called the Rhinos.", "He wants people to remember it.", "He chose a star, as any picture will do.", "Choose something linked to the team, like a rhino.", 2],
-      ["Mueni explains her design. " + STEP11, "She studied many logos.", "She liked a famous club badge.", "She copied it for her team.", "Design your own logo.", 3],
-      ["Salim explains size. " + STEP11, "The logo will go on shirts.", "It must work small.", "He adds lots of fine detail to make it rich.", "Fine detail is lost when small; keep it simple.", 0]
+      ["Kibet explains his logo. " + STEP12, "His team is the Sharks.", "He chose a shark shape.", "He filled it with tiny waves and fish details.", "Keep it simple so it is easy to recognise.", 0],
+      ["Akinyi explains colours. " + STEP12, "She chose blue for her team.", "She chose white too.", "She then added eight more colours to make it bright.", "Use a few colours, often two or three.", 1],
+      ["Wafula explains meaning. " + STEP12, "His team is called the Rhinos.", "He wants people to remember it.", "He chose a star, as any picture will do.", "Choose something linked to the team, like a rhino.", 2],
+      ["Mueni explains her design. " + STEP12, "She studied many logos.", "She liked a famous club badge.", "She copied it for her team.", "Design your own logo.", 3],
+      ["Salim explains size. " + STEP12, "The logo will go on shirts.", "It must work small.", "He adds lots of fine detail to make it rich.", "Fine detail is lost when small; keep it simple.", 0]
     ]
   ),
   ...T11(
@@ -36902,11 +36945,11 @@ var FAMILIES62 = [
       ["A class makes coil pots like the Luo nyungu. Which order is right?", "Wedge, coil, slip, shade-dry", "Roll any coils, press, sun-dry|1", "No wedging, no slip|0", "Sun-dry, then join|3"]
     ],
     [
-      ["Faith explains preparing clay. " + STEP11, "She removed stones and grass.", "She kneaded the clay.", "She skipped wedging as it is not needed.", "Wedge to remove air bubbles so the pot does not crack.", 0],
-      ["Brian explains coils. " + STEP11, "He rolled coils on the table.", "He built the wall coil by coil.", "He made them all different thicknesses.", "Roll coils of even thickness.", 1],
-      ["Nekesa explains joining. " + STEP11, "She placed one coil on another.", "She smoothed the inside.", "She just pressed them together with no slip.", "Score and join each coil with slip.", 2],
-      ["Daniel explains drying. " + STEP11, "He decorated the pot when slightly dry.", "He wanted it dry fast.", "He left it in the hot sun.", "Dry it slowly in the shade.", 3],
-      ["Halima explains her pot. " + STEP11, "She wedged the clay.", "She rolled even coils.", "She pressed them together without scoring.", "Score the coils and join them with slip.", 2]
+      ["Faith explains preparing clay. " + STEP12, "She removed stones and grass.", "She kneaded the clay.", "She skipped wedging as it is not needed.", "Wedge to remove air bubbles so the pot does not crack.", 0],
+      ["Brian explains coils. " + STEP12, "He rolled coils on the table.", "He built the wall coil by coil.", "He made them all different thicknesses.", "Roll coils of even thickness.", 1],
+      ["Nekesa explains joining. " + STEP12, "She placed one coil on another.", "She smoothed the inside.", "She just pressed them together with no slip.", "Score and join each coil with slip.", 2],
+      ["Daniel explains drying. " + STEP12, "He decorated the pot when slightly dry.", "He wanted it dry fast.", "He left it in the hot sun.", "Dry it slowly in the shade.", 3],
+      ["Halima explains her pot. " + STEP12, "She wedged the clay.", "She rolled even coils.", "She pressed them together without scoring.", "Score the coils and join them with slip.", 2]
     ]
   ),
   ...T11(
@@ -36929,11 +36972,11 @@ var FAMILIES62 = [
       ["A class makes a small mat on frame looms. Which plan is right?", "Tight warp, over two under one, shift each row", "Loose warp, any pattern|3", "Over one under one, same start|0", "Weft on the frame|2"]
     ],
     [
-      ["Kimani explains 2/1 twill. " + STEP11, "He set up a frame loom.", "He tied the warp tight.", "He wove over one, under one.", "2/1 twill is over two, under one.", 0],
-      ["Esther explains the diagonal. " + STEP11, "She wove over two, under one.", "She finished the first row.", "She started the next row in the same place.", "Move one warp thread along each row.", 1],
-      ["Ali explains the loom. " + STEP11, "The frame holds threads tight.", "Thread is woven across them.", "The threads on the frame are the weft.", "The threads on the frame are the warp.", 2],
-      ["Rose explains setting up. " + STEP11, "She made a frame from sticks.", "She wound the warp round it.", "She left the warp loose, as it does not matter.", "Keep the warp tight so the weave is even.", 3],
-      ["Peter explains his weaving. " + STEP11, "His warp is tight.", "He moves along one thread each row.", "His weft goes over one and under one.", "For 2/1 twill, go over two and under one.", 0]
+      ["Kimani explains 2/1 twill. " + STEP12, "He set up a frame loom.", "He tied the warp tight.", "He wove over one, under one.", "2/1 twill is over two, under one.", 0],
+      ["Esther explains the diagonal. " + STEP12, "She wove over two, under one.", "She finished the first row.", "She started the next row in the same place.", "Move one warp thread along each row.", 1],
+      ["Ali explains the loom. " + STEP12, "The frame holds threads tight.", "Thread is woven across them.", "The threads on the frame are the weft.", "The threads on the frame are the warp.", 2],
+      ["Rose explains setting up. " + STEP12, "She made a frame from sticks.", "She wound the warp round it.", "She left the warp loose, as it does not matter.", "Keep the warp tight so the weave is even.", 3],
+      ["Peter explains his weaving. " + STEP12, "His warp is tight.", "He moves along one thread each row.", "His weft goes over one and under one.", "For 2/1 twill, go over two and under one.", 0]
     ],
     ["c", "d", "d"]
   ),
@@ -36957,11 +37000,11 @@ var FAMILIES62 = [
       ["A school gala includes a dive start. Which safety rule comes first?", "Deep water and a lifeguard", "Any depth of water is fine|0", "Feet first is safest|1", "Arms one at a time|2"]
     ],
     [
-      ["Wanjiru explains the standing dive. " + STEP11, "She curls her toes over the edge.", "She stretches her arms over her head.", "She dives into the shallow end.", "Dive only into deep water with a lifeguard.", 0],
-      ["Odhiambo explains entry. " + STEP11, "He bends at the hips.", "He pushes off.", "He enters the water feet first.", "Enter hands first, arms over the head.", 1],
-      ["Mercy explains butterfly arms. " + STEP11, "Her body is flat and wave-like.", "She breathes forward.", "Her arms move one after the other.", "In butterfly both arms move together.", 2],
-      ["Barasa explains butterfly legs. " + STEP11, "His arms move together over the water.", "He keeps his body wave-like.", "His legs do a frog kick.", "Use the dolphin kick, legs together.", 3],
-      ["Joyce explains pool safety. " + STEP11, "A lifeguard is on duty.", "She checks the depth sign.", "She dives where the sign says shallow.", "Dive only where the water is deep.", 0]
+      ["Wanjiru explains the standing dive. " + STEP12, "She curls her toes over the edge.", "She stretches her arms over her head.", "She dives into the shallow end.", "Dive only into deep water with a lifeguard.", 0],
+      ["Odhiambo explains entry. " + STEP12, "He bends at the hips.", "He pushes off.", "He enters the water feet first.", "Enter hands first, arms over the head.", 1],
+      ["Mercy explains butterfly arms. " + STEP12, "Her body is flat and wave-like.", "She breathes forward.", "Her arms move one after the other.", "In butterfly both arms move together.", 2],
+      ["Barasa explains butterfly legs. " + STEP12, "His arms move together over the water.", "He keeps his body wave-like.", "His legs do a frog kick.", "Use the dolphin kick, legs together.", 3],
+      ["Joyce explains pool safety. " + STEP12, "A lifeguard is on duty.", "She checks the depth sign.", "She dives where the sign says shallow.", "Dive only where the water is deep.", 0]
     ]
   ),
   ...T11(
@@ -36984,11 +37027,11 @@ var FAMILIES62 = [
       ["During a games day, elders show learners a game of seeds in holes dug in the ground. What is it?", "An indigenous sowing game", "Chess|0", "A game of pure luck|1", "A game with no benefit|2"]
     ],
     [
-      ["Atieno explains Kenyan board games. " + STEP11, "Many communities play sowing games.", "They use seeds and pits.", "Chess is one of these indigenous games.", "Bao and other sowing games are indigenous; chess is not.", 0],
-      ["Kamau explains bao. " + STEP11, "Players take turns.", "They capture seeds.", "Winning depends only on luck.", "Winning needs counting and planning ahead.", 1],
-      ["Lucy explains benefits. " + STEP11, "Bao is played sitting down.", "Players talk and laugh.", "So it has no benefit at all.", "It builds counting, planning, patience and social time.", 2],
-      ["Ochieng explains sowing. " + STEP11, "He picks up the seeds from a pit.", "He moves along the row.", "He drops several seeds into one pit.", "Drop one seed into each pit in turn.", 3],
-      ["Neema explains capturing. " + STEP11, "She sows one seed per pit.", "She plans which pit to start from.", "She says planning does not matter because it is luck.", "Planning ahead decides the game.", 1]
+      ["Atieno explains Kenyan board games. " + STEP12, "Many communities play sowing games.", "They use seeds and pits.", "Chess is one of these indigenous games.", "Bao and other sowing games are indigenous; chess is not.", 0],
+      ["Kamau explains bao. " + STEP12, "Players take turns.", "They capture seeds.", "Winning depends only on luck.", "Winning needs counting and planning ahead.", 1],
+      ["Lucy explains benefits. " + STEP12, "Bao is played sitting down.", "Players talk and laugh.", "So it has no benefit at all.", "It builds counting, planning, patience and social time.", 2],
+      ["Ochieng explains sowing. " + STEP12, "He picks up the seeds from a pit.", "He moves along the row.", "He drops several seeds into one pit.", "Drop one seed into each pit in turn.", 3],
+      ["Neema explains capturing. " + STEP12, "She sows one seed per pit.", "She plans which pit to start from.", "She says planning does not matter because it is luck.", "Planning ahead decides the game.", 1]
     ]
   ),
   ...T11(
@@ -37011,11 +37054,11 @@ var FAMILIES62 = [
       ["A singer gets softer at the sad part of a song. Which element is Faith noticing?", "Dynamics", "Diction as loudness|1", "A play costume|3", "Only her opinion|0"]
     ],
     [
-      ["Kevin analyses a play. " + STEP11, "The theme is honesty.", "The conflict is between father and son.", "My last point: it was nice.", "Back each point with evidence, such as the actor's voice.", 0],
-      ["Nduta analyses a song. " + STEP11, "The tempo was slow.", "The message was about hope.", "Her diction was good because she sang loudly.", "Diction is how clearly the words are pronounced.", 1],
-      ["Musa analyses a solo. " + STEP11, "One singer performed.", "A pianist played along.", "So it was not a solo vocal piece.", "A solo can be accompanied by instruments.", 2],
-      ["Grace analyses a play. " + STEP11, "She noted the setting.", "She noted the props.", "She said only the costumes are worth analysing.", "Theme, conflict, voice, props and audience involvement count too.", 3],
-      ["Daudi analyses a song. " + STEP11, "The melody rose at the chorus.", "The guitar kept a steady beat.", "The song was nice, and that is my analysis.", "Give evidence for each point, not only an opinion.", 0]
+      ["Kevin analyses a play. " + STEP12, "The theme is honesty.", "The conflict is between father and son.", "My last point: it was nice.", "Back each point with evidence, such as the actor's voice.", 0],
+      ["Nduta analyses a song. " + STEP12, "The tempo was slow.", "The message was about hope.", "Her diction was good because she sang loudly.", "Diction is how clearly the words are pronounced.", 1],
+      ["Musa analyses a solo. " + STEP12, "One singer performed.", "A pianist played along.", "So it was not a solo vocal piece.", "A solo can be accompanied by instruments.", 2],
+      ["Grace analyses a play. " + STEP12, "She noted the setting.", "She noted the props.", "She said only the costumes are worth analysing.", "Theme, conflict, voice, props and audience involvement count too.", 3],
+      ["Daudi analyses a song. " + STEP12, "The melody rose at the chorus.", "The guitar kept a steady beat.", "The song was nice, and that is my analysis.", "Give evidence for each point, not only an opinion.", 0]
     ],
     ["a", "c", "a"]
   ),
@@ -37039,11 +37082,11 @@ var FAMILIES62 = [
       ["A school sports day wants fair play. Which rule fits?", "Check ages honestly", "Allow small doses|0", "Let teams fix results|2", "Ignore age|1"]
     ],
     [
-      ["Brian explains doping. " + STEP11, "Doping uses banned substances.", "It is against the rules.", "A small amount is acceptable.", "Any banned substance is doping.", 0],
-      ["Kendi explains age. " + STEP11, "Age groups keep games fair.", "Younger players are smaller.", "Lying about age is harmless if it helps the team.", "It is cheating and unfair to younger players.", 1],
-      ["Ouma explains match fixing. " + STEP11, "Fans pay to watch a fair game.", "Teams should try to win.", "Losing on purpose for money is a private choice.", "It is match fixing and cheats everyone.", 2],
-      ["Wairimu explains why doping is banned. " + STEP11, "Doping can harm the heart.", "It gives an unfair advantage.", "It is banned only because it is unhealthy.", "It is cheating as well as harmful.", 3],
-      ["Salim explains fair play. " + STEP11, "He shakes hands with opponents.", "He respects the referee.", "He thinks a tiny dose of a banned drug is fair.", "Any banned substance is doping and unfair.", 0]
+      ["Brian explains doping. " + STEP12, "Doping uses banned substances.", "It is against the rules.", "A small amount is acceptable.", "Any banned substance is doping.", 0],
+      ["Kendi explains age. " + STEP12, "Age groups keep games fair.", "Younger players are smaller.", "Lying about age is harmless if it helps the team.", "It is cheating and unfair to younger players.", 1],
+      ["Ouma explains match fixing. " + STEP12, "Fans pay to watch a fair game.", "Teams should try to win.", "Losing on purpose for money is a private choice.", "It is match fixing and cheats everyone.", 2],
+      ["Wairimu explains why doping is banned. " + STEP12, "Doping can harm the heart.", "It gives an unfair advantage.", "It is banned only because it is unhealthy.", "It is cheating as well as harmful.", 3],
+      ["Salim explains fair play. " + STEP12, "He shakes hands with opponents.", "He respects the referee.", "He thinks a tiny dose of a banned drug is fair.", "Any banned substance is doping and unfair.", 0]
     ]
   ),
   ...T11(
@@ -37066,11 +37109,11 @@ var FAMILIES62 = [
       ["A class critiques a mural. Which order is right?", "Describe, analyse, interpret, judge", "Judge first, then describe it|0", "Judge with no reasons|1", "Talk about the artist only|2"]
     ],
     [
-      ["Kevin critiques a painting. " + STEP11, "He looked closely at it.", "He planned four steps.", "He started by saying it was good or bad.", "Start by describing what you see.", 0],
-      ["Nekesa judges a sculpture. " + STEP11, "She described it.", "She analysed its shapes.", "She judged it as bad with no reason.", "Give a reason, such as how the shapes draw the eye.", 1],
-      ["Peter critiques a drawing. " + STEP11, "He described the lines.", "He analysed the balance.", "He said the artist is not a nice person.", "Comment on the artwork, not the artist as a person.", 2],
-      ["Atieno interprets a photo. " + STEP11, "She described a child at a window.", "She analysed the dark colours.", "For the meaning, she listed the objects again.", "Say what the work means or expresses, such as longing.", 3],
-      ["Lilian judges a mural. " + STEP11, "She described and analysed it.", "She interpreted its message of unity.", "She judged it simply as beautiful, with no reason.", "Judge with reasons from the work.", 1]
+      ["Kevin critiques a painting. " + STEP12, "He looked closely at it.", "He planned four steps.", "He started by saying it was good or bad.", "Start by describing what you see.", 0],
+      ["Nekesa judges a sculpture. " + STEP12, "She described it.", "She analysed its shapes.", "She judged it as bad with no reason.", "Give a reason, such as how the shapes draw the eye.", 1],
+      ["Peter critiques a drawing. " + STEP12, "He described the lines.", "He analysed the balance.", "He said the artist is not a nice person.", "Comment on the artwork, not the artist as a person.", 2],
+      ["Atieno interprets a photo. " + STEP12, "She described a child at a window.", "She analysed the dark colours.", "For the meaning, she listed the objects again.", "Say what the work means or expresses, such as longing.", 3],
+      ["Lilian judges a mural. " + STEP12, "She described and analysed it.", "She interpreted its message of unity.", "She judged it simply as beautiful, with no reason.", "Judge with reasons from the work.", 1]
     ]
   )
 ];
@@ -81805,7 +81848,7 @@ var FAMILIES110 = [
 
 // src/ai-tutor/content/families/integratedscience_g8_d.js
 var M23 = (...s) => s.map((x4) => `M_G8_${x4}`);
-var STEP12 = "Which step is wrong?";
+var STEP13 = "Which step is wrong?";
 var FAMILIES111 = [
   ...T13(
     "dd",
@@ -81827,11 +81870,11 @@ var FAMILIES111 = [
       ["Wekesa says the salt soaked into the potato and made it soft. How would you explain it instead?", "Water left the potato", "He is right, salt went in|0", "The potato swelled|2", "The water was stirred|1"]
     ],
     [
-      ["Faith explains the dye demonstration. " + STEP12, "She dropped dye into still water.", "She did not stir it.", "She predicted it would stay as a drop because nothing stirred it.", "The particles spread on their own until the colour is even.", 1],
-      ["Kibet explains the potato in salt water. " + STEP12, "The strip went soft and shorter.", "This is osmosis.", "Salt moved into the potato and made it soft.", "Water moved out of the potato into the salty water.", 0],
-      ["Nekesa explains the raisin. " + STEP12, "A raisin is dried fruit.", "Its skin acts as a membrane.", "In plain water it shrinks.", "Water moves into it, so it swells.", 2],
-      ["Juma explains hot and cold water. " + STEP12, "Particles are always moving.", "Dye spreads by diffusion.", "It spreads faster in cold water.", "It spreads faster in hot water; particles move faster.", 3],
-      ["Rehema explains a fair test. " + STEP12, "She used strips of the same size.", "She used the same potato.", "The strip in salty water went soft because salt soaked in.", "It went soft because water left it by osmosis.", 0]
+      ["Faith explains the dye demonstration. " + STEP13, "She dropped dye into still water.", "She did not stir it.", "She predicted it would stay as a drop because nothing stirred it.", "The particles spread on their own until the colour is even.", 1],
+      ["Kibet explains the potato in salt water. " + STEP13, "The strip went soft and shorter.", "This is osmosis.", "Salt moved into the potato and made it soft.", "Water moved out of the potato into the salty water.", 0],
+      ["Nekesa explains the raisin. " + STEP13, "A raisin is dried fruit.", "Its skin acts as a membrane.", "In plain water it shrinks.", "Water moves into it, so it swells.", 2],
+      ["Juma explains hot and cold water. " + STEP13, "Particles are always moving.", "Dye spreads by diffusion.", "It spreads faster in cold water.", "It spreads faster in hot water; particles move faster.", 3],
+      ["Rehema explains a fair test. " + STEP13, "She used strips of the same size.", "She used the same potato.", "The strip in salty water went soft because salt soaked in.", "It went soft because water left it by osmosis.", 0]
     ]
   ),
   ...T13(
@@ -81854,11 +81897,11 @@ var FAMILIES111 = [
       ["Some boys tease a girl about her period. Who should she tell?", "A trusted adult such as a teacher", "No one, it must stay secret|3", "She should stay home instead|0", "Nobody, teasing is normal|2"]
     ],
     [
-      ["Halima explains her plan. " + STEP12, "She keeps a spare pad in her bag.", "She bathes every day.", "She changes her pad only once a day.", "Change it every four to six hours.", 1],
-      ["Nyokabi explains missing school. " + STEP12, "Her period started on Monday.", "She had cramps.", "So she stayed home for the whole week.", "Use a pad, rest if needed and keep going to school.", 0],
-      ["Zainabu explains severe pain. " + STEP12, "Some cramps are common.", "A warm drink and rest help.", "Pain that stops her walking is normal too.", "Severe pain or very heavy bleeding needs a health worker.", 2],
-      ["Joyce explains who to talk to. " + STEP12, "Periods are a normal part of growing up.", "She had questions.", "She decided she must never talk to any adult about it.", "Talk to a trusted adult: a parent, the nurse or a female teacher.", 3],
-      ["Rose explains staying clean. " + STEP12, "She uses a clean pad or cloth.", "She washes her hands after changing.", "She keeps one pad on all day because changing it is a bother.", "Change every four to six hours, or more often if heavy.", 1]
+      ["Halima explains her plan. " + STEP13, "She keeps a spare pad in her bag.", "She bathes every day.", "She changes her pad only once a day.", "Change it every four to six hours.", 1],
+      ["Nyokabi explains missing school. " + STEP13, "Her period started on Monday.", "She had cramps.", "So she stayed home for the whole week.", "Use a pad, rest if needed and keep going to school.", 0],
+      ["Zainabu explains severe pain. " + STEP13, "Some cramps are common.", "A warm drink and rest help.", "Pain that stops her walking is normal too.", "Severe pain or very heavy bleeding needs a health worker.", 2],
+      ["Joyce explains who to talk to. " + STEP13, "Periods are a normal part of growing up.", "She had questions.", "She decided she must never talk to any adult about it.", "Talk to a trusted adult: a parent, the nurse or a female teacher.", 3],
+      ["Rose explains staying clean. " + STEP13, "She uses a clean pad or cloth.", "She washes her hands after changing.", "She keeps one pad on all day because changing it is a bother.", "Change every four to six hours, or more often if heavy.", 1]
     ]
   )
 ];
@@ -83354,7 +83397,7 @@ var FAMILIES113 = [
 
 // src/ai-tutor/content/families/integratedscience_g9_c.js
 var M26 = (...s) => s.map((x4) => `M_IS9_${x4}`);
-var STEP13 = "Which step is wrong?";
+var STEP14 = "Which step is wrong?";
 var FAMILIES114 = [
   ...T14(
     "wpp",
@@ -83376,11 +83419,11 @@ var FAMILIES114 = [
       ["Kibet tests a liquid: it boils at 104 degrees at sea level. What does this show?", "It is not pure water", "It is pure; boiling varies|0", "It is ice|1", "It is pure if it tastes sweet|2"]
     ],
     [
-      ["Musa explains boiling. " + STEP13, "He heated pure water at sea level.", "It began to bubble steadily.", "He said water boils at any temperature as long as it bubbles.", "Pure water boils at a fixed 100 degrees Celsius at sea level.", 0],
-      ["Faith explains ice. " + STEP13, "Water freezes at 0 degrees Celsius.", "Ice is a solid.", "So ice is heavier than water and sinks.", "Water expands on freezing; ice is less dense and floats.", 1],
-      ["Peter explains pure water. " + STEP13, "Pure water has no smell.", "It has a density of about 1 g per cm3.", "It is slightly blue and sweet.", "Pure water is colourless and tasteless.", 2],
-      ["Nekesa explains dissolving. " + STEP13, "Sugar dissolves in water.", "Salt dissolves in water.", "Gases cannot dissolve in water.", "Water dissolves many substances, including oxygen.", 3],
-      ["Daudi explains testing purity. " + STEP13, "He checked the colour.", "He measured the boiling point at sea level.", "It boiled at 102 degrees, so he said it is pure.", "Pure water boils at 100; a different value shows impurity.", 0]
+      ["Musa explains boiling. " + STEP14, "He heated pure water at sea level.", "It began to bubble steadily.", "He said water boils at any temperature as long as it bubbles.", "Pure water boils at a fixed 100 degrees Celsius at sea level.", 0],
+      ["Faith explains ice. " + STEP14, "Water freezes at 0 degrees Celsius.", "Ice is a solid.", "So ice is heavier than water and sinks.", "Water expands on freezing; ice is less dense and floats.", 1],
+      ["Peter explains pure water. " + STEP14, "Pure water has no smell.", "It has a density of about 1 g per cm3.", "It is slightly blue and sweet.", "Pure water is colourless and tasteless.", 2],
+      ["Nekesa explains dissolving. " + STEP14, "Sugar dissolves in water.", "Salt dissolves in water.", "Gases cannot dissolve in water.", "Water dissolves many substances, including oxygen.", 3],
+      ["Daudi explains testing purity. " + STEP14, "He checked the colour.", "He measured the boiling point at sea level.", "It boiled at 102 degrees, so he said it is pure.", "Pure water boils at 100; a different value shows impurity.", 0]
     ]
   ),
   ...T14(
@@ -83403,11 +83446,11 @@ var FAMILIES114 = [
       ["An object stands beyond C of a concave mirror. Where is the image?", "Between F and C, inverted", "Behind the mirror, upright|2", "At the object, one ray only|0", "At infinity, parallel rays|1"]
     ],
     [
-      ["Grace explains her ray diagram. " + STEP13, "She drew the object in front of a concave mirror.", "She drew a ray from its top parallel to the axis.", "She marked the image where that one ray crossed the axis.", "Draw a second ray; the image is where the two rays meet.", 0],
-      ["Ochieng explains the parallel ray. " + STEP13, "The ray leaves the top of the object.", "It travels parallel to the principal axis.", "It reflects back parallel to the axis.", "It reflects through the principal focus F.", 1],
-      ["Lucy explains a convex mirror. " + STEP13, "Convex mirrors curve outwards.", "Rays spread out after reflection.", "So the image is real, in front of the mirror.", "The image is virtual, behind the mirror.", 2],
-      ["Hassan explains a close object. " + STEP13, "The object is between F and the concave mirror.", "The reflected rays spread out.", "The image is inverted and smaller.", "The image is upright, larger and virtual.", 3],
-      ["Moraa explains the ray through C. " + STEP13, "She drew a ray through C.", "It came back on itself.", "She used it alone to mark the image.", "Two rays are needed; the image is where they meet.", 0]
+      ["Grace explains her ray diagram. " + STEP14, "She drew the object in front of a concave mirror.", "She drew a ray from its top parallel to the axis.", "She marked the image where that one ray crossed the axis.", "Draw a second ray; the image is where the two rays meet.", 0],
+      ["Ochieng explains the parallel ray. " + STEP14, "The ray leaves the top of the object.", "It travels parallel to the principal axis.", "It reflects back parallel to the axis.", "It reflects through the principal focus F.", 1],
+      ["Lucy explains a convex mirror. " + STEP14, "Convex mirrors curve outwards.", "Rays spread out after reflection.", "So the image is real, in front of the mirror.", "The image is virtual, behind the mirror.", 2],
+      ["Hassan explains a close object. " + STEP14, "The object is between F and the concave mirror.", "The reflected rays spread out.", "The image is inverted and smaller.", "The image is upright, larger and virtual.", 3],
+      ["Moraa explains the ray through C. " + STEP14, "She drew a ray through C.", "It came back on itself.", "She used it alone to mark the image.", "Two rays are needed; the image is where they meet.", 0]
     ]
   )
 ];
@@ -117755,7 +117798,7 @@ var FAMILIES159 = [
 
 // src/ai-tutor/content/families/pretechnical_g7_d.js
 var M27 = (...s) => s.map((x4) => `M_PT7_${x4}`);
-var STEP14 = "Which step is wrong?";
+var STEP15 = "Which step is wrong?";
 var FAMILIES160 = [
   ...T15(
     "cu",
@@ -117777,11 +117820,11 @@ var FAMILIES160 = [
       ["Baraka has finished his work. Which order is right?", "Save, close, Shut down, then socket", "Socket off, then save|0", "Close without saving, then Shut down|1", "Shut down, then name the file|2"]
     ],
     [
-      ["Achieng explains how she finished her work. " + STEP14, "She saved her file.", "She closed the program.", "She switched the computer off at the wall socket.", "Choose Shut down first; switch off at the socket only after.", 0],
-      ["Juma explains how he keeps his work. " + STEP14, "He typed his list of tools.", "He checked the spelling.", "He closed the program, sure that the work was kept automatically.", "Save before closing, or the work may be lost.", 1],
-      ["Faith explains saving. " + STEP14, "She clicked Save.", "The computer suggested the name Document1.", "She kept Document1 and the folder it offered.", "Give the file a clear name and choose the folder.", 2],
-      ["Kamau explains opening a program. " + STEP14, "He found the icon on the desktop.", "He pointed the mouse at it.", "He clicked it once and waited for it to open.", "Double-click the icon, or click once and press Enter.", 3],
-      ["Nekesa explains starting up. " + STEP14, "She switched on at the socket and the computer.", "She logged in.", "She opened the program by clicking the icon once.", "Double-click to open the program.", 3]
+      ["Achieng explains how she finished her work. " + STEP15, "She saved her file.", "She closed the program.", "She switched the computer off at the wall socket.", "Choose Shut down first; switch off at the socket only after.", 0],
+      ["Juma explains how he keeps his work. " + STEP15, "He typed his list of tools.", "He checked the spelling.", "He closed the program, sure that the work was kept automatically.", "Save before closing, or the work may be lost.", 1],
+      ["Faith explains saving. " + STEP15, "She clicked Save.", "The computer suggested the name Document1.", "She kept Document1 and the folder it offered.", "Give the file a clear name and choose the folder.", 2],
+      ["Kamau explains opening a program. " + STEP15, "He found the icon on the desktop.", "He pointed the mouse at it.", "He clicked it once and waited for it to open.", "Double-click the icon, or click once and press Enter.", 3],
+      ["Nekesa explains starting up. " + STEP15, "She switched on at the socket and the computer.", "She logged in.", "She opened the program by clicking the icon once.", "Double-click to open the program.", 3]
     ]
   ),
   ...T15(
@@ -117804,11 +117847,11 @@ var FAMILIES160 = [
       ["A teacher marks a title that is all capitals, single strokes and even height. Which rule does it still need?", "Wider gaps between words", "Joined-up letters|0", "Small letters after the first|1", "No guide lines|2"]
     ],
     [
-      ["Wairimu explains how she printed her title. " + STEP14, "She drew two faint guide lines.", "She made the letters upright.", "She joined the letters up neatly like handwriting.", "Letters are separate plain capitals.", 0],
-      ["Kioko explains his notes. " + STEP14, "He kept all letters the same height.", "He used single strokes.", "He started each word with a capital and used small letters after it.", "All the letters in a note are capitals.", 1],
-      ["Nduta explains her lettering. " + STEP14, "She used plain capitals.", "She kept the letters upright.", "She skipped guide lines because she writes carefully.", "Draw faint guide lines so the height stays even.", 2],
-      ["Hassan explains spacing. " + STEP14, "His capitals are single strokes.", "His letters sit between the guide lines.", "He left the same small gap between words as between letters.", "Leave a wider gap between words.", 3],
-      ["Joy explains her title block. " + STEP14, "She printed NAME and DATE in capitals.", "She drew guide lines first.", "She wrote her own name in joined-up writing.", "Every note on the drawing is printed in capitals.", 0]
+      ["Wairimu explains how she printed her title. " + STEP15, "She drew two faint guide lines.", "She made the letters upright.", "She joined the letters up neatly like handwriting.", "Letters are separate plain capitals.", 0],
+      ["Kioko explains his notes. " + STEP15, "He kept all letters the same height.", "He used single strokes.", "He started each word with a capital and used small letters after it.", "All the letters in a note are capitals.", 1],
+      ["Nduta explains her lettering. " + STEP15, "She used plain capitals.", "She kept the letters upright.", "She skipped guide lines because she writes carefully.", "Draw faint guide lines so the height stays even.", 2],
+      ["Hassan explains spacing. " + STEP15, "His capitals are single strokes.", "His letters sit between the guide lines.", "He left the same small gap between words as between letters.", "Leave a wider gap between words.", 3],
+      ["Joy explains her title block. " + STEP15, "She printed NAME and DATE in capitals.", "She drew guide lines first.", "She wrote her own name in joined-up writing.", "Every note on the drawing is printed in capitals.", 0]
     ]
   ),
   ...T15(
@@ -117831,11 +117874,11 @@ var FAMILIES160 = [
       ["Brian must mark the centre of a square plate. What order is right?", "Measure, scribe two lines, then punch", "Punch, then measure|3", "Scribe with the stock floating|2", "Measure from the rule end, then punch|0"]
     ],
     [
-      ["Atieno explains how she measured. " + STEP14, "She laid the rule flat on the work.", "She looked straight down at the mark.", "She started from the end of the rule, not the 0 mark.", "Start at the 0 mark; some rules have a margin.", 0],
-      ["Kimani explains reading the scale. " + STEP14, "He started at the 0 mark.", "He held the rule still.", "He read the mark from the side, at an angle.", "Read with your eye straight above the mark.", 1],
-      ["Rehema explains marking a line square. " + STEP14, "She chose the straight face edge.", "She scribed along the blade.", "She let the stock rest anywhere on the board.", "Hold the stock firmly against the face edge.", 2],
-      ["Ouma explains marking a hole centre. " + STEP14, "He measured from the edges.", "He then scribed the lines.", "Before scribing he dot-punched where the centre looked right.", "Punch only where two scribed lines cross.", 3],
-      ["Mercy explains scribing. " + STEP14, "She held the try-square stock on the face edge.", "She scribed away from her body.", "She measured her mark from the worn end of the rule.", "Measure from the 0 mark.", 0]
+      ["Atieno explains how she measured. " + STEP15, "She laid the rule flat on the work.", "She looked straight down at the mark.", "She started from the end of the rule, not the 0 mark.", "Start at the 0 mark; some rules have a margin.", 0],
+      ["Kimani explains reading the scale. " + STEP15, "He started at the 0 mark.", "He held the rule still.", "He read the mark from the side, at an angle.", "Read with your eye straight above the mark.", 1],
+      ["Rehema explains marking a line square. " + STEP15, "She chose the straight face edge.", "She scribed along the blade.", "She let the stock rest anywhere on the board.", "Hold the stock firmly against the face edge.", 2],
+      ["Ouma explains marking a hole centre. " + STEP15, "He measured from the edges.", "He then scribed the lines.", "Before scribing he dot-punched where the centre looked right.", "Punch only where two scribed lines cross.", 3],
+      ["Mercy explains scribing. " + STEP15, "She held the try-square stock on the face edge.", "She scribed away from her body.", "She measured her mark from the worn end of the rule.", "Measure from the 0 mark.", 0]
     ]
   )
 ];
@@ -119367,7 +119410,7 @@ var FAMILIES162 = [
 
 // src/ai-tutor/content/families/pretechnical_g8_c.js
 var M30 = (...s) => s.map((x4) => `M_PT8_${x4}`);
-var STEP15 = "Which step is wrong?";
+var STEP16 = "Which step is wrong?";
 var FAMILIES163 = [
   ...T16(
     "fe",
@@ -119389,11 +119432,11 @@ var FAMILIES163 = [
       ["Smoke is pouring from the dormitory. Otieno wants to fight it alone with a bucket. What should he do first?", "Raise the alarm and get people out", "Fight it alone first with the bucket|4", "Aim at the smoke|2", "Pour water on the sockets|1"]
     ],
     [
-      ["Faith explains a kitchen fire. " + STEP15, "The oil in the pan caught fire.", "She turned off the gas.", "She poured water on the pan to cool it.", "Never pour water on burning oil; cover the pan.", 0],
-      ["Brian explains an electrical fire. " + STEP15, "A socket in the office started burning.", "He called the teacher.", "He threw water on it while the power was on.", "Switch off the power first, then use CO2 or dry powder.", 1],
-      ["Nekesa explains using an extinguisher. " + STEP15, "She pulled the pin.", "She stood a safe distance away.", "She aimed at the tops of the flames.", "Aim at the base, sweeping from side to side.", 2],
-      ["Juma explains what to do if clothes burn. " + STEP15, "Fire needs air to keep burning.", "Running feeds it more air.", "So the person should run to find water.", "Stop, drop and roll to smother it.", 3],
-      ["Wairimu explains a fire drill. " + STEP15, "She saw smoke in the library.", "The fire was growing.", "She fought it alone before telling anyone.", "Raise the alarm and get everyone out first.", 4]
+      ["Faith explains a kitchen fire. " + STEP16, "The oil in the pan caught fire.", "She turned off the gas.", "She poured water on the pan to cool it.", "Never pour water on burning oil; cover the pan.", 0],
+      ["Brian explains an electrical fire. " + STEP16, "A socket in the office started burning.", "He called the teacher.", "He threw water on it while the power was on.", "Switch off the power first, then use CO2 or dry powder.", 1],
+      ["Nekesa explains using an extinguisher. " + STEP16, "She pulled the pin.", "She stood a safe distance away.", "She aimed at the tops of the flames.", "Aim at the base, sweeping from side to side.", 2],
+      ["Juma explains what to do if clothes burn. " + STEP16, "Fire needs air to keep burning.", "Running feeds it more air.", "So the person should run to find water.", "Stop, drop and roll to smother it.", 3],
+      ["Wairimu explains a fire drill. " + STEP16, "She saw smoke in the library.", "The fire was growing.", "She fought it alone before telling anyone.", "Raise the alarm and get everyone out first.", 4]
     ]
   ),
   ...T16(
@@ -119416,11 +119459,11 @@ var FAMILIES163 = [
       ["A sign is a 40 mm wide slot with semicircular ends. Where are the centres of the ends?", "On the centre line, radius 20 mm", "On the edge, radius 40 mm|2", "Anywhere, radius 80 mm|2", "Found with a protractor only|3"]
     ],
     [
-      ["Kioko explains his hexagon. " + STEP15, "He drew a circle of radius 35 mm.", "He kept the compass at the same setting.", "He stepped round the circle with the diameter, 70 mm.", "Step off with the radius, 35 mm.", 0],
-      ["Halima explains bisecting a line. " + STEP15, "She drew line AB.", "She drew arcs from A and from B.", "She set the compass to less than half of AB.", "Set it to more than half of AB so the arcs cross.", 1],
-      ["Peter explains drawing a slot. " + STEP15, "The slot is 24 mm wide.", "He marked the centres on the centre line.", "He set the compass to 24 mm for the ends.", "The radius is half the width, 12 mm.", 2],
-      ["Mumbi explains a 60 degree angle. " + STEP15, "She drew a line and marked a point.", "She drew an arc from the point.", "She then said she needed a protractor to finish.", "Arc again with the same radius from where it cuts; join to the crossing.", 3],
-      ["Ouma explains a 90 degree angle. " + STEP15, "He bisected a straight line.", "He used arcs from both ends.", "He set the compass to less than half the line.", "The setting must be more than half the line.", 1]
+      ["Kioko explains his hexagon. " + STEP16, "He drew a circle of radius 35 mm.", "He kept the compass at the same setting.", "He stepped round the circle with the diameter, 70 mm.", "Step off with the radius, 35 mm.", 0],
+      ["Halima explains bisecting a line. " + STEP16, "She drew line AB.", "She drew arcs from A and from B.", "She set the compass to less than half of AB.", "Set it to more than half of AB so the arcs cross.", 1],
+      ["Peter explains drawing a slot. " + STEP16, "The slot is 24 mm wide.", "He marked the centres on the centre line.", "He set the compass to 24 mm for the ends.", "The radius is half the width, 12 mm.", 2],
+      ["Mumbi explains a 60 degree angle. " + STEP16, "She drew a line and marked a point.", "She drew an arc from the point.", "She then said she needed a protractor to finish.", "Arc again with the same radius from where it cuts; join to the crossing.", 3],
+      ["Ouma explains a 90 degree angle. " + STEP16, "He bisected a straight line.", "He used arcs from both ends.", "He set the compass to less than half the line.", "The setting must be more than half the line.", 1]
     ]
   ),
   ...T16(
@@ -119443,11 +119486,11 @@ var FAMILIES163 = [
       ["Amina draws a 1.5 m gate at 1:25 and her line is 6 mm long. What should it be?", "60 mm", "37,500 mm|1", "0.06 mm|0", "6 mm|0"]
     ],
     [
-      ["Kimani works out a 5 m wall at 1:50. " + STEP15, "5 m is 5,000 mm.", "This is a reduction, so he divides.", "5,000 x 50 = 250,000 mm.", "Divide: 5,000 / 50 = 100 mm.", 1],
-      ["Rose works out a 9 m fence at 1:100. " + STEP15, "The scale 1:100 is a reduction.", "She divides by 100.", "9 / 100 = 0.09 mm.", "Change to millimetres first: 9,000 / 100 = 90 mm.", 0],
-      ["Daudi works out a 20 mm nut at 2:1. " + STEP15, "2:1 is an enlargement.", "The real size is 20 mm.", "20 / 2 = 10 mm.", "Multiply for an enlargement: 20 x 2 = 40 mm.", 2],
-      ["Lucy chooses a scale for a 7 m room on A4. " + STEP15, "A4 is about 297 mm long.", "7 m is 7,000 mm.", "At 1:10 the room is 700 mm, so 1:10 fits.", "700 mm is bigger than the sheet; use 1:50 (140 mm).", 3],
-      ["Salim works out a 2.4 m door at 1:20. " + STEP15, "2.4 m is 2,400 mm.", "1:20 is a reduction.", "2,400 x 20 = 48,000 mm.", "Divide: 2,400 / 20 = 120 mm.", 1]
+      ["Kimani works out a 5 m wall at 1:50. " + STEP16, "5 m is 5,000 mm.", "This is a reduction, so he divides.", "5,000 x 50 = 250,000 mm.", "Divide: 5,000 / 50 = 100 mm.", 1],
+      ["Rose works out a 9 m fence at 1:100. " + STEP16, "The scale 1:100 is a reduction.", "She divides by 100.", "9 / 100 = 0.09 mm.", "Change to millimetres first: 9,000 / 100 = 90 mm.", 0],
+      ["Daudi works out a 20 mm nut at 2:1. " + STEP16, "2:1 is an enlargement.", "The real size is 20 mm.", "20 / 2 = 10 mm.", "Multiply for an enlargement: 20 x 2 = 40 mm.", 2],
+      ["Lucy chooses a scale for a 7 m room on A4. " + STEP16, "A4 is about 297 mm long.", "7 m is 7,000 mm.", "At 1:10 the room is 700 mm, so 1:10 fits.", "700 mm is bigger than the sheet; use 1:50 (140 mm).", 3],
+      ["Salim works out a 2.4 m door at 1:20. " + STEP16, "2.4 m is 2,400 mm.", "1:20 is a reduction.", "2,400 x 20 = 48,000 mm.", "Divide: 2,400 / 20 = 120 mm.", 1]
     ]
   ),
   ...T16(
@@ -119470,11 +119513,11 @@ var FAMILIES163 = [
       ["A traffic light program should show red, then green. Its blocks show green first. What should Hassan do?", "Swap the blocks so red is first", "Leave them, order does not matter|0", "Remove the event block|2", "Put both in a repeat 1|1"]
     ],
     [
-      ["Atieno explains her square program. " + STEP15, 'She started with "when green flag clicked".', "She used repeat 4 with move 100 and turn 90.", "The repeat block runs its blocks only once, so it draws one side.", "Repeat 4 runs them four times and draws a square.", 1],
-      ["Kiprop explains his door program. " + STEP15, "The robot must walk to the door, then open it.", 'He put "open door" above "walk to door".', "The order of blocks does not matter, so it works.", "Blocks run top to bottom; walk to the door first.", 0],
-      ["Grace explains starting a program. " + STEP15, "She built a stack of move blocks.", "She left out the event block.", "When she clicked the flag, the stack ran.", "A stack needs an event block on top to run.", 2],
-      ["Ochieng explains an if-block. " + STEP15, "The block says if touching edge then turn.", "The sprite was in the middle.", "The sprite turned anyway, because if-blocks always run.", "The blocks inside run only when the condition is true.", 3],
-      ["Joy explains a triangle. " + STEP15, "She used the green flag event.", "She used repeat 3 with move and turn 120.", "She expected one straight line, since repeat runs once.", "Repeat 3 runs three times and draws a triangle.", 1]
+      ["Atieno explains her square program. " + STEP16, 'She started with "when green flag clicked".', "She used repeat 4 with move 100 and turn 90.", "The repeat block runs its blocks only once, so it draws one side.", "Repeat 4 runs them four times and draws a square.", 1],
+      ["Kiprop explains his door program. " + STEP16, "The robot must walk to the door, then open it.", 'He put "open door" above "walk to door".', "The order of blocks does not matter, so it works.", "Blocks run top to bottom; walk to the door first.", 0],
+      ["Grace explains starting a program. " + STEP16, "She built a stack of move blocks.", "She left out the event block.", "When she clicked the flag, the stack ran.", "A stack needs an event block on top to run.", 2],
+      ["Ochieng explains an if-block. " + STEP16, "The block says if touching edge then turn.", "The sprite was in the middle.", "The sprite turned anyway, because if-blocks always run.", "The blocks inside run only when the condition is true.", 3],
+      ["Joy explains a triangle. " + STEP16, "She used the green flag event.", "She used repeat 3 with move and turn 120.", "She expected one straight line, since repeat runs once.", "Repeat 3 runs three times and draws a triangle.", 1]
     ]
   ),
   ...T16(
@@ -119497,11 +119540,11 @@ var FAMILIES163 = [
       ["Odhiambo walks to the bench with a chisel in his shirt pocket, blade up. What should he do?", "Carry it in his hand, edge down", "Keep it in his pocket|4", "Hold it edge up|4", "Cut towards his body|0"]
     ],
     [
-      ["Achieng explains chiselling. " + STEP15, "She clamped the wood in the vice.", "She kept both hands behind the edge.", "She pushed the chisel towards her body for control.", "Cut away from the body.", 0],
-      ["Ali explains sawing a small piece. " + STEP15, "He marked the cutting line.", "He chose a tenon saw.", "He held the piece in one hand while sawing with the other.", "Clamp it in a vice or with a G-clamp.", 1],
-      ["Nduta explains fitting a hacksaw blade. " + STEP15, "She loosened the wing nut.", "She put the blade on the pins.", "She set the teeth pointing towards the handle.", "Teeth point away from the handle.", 2],
-      ["Barasa explains starting a cut. " + STEP15, "He put the saw on the line.", "He held the work firmly.", "He pressed hard with fast short strokes.", "Start with light strokes, then long steady strokes.", 3],
-      ["Shiru explains moving with tools. " + STEP15, "She finished her cut.", "She took the chisel to the rack.", "She carried it in her pocket with the blade up.", "Carry it in the hand by the side, edge down.", 4]
+      ["Achieng explains chiselling. " + STEP16, "She clamped the wood in the vice.", "She kept both hands behind the edge.", "She pushed the chisel towards her body for control.", "Cut away from the body.", 0],
+      ["Ali explains sawing a small piece. " + STEP16, "He marked the cutting line.", "He chose a tenon saw.", "He held the piece in one hand while sawing with the other.", "Clamp it in a vice or with a G-clamp.", 1],
+      ["Nduta explains fitting a hacksaw blade. " + STEP16, "She loosened the wing nut.", "She put the blade on the pins.", "She set the teeth pointing towards the handle.", "Teeth point away from the handle.", 2],
+      ["Barasa explains starting a cut. " + STEP16, "He put the saw on the line.", "He held the work firmly.", "He pressed hard with fast short strokes.", "Start with light strokes, then long steady strokes.", 3],
+      ["Shiru explains moving with tools. " + STEP16, "She finished her cut.", "She took the chisel to the rack.", "She carried it in her pocket with the blade up.", "Carry it in the hand by the side, edge down.", 4]
     ]
   ),
   ...T16(
@@ -119524,11 +119567,11 @@ var FAMILIES163 = [
       ["A tailor sold clothes for 25,000. The cloth cost 14,000 and rent was 5,000. What is the net profit?", "6,000 shillings", "25,000 shillings|0", "11,000 shillings|1", "44,000 shillings|0"]
     ],
     [
-      ["Otieno works out his profit. " + STEP15, "His sales were 12,000 shillings.", "His goods cost 7,000 and expenses were 2,000.", "So his profit is 12,000, the total sales.", "Net profit = 12,000 - 7,000 - 2,000 = 3,000.", 0],
-      ["Wambui works out her net profit. " + STEP15, "Sales were 18,000 and goods cost 10,000.", "Gross profit is 8,000.", "So her net profit is also 8,000.", "Take away the expenses from gross profit to get net profit.", 1],
-      ["Kibet works out his capital. " + STEP15, "His assets are 45,000 shillings.", "His liabilities are 15,000 shillings.", "Capital = 45,000 + 15,000 = 60,000.", "Capital = assets - liabilities = 30,000.", 2],
-      ["Nekesa works out her closing cash. " + STEP15, "Opening cash was 3,000.", "She received 6,000 and paid out 4,000.", "Closing cash = 3,000 + 6,000 + 4,000 = 13,000.", "Take away money paid out: 3,000 + 6,000 - 4,000 = 5,000.", 3],
-      ["Peter checks a statement. " + STEP15, "Gross profit = sales - cost of goods.", "Net profit = gross profit - expenses.", "Capital = assets + liabilities.", "Capital = assets - liabilities.", 2]
+      ["Otieno works out his profit. " + STEP16, "His sales were 12,000 shillings.", "His goods cost 7,000 and expenses were 2,000.", "So his profit is 12,000, the total sales.", "Net profit = 12,000 - 7,000 - 2,000 = 3,000.", 0],
+      ["Wambui works out her net profit. " + STEP16, "Sales were 18,000 and goods cost 10,000.", "Gross profit is 8,000.", "So her net profit is also 8,000.", "Take away the expenses from gross profit to get net profit.", 1],
+      ["Kibet works out his capital. " + STEP16, "His assets are 45,000 shillings.", "His liabilities are 15,000 shillings.", "Capital = 45,000 + 15,000 = 60,000.", "Capital = assets - liabilities = 30,000.", 2],
+      ["Nekesa works out her closing cash. " + STEP16, "Opening cash was 3,000.", "She received 6,000 and paid out 4,000.", "Closing cash = 3,000 + 6,000 + 4,000 = 13,000.", "Take away money paid out: 3,000 + 6,000 - 4,000 = 5,000.", 3],
+      ["Peter checks a statement. " + STEP16, "Gross profit = sales - cost of goods.", "Net profit = gross profit - expenses.", "Capital = assets + liabilities.", "Capital = assets - liabilities.", 2]
     ]
   ),
   ...T16(
@@ -119551,11 +119594,11 @@ var FAMILIES163 = [
       ["Halima's budget shows income 2,000 and spending 2,600. Which is a good fix?", "Drop some wants from the list", "Call it balanced|0", "Stop planned saving only|2", "Add a new want|1"]
     ],
     [
-      ["Kamau checks his budget. " + STEP15, "His income is 1,500 shillings.", "His spending totals 1,800.", "So his budget is balanced.", "Spending is more than income: a deficit of 300.", 0],
-      ["Njeri plans her spending. " + STEP15, "She listed her income first.", "She listed her items.", "She put a new bag before her bus fare.", "Plan needs, such as bus fare, before wants.", 1],
-      ["Omar plans saving. " + STEP15, "He wants to save for a bicycle.", "He made a budget.", "He will save only what is left at the end.", "Put saving in at the start, as a planned item.", 2],
-      ["Lilian works out her balance. " + STEP15, "Income is 3,000 and spending 2,400.", "Balance = 3,000 - 2,400 = 600.", "The 600 is a loss.", "Money left over is a surplus, which can be saved.", 3],
-      ["Daniel fixes a deficit. " + STEP15, "His spending is more than his income.", "He looks at his list of wants.", "He decides to call the budget balanced instead.", "A deficit is fixed by cutting wants or raising income.", 0]
+      ["Kamau checks his budget. " + STEP16, "His income is 1,500 shillings.", "His spending totals 1,800.", "So his budget is balanced.", "Spending is more than income: a deficit of 300.", 0],
+      ["Njeri plans her spending. " + STEP16, "She listed her income first.", "She listed her items.", "She put a new bag before her bus fare.", "Plan needs, such as bus fare, before wants.", 1],
+      ["Omar plans saving. " + STEP16, "He wants to save for a bicycle.", "He made a budget.", "He will save only what is left at the end.", "Put saving in at the start, as a planned item.", 2],
+      ["Lilian works out her balance. " + STEP16, "Income is 3,000 and spending 2,400.", "Balance = 3,000 - 2,400 = 600.", "The 600 is a loss.", "Money left over is a surplus, which can be saved.", 3],
+      ["Daniel fixes a deficit. " + STEP16, "His spending is more than his income.", "He looks at his list of wants.", "He decides to call the budget balanced instead.", "A deficit is fixed by cutting wants or raising income.", 0]
     ]
   )
 ];
@@ -120989,7 +121032,7 @@ var FAMILIES165 = [
 
 // src/ai-tutor/content/families/pretechnical_g9_c.js
 var M33 = (...s) => s.map((x4) => `M_PT9_${x4}`);
-var STEP16 = "Which step is wrong?";
+var STEP17 = "Which step is wrong?";
 var FAMILIES166 = [
   ...T17(
     "pr",
@@ -121011,11 +121054,11 @@ var FAMILIES166 = [
       ["A ladder is too short, so Juma stands it on a pile of bricks. What should he do?", "Use a longer ladder on firm ground", "Add more bricks|4", "Stand on the top step|2", "Stand it nearly upright|0"]
     ],
     [
-      ["Kamau explains setting up a ladder. " + STEP16, "He chose firm, level ground.", "A helper held the foot.", "He stood it as close to the wall as possible.", "About 1 out for every 4 up.", 0],
-      ["Achieng explains painting a wall. " + STEP16, "She kept the ladder footed.", "She kept three points of contact.", "When she could not reach, she leaned out to the side.", "Climb down and move the ladder.", 1],
-      ["Musa explains using a step ladder. " + STEP16, "He opened it fully.", "He locked the spreaders.", "He stood on the top step to reach higher.", "Do not stand on the top steps; get a taller ladder.", 2],
-      ["Nekesa explains climbing. " + STEP16, "She checked the rungs.", "She faced the ladder.", "She held her tools in both hands as she climbed.", "Carry tools in a belt or bag; keep three points of contact.", 3],
-      ["Peter explains a scaffold job. " + STEP16, "The scaffold had guard rails.", "It had toe boards.", "He put the ladder on a box to reach the scaffold.", "Stand it on firm, level ground.", 4]
+      ["Kamau explains setting up a ladder. " + STEP17, "He chose firm, level ground.", "A helper held the foot.", "He stood it as close to the wall as possible.", "About 1 out for every 4 up.", 0],
+      ["Achieng explains painting a wall. " + STEP17, "She kept the ladder footed.", "She kept three points of contact.", "When she could not reach, she leaned out to the side.", "Climb down and move the ladder.", 1],
+      ["Musa explains using a step ladder. " + STEP17, "He opened it fully.", "He locked the spreaders.", "He stood on the top step to reach higher.", "Do not stand on the top steps; get a taller ladder.", 2],
+      ["Nekesa explains climbing. " + STEP17, "She checked the rungs.", "She faced the ladder.", "She held her tools in both hands as she climbed.", "Carry tools in a belt or bag; keep three points of contact.", 3],
+      ["Peter explains a scaffold job. " + STEP17, "The scaffold had guard rails.", "It had toe boards.", "He put the ladder on a box to reach the scaffold.", "Stand it on firm, level ground.", 4]
     ]
   ),
   ...T17(
@@ -121038,11 +121081,11 @@ var FAMILIES166 = [
       ["A cylinder lies on its side. Which way is it turned for an oblique drawing?", "With its round end at the front", "With its curved side at the front|0", "Any way, it does not matter|0", "With its depth lines first|2"]
     ],
     [
-      ["Kioko explains his oblique sketch. " + STEP16, "He drew the front face true shape.", "He drew the depth lines at 45 degrees.", "He put the face with the hole on the side.", "Put the face with the circle at the front.", 0],
-      ["Halima explains cabinet oblique. " + STEP16, "The block is 40 mm deep.", "She drew the front face first.", "She drew the depth lines 40 mm long.", "Cabinet uses half depth: 20 mm.", 1],
-      ["Brian explains the order. " + STEP16, "He chose the face with the most detail.", "He planned to put it at the front.", "He started with the receding lines.", "Start with the front face, true shape.", 2],
-      ["Grace explains receding lines. " + STEP16, "She drew the front face.", "She drew lines back from each corner.", "She made them meet at one point in the distance.", "Receding lines are parallel, all at 45 degrees.", 3],
-      ["Otieno explains a shaped block. " + STEP16, "He drew the L-shaped front face true shape.", "He drew parallel lines at 45 degrees.", "For cabinet he drew the full 60 mm depth.", "Cabinet depth is half: 30 mm.", 1]
+      ["Kioko explains his oblique sketch. " + STEP17, "He drew the front face true shape.", "He drew the depth lines at 45 degrees.", "He put the face with the hole on the side.", "Put the face with the circle at the front.", 0],
+      ["Halima explains cabinet oblique. " + STEP17, "The block is 40 mm deep.", "She drew the front face first.", "She drew the depth lines 40 mm long.", "Cabinet uses half depth: 20 mm.", 1],
+      ["Brian explains the order. " + STEP17, "He chose the face with the most detail.", "He planned to put it at the front.", "He started with the receding lines.", "Start with the front face, true shape.", 2],
+      ["Grace explains receding lines. " + STEP17, "She drew the front face.", "She drew lines back from each corner.", "She made them meet at one point in the distance.", "Receding lines are parallel, all at 45 degrees.", 3],
+      ["Otieno explains a shaped block. " + STEP17, "He drew the L-shaped front face true shape.", "He drew parallel lines at 45 degrees.", "For cabinet he drew the full 60 mm depth.", "Cabinet depth is half: 30 mm.", 1]
     ],
     ["c", "b", "c"]
   ),
@@ -121066,11 +121109,11 @@ var FAMILIES166 = [
       ["A class builds an app to count library books. Which plan is right?", "Plan, use a variable, reset, test", "Drag blocks, then test it only once|0", "No variable, no reset|1", "Never reset the count|2"]
     ],
     [
-      ["Musa explains building his app. " + STEP16, "He wanted an app to quiz his sister on times tables.", "He opened the visual programming tool.", "He dragged blocks until something worked, with no plan.", "State the problem and plan the steps first.", 0],
-      ["Achieng explains her score. " + STEP16, "Her quiz asks ten questions.", "Each right answer should add 1.", "The app remembers the score without a variable.", "Make a variable called score and change it by 1.", 1],
-      ["Kevin explains starting his game. " + STEP16, "He made a score variable.", "It goes up by 1 for each catch.", "He never sets it to 0, so scores add up between games.", "Set score to 0 when the green flag is clicked.", 2],
-      ["Lucy explains testing. " + STEP16, "Her app checks a PIN.", "She tried the right PIN and it worked.", "So she stopped testing.", "Also try wrong PINs and unusual inputs.", 3],
-      ["Hassan explains his timer app. " + STEP16, "He planned the steps.", "He used a variable for time.", "He did not reset the time at the start of each run.", "Set the variable to its start value at the green flag.", 2]
+      ["Musa explains building his app. " + STEP17, "He wanted an app to quiz his sister on times tables.", "He opened the visual programming tool.", "He dragged blocks until something worked, with no plan.", "State the problem and plan the steps first.", 0],
+      ["Achieng explains her score. " + STEP17, "Her quiz asks ten questions.", "Each right answer should add 1.", "The app remembers the score without a variable.", "Make a variable called score and change it by 1.", 1],
+      ["Kevin explains starting his game. " + STEP17, "He made a score variable.", "It goes up by 1 for each catch.", "He never sets it to 0, so scores add up between games.", "Set score to 0 when the green flag is clicked.", 2],
+      ["Lucy explains testing. " + STEP17, "Her app checks a PIN.", "She tried the right PIN and it worked.", "So she stopped testing.", "Also try wrong PINs and unusual inputs.", 3],
+      ["Hassan explains his timer app. " + STEP17, "He planned the steps.", "He used a variable for time.", "He did not reset the time at the start of each run.", "Set the variable to its start value at the green flag.", 2]
     ]
   ),
   ...T17(
@@ -121093,11 +121136,11 @@ var FAMILIES166 = [
       ["A class is filing the edges of finished picture frames. Which set-up is right?", "Low in the vice with soft packing", "High in bare steel jaws|0", "Held by hand only|2", "One end in the vice, unsupported|3"]
     ],
     [
-      ["Wekesa explains filing. " + STEP16, "He chose the right file.", "He tightened the vice firmly.", "He left most of the piece sticking up above the jaws.", "Hold the work low so it does not vibrate.", 0],
-      ["Nyambura explains holding a finished piece. " + STEP16, "The piece was sanded and varnished.", "She needed to trim one end.", "She tightened it straight in the steel jaws.", "Put soft packing between the jaws and the work.", 1],
-      ["Ochieng explains drilling. " + STEP16, "He marked and punched the hole.", "He chose the drill bit.", "He held the plate by hand while drilling.", "Clamp it in a machine vice or to the table.", 2],
-      ["Rehema explains sawing a long piece. " + STEP16, "She marked the cut.", "She held one end in the vice.", "She left the far end unsupported.", "Support the far end with a stop, clamp or helper.", 3],
-      ["Kimani explains a set-up. " + STEP16, "He used soft jaws.", "He clamped the work low.", "He held a small part by hand for drilling.", "Clamp small parts for drilling.", 2]
+      ["Wekesa explains filing. " + STEP17, "He chose the right file.", "He tightened the vice firmly.", "He left most of the piece sticking up above the jaws.", "Hold the work low so it does not vibrate.", 0],
+      ["Nyambura explains holding a finished piece. " + STEP17, "The piece was sanded and varnished.", "She needed to trim one end.", "She tightened it straight in the steel jaws.", "Put soft packing between the jaws and the work.", 1],
+      ["Ochieng explains drilling. " + STEP17, "He marked and punched the hole.", "He chose the drill bit.", "He held the plate by hand while drilling.", "Clamp it in a machine vice or to the table.", 2],
+      ["Rehema explains sawing a long piece. " + STEP17, "She marked the cut.", "She held one end in the vice.", "She left the far end unsupported.", "Support the far end with a stop, clamp or helper.", 3],
+      ["Kimani explains a set-up. " + STEP17, "He used soft jaws.", "He clamped the work low.", "He held a small part by hand for drilling.", "Clamp small parts for drilling.", 2]
     ]
   ),
   ...T17(
@@ -121120,11 +121163,11 @@ var FAMILIES166 = [
       ["Wanjala pushes the spanner away from himself on a stuck nut. It suddenly gives and he falls forward. What is safer?", "Pull it towards you, standing steady", "Push it away harder next time|4", "Use a bigger spanner|2", "Hold the hammer near the head|0"]
     ],
     [
-      ["Zawadi explains nailing. " + STEP16, "She marked where the nail goes.", "She started it with light taps.", "She held the hammer close to its head.", "Hold it near the end of the handle for a straight blow.", 0],
-      ["Kibet explains starting a nail. " + STEP16, "He held the hammer near the end.", "He placed the nail on the mark.", "He held it with his fingers and hit it hard first time.", "Tap lightly to start it, then move your fingers away.", 1],
-      ["Esther explains loosening a nut. " + STEP16, "She stood steady.", "She pulled the spanner towards her.", "She used one that was a little too big.", "Use a spanner that fits the nut exactly.", 2],
-      ["Ouma explains screwing. " + STEP16, "He drilled a pilot hole.", "He kept the screwdriver upright.", "He used any size of tip that went into the slot.", "Use one that fills the slot fully.", 3],
-      ["Mary explains using a spanner. " + STEP16, "She chose a spanner of the right size.", "She put it fully on the nut.", "She pushed it away from her hard.", "Pull it towards you, standing steady.", 4]
+      ["Zawadi explains nailing. " + STEP17, "She marked where the nail goes.", "She started it with light taps.", "She held the hammer close to its head.", "Hold it near the end of the handle for a straight blow.", 0],
+      ["Kibet explains starting a nail. " + STEP17, "He held the hammer near the end.", "He placed the nail on the mark.", "He held it with his fingers and hit it hard first time.", "Tap lightly to start it, then move your fingers away.", 1],
+      ["Esther explains loosening a nut. " + STEP17, "She stood steady.", "She pulled the spanner towards her.", "She used one that was a little too big.", "Use a spanner that fits the nut exactly.", 2],
+      ["Ouma explains screwing. " + STEP17, "He drilled a pilot hole.", "He kept the screwdriver upright.", "He used any size of tip that went into the slot.", "Use one that fills the slot fully.", 3],
+      ["Mary explains using a spanner. " + STEP17, "She chose a spanner of the right size.", "She put it fully on the nut.", "She pushed it away from her hard.", "Pull it towards you, standing steady.", 4]
     ]
   ),
   ...T17(
@@ -121147,11 +121190,11 @@ var FAMILIES166 = [
       ["A class must make a rack for the school's brooms. Which plan is right?", "Draw, cost, make, finish, test", "Cut first, draw later|0", "Varnish, then cut|2", "Judge by looks only|3"]
     ],
     [
-      ["Otieno explains his project. " + STEP16, "His problem: books fall off his shelf.", "He chose wood and nails.", "He started cutting without any drawing.", "Make a sketch and a working drawing with sizes first.", 0],
-      ["Faith explains her plan. " + STEP16, "She drew the item.", "She wrote the order of making.", "She skipped the materials and cost list as a waste of time.", "The list shows what to get and what it costs.", 1],
-      ["Kamau explains making. " + STEP16, "He marked and cut the parts.", "He sanded them.", "He varnished the parts before he joined them.", "Varnish last, after joining and sanding.", 2],
-      ["Mumbi explains her evaluation. " + STEP16, "Her problem was a dirty, wet floor at the door.", "She made a mat from old sacks.", "She judged it good because it looks nice.", "Judge it by whether it keeps the floor clean and dry.", 3],
-      ["Salim explains improving his item. " + STEP16, "He tested his rack with real brooms.", "It wobbled.", "He decided it was fine because the paint was bright.", "Judge it against the problem and name improvements.", 3]
+      ["Otieno explains his project. " + STEP17, "His problem: books fall off his shelf.", "He chose wood and nails.", "He started cutting without any drawing.", "Make a sketch and a working drawing with sizes first.", 0],
+      ["Faith explains her plan. " + STEP17, "She drew the item.", "She wrote the order of making.", "She skipped the materials and cost list as a waste of time.", "The list shows what to get and what it costs.", 1],
+      ["Kamau explains making. " + STEP17, "He marked and cut the parts.", "He sanded them.", "He varnished the parts before he joined them.", "Varnish last, after joining and sanding.", 2],
+      ["Mumbi explains her evaluation. " + STEP17, "Her problem was a dirty, wet floor at the door.", "She made a mat from old sacks.", "She judged it good because it looks nice.", "Judge it by whether it keeps the floor clean and dry.", 3],
+      ["Salim explains improving his item. " + STEP17, "He tested his rack with real brooms.", "It wobbled.", "He decided it was fine because the paint was bright.", "Judge it against the problem and name improvements.", 3]
     ],
     ["c", "d", "c"]
   ),
@@ -121175,11 +121218,11 @@ var FAMILIES166 = [
       ["A group plans a school car wash. Which template entry is right?", "Start-up: buckets, soap, hose, permit", "Start-up: soap only|0", "Profit: total sales|1", "Competitors: none, always|3"]
     ],
     [
-      ["Nekesa explains her start-up capital. " + STEP16, "Her business sells eggs.", "She needs trays, a stall and a licence.", "Her start-up capital is only the first eggs.", "Start-up capital includes equipment, licence and first stock.", 0],
-      ["Brian explains his profit. " + STEP16, "Projected sales are 20,000.", "Projected costs are 14,000.", "Projected profit is 20,000.", "Profit = sales - costs = 6,000.", 1],
-      ["Rose explains writing the plan. " + STEP16, "The summary is placed at the front.", "It sums up the whole plan.", "So she writes it first, before any other part.", "Write it last, after the other parts.", 2],
-      ["Peter explains his market part. " + STEP16, "His customers are learners and parents.", "Three kiosks sell the same snacks nearby.", "He wrote no competitors.", "Name the kiosks and how his stall will differ.", 3],
-      ["Lilian explains her costs. " + STEP16, "Sales are projected at 18,000.", "Costs are 11,000.", "Profit is 18,000 + 11,000 = 29,000.", "Profit = 18,000 - 11,000 = 7,000.", 1]
+      ["Nekesa explains her start-up capital. " + STEP17, "Her business sells eggs.", "She needs trays, a stall and a licence.", "Her start-up capital is only the first eggs.", "Start-up capital includes equipment, licence and first stock.", 0],
+      ["Brian explains his profit. " + STEP17, "Projected sales are 20,000.", "Projected costs are 14,000.", "Projected profit is 20,000.", "Profit = sales - costs = 6,000.", 1],
+      ["Rose explains writing the plan. " + STEP17, "The summary is placed at the front.", "It sums up the whole plan.", "So she writes it first, before any other part.", "Write it last, after the other parts.", 2],
+      ["Peter explains his market part. " + STEP17, "His customers are learners and parents.", "Three kiosks sell the same snacks nearby.", "He wrote no competitors.", "Name the kiosks and how his stall will differ.", 3],
+      ["Lilian explains her costs. " + STEP17, "Sales are projected at 18,000.", "Costs are 11,000.", "Profit is 18,000 + 11,000 = 29,000.", "Profit = 18,000 - 11,000 = 7,000.", 1]
     ]
   )
 ];
@@ -121994,7 +122037,9 @@ var FAMILIES167 = [
     ["Kiprop says plants make no waste. Which step has the mistake?", [["Step 1: Kiprop thinks of animals that pass urine and droppings.", true], ["Step 2: He sees no droppings under a plant.", true], ["Step 3: He decides plants have no waste at all.", false]], "Plants give out waste gases and water through the leaves, and drop old leaves.", "M_PL_NO_WASTE"],
     ["Njeri says plants do not respond to their surroundings. Which step has the mistake?", [["Step 1: Njeri sees a seedling on a window sill.", true], ["Step 2: The seedling bends towards the window.", true], ["Step 3: She says the bending has nothing to do with the light.", false]], "A seedling bends towards the light. It is responding to its surroundings.", "M_PL_NO_RESPOND"],
     ["Baraka says only animals are living things. Which step has the mistake?", [["Step 1: Baraka sees a cow in the field.", true], ["Step 2: He sees that the grass does not walk.", true], ["Step 3: He decides that the grass is not alive.", false]], "Grass grows, makes seeds and dies. It is alive.", "M_PL_NOT_ALIVE"],
-    ["Chebet says a touch-me-not plant is dead when its leaves fold. Which step has the mistake?", [["Step 1: Chebet touches the leaves of the plant.", true], ["Step 2: The leaves fold up.", true], ["Step 3: She says the plant is not reacting at all.", false]], "Folding leaves is a response to touch, so the plant is alive and responding.", "M_PL_NO_RESPOND"]
+    ["Chebet says a touch-me-not plant is dead when its leaves fold. Which step has the mistake?", [["Step 1: Chebet touches the leaves of the plant.", true], ["Step 2: The leaves fold up.", true], ["Step 3: She says the plant is not reacting at all.", false]], "Folding leaves is a response to touch, so the plant is alive and responding.", "M_PL_NO_RESPOND"],
+    ["Wanjiku plants bean seeds and watches them for two weeks. Which step has the mistake?", [["Step 1: Wanjiku sees the seeds push up green shoots.", true], ["Step 2: She says the shoots are not alive because they cannot walk.", false], ["Step 3: She measures the shoots and finds they are taller each day.", true]], "Growing shows the shoots are alive. Living things do not have to move from place to place.", "M_PL_NOT_ALIVE"],
+    ["Otieno turns a potted seedling away from the window. Which step has the mistake?", [["Step 1: Otieno turns the pot so the seedling leans away from the light.", true], ["Step 2: He says the seedling cannot respond to anything.", false], ["Step 3: Two days later the seedling has bent back towards the window.", true]], "The seedling bends towards the light. Plants respond to their surroundings.", "M_PL_NO_RESPOND"]
   ], { h: ["Which step says something about plants that is not true?", "Plants are alive, grow, remove waste and respond."], s1: "Check each step against what you know about plants." })),
   // ---------------------------------------------------------------- PLANT_PART_FUNCTIONS
   fam25("pl.part.direct", `${PL5}PLANT_PART_FUNCTIONS`, "direct", 1, choose46([
@@ -122016,7 +122061,9 @@ var FAMILIES167 = [
     ["Zawadi says the stem only holds the plant up. Which step has the mistake?", [["Step 1: Zawadi sees that the stem is upright and strong.", true], ["Step 2: She sees the stem is between the roots and the leaves.", true], ["Step 3: She says it carries nothing, it only holds up the plant.", false]], "The stem holds up the plant and also carries water and food between the roots and the leaves.", "M_PP_STEM_ONLY_HOLDS"],
     ["Peter says leaves are only for shade. Which step has the mistake?", [["Step 1: Peter sits under a big tree.", true], ["Step 2: He feels the shade of the leaves.", true], ["Step 3: He says shade is the only job of leaves.", false]], "Shade helps us, but leaves make food for the plant using sunlight.", "M_PP_LEAVES_SHADE_ONLY"],
     ["Faith says roots only decorate the plant. Which step has the mistake?", [["Step 1: Faith pulls up a seedling.", true], ["Step 2: She sees the thin roots in the soil.", true], ["Step 3: She says the roots are only there to make the plant look nice.", false]], "The roots hold the plant and take in water and mineral salts from the soil.", "M_PP_LEAVES_ABSORB"],
-    ["Hassan says a stem only holds the leaves. Which step has the mistake?", [["Step 1: Hassan cuts a celery stem.", true], ["Step 2: He puts it in red water.", true], ["Step 3: He sees the colour go up the stem and says the stem carries nothing.", false]], "The colour went up the stem, which shows the stem carries water.", "M_PP_STEM_ONLY_HOLDS"]
+    ["Hassan says a stem only holds the leaves. Which step has the mistake?", [["Step 1: Hassan cuts a celery stem.", true], ["Step 2: He puts it in red water.", true], ["Step 3: He sees the colour go up the stem and says the stem carries nothing.", false]], "The colour went up the stem, which shows the stem carries water.", "M_PP_STEM_ONLY_HOLDS"],
+    ["Akinyi waters a sukuma wiki plant. Which step has the mistake?", [["Step 1: Akinyi pours water on the soil round the plant.", true], ["Step 2: She says the leaves take in the water from the soil.", false], ["Step 3: The next day the drooping leaves stand up again.", true]], "The roots take in water from the soil. The stem carries it up to the leaves.", "M_PP_LEAVES_ABSORB"],
+    ["Kamau cuts a celery stalk and stands it in coloured water. Which step has the mistake?", [["Step 1: Kamau leaves the stalk in red water for a day.", true], ["Step 2: He says the stem only holds the plant up.", false], ["Step 3: He sees red lines running up the stalk.", true]], "The red lines show the stem carries water up the plant as well as holding it up.", "M_PP_STEM_ONLY_HOLDS"]
   ], { h: ["Which step does not agree with what the part really does?", "Roots: water. Stem: holds and carries. Leaves: make food."], s1: "Check each step against the jobs of the plant parts." })),
   // ---------------------------------------------------------------- ANIMAL_LIFE_CHARS
   fam25("an.life.direct", `${AN6}ANIMAL_LIFE_CHARS`, "direct", 1, choose46([
@@ -122038,7 +122085,9 @@ var FAMILIES167 = [
     ["Hamisi says a lizard on a rock is not alive. Which step has the mistake?", [["Step 1: Hamisi sees a lizard on a hot rock.", true], ["Step 2: It does not move for a minute.", true], ["Step 3: He says an animal that is not moving is dead.", false]], "A resting animal still breathes. Not moving for a short while does not mean it is dead.", "M_AN_STILL_NOT_ALIVE"],
     ["Eunice says a butterfly is not an animal. Which step has the mistake?", [["Step 1: Eunice looks at a butterfly in the garden.", true], ["Step 2: It feeds on a flower and flies away.", true], ["Step 3: She says only big animals are animals.", false]], "A butterfly feeds, moves and grows. It is an insect, and insects are animals.", "M_AN_INSECT_NOT_ANIMAL"],
     ["Samuel says a snake does not reproduce, because it lays eggs and does not give birth. Which step has the mistake?", [["Step 1: Samuel sees snake eggs in the grass.", true], ["Step 2: He learns that young snakes hatch from them.", true], ["Step 3: He says laying eggs is not a way of reproducing.", false]], "Laying eggs is a way of reproducing. Snakes, birds and fish do it.", "M_AN_REPRODUCE_BIRTH_ONLY"],
-    ["Lucy says a worm is not an animal. Which step has the mistake?", [["Step 1: Lucy digs up a worm.", true], ["Step 2: It moves, feeds on dead leaves and grows.", true], ["Step 3: She says it is too small to count as an animal.", false]], "A worm feeds, moves and grows. Size does not decide it, so it is an animal.", "M_AN_INSECT_NOT_ANIMAL"]
+    ["Lucy says a worm is not an animal. Which step has the mistake?", [["Step 1: Lucy digs up a worm.", true], ["Step 2: It moves, feeds on dead leaves and grows.", true], ["Step 3: She says it is too small to count as an animal.", false]], "A worm feeds, moves and grows. Size does not decide it, so it is an animal.", "M_AN_INSECT_NOT_ANIMAL"],
+    ["Chebet watches hens on her grandmother's farm. Which step has the mistake?", [["Step 1: Chebet sees a hen sit on her eggs.", true], ["Step 2: She says hens do not reproduce because they do not give birth.", false], ["Step 3: Three weeks later chicks hatch from the eggs.", true]], "Laying eggs that hatch is reproducing. Not every animal gives birth to live young.", "M_AN_REPRODUCE_BIRTH_ONLY"],
+    ["Musa watches ants carry crumbs. Which step has the mistake?", [["Step 1: Musa sees ants moving in a line.", true], ["Step 2: He says ants are not animals because they are insects.", false], ["Step 3: He sees the ants feed and grow in their nest.", true]], "Insects are animals. Ants move, feed and grow like other animals.", "M_AN_INSECT_NOT_ANIMAL"]
   ], { h: ["Which step is not true about animals?", "Eggs, small size, and resting are all fine for animals."], s1: "Check each step against the signs of life." })),
   // ---------------------------------------------------------------- VERTEBRATE_SORT
   fam25("an.vsort.direct", `${AN6}VERTEBRATE_SORT`, "direct", 1, choose46([
@@ -122112,7 +122161,9 @@ var FAMILIES167 = [
     ["Grace says a crab is a vertebrate because it lives in water like fish. Which step has the mistake?", [["Step 1: Grace sees a crab on the beach.", true], ["Step 2: She remembers that fish live in water.", true], ["Step 3: She decides every animal in water has a backbone.", false]], "Where an animal lives does not decide it. A crab has no backbone.", "M_VR_WATER_RULE"],
     ["Daniel says a spider is a vertebrate because it has eight legs. Which step has the mistake?", [["Step 1: Daniel counts the legs of a spider.", true], ["Step 2: He finds eight legs.", true], ["Step 3: He says many legs mean a backbone.", false]], "The number of legs does not decide it. A spider has no backbone.", "M_VR_WINGS_OR_LEGS_RULE"],
     ["Esther says a chick is an invertebrate. Which step has the mistake?", [["Step 1: Esther holds a day-old chick.", true], ["Step 2: She says it is very light and small.", true], ["Step 3: She says an animal this small has no backbone.", false]], "A chick has a backbone. Small animals can still be vertebrates.", "M_VR_SMALL_INVERT"],
-    ["Wekesa says a butterfly is a vertebrate because it has wings. Which step has the mistake?", [["Step 1: Wekesa catches a butterfly.", true], ["Step 2: He sees its wings and six legs.", true], ["Step 3: He says wings mean it has a backbone.", false]], "Wings do not decide it. A butterfly has no backbone, so it is an invertebrate.", "M_VR_WINGS_OR_LEGS_RULE"]
+    ["Wekesa says a butterfly is a vertebrate because it has wings. Which step has the mistake?", [["Step 1: Wekesa catches a butterfly.", true], ["Step 2: He sees its wings and six legs.", true], ["Step 3: He says wings mean it has a backbone.", false]], "Wings do not decide it. A butterfly has no backbone, so it is an invertebrate.", "M_VR_WINGS_OR_LEGS_RULE"],
+    ["Nekesa sorts a lizard and a spider. Which step has the mistake?", [["Step 1: Nekesa feels a backbone along the lizard's back.", true], ["Step 2: She says the lizard is an invertebrate because it is small.", false], ["Step 3: She finds the spider has no backbone.", true]], "The lizard has a backbone, so it is a vertebrate. Size does not decide it.", "M_VR_SMALL_INVERT"],
+    ["Juma sorts a frog and a fish. Which step has the mistake?", [["Step 1: Juma knows both live in or near water.", true], ["Step 2: He says the frog and the fish must both be invertebrates because they live in water.", false], ["Step 3: He checks a picture and sees both have a backbone.", true]], "Living in water does not decide it. Both have a backbone, so both are vertebrates.", "M_VR_WATER_RULE"]
   ], { h: ["Which step gives a reason that is not the backbone?", "Only the backbone decides."], s1: "Check each step against the backbone rule." })),
   // ---------------------------------------------------------------- DIGESTIVE_PARTS
   fam25("dg.parts.direct", `${DG}DIGESTIVE_PARTS`, "direct", 1, choose46([
@@ -122134,7 +122185,9 @@ var FAMILIES167 = [
     ["Peter says the stomach takes the digested food into the blood. Which step has the mistake?", [["Step 1: Peter eats a meal.", true], ["Step 2: The stomach churns it.", true], ["Step 3: He says most of it goes into the blood from the stomach.", false]], "Most digested food goes into the blood from the small intestine.", "M_DP_STOMACH_ALL"],
     ["Amina says the large intestine takes in most of the food. Which step has the mistake?", [["Step 1: Amina looks at a body chart.", true], ["Step 2: She sees the wide large intestine.", true], ["Step 3: She says it takes in most of the food.", false]], "The large intestine takes in water. The small intestine takes in most of the food.", "M_DP_LARGE_INTESTINE_FOOD"],
     ["Titus says the oesophagus carries air to the lungs. Which step has the mistake?", [["Step 1: Titus points to the neck on a chart.", true], ["Step 2: He finds a tube in the neck.", true], ["Step 3: He says the food pipe carries air.", false]], "The food pipe carries food. The windpipe carries air.", "M_DP_WINDPIPE"],
-    ["Grace says the stomach is the only part that digests food. Which step has the mistake?", [["Step 1: Grace says the stomach churns food.", true], ["Step 2: She knows food is soft after the stomach.", true], ["Step 3: She says the rest of the digestive system does no work.", false]], "The small intestine takes digested food into the blood and the large intestine takes in water.", "M_DP_STOMACH_ALL"]
+    ["Grace says the stomach is the only part that digests food. Which step has the mistake?", [["Step 1: Grace says the stomach churns food.", true], ["Step 2: She knows food is soft after the stomach.", true], ["Step 3: She says the rest of the digestive system does no work.", false]], "The small intestine takes digested food into the blood and the large intestine takes in water.", "M_DP_STOMACH_ALL"],
+    ["Wafula swallows a piece of chapati. Which step has the mistake?", [["Step 1: Wafula chews the chapati in his mouth.", true], ["Step 2: He says the food goes down the windpipe to the stomach.", false], ["Step 3: The food reaches his stomach.", true]], "Food goes down the gullet (oesophagus). The windpipe carries air to the lungs.", "M_DP_WINDPIPE"],
+    ["Grade 4 learns what happens after the stomach. Which step has the mistake?", [["Step 1: Food is churned in the stomach.", true], ["Step 2: Kendi says the stomach finishes all digestion.", false], ["Step 3: The food moves on into the small intestine.", true]], "Digestion goes on in the small intestine, where digested food is taken into the blood.", "M_DP_STOMACH_ALL"]
   ], { h: ["Which step does not match what the part does?", "Food pipe for food, windpipe for air, small intestine for food into the blood."], s1: "Check each step against the jobs of the parts." })),
   // ---------------------------------------------------------------- DIGESTIVE_ORDER
   fam25("dg.order.direct", `${DG}DIGESTIVE_ORDER`, "direct", 1, choose46([
@@ -122178,7 +122231,9 @@ var FAMILIES167 = [
     ["Sylvia plans to drink soda when she is thirsty and to skip water. Which step has the mistake?", [["Step 1: Sylvia feels thirsty at school.", true], ["Step 2: She buys a bottle of soda.", true], ["Step 3: She says soda can take the place of water.", false]], "Clean water is needed by the body. Soda cannot replace it.", "M_DH_SODA_FOR_WATER"],
     ["Peter plans to drink clear stream water without boiling it. Which step has the mistake?", [["Step 1: Peter finds a clear stream.", true], ["Step 2: He sees there is no dirt in the water.", true], ["Step 3: He says clear water is always safe to drink.", false]], "Clear water can still have germs. Boil or treat it first.", "M_DH_UNBOILED_WATER"],
     ["Joy plans to eat only sweets for lunch. Which step has the mistake?", [["Step 1: Joy is hungry at break.", true], ["Step 2: She has money for sweets.", true], ["Step 3: She says sweets alone make a good meal.", false]], "A balanced meal, with fruits and vegetables, helps the digestive system.", "M_DH_SODA_FOR_WATER"],
-    ["Ali says it is enough to wash the plate and not the hands. Which step has the mistake?", [["Step 1: Ali washes the plate with soap.", true], ["Step 2: He dries the plate.", true], ["Step 3: He says hands that touch the food do not need washing.", false]], "Hands touch food and the mouth. Wash them with soap before eating.", "M_DH_ONLY_WASH_FOOD"]
+    ["Ali says it is enough to wash the plate and not the hands. Which step has the mistake?", [["Step 1: Ali washes the plate with soap.", true], ["Step 2: He dries the plate.", true], ["Step 3: He says hands that touch the food do not need washing.", false]], "Hands touch food and the mouth. Wash them with soap before eating.", "M_DH_ONLY_WASH_FOOD"],
+    ["Wanjiru is thirsty after games. Which step has the mistake?", [["Step 1: Wanjiru has a bottle of boiled water and a bottle of soda.", true], ["Step 2: She says soda is as good as water for her body.", false], ["Step 3: She drinks the boiled water.", true]], "Water keeps the body healthy. Soda has a lot of sugar and does not replace water.", "M_DH_SODA_FOR_WATER"],
+    ["Mohamed gets ready to eat mangoes. Which step has the mistake?", [["Step 1: Mohamed washes the mangoes.", true], ["Step 2: He says washing the food is all he needs to do.", false], ["Step 3: He sees soil on his hands from the garden.", true]], "Hands must be washed with soap too, before eating.", "M_DH_ONLY_WASH_FOOD"]
   ], { h: ["Which step lets germs reach the mouth?", "Wash hands, drink clean water, eat a balanced meal."], s1: "Check each step of the plan." }))
 ];
 
@@ -122259,7 +122314,9 @@ var FAMILIES168 = [
     ["Paul says air weighs nothing. Which step has the mistake?", [["Step 1: Paul weighs a flat football.", true], ["Step 2: He pumps it hard and weighs it again.", true], ["Step 3: He says the air inside has no weight.", false]], "The pumped football is heavier, so air has weight.", "M_SP_GAS_WEIGHTLESS"],
     ["Lydia says water keeps the shape of its glass when poured into a bowl. Which step has the mistake?", [["Step 1: Lydia fills a tall glass with water.", true], ["Step 2: She pours it into a wide bowl.", true], ["Step 3: She says the water still has the shape of the glass.", false]], "A liquid takes the shape of its container, so now it is bowl-shaped.", "M_SP_LIQUID_OWN_SHAPE"],
     ["Collins says a gas takes up no room. Which step has the mistake?", [["Step 1: Collins blows into a balloon.", true], ["Step 2: The balloon gets bigger.", true], ["Step 3: He says the air takes up no room.", false]], "The balloon gets bigger because air takes up room.", "M_SP_GAS_WEIGHTLESS"],
-    ["Nancy says half a litre of juice becomes smaller when poured into a tall thin glass. Which step has the mistake?", [["Step 1: Nancy measures half a litre of juice.", true], ["Step 2: She pours it into a tall thin glass.", true], ["Step 3: She says there is now less juice.", false]], "The amount is the same. Only the shape changed.", "M_SP_VOLUME_CHANGES"]
+    ["Nancy says half a litre of juice becomes smaller when poured into a tall thin glass. Which step has the mistake?", [["Step 1: Nancy measures half a litre of juice.", true], ["Step 2: She pours it into a tall thin glass.", true], ["Step 3: She says there is now less juice.", false]], "The amount is the same. Only the shape changed.", "M_SP_VOLUME_CHANGES"],
+    ["Achieng pours 200 ml of water from a tall glass into a wide bowl. Which step has the mistake?", [["Step 1: Achieng measures 200 ml of water in a tall glass.", true], ["Step 2: She says the water will be less in the wide bowl.", false], ["Step 3: She pours it back into the measuring jug and reads 200 ml.", true]], "A liquid keeps its volume when poured into a new container. Only its shape changes.", "M_SP_VOLUME_CHANGES"],
+    ["Kibet weighs a balloon. Which step has the mistake?", [["Step 1: Kibet weighs an empty balloon.", true], ["Step 2: He says air has no weight, so a blown-up balloon will weigh the same.", false], ["Step 3: He blows up the balloon and it weighs a little more.", true]], "Air is a gas and gases have weight, as the balance showed.", "M_SP_GAS_WEIGHTLESS"]
   ], { h: ["Which step does not agree with the properties of the state?", "Shape changes for a liquid, the amount does not. Gas has weight."], s1: "Check each step against the properties." })),
   // ---------------------------------------------------------------- WASTE_CLASSIFY
   fam25("sw.class.direct", `${SW4}WASTE_CLASSIFY`, "direct", 1, choose46([
@@ -122333,7 +122390,9 @@ var FAMILIES168 = [
     ["Terry says burning plastic makes the problem disappear. Which step has the mistake?", [["Step 1: Terry burns a heap of plastic.", true], ["Step 2: The heap gets smaller.", true], ["Step 3: He says there is no harm because the heap is gone.", false]], "Burning makes smoke that pollutes the air and harms people.", "M_WD_BURNING_SAFE"],
     ["Millicent says the only problem with a waste heap is the smell. Which step has the mistake?", [["Step 1: Millicent walks past a waste heap.", true], ["Step 2: She notices a bad smell.", true], ["Step 3: She says there is no other danger.", false]], "Flies and rats breed in the heap and spread diseases.", "M_WD_ONLY_SMELL"],
     ["Vincent says polythene does no harm to goats. Which step has the mistake?", [["Step 1: Vincent finds a goat near the dump.", true], ["Step 2: The goat is chewing a bag.", true], ["Step 3: He says goats can digest polythene.", false]], "Goats cannot digest polythene. It can block their stomachs.", "M_WD_POLYTHENE_HARMLESS"],
-    ["Esther says waste in a drain only smells and causes no floods. Which step has the mistake?", [["Step 1: Esther sees waste in the drain.", true], ["Step 2: The water stops flowing.", true], ["Step 3: She says the blocked drain cannot cause a flood.", false]], "A blocked drain makes water spill over, and floods can happen.", "M_WD_ONLY_SMELL"]
+    ["Esther says waste in a drain only smells and causes no floods. Which step has the mistake?", [["Step 1: Esther sees waste in the drain.", true], ["Step 2: The water stops flowing.", true], ["Step 3: She says the blocked drain cannot cause a flood.", false]], "A blocked drain makes water spill over, and floods can happen.", "M_WD_ONLY_SMELL"],
+    ["Wangari sees polythene bags in a field where goats graze. Which step has the mistake?", [["Step 1: Wangari sees a goat chewing a bag.", true], ["Step 2: She says polythene bags do no harm.", false], ["Step 3: The farmer tells her goats can die from eating them.", true]], "Polythene bags harm animals that eat them and block drains.", "M_WD_POLYTHENE_HARMLESS"],
+    ["Rubbish is piled behind the market. Which step has the mistake?", [["Step 1: Abdi sees flies on the rubbish.", true], ["Step 2: He says the only problem with rubbish is its smell.", false], ["Step 3: He learns flies carry germs to food.", true]], "Rubbish also breeds flies and rats that spread disease.", "M_WD_ONLY_SMELL"]
   ], { h: ["Which step ignores a real danger of waste?", "Animals, smoke, flies, drains."], s1: "Check each step for a danger that was left out." })),
   // ---------------------------------------------------------------- WASTE_MANAGE
   fam25("sw.manage.direct", `${SW4}WASTE_MANAGE`, "direct", 1, choose46([
@@ -122355,7 +122414,9 @@ var FAMILIES168 = [
     ["Mary says the river is a good place for the school's rubbish. Which step has the mistake?", [["Step 1: Mary walks to the river.", true], ["Step 2: She sees the water flowing away.", true], ["Step 3: She says rubbish in a river is carried away and does no harm.", false]], "Rubbish pollutes the river and harms fish and people downstream.", "M_WM_DUMP_RIVER"],
     ["Joshua says all waste can go into the compost pit. Which step has the mistake?", [["Step 1: Joshua digs a compost pit.", true], ["Step 2: He adds vegetable peelings.", true], ["Step 3: He adds plastic bags because they are waste too.", false]], "Plastic does not rot, so it spoils the compost. Only rotting waste goes in.", "M_WM_COMPOST_PLASTIC"],
     ["Joyce says burn the school's plastic bottles each Friday. Which step has the mistake?", [["Step 1: Joyce sees many plastic bottles.", true], ["Step 2: She thinks of the easiest way to remove them.", true], ["Step 3: She says burning them is safe and best.", false]], "Burnt plastic makes smoke that harms. Recycling is better.", "M_WM_BURN_ALL"],
-    ["Elijah says to throw the family's rubbish into a stream so it is carried away. Which step has the mistake?", [["Step 1: Elijah has a sack of rubbish.", true], ["Step 2: A stream runs near his house.", true], ["Step 3: He says the stream takes the rubbish away without harm.", false]], "The stream carries it to others and pollutes the water. Use a collection point.", "M_WM_DUMP_RIVER"]
+    ["Elijah says to throw the family's rubbish into a stream so it is carried away. Which step has the mistake?", [["Step 1: Elijah has a sack of rubbish.", true], ["Step 2: A stream runs near his house.", true], ["Step 3: He says the stream takes the rubbish away without harm.", false]], "The stream carries it to others and pollutes the water. Use a collection point.", "M_WM_DUMP_RIVER"],
+    ["The class sorts the school's rubbish. Which step has the mistake?", [["Step 1: They put fruit peels in one pile.", true], ["Step 2: Mutua says they can compost the plastic bottles too.", false], ["Step 3: They put the peels in the compost pit.", true]], "Plastic does not rot, so it is not composted. It is reused or recycled.", "M_WM_COMPOST_PLASTIC"],
+    ["Kerubo collects rubbish at home. Which step has the mistake?", [["Step 1: Kerubo fills a bag with waste.", true], ["Step 2: She says the river is a good place to throw it.", false], ["Step 3: She sees people downstream fetch water from the river.", true]], "Throwing rubbish in a river dirties water that people use. Use a pit or a collection point.", "M_WM_DUMP_RIVER"]
   ], { h: ["Which step chooses a method that harms the environment?", "Burning, rivers and plastic in compost are not good methods."], s1: "Check each step of the plan." })),
   // ---------------------------------------------------------------- CONSERVE_MEANING
   fam25("wc.mean.direct", `${WC}CONSERVE_MEANING`, "direct", 1, choose46([
@@ -122377,7 +122438,9 @@ var FAMILIES168 = [
     ["Kennedy says conserving water means storing it and not using it. Which step has the mistake?", [["Step 1: Kennedy fills three drums with water.", true], ["Step 2: He covers them well.", true], ["Step 3: He says conserving means never using it.", false]], "To conserve is to use water wisely. We still use it, but we do not waste it.", "M_CM_STORE_ALL"],
     ["Diana says boiling water is conserving water. Which step has the mistake?", [["Step 1: Diana boils water for drinking.", true], ["Step 2: The water is now safe to drink.", true], ["Step 3: She says boiling saves water.", false]], "Boiling makes water safe. Saving water means not wasting it.", "M_CM_ONLY_CLEAN_DRINKING"],
     ["Philip says it is fine to waste water because rain is free. Which step has the mistake?", [["Step 1: Philip sees rain fall on the roof.", true], ["Step 2: He knows rain does not cost money.", true], ["Step 3: He says water will never be short.", false]], "Water can be short in dry seasons, so we save it.", "M_CM_WATER_NEVER_ENDS"],
-    ["Rose says a closed tank of water saved and never opened is conserving water. Which step has the mistake?", [["Step 1: Rose fills a tank with rainwater.", true], ["Step 2: She closes the lid.", true], ["Step 3: She says water must never be used to count as saved.", false]], "Saved water should be used wisely when it is needed.", "M_CM_STORE_ALL"]
+    ["Rose says a closed tank of water saved and never opened is conserving water. Which step has the mistake?", [["Step 1: Rose fills a tank with rainwater.", true], ["Step 2: She closes the lid.", true], ["Step 3: She says water must never be used to count as saved.", false]], "Saved water should be used wisely when it is needed.", "M_CM_STORE_ALL"],
+    ["Baraka learns about conserving water. Which step has the mistake?", [["Step 1: Baraka sees the school tank is full after the rains.", true], ["Step 2: He says water never runs out, so there is no need to save it.", false], ["Step 3: In the dry season the tank runs low.", true]], "Water can run out, so we use it carefully.", "M_CM_WATER_NEVER_ENDS"],
+    ["Neema washes the family's dishes. Which step has the mistake?", [["Step 1: Neema uses water to rinse the dishes.", true], ["Step 2: She says conserving water only means saving clean drinking water.", false], ["Step 3: She uses the rinsing water to water the kitchen garden.", true]], "Conserving means saving all water, such as reusing rinsing water, as she did.", "M_CM_ONLY_CLEAN_DRINKING"]
   ], { h: ["Which step says something false about conserving?", "Conserve means use wisely, not store for ever."], s1: "Check each step against the meaning of conserve." })),
   // ---------------------------------------------------------------- CONSERVE_METHODS
   fam25("wc.meth.direct", `${WC}CONSERVE_METHODS`, "direct", 1, choose46([
@@ -122399,7 +122462,9 @@ var FAMILIES168 = [
     ["Edwin says a hose is the best way to water four tomato plants. Which step has the mistake?", [["Step 1: Edwin has four tomato plants.", true], ["Step 2: He fetches a hose.", true], ["Step 3: He says a hose uses less water than a can.", false]], "A watering can uses less water, and the water goes where it is needed.", "M_CMT_HOSE_BETTER"],
     ["Lucy says rainwater on the roof should run into the drain. Which step has the mistake?", [["Step 1: Lucy sees rain fall on the roof.", true], ["Step 2: The rain flows into the gutter.", true], ["Step 3: She says it should flow away and not be collected.", false]], "Rainwater can be collected in a tank and used later.", "M_CMT_NO_RAINWATER"],
     ["Moses says a tap that leaks is not important. Which step has the mistake?", [["Step 1: Moses sees a tap that drips.", true], ["Step 2: The drips are slow.", true], ["Step 3: He says a drip cannot waste much water.", false]], "Many drips in a day waste many litres.", "M_CMT_TAP_RUNS"],
-    ["Pauline says it is quicker and just as good to wash the car with a running hose. Which step has the mistake?", [["Step 1: Pauline brings a hose.", true], ["Step 2: She starts washing.", true], ["Step 3: She says a hose uses no more water than a bucket.", false]], "A bucket and a sponge use less water than a running hose.", "M_CMT_HOSE_BETTER"]
+    ["Pauline says it is quicker and just as good to wash the car with a running hose. Which step has the mistake?", [["Step 1: Pauline brings a hose.", true], ["Step 2: She starts washing.", true], ["Step 3: She says a hose uses no more water than a bucket.", false]], "A bucket and a sponge use less water than a running hose.", "M_CMT_HOSE_BETTER"],
+    ["Kipchumba brushes his teeth. Which step has the mistake?", [["Step 1: Kipchumba wets his toothbrush.", true], ["Step 2: He says it is fine to leave the tap running while he brushes.", false], ["Step 3: He rinses his mouth with a cup of water.", true]], "Turn off the tap while brushing so water is not wasted.", "M_CMT_TAP_RUNS"],
+    ["Mueni waters the school garden. Which step has the mistake?", [["Step 1: Mueni sees the vegetables need water.", true], ["Step 2: She says a running hosepipe saves more water than a watering can.", false], ["Step 3: She uses a watering can at the roots.", true]], "A watering can at the roots wastes less water than a running hosepipe.", "M_CMT_HOSE_BETTER"]
   ], { h: ["Which step wastes water?", "Close taps, use a can or a bucket, and collect rain."], s1: "Check each step for waste." })),
   // ---------------------------------------------------------------- CONSERVE_IMPORTANCE
   fam25("wc.imp.direct", `${WC}CONSERVE_IMPORTANCE`, "direct", 1, choose46([
@@ -122421,7 +122486,9 @@ var FAMILIES168 = [
     ["Alice says only people need water. Which step has the mistake?", [["Step 1: Alice drinks a cup of water.", true], ["Step 2: She sees the cows drink at the trough.", true], ["Step 3: She says animals and plants do not need water.", false]], "Animals and plants need water to live.", "M_CI_ONLY_PEOPLE"],
     ["Daudi says there will always be enough water because it rains. Which step has the mistake?", [["Step 1: Daudi sees it rain in April.", true], ["Step 2: The river is full.", true], ["Step 3: He says it will never be dry.", false]], "Dry seasons come, and then rivers and wells can dry up.", "M_CI_RAIN_ENOUGH"],
     ["Zainab says a farmer does not need to save water because his crops take care of themselves. Which step has the mistake?", [["Step 1: Zainab looks at a farm.", true], ["Step 2: She sees green crops.", true], ["Step 3: She says crops need no water.", false]], "Crops need water to grow, so farmers must save it for dry times.", "M_CI_ONLY_PEOPLE"],
-    ["Oscar says saving water has nothing to do with the future. Which step has the mistake?", [["Step 1: Oscar sees a full tank today.", true], ["Step 2: He thinks about the water now.", true], ["Step 3: He says it will always be full for others later.", false]], "Water saved now helps people in future dry seasons.", "M_CI_RAIN_ENOUGH"]
+    ["Oscar says saving water has nothing to do with the future. Which step has the mistake?", [["Step 1: Oscar sees a full tank today.", true], ["Step 2: He thinks about the water now.", true], ["Step 3: He says it will always be full for others later.", false]], "Water saved now helps people in future dry seasons.", "M_CI_RAIN_ENOUGH"],
+    ["Wambui thinks about why we conserve water. Which step has the mistake?", [["Step 1: Wambui sees a dam in her county.", true], ["Step 2: She says only people need the water we save.", false], ["Step 3: She sees cattle and wild animals drinking at the dam.", true]], "Plants and animals need water too, so conserving it helps them all.", "M_CI_ONLY_PEOPLE"],
+    ["Ochieng thinks about saving water. Which step has the mistake?", [["Step 1: Ochieng sees heavy rain this week.", true], ["Step 2: He says rain is enough, so we need not save water.", false], ["Step 3: He sees the river is low in the dry months.", true]], "Rain does not come all year. Saving water helps in the dry season.", "M_CI_RAIN_ENOUGH"]
   ], { h: ["Which step ignores why water must be saved?", "People, animals and plants need water, now and later."], s1: "Check each step for the reason it leaves out." }))
 ];
 
@@ -122450,7 +122517,9 @@ var FAMILIES169 = [
     ["Joan says gravity does not act on a book on a table. Which step has the mistake?", [["Step 1: Joan puts a book on a table.", true], ["Step 2: The book stays still.", true], ["Step 3: She says gravity is not pulling on it.", false]], "Gravity pulls on the book all the time. The table holds it up.", "M_FT_GRAVITY_ONLY_FALLING"],
     ["Peter says opening a drawer is a push. Which step has the mistake?", [["Step 1: Peter holds the handle.", true], ["Step 2: He moves the drawer towards himself.", true], ["Step 3: He calls moving it towards him a push.", false]], "Moving something towards you is a pull.", "M_FT_PUSH_PULL_MIX"],
     ["Nancy says a magnet picks up copper wire. Which step has the mistake?", [["Step 1: Nancy touches a magnet to copper wire.", true], ["Step 2: Nothing happens.", true], ["Step 3: She says copper must be pulled by a magnet.", false]], "Copper is a metal but a magnet does not pull it.", "M_FT_MAGNET_ALL"],
-    ["Omar says gravity only works on things that fall. Which step has the mistake?", [["Step 1: Omar drops a ball and it falls.", true], ["Step 2: He holds a ball and it does not fall.", true], ["Step 3: He says gravity is not working on the ball he holds.", false]], "Gravity still pulls on the ball he holds. His hand holds it up.", "M_FT_GRAVITY_ONLY_FALLING"]
+    ["Omar says gravity only works on things that fall. Which step has the mistake?", [["Step 1: Omar drops a ball and it falls.", true], ["Step 2: He holds a ball and it does not fall.", true], ["Step 3: He says gravity is not working on the ball he holds.", false]], "Gravity still pulls on the ball he holds. His hand holds it up.", "M_FT_GRAVITY_ONLY_FALLING"],
+    ["Zawadi tests a magnet. Which step has the mistake?", [["Step 1: Zawadi holds a magnet near iron pins.", true], ["Step 2: She says the magnet will pull every object.", false], ["Step 3: She holds it near a plastic ruler and nothing happens.", true]], "A magnet pulls things made of iron, not every object.", "M_FT_MAGNET_ALL"],
+    ["Odhiambo throws a ball up. Which step has the mistake?", [["Step 1: Odhiambo throws the ball upwards.", true], ["Step 2: He says gravity only acts when things are falling down.", false], ["Step 3: The ball slows and comes back down.", true]], "Gravity pulls on the ball all the time, even on the way up. That is why it slows.", "M_FT_GRAVITY_ONLY_FALLING"]
   ], { h: ["Which step is not true about the force?", "Magnets: iron and steel only. Gravity: acts on everything."], s1: "Check each step against what you know about forces." })),
   // ---------------------------------------------------------------- FORCE_EFFECTS
   fam25("ff.effect.direct", `${FF}FORCE_EFFECTS`, "direct", 1, choose46([
@@ -122472,7 +122541,9 @@ var FAMILIES169 = [
     ["Lilian says squeezing clay uses no force. Which step has the mistake?", [["Step 1: Lilian squeezes a lump of clay.", true], ["Step 2: The clay becomes flat.", true], ["Step 3: She says no force was used on the clay.", false]], "Squeezing is a push, and it changes the shape of the clay.", "M_FE_SHAPE_NOT_EFFECT"],
     ["Collins says a rolling ball needs a push all the time to keep moving. Which step has the mistake?", [["Step 1: Collins kicks a ball once.", true], ["Step 2: The ball rolls on and then slows.", true], ["Step 3: He says it slows because the push gets used up.", false]], "The ball slows because of friction with the ground.", "M_FE_MOTION_NEEDS_FORCE"],
     ["Mercy says forces cannot change direction. Which step has the mistake?", [["Step 1: Mercy rolls a ball along the ground.", true], ["Step 2: A friend taps it with a stick and it turns.", true], ["Step 3: She says the stick did not use a force.", false]], "The stick pushed the ball and changed its direction.", "M_FE_ONLY_START"],
-    ["Victor says stretching a rubber band is not an effect of a force. Which step has the mistake?", [["Step 1: Victor holds a rubber band.", true], ["Step 2: He pulls it and it gets longer.", true], ["Step 3: He says it did not change because of any force.", false]], "Pulling changed the shape of the rubber band. That is an effect of a force.", "M_FE_SHAPE_NOT_EFFECT"]
+    ["Victor says stretching a rubber band is not an effect of a force. Which step has the mistake?", [["Step 1: Victor holds a rubber band.", true], ["Step 2: He pulls it and it gets longer.", true], ["Step 3: He says it did not change because of any force.", false]], "Pulling changed the shape of the rubber band. That is an effect of a force.", "M_FE_SHAPE_NOT_EFFECT"],
+    ["Kemunto squeezes a ball of clay. Which step has the mistake?", [["Step 1: Kemunto presses the clay between her hands.", true], ["Step 2: She says a force can only start things moving.", false], ["Step 3: The clay changes shape.", true]], "A force can also change the shape of an object.", "M_FE_ONLY_START"],
+    ["Hassan rolls a ball on grass. Which step has the mistake?", [["Step 1: Hassan kicks the ball once.", true], ["Step 2: He says the ball needs a push all the time to keep moving.", false], ["Step 3: The ball rolls on and slows down because of friction.", true]], "A moving ball keeps going without a push. Friction slows it.", "M_FE_MOTION_NEEDS_FORCE"]
   ], { h: ["Which step says that a force did nothing, or could only do one thing?", "Forces start, stop, speed up, slow down, turn and change shape."], s1: "Check each step for the effect of the force." })),
   // ---------------------------------------------------------------- FORCE_USES
   fam25("ff.use.direct", `${FF}FORCE_USES`, "direct", 1, choose46([
@@ -122494,7 +122565,9 @@ var FAMILIES169 = [
     ["George says gravity is only a nuisance. Which step has the mistake?", [["Step 1: George drops a cup and it breaks.", true], ["Step 2: He blames gravity.", true], ["Step 3: He says gravity has no useful job.", false]], "Gravity brings rain down and keeps things on the ground.", "M_FU_GRAVITY_ONLY_PROBLEM"],
     ["Ruth says only hard work uses a force. Which step has the mistake?", [["Step 1: Ruth carries a heavy sack and says it takes force.", true], ["Step 2: She writes in her book.", true], ["Step 3: She says writing uses no force.", false]], "Writing uses small pushes and pulls, so it uses force.", "M_FU_NOT_EVERYDAY"],
     ["Dennis says brakes work without friction. Which step has the mistake?", [["Step 1: Dennis squeezes the brake lever.", true], ["Step 2: The pads touch the wheel.", true], ["Step 3: He says no friction is needed to slow it.", false]], "Friction between the pads and the wheel slows the bicycle.", "M_FU_FRICTION_BAD_ONLY"],
-    ["Pauline says gravity has nothing to do with rain. Which step has the mistake?", [["Step 1: Pauline sees rain fall on the roof.", true], ["Step 2: It runs down into the gutter.", true], ["Step 3: She says gravity does not pull rain down.", false]], "Gravity pulls the rain to the ground.", "M_FU_GRAVITY_ONLY_PROBLEM"]
+    ["Pauline says gravity has nothing to do with rain. Which step has the mistake?", [["Step 1: Pauline sees rain fall on the roof.", true], ["Step 2: It runs down into the gutter.", true], ["Step 3: She says gravity does not pull rain down.", false]], "Gravity pulls the rain to the ground.", "M_FU_GRAVITY_ONLY_PROBLEM"],
+    ["Wekesa walks on a dusty path. Which step has the mistake?", [["Step 1: Wekesa's shoes grip the path.", true], ["Step 2: He says friction only does harm.", false], ["Step 3: He slips on a smooth wet floor where there is little friction.", true]], "Friction helps us walk without slipping. It is useful.", "M_FU_FRICTION_BAD_ONLY"],
+    ["Moraa pours water from a jug. Which step has the mistake?", [["Step 1: Moraa tips the jug over a cup.", true], ["Step 2: She says gravity is only a problem.", false], ["Step 3: The water falls into the cup.", true]], "Gravity is useful: it makes water flow down and things stay on the ground.", "M_FU_GRAVITY_ONLY_PROBLEM"]
   ], { h: ["Which step says a force is not useful?", "Friction and gravity both help us."], s1: "Check each step for a use of the force." })),
   // ---------------------------------------------------------------- LIGHT_SOURCES
   fam25("lt.src.direct", `${LT}LIGHT_SOURCES`, "direct", 1, choose46([
@@ -122568,7 +122641,9 @@ var FAMILIES169 = [
     ["Mary says dark walls make a room brighter. Which step has the mistake?", [["Step 1: Mary paints one wall dark brown.", true], ["Step 2: The room looks dimmer.", true], ["Step 3: She says dark walls make the room brighter.", false]], "Light walls reflect more light, so the room is brighter.", "M_HL_DARK_WALLS"],
     ["Peter says a candle can burn all night by the curtain. Which step has the mistake?", [["Step 1: Peter lights a candle at bedtime.", true], ["Step 2: He puts it near the curtain.", true], ["Step 3: He says there is no danger in leaving it.", false]], "A candle near cloth can start a fire. Put it out before sleeping.", "M_HL_CANDLE_LEFT"],
     ["Joyce says a closed shutter lights the room. Which step has the mistake?", [["Step 1: Joyce closes the shutter.", true], ["Step 2: The room gets darker.", true], ["Step 3: She says the shutter gives light.", false]], "A window lets light in. A closed shutter blocks it.", "M_HL_WINDOW_ONLY_AIR"],
-    ["Titus says a lamp can be left near a bed to burn all night. Which step has the mistake?", [["Step 1: Titus lights a paraffin lamp.", true], ["Step 2: He puts it by the bed.", true], ["Step 3: He says it is safe to leave burning while all sleep.", false]], "A lamp left alone can start a fire. Put it out.", "M_HL_CANDLE_LEFT"]
+    ["Titus says a lamp can be left near a bed to burn all night. Which step has the mistake?", [["Step 1: Titus lights a paraffin lamp.", true], ["Step 2: He puts it by the bed.", true], ["Step 3: He says it is safe to leave burning while all sleep.", false]], "A lamp left alone can start a fire. Put it out.", "M_HL_CANDLE_LEFT"],
+    ["Njoroge's room is dark in the day. Which step has the mistake?", [["Step 1: Njoroge opens the window.", true], ["Step 2: He says a window is only for letting in air.", false], ["Step 3: The room fills with light.", true]], "Windows let in light as well as air.", "M_HL_WINDOW_ONLY_AIR"],
+    ["Halima reads by candlelight. Which step has the mistake?", [["Step 1: Halima lights a candle on the table.", true], ["Step 2: She says it is safe to leave the candle burning when she sleeps.", false], ["Step 3: She knows a candle can tip over and start a fire.", true]], "Put out a candle before leaving the room or sleeping.", "M_HL_CANDLE_LEFT"]
   ], { h: ["Which step does not match how to light a house well and safely?", "Light walls, windows and putting out flames."], s1: "Check each step for the lighting idea." })),
   // ---------------------------------------------------------------- LIGHT_USES
   fam25("lt.use.direct", `${LT}LIGHT_USES`, "direct", 1, choose46([
@@ -122590,7 +122665,9 @@ var FAMILIES169 = [
     ["Alice says plants get all their food from the soil and need no light. Which step has the mistake?", [["Step 1: Alice waters a seedling.", true], ["Step 2: She puts it in a dark cupboard.", true], ["Step 3: She says it will grow well without light.", false]], "Plants use light to make their food, so the seedling will be weak.", "M_LU_PLANT_SOIL_FOOD"],
     ["Evans says light is only for seeing. Which step has the mistake?", [["Step 1: Evans uses a lamp to read.", true], ["Step 2: He sees a traffic light on the way home.", true], ["Step 3: He says the traffic light is only to see the road.", false]], "Traffic lights send signals. Light has more uses than seeing.", "M_LU_ONLY_SEE"],
     ["Caroline says we can see in a dark room because our eyes make light. Which step has the mistake?", [["Step 1: Caroline sits in a room with no window.", true], ["Step 2: She turns off the lamp.", true], ["Step 3: She says she can still see everything.", false]], "In the dark, no light reaches her eyes, so she cannot see.", "M_LU_EYES_SEND"],
-    ["Francis says a plant on a sunny window sill gets food only from the soil. Which step has the mistake?", [["Step 1: Francis sees a plant growing on a sunny window sill.", true], ["Step 2: He notices it grows towards the light.", true], ["Step 3: He says light plays no part in how it feeds.", false]], "The plant uses light to make food in its leaves.", "M_LU_PLANT_SOIL_FOOD"]
+    ["Francis says a plant on a sunny window sill gets food only from the soil. Which step has the mistake?", [["Step 1: Francis sees a plant growing on a sunny window sill.", true], ["Step 2: He notices it grows towards the light.", true], ["Step 3: He says light plays no part in how it feeds.", false]], "The plant uses light to make food in its leaves.", "M_LU_PLANT_SOIL_FOOD"],
+    ["Kariuki looks at a book in a lit room. Which step has the mistake?", [["Step 1: Light from the bulb falls on the book.", true], ["Step 2: He says his eyes send out light to see the book.", false], ["Step 3: In a dark room he cannot see the book at all.", true]], "We see when light from a source bounces off the book into our eyes.", "M_LU_EYES_SEND"],
+    ["Akinyi grows two bean seedlings, one in light and one in a dark box. Which step has the mistake?", [["Step 1: Akinyi waters both the same.", true], ["Step 2: She says plants get their food from the soil, so light does not matter.", false], ["Step 3: The seedling in the dark becomes pale and weak.", true]], "Plants use light to make their own food in the leaves.", "M_LU_PLANT_SOIL_FOOD"]
   ], { h: ["Which step says something false about how light is used?", "We see when light enters our eyes. Plants use light for food."], s1: "Check each step for the use of light." })),
   // ---------------------------------------------------------------- HEAT_SOURCES
   fam25("ht.src.direct", `${HT}HEAT_SOURCES`, "direct", 1, choose46([
@@ -122664,7 +122741,9 @@ var FAMILIES169 = [
     ["Joan says wet clothes dry fastest in the shade. Which step has the mistake?", [["Step 1: Joan hangs one shirt in the sun.", true], ["Step 2: She hangs another in the shade.", true], ["Step 3: She says the shaded shirt will dry first.", false]], "Sun and wind dry clothes faster than shade.", "M_HU_DRY_IN_SHADE"],
     ["Ali says the only use of heat is cooking. Which step has the mistake?", [["Step 1: Ali sees his mother cook on the jiko.", true], ["Step 2: He sees the Sun dry the maize.", true], ["Step 3: He says drying maize is not a use of heat.", false]], "Drying is a use of heat from the Sun.", "M_HU_ONLY_COOKING"],
     ["Nancy says boiling water is only to make it hot for tea. Which step has the mistake?", [["Step 1: Nancy boils water for tea.", true], ["Step 2: She uses the same water for drinking.", true], ["Step 3: She says boiling does not kill any germs.", false]], "Boiling kills germs, so it makes water safer.", "M_HU_BOIL_NOT_SAFE"],
-    ["Peter says grain dries best in a dark, cool room. Which step has the mistake?", [["Step 1: Peter has wet grain.", true], ["Step 2: He puts it in a dark store.", true], ["Step 3: He says it will dry fastest there.", false]], "Sun and wind dry grain best.", "M_HU_DRY_IN_SHADE"]
+    ["Peter says grain dries best in a dark, cool room. Which step has the mistake?", [["Step 1: Peter has wet grain.", true], ["Step 2: He puts it in a dark store.", true], ["Step 3: He says it will dry fastest there.", false]], "Sun and wind dry grain best.", "M_HU_DRY_IN_SHADE"],
+    ["Jabali has water from a borehole. Which step has the mistake?", [["Step 1: Jabali heats the water.", true], ["Step 2: He says boiling does not make water safer to drink.", false], ["Step 3: He lets it boil and then cools it in a clean, covered container.", true]], "Boiling kills germs, so boiled water is safer to drink.", "M_HU_BOIL_NOT_SAFE"],
+    ["Wanjiru washes her uniform. Which step has the mistake?", [["Step 1: Wanjiru wrings out the uniform.", true], ["Step 2: She says it dries fastest in the shade.", false], ["Step 3: She hangs it on the line in the sun.", true]], "Heat from the sun dries clothes faster than shade.", "M_HU_DRY_IN_SHADE"]
   ], { h: ["Which step says something false about how heat is used?", "Boiling kills germs. Sun and wind dry things."], s1: "Check each step for the use of heat." })),
   // ---------------------------------------------------------------- HEAT_SAFETY
   fam25("ht.safe.direct", `${HT}HEAT_SAFETY`, "direct", 1, choose46([
@@ -122686,7 +122765,9 @@ var FAMILIES169 = [
     ["Collins says to refill a lit paraffin stove with paraffin. Which step has the mistake?", [["Step 1: Collins sees the stove is nearly empty.", true], ["Step 2: He fetches the paraffin.", true], ["Step 3: He says it is safe to pour while the flame burns.", false]], "Put out the flame, let the stove cool, and then refill it.", "M_SF_REFILL_LIT"],
     ["Vivian says a wet cloth is best to lift a hot pot. Which step has the mistake?", [["Step 1: Vivian takes a cloth to lift a pot.", true], ["Step 2: She wets it under the tap.", true], ["Step 3: She says a wet cloth keeps her hand safe.", false]], "A wet cloth lets heat and steam through. Use a dry cloth or pot holder.", "M_SF_WET_CLOTH"],
     ["Moses says oil should be rubbed on a burn at once. Which step has the mistake?", [["Step 1: Moses sees a burn on a girl's arm.", true], ["Step 2: He fetches cooking oil.", true], ["Step 3: He says oil will take away the heat.", false]], "Cool running water takes away the heat. Oil traps it.", "M_SF_BUTTER_ON_BURN"],
-    ["Lilian says a burning jiko can be refilled with charcoal while the fire is still lit and children are near. Which step has the mistake?", [["Step 1: Lilian sees the charcoal is low.", true], ["Step 2: She fetches more charcoal.", true], ["Step 3: She says it is safe to reach into the fire with children near.", false]], "Put out the fire and let it cool first, and keep children away.", "M_SF_REFILL_LIT"]
+    ["Lilian says a burning jiko can be refilled with charcoal while the fire is still lit and children are near. Which step has the mistake?", [["Step 1: Lilian sees the charcoal is low.", true], ["Step 2: She fetches more charcoal.", true], ["Step 3: She says it is safe to reach into the fire with children near.", false]], "Put out the fire and let it cool first, and keep children away.", "M_SF_REFILL_LIT"],
+    ["Kendi burns her finger on a hot pan. Which step has the mistake?", [["Step 1: Kendi pulls her hand away.", true], ["Step 2: She says she should put butter on the burn.", false], ["Step 3: She tells an adult.", true]], "Cool a burn under clean running water. Butter keeps the heat in.", "M_SF_BUTTER_ON_BURN"],
+    ["A lamp runs low on paraffin. Which step has the mistake?", [["Step 1: Mutiso sees the flame getting small.", true], ["Step 2: He says he can refill it while it is still lit.", false], ["Step 3: He asks an adult to help.", true]], "Put out a lamp and let it cool before refilling, or the paraffin can catch fire.", "M_SF_REFILL_LIT"]
   ], { h: ["Which step is not a safe thing to do with heat?", "Cool water on burns, dry cloth for hot pots, no refilling a lit stove."], s1: "Check each step for safety." }))
 ];
 
@@ -128236,7 +128317,9 @@ var FAMILIES176 = [
     S12("The clinic is east of the borehole. Lilian says the borehole is east of the clinic. Which step has the mistake?", ["Step 1: Lilian finds the clinic east of the borehole.", "!Step 2: She says the borehole is east of the clinic as well.", "Step 3: She writes it in her book."], "The borehole is west of the clinic.", "CD_REVERSE"),
     S12("The river is south of the church. Barasa says the church is south of the river. Which step has the mistake?", ["Step 1: Barasa sees that the river is south of the church.", "!Step 2: He says the church is south of the river too.", "Step 3: He tells the teacher."], "The church is north of the river.", "CD_REVERSE"),
     S12("Achieng faces south and turns left. She says she faces west. Which step has the mistake?", ["Step 1: Achieng stands and faces south.", "!Step 2: She says her left hand is west.", "Step 3: She says she faces west."], "Facing south, your left hand is east, so a left turn faces east.", "CD_TURN"),
-    S12("Kipchirchir faces east and turns right. He says he faces north. Which step has the mistake?", ["Step 1: Kipchirchir faces east.", "!Step 2: He says his right hand is north.", "Step 3: He says he now faces north."], "Facing east, your right hand is south, so a right turn faces south.", "CD_TURN")
+    S12("Kipchirchir faces east and turns right. He says he faces north. Which step has the mistake?", ["Step 1: Kipchirchir faces east.", "!Step 2: He says his right hand is north.", "Step 3: He says he now faces north."], "Facing east, your right hand is south, so a right turn faces south.", "CD_TURN"),
+    S12("The dispensary is west of the school. Wanjiru works out where the school is from the dispensary. Which step has the mistake?", ["Step 1: Wanjiru reads that the dispensary is west of the school.", "Step 2: She knows west is opposite east.", "!Step 3: She writes that the school is west of the dispensary."], "If the dispensary is west of the school, the school is east of the dispensary.", "CD_REVERSE"),
+    S12("Otieno faces north and turns right. Which step has the mistake?", ["Step 1: Otieno stands and faces north.", "Step 2: He knows that facing north, his right hand points east.", "!Step 3: He says he now faces west."], "Facing north, the right hand points east, so a right turn faces east.", "CD_TURN")
   ], { h: ["Which step says something that is not true?", "Turn the direction round for the other place; after a turn, check which hand is which."], s1: "Check each step against the compass." })),
   // ---------------------------------------------------------------- LS_SUBCOUNTY
   fam27("ls.sub.which", `${LS3}LS_SUBCOUNTY`, "direct", 1, choose49([
@@ -128258,7 +128341,9 @@ var FAMILIES176 = [
     S12("Fatuma says a ward is bigger than a sub-county. Which step has the mistake?", ["Step 1: Fatuma lists county, sub-county and ward.", "!Step 2: She says a ward holds several sub-counties.", "Step 3: She writes ward as the biggest."], "A sub-county holds several wards, so a ward is smaller.", "LS_ORDER"),
     S12("Kosgei says the smallest unit is the sub-county. Which step has the mistake?", ["Step 1: Kosgei remembers that counties are divided into sub-counties.", "!Step 2: He decides that sub-counties are not divided again.", "Step 3: He writes sub-county as the smallest."], "Sub-counties are divided into wards. A ward is the smallest.", "LS_ORDER"),
     S12("Ndinda says the county next to hers is one of her sub-counties. Which step has the mistake?", ["Step 1: Ndinda looks at the map of the two counties.", "!Step 2: She says the county next door is part of her county.", "Step 3: She writes it as one of her sub-counties."], "The neighbouring county is a separate county. Sub-counties are the parts inside one county.", "LS_NEIGHBOUR_SUB"),
-    S12("Rono says the sub-counties are other counties near ours. Which step has the mistake?", ["Step 1: Rono finds sub-counties on a map.", "!Step 2: He says they are separate counties.", "Step 3: He writes his answer."], "Sub-counties are parts of our county, not other counties.", "LS_NEIGHBOUR_SUB")
+    S12("Rono says the sub-counties are other counties near ours. Which step has the mistake?", ["Step 1: Rono finds sub-counties on a map.", "!Step 2: He says they are separate counties.", "Step 3: He writes his answer."], "Sub-counties are parts of our county, not other counties.", "LS_NEIGHBOUR_SUB"),
+    S12("Njeri compares a county and its sub-counties. Which step has the mistake?", ["Step 1: Njeri reads that Kiambu County has several sub-counties.", "Step 2: She knows the sub-counties are parts of the county.", "!Step 3: She writes that one sub-county is bigger than Kiambu County."], "A county is made of its sub-counties, so the county is bigger than any one of them.", "LS_SUB_BIGGER"),
+    S12("Baraka puts places in order from the biggest. Which step has the mistake?", ["Step 1: Baraka writes Kenya first.", "Step 2: He writes the county next.", "Step 3: He writes the sub-county after the county.", "!Step 4: He writes the ward before the sub-county."], "The order from biggest is Kenya, county, sub-county, ward. A ward is part of a sub-county.", "LS_ORDER")
   ], { h: ["Which step says something that is not true?", "Sub-counties are inside a county; wards are inside sub-counties."], s1: "Check each step: which unit holds which?" })),
   // ---------------------------------------------------------------- LS_NEIGHBOUR_DIRECTION
   fam27("ls.nb.table", `${LS3}LS_NEIGHBOUR_DIRECTION`, "table", 1, choose49([
@@ -128295,7 +128380,9 @@ var FAMILIES176 = [
     S12("Oloo says a county of 650 square kilometres is larger than one of 5,000. Which step has the mistake?", ["Step 1: Oloo reads 650 and 5,000.", "!Step 2: He says 6 is more than 5, so 650 is more.", "Step 3: He writes 650 as larger."], "5,000 is more than 650, so the 5,000 county is larger.", "LS_DIGIT"),
     S12("Jepkoech says the county with more people is the larger county. Which step has the mistake?", ["Step 1: Jepkoech reads the number of people in two counties.", "!Step 2: She says more people means more land.", "Step 3: She writes the county with more people as larger."], "Size is the area of land. More people does not mean more land.", "LS_POP_SIZE"),
     S12("Salim says a crowded town county is bigger than a dry county with few people. Which step has the mistake?", ["Step 1: Salim sees that the town county has many people.", "!Step 2: He thinks crowded places must be big.", "Step 3: He writes the town county as bigger."], "Compare the areas. A crowded county can have a small area.", "LS_POP_SIZE"),
-    S12("Nyokabi says 9,000 is larger than 12,000. Which step has the mistake?", ["Step 1: Nyokabi reads 9,000 and 12,000.", "!Step 2: She says 9 is more than 1, so 9,000 is more.", "Step 3: She writes 9,000 as larger."], "12,000 is more than 9,000.", "LS_DIGIT")
+    S12("Nyokabi says 9,000 is larger than 12,000. Which step has the mistake?", ["Step 1: Nyokabi reads 9,000 and 12,000.", "!Step 2: She says 9 is more than 1, so 9,000 is more.", "Step 3: She writes 9,000 as larger."], "12,000 is more than 9,000.", "LS_DIGIT"),
+    S12("Wambui compares two counties: one is 2,500 square kilometres and the other is 900. Which step has the mistake?", ["Step 1: Wambui reads 2,500 and 900.", "Step 2: She sees that 2,500 has four digits and 900 has three.", "!Step 3: She says the county of 900 square kilometres is larger because 9 is more than 2."], "Compare the whole numbers: 2,500 is more than 900, so that county is larger.", "LS_DIGIT"),
+    S12("One county has more people than another. Which step has the mistake?", ["Step 1: Kamau reads that County A has more people than County B.", "Step 2: He reads that County B covers more square kilometres.", "!Step 3: He says County A must be the larger county."], "Size is the land a county covers, not how many people live there. County B is larger.", "LS_POP_SIZE")
   ], { h: ["Which step says something that is not true?", "Compare whole numbers; size is area, not people."], s1: "Check each step against the areas given." })),
   // ---------------------------------------------------------------- PH_KINDS
   fam27("ph.kinds.which", `${PH2}PH_KINDS`, "direct", 1, choose49([
@@ -128317,7 +128404,9 @@ var FAMILIES176 = [
     S12("Rose says a lake is water that flows to the sea. Which step has the mistake?", ["Step 1: Rose thinks of water in a lake.", "!Step 2: She says a lake flows along a channel.", "Step 3: She writes lake."], "Water that flows to the sea is a river. A lake stays in a hollow.", "PH_RIVER_LAKE"),
     S12("Kevin says a valley is wide, flat land. Which step has the mistake?", ["Step 1: Kevin thinks of low land.", "!Step 2: He says low land must be flat.", "Step 3: He writes valley for flat land."], "A plain is wide flat land. A valley is low land between hills or mountains.", "PH_PLAIN_VALLEY"),
     S12("Joy says a river is water that stays in one place. Which step has the mistake?", ["Step 1: Joy looks at a picture of a river.", "!Step 2: She says the water does not move.", "Step 3: She writes river for still water."], "A river flows. Still water in a hollow is a lake.", "PH_RIVER_LAKE"),
-    S12("Dennis says a mountain is just a small hill. Which step has the mistake?", ["Step 1: Dennis sees a tall mountain in the picture.", "!Step 2: He says it is just a small hill.", "Step 3: He writes hill."], "A mountain is much higher than a hill.", "PH_HILL_MOUNTAIN")
+    S12("Dennis says a mountain is just a small hill. Which step has the mistake?", ["Step 1: Dennis sees a tall mountain in the picture.", "!Step 2: He says it is just a small hill.", "Step 3: He writes hill."], "A mountain is much higher than a hill.", "PH_HILL_MOUNTAIN"),
+    S12("Chebet describes features near her home. Which step has the mistake?", ["Step 1: Chebet sees water that flows downhill in a long channel.", "Step 2: She sees it carry water from the hills towards a bigger water body.", "!Step 3: She writes that the feature is a lake."], "Water that flows in a channel is a river. A lake is a large body of water that stays in one place.", "PH_RIVER_LAKE"),
+    S12("Juma describes the land below two hills. Which step has the mistake?", ["Step 1: Juma stands on top of a hill.", "Step 2: He sees low land between this hill and the next one.", "!Step 3: He writes that the low land between the hills is a plain."], "Low land between hills or mountains is a valley. A plain is wide, flat land.", "PH_PLAIN_VALLEY")
   ], { h: ["Which step says something that is not true?", "Check the shape and the height or water."], s1: "Check each step against what the feature is." })),
   // ---------------------------------------------------------------- PH_IMPORTANCE
   fam27("ph.imp.which", `${PH2}PH_IMPORTANCE`, "direct", 1, choose49([
@@ -128354,7 +128443,9 @@ var FAMILIES176 = [
     S12("Hassan says winter comes to our county after the rains. Which step has the mistake?", ["Step 1: Hassan remembers a picture of snow.", "!Step 2: He says snowy winter comes here.", "Step 3: He writes winter."], "Our seasons are hot, cold, dry and rainy, not winter.", "SE_FOREIGN_NAMES"),
     S12("Njoki says a time with no rain for weeks is the rainy season. Which step has the mistake?", ["Step 1: Njoki sees brown grass for weeks.", "!Step 2: She says it must be the rainy season.", "Step 3: She writes rainy."], "No rain for weeks is the dry season.", "SE_COLD_RAIN"),
     S12("Dan says it rained on Monday, so the whole term is the rainy season. Which step has the mistake?", ["Step 1: Dan remembers rain on Monday.", "!Step 2: He says one rainy day makes a season.", "Step 3: He writes rainy season."], "One rainy day is weather. A season lasts many weeks.", "SE_DAY_SEASON"),
-    S12("Beatrice says the long rains come in June. Which step has the mistake?", ["Step 1: Beatrice recalls the rainy months.", "!Step 2: She says the long rains are in June.", "Step 3: She writes June."], "The long rains usually come around March to May.", "SE_COLD_RAIN")
+    S12("Beatrice says the long rains come in June. Which step has the mistake?", ["Step 1: Beatrice recalls the rainy months.", "!Step 2: She says the long rains are in June.", "Step 3: She writes June."], "The long rains usually come around March to May.", "SE_COLD_RAIN"),
+    S12("Kerubo writes about the weather in her county. Which step has the mistake?", ["Step 1: Kerubo sees heavy rain in April and May.", "Step 2: She knows this is the long rains season.", "!Step 3: She writes that April and May are the spring season in our county."], "In our county we name seasons by the rain: the long rains, the short rains and the dry seasons. Spring is used in other lands.", "SE_FOREIGN_NAMES"),
+    S12("Omondi notes the weather for a week. Which step has the mistake?", ["Step 1: On Monday it rains in the afternoon.", "Step 2: On Tuesday the sun shines all day.", "!Step 3: He writes that the season changed from rainy to dry on Tuesday."], "A season lasts for weeks or months. One sunny day does not change the season.", "SE_DAY_SEASON")
   ], { h: ["Which step says something that is not true?", "Our seasons are hot, cold, dry and rainy; a season lasts weeks."], s1: "Check each step against our seasons." })),
   // ---------------------------------------------------------------- SE_ACTIVITIES
   fam27("se.act.which", `${SE2}SE_ACTIVITIES`, "direct", 1, choose49([
@@ -128391,7 +128482,9 @@ var FAMILIES176 = [
     S12("Sam says it is safe to run across a road in the rain. Which step has the mistake?", ["Step 1: Sam wants to get out of the rain.", "!Step 2: He says running across is the safe way.", "Step 3: He runs."], "Wet roads are slippery and drivers cannot see well. Wait and cross when the road is clear.", "SE_RUN_ACROSS"),
     S12("Cynthia says drivers should speed up in the rain. Which step has the mistake?", ["Step 1: Cynthia sees rain falling.", "!Step 2: She says drivers should speed up to leave the rain.", "Step 3: She writes speed up."], "Roads are slippery in rain. Drivers must slow down.", "SE_RAIN_SAFER"),
     S12("Wycliffe says rain makes roads safer because it washes the dust away. Which step has the mistake?", ["Step 1: Wycliffe sees the dust washed off.", "!Step 2: He says a wet road is safer.", "Step 3: He writes safer."], "A wet road is slippery and harder to see on.", "SE_RAIN_SAFER"),
-    S12("Terry says to wade into a flooded stream to check its depth. Which step has the mistake?", ["Step 1: Terry reaches a stream in flood.", "!Step 2: He says to wade in to test it.", "Step 3: He steps in."], "Never go into flood water. Go back and tell an adult.", "SE_FLOOD_CROSS")
+    S12("Terry says to wade into a flooded stream to check its depth. Which step has the mistake?", ["Step 1: Terry reaches a stream in flood.", "!Step 2: He says to wade in to test it.", "Step 3: He steps in."], "Never go into flood water. Go back and tell an adult.", "SE_FLOOD_CROSS"),
+    S12("Wafula walks to school in the rain. Which step has the mistake?", ["Step 1: Wafula sees cars moving on a wet road.", "Step 2: He knows wet roads are slippery for cars.", "!Step 3: He says it is safer to cross in the rain because drivers go slowly."], "Wet roads make it harder for drivers to stop, and rain makes it hard to see. Rain makes the road less safe.", "SE_RAIN_SAFER"),
+    S12("Nduta finds water flowing over the path home. Which step has the mistake?", ["Step 1: Nduta sees brown water across the path.", "Step 2: She cannot see the ground under the water.", "!Step 3: She crosses because the water looks shallow."], "Moving flood water can be deeper and stronger than it looks. Wait, or go round by a safe way.", "SE_FLOOD_CROSS")
   ], { h: ["Which step says something that is not true?", "Floods and wet roads are dangerous: slow down, wait, never cross."], s1: "Check each step against safe behaviour in the rain." })),
   // ---------------------------------------------------------------- HB_KINDS
   fam27("hb.kinds.which", `${HB}HB_KINDS`, "direct", 1, choose49([
@@ -128428,7 +128521,9 @@ var FAMILIES176 = [
     S12("Lucy says we keep museums only to make money. Which step has the mistake?", ["Step 1: Lucy sees visitors paying to enter.", "!Step 2: She says money is the only reason for museums.", "Step 3: She writes only money."], "Museums also teach history and keep our identity. Income is only one benefit.", "HB_MONEY_ONLY"),
     S12("Moses says a monument is useless once the people it remembers have died. Which step has the mistake?", ["Step 1: Moses reads who the monument remembers.", "!Step 2: He says it has no use now.", "Step 3: He writes useless."], "A monument helps us remember and honour them and teaches the young.", "HB_OLD_USELESS"),
     S12("Pauline says the only reason to protect an old fort is the entry fees. Which step has the mistake?", ["Step 1: Pauline notes the entry fees.", "!Step 2: She says fees are the only reason.", "Step 3: She writes fees."], "We also protect it to learn history and keep our identity.", "HB_MONEY_ONLY"),
-    S12("Omar says a cultural centre has no value because it only shows old ways. Which step has the mistake?", ["Step 1: Omar sees dances from the past.", "!Step 2: He says old ways have no value.", "Step 3: He writes no value."], "Old ways teach children their roots and give pride in who they are.", "HB_OLD_USELESS")
+    S12("Omar says a cultural centre has no value because it only shows old ways. Which step has the mistake?", ["Step 1: Omar sees dances from the past.", "!Step 2: He says old ways have no value.", "Step 3: He writes no value."], "Old ways teach children their roots and give pride in who they are.", "HB_OLD_USELESS"),
+    S12("Kiptoo visits Fort Jesus in Mombasa. Which step has the mistake?", ["Step 1: Kiptoo learns that Fort Jesus was built long ago.", "Step 2: He sees visitors learning about our history there.", "!Step 3: He says the fort matters only because it earns money."], "Historic buildings matter for history, learning and pride in our heritage, not only for money.", "HB_MONEY_ONLY"),
+    S12("Naliaka sees an old mosque in her town. Which step has the mistake?", ["Step 1: Naliaka learns that the mosque is very old.", "Step 2: She sees people still pray there.", "!Step 3: She says it should be pulled down because it is old."], "Old buildings keep our history and many are still used. Being old does not make them useless.", "HB_OLD_USELESS")
   ], { h: ["Which step says something that is not true?", "Historic places teach history, keep identity and bring visitors."], s1: "Check each step against why we keep these places." }))
 ];
 
@@ -128459,7 +128554,9 @@ var FAMILIES177 = [
     S12("Daudi says the shopkeeper does not need the farmer. Which step has the mistake?", ["Step 1: Daudi sees a farmer selling cabbages to the shopkeeper.", "!Step 2: He says only the farmer gains.", "Step 3: He writes that the shop needs no farmers."], "The shopkeeper needs goods to sell, so both need each other.", "ID_ONE_WAY"),
     S12("Rehema says a hospital gives people their food. Which step has the mistake?", ["Step 1: Rehema thinks about places that people visit.", "!Step 2: She says a hospital supplies food.", "Step 3: She writes food."], "A hospital gives care for the sick. Farmers give us food.", "ID_SERVICE_MATCH"),
     S12("Peter says a place of worship cures the sick with medicine. Which step has the mistake?", ["Step 1: Peter thinks about helpers in the community.", "!Step 2: He says worship leaders give medicine.", "Step 3: He writes medicine."], "Religious leaders give guidance. Doctors and nurses give medicine.", "ID_SERVICE_MATCH"),
-    S12("Beatrice says only the poor depend on others. Which step has the mistake?", ["Step 1: Beatrice thinks of a rich businessman.", "!Step 2: She says he needs nobody.", "Step 3: She writes that only the poor depend on others."], "Everyone depends on others, rich or poor.", "ID_ONE_WAY")
+    S12("Beatrice says only the poor depend on others. Which step has the mistake?", ["Step 1: Beatrice thinks of a rich businessman.", "!Step 2: She says he needs nobody.", "Step 3: She writes that only the poor depend on others."], "Everyone depends on others, rich or poor.", "ID_ONE_WAY"),
+    S12("Mutiso thinks about what his family needs. Which step has the mistake?", ["Step 1: Mutiso's family grows sukuma wiki and maize.", "Step 2: His father buys salt and soap at the shop.", "!Step 3: He says his family needs nobody else."], "His family buys from the shopkeeper, so it depends on other people.", "ID_SELF_SUFFICIENT"),
+    S12("Atieno lists how people in her area depend on each other. Which step has the mistake?", ["Step 1: Farmers sell milk to the cooler in town.", "Step 2: The nurse treats farmers at the clinic.", "!Step 3: She says people depend on each other only by buying and selling."], "People also depend on each other through services, such as the nurse who treats them.", "ID_ONE_WAY")
   ], { h: ["Which step says something that is not true?", "Everyone needs other people."], s1: "Check each step: who needs whom?" })),
   // ---------------------------------------------------------------- ID_BENEFITS
   fam27("id.ben.which", `${ID}ID_BENEFITS`, "direct", 1, choose49([
@@ -128503,7 +128600,9 @@ var FAMILIES177 = [
     S12("Wairimu says a dense area is one with few people. Which step has the mistake?", ["Step 1: Wairimu thinks of a crowded market.", "!Step 2: She says few people means dense.", "Step 3: She writes few people."], "Dense means many people in a small space.", "PD_DENSE_BIG"),
     S12("Isaac says many people live in the desert because it is easy to farm there. Which step has the mistake?", ["Step 1: Isaac looks at a dry area.", "!Step 2: He says farming is easy in a very dry place.", "Step 3: He writes desert."], "Very dry places have few people because water and food are hard to get.", "PD_REASON_REVERSE"),
     S12("Lydia says the area with more people in total is always the most crowded. Which step has the mistake?", ["Step 1: Lydia reads the total number of people in two areas.", "!Step 2: She says the larger total must be more crowded.", "Step 3: She writes the larger total."], "Crowded depends on the space as well. Compare people with land.", "PD_TOTAL"),
-    S12("Bonface says few people live in towns because there is no work. Which step has the mistake?", ["Step 1: Bonface thinks of a busy town.", "!Step 2: He says a town has no work.", "Step 3: He writes no work."], "Towns have many jobs and services, so many people live there.", "PD_REASON_REVERSE")
+    S12("Bonface says few people live in towns because there is no work. Which step has the mistake?", ["Step 1: Bonface thinks of a busy town.", "!Step 2: He says a town has no work.", "Step 3: He writes no work."], "Towns have many jobs and services, so many people live there.", "PD_REASON_REVERSE"),
+    S12("Mwikali studies a map of where people live in her county. Which step has the mistake?", ["Step 1: Mwikali sees many dots near the town.", "Step 2: She sees few dots on the dry hills.", "!Step 3: She says the dry hills have many people because they cover a big area."], "Few dots mean few people live there. A big area can have few people.", "PD_DENSE_BIG"),
+    S12("Kibet explains why many people live near the river. Which step has the mistake?", ["Step 1: Kibet sees farms along the river.", "Step 2: He knows crops need water.", "!Step 3: He says the river is there because the people settled there."], "People settled there because the river gives water. The river came first.", "PD_REASON_REVERSE")
   ], { h: ["Which step says something that is not true?", "Distribution is the spread; dense means many in a small space."], s1: "Check each step against what the words mean." })),
   // ---------------------------------------------------------------- TC_ASPECTS
   fam27("tc.which", `${TC5}TC_ASPECTS`, "direct", 1, choose49([
@@ -128525,7 +128624,9 @@ var FAMILIES177 = [
     S12("Hussein says traditional culture is only in the past. Which step has the mistake?", ["Step 1: Hussein sees old photographs.", "!Step 2: He says nobody practises culture now.", "Step 3: He writes past only."], "Culture is alive. People still share songs, food, dress and ceremonies today.", "TC_PAST_ONLY"),
     S12("Salome says all communities in the county dress the same way. Which step has the mistake?", ["Step 1: Salome knows her own community's dress.", "!Step 2: She says everyone else dresses the same.", "Step 3: She writes same."], "Communities have different dress, food and ceremonies.", "TC_ONE_CULTURE"),
     S12("Tobias says a shuka is housing. Which step has the mistake?", ["Step 1: Tobias sees a shuka.", "!Step 2: He says people live in it.", "Step 3: He writes housing."], "A shuka is worn. It belongs to dressing.", "TC_MIX_ASPECT"),
-    S12("Everlyne says bao is dressing. Which step has the mistake?", ["Step 1: Everlyne sees a bao board.", "!Step 2: She says it is worn.", "Step 3: She writes dressing."], "Bao is a game. It belongs to sports and games.", "TC_MIX_ASPECT")
+    S12("Everlyne says bao is dressing. Which step has the mistake?", ["Step 1: Everlyne sees a bao board.", "!Step 2: She says it is worn.", "Step 3: She writes dressing."], "Bao is a game. It belongs to sports and games.", "TC_MIX_ASPECT"),
+    S12("Achieng lists parts of culture. Which step has the mistake?", ["Step 1: Achieng names ugali as a food.", "Step 2: She names the isukuti as a dance.", "!Step 3: She writes that isukuti is a type of food."], "Isukuti is a dance of the Luhya people. Food and dance are different parts of culture.", "TC_MIX_ASPECT"),
+    S12("Mohamed learns about culture in his county. Which step has the mistake?", ["Step 1: Mohamed sees people wear kikoi at a wedding.", "Step 2: He sees a family cook pilau for Eid.", "!Step 3: He says culture is only what people did long ago."], "People still live their culture today: dress, food and celebrations.", "TC_PAST_ONLY")
   ], { h: ["Which step says something that is not true?", "Think what the item is for."], s1: "Check each step against what the item is." })),
   // ---------------------------------------------------------------- SC_VALUES
   fam27("sc.val.which", `${SC3}SC_VALUES`, "direct", 1, choose49([
@@ -128547,7 +128648,9 @@ var FAMILIES177 = [
     S12("Ali says a value is a rule with a punishment. Which step has the mistake?", ["Step 1: Ali knows school rules.", "!Step 2: He says a value is a rule with a punishment.", "Step 3: He writes rule."], "A value is a belief about what is good. A rule says what we must do.", "SC_RULES_ONLY"),
     S12("Grace says keeping the classroom clean shows honesty. Which step has the mistake?", ["Step 1: Grace sees learners sweeping.", "!Step 2: She says sweeping shows honesty.", "Step 3: She writes honesty."], "Keeping places clean shows cleanliness.", "SC_VALUE_MIX"),
     S12("Brian says the school bell is a value of the school. Which step has the mistake?", ["Step 1: Brian thinks about the school.", "!Step 2: He says the bell is a value.", "Step 3: He writes bell."], "A value is a belief such as respect or honesty. The bell is not a value.", "SC_RULES_ONLY"),
-    S12("Naomi says helping with water shows cleanliness. Which step has the mistake?", ["Step 1: Naomi sees learners carrying water together.", "!Step 2: She says it shows cleanliness.", "Step 3: She writes cleanliness."], "Working together shows unity.", "SC_VALUE_MIX")
+    S12("Naomi says helping with water shows cleanliness. Which step has the mistake?", ["Step 1: Naomi sees learners carrying water together.", "!Step 2: She says it shows cleanliness.", "Step 3: She writes cleanliness."], "Working together shows unity.", "SC_VALUE_MIX"),
+    S12("Wanjala helps a classmate carry her books after she hurts her arm. Which step has the mistake?", ["Step 1: Wanjala sees that the classmate cannot carry her bag.", "Step 2: He carries it to class for her.", "!Step 3: He says this shows the value of patriotism."], "Helping someone in need shows care for others.", "SC_VALUE_MIX"),
+    S12("Kemunto shares her pencil without being asked. Which step has the mistake?", ["Step 1: Kemunto sees a friend with no pencil.", "Step 2: No rule tells her to share.", "!Step 3: She says sharing is a value only when a rule says so."], "Values guide us even when no rule is written. Kemunto shows care by sharing.", "SC_RULES_ONLY")
   ], { h: ["Which step says something that is not true?", "Match the action to the good habit it shows."], s1: "Check each step against the value." }))
 ];
 
@@ -128577,7 +128680,9 @@ var FAMILIES178 = [
     S12("Susan says fishing uses forests. Which step has the mistake?", ["Step 1: Susan thinks about fishing.", "!Step 2: She says fishermen use forests.", "Step 3: She writes forests."], "Fishing uses water in lakes, rivers or the sea.", "EA_ACT_RESOURCE"),
     S12("Ken says resting at home is an economic activity. Which step has the mistake?", ["Step 1: Ken thinks about what people do all day.", "!Step 2: He says resting earns a living.", "Step 3: He writes resting."], "An economic activity gives goods, services or income. Resting does not.", "EA_NOT_ECONOMIC"),
     S12("Beth says a bridge is a natural resource. Which step has the mistake?", ["Step 1: Beth sees a bridge over a river.", "!Step 2: She says nature made the bridge.", "Step 3: She writes natural."], "A bridge is built by people.", "EA_MADE_NATURAL"),
-    S12("Collins says mining uses lakes. Which step has the mistake?", ["Step 1: Collins thinks about mining.", "!Step 2: He says miners take things from lakes.", "Step 3: He writes lakes."], "Mining takes minerals out of the ground.", "EA_ACT_RESOURCE")
+    S12("Collins says mining uses lakes. Which step has the mistake?", ["Step 1: Collins thinks about mining.", "!Step 2: He says miners take things from lakes.", "Step 3: He writes lakes."], "Mining takes minerals out of the ground.", "EA_ACT_RESOURCE"),
+    S12("Mueni lists resources in her county. Which step has the mistake?", ["Step 1: Mueni names a river as a resource.", "Step 2: She names a bridge over the river.", "!Step 3: She writes that the bridge is a natural resource."], "People built the bridge, so it is not natural. The river is natural.", "EA_MADE_NATURAL"),
+    S12("Odera lists economic activities. Which step has the mistake?", ["Step 1: Odera sees fishermen on Lake Victoria.", "Step 2: He knows they sell the fish at the market.", "!Step 3: He writes that the lake is the economic activity."], "The lake is the resource. Fishing is the economic activity.", "EA_ACT_RESOURCE")
   ], { h: ["Which step says something that is not true?", "Natural things are given by nature; each activity uses a particular resource."], s1: "Check each step against the resources." }), "b"),
   // ---------------------------------------------------------------- EA_IMPORTANCE
   fam27("ea.imp.which", `${EA3}EA_IMPORTANCE`, "direct", 1, choose49([
@@ -128614,7 +128719,9 @@ var FAMILIES178 = [
     S12("Agnes says a shop that sells milk is an industry. Which step has the mistake?", ["Step 1: Agnes sees a shop with packets of milk.", "!Step 2: She says it makes the milk.", "Step 3: She writes industry."], "A shop sells goods. A milk factory makes them.", "IN_SHOP_INDUSTRY"),
     S12("Hillary says maize flour is the raw material of a mill. Which step has the mistake?", ["Step 1: Hillary sees a maize mill.", "!Step 2: He says flour goes in.", "Step 3: He writes flour."], "Maize goes in, and flour comes out.", "IN_RAW_PRODUCT"),
     S12("Miriam says a tea farm is an industry. Which step has the mistake?", ["Step 1: Miriam sees tea bushes.", "!Step 2: She says the farm makes packed tea.", "Step 3: She writes industry."], "A farm grows the tea leaves. A factory turns them into packed tea.", "IN_SHOP_INDUSTRY"),
-    S12("Oscar says the stoves are the raw material of a jua kali worker. Which step has the mistake?", ["Step 1: Oscar sees a worker making stoves.", "!Step 2: He says stoves go in.", "Step 3: He writes stoves."], "Metal goes in, and stoves come out.", "IN_RAW_PRODUCT")
+    S12("Oscar says the stoves are the raw material of a jua kali worker. Which step has the mistake?", ["Step 1: Oscar sees a worker making stoves.", "!Step 2: He says stoves go in.", "Step 3: He writes stoves."], "Metal goes in, and stoves come out.", "IN_RAW_PRODUCT"),
+    S12("Nekesa explains how milk is made into yoghurt. Which step has the mistake?", ["Step 1: Nekesa sees farmers take milk to a dairy factory.", "Step 2: She sees yoghurt come out packed in cups.", "!Step 3: She writes that yoghurt is the raw material."], "Milk goes into the factory, so milk is the raw material. Yoghurt is the product.", "IN_RAW_PRODUCT"),
+    S12("Kiprono lists industries in his town. Which step has the mistake?", ["Step 1: Kiprono names a tea factory.", "Step 2: He names a shop that sells sugar.", "!Step 3: He writes that the shop is an industry."], "A shop sells goods. An industry makes or processes goods, like the tea factory.", "IN_SHOP_INDUSTRY")
   ], { h: ["Which step says something that is not true?", "Raw material goes in; the product comes out."], s1: "Check each step: what goes in, what comes out." })),
   // ---------------------------------------------------------------- IN_BENEFITS
   fam27("in.ben.which", `${IN3}IN_BENEFITS`, "direct", 1, choose49([
@@ -128651,7 +128758,9 @@ var FAMILIES178 = [
     S12("Maria says a milk factory can be placed anywhere without a reason. Which step has the mistake?", ["Step 1: Maria thinks of milk.", "!Step 2: She says place does not matter.", "Step 3: She writes anywhere."], "Milk goes bad quickly, so the factory is near the farms.", "IN_ANYWHERE"),
     S12("Stephen says a fish factory should be far from the lake. Which step has the mistake?", ["Step 1: Stephen knows fish spoil.", "!Step 2: He says fish can travel far before processing.", "Step 3: He writes far."], "It should be near the lake so that the fish are processed fresh.", "IN_RAW_FAR"),
     S12("Rose says a cement factory needs no road. Which step has the mistake?", ["Step 1: Rose thinks about cement.", "!Step 2: She says roads do not matter.", "Step 3: She writes no road."], "A factory needs roads to bring raw materials and carry goods away.", "IN_ANYWHERE"),
-    S12("Francis says a tea factory should be built far from the tea farms. Which step has the mistake?", ["Step 1: Francis thinks about tea.", "!Step 2: He says leaves can be carried a long way without problem.", "Step 3: He writes far."], "Tea leaves must be processed soon after picking, so the factory is near the farms.", "IN_RAW_FAR")
+    S12("Francis says a tea factory should be built far from the tea farms. Which step has the mistake?", ["Step 1: Francis thinks about tea.", "!Step 2: He says leaves can be carried a long way without problem.", "Step 3: He writes far."], "Tea leaves must be processed soon after picking, so the factory is near the farms.", "IN_RAW_FAR"),
+    S12("Wangari thinks about where to build a tea factory. Which step has the mistake?", ["Step 1: Wangari knows tea leaves must be processed soon after picking.", "Step 2: She knows the tea farms are in the highlands.", "!Step 3: She says the factory can be built in any town far away."], "A tea factory is built near the tea farms so the fresh leaves reach it quickly.", "IN_RAW_FAR"),
+    S12("Hassan studies where factories are found. Which step has the mistake?", ["Step 1: Hassan sees a fish factory near Lake Victoria.", "Step 2: He sees a sugar factory near the cane farms.", "!Step 3: He says factories are built anywhere, with no reason."], "Factories are built near raw materials, water, roads and workers.", "IN_ANYWHERE")
   ], { h: ["Which step says something that is not true?", "Industries go near raw materials, workers, roads and water."], s1: "Check each step: what does the factory need near it?" })),
   // ---------------------------------------------------------------- EP_PROJECTS
   fam27("ep.proj.which", `${EP}EP_PROJECTS`, "direct", 1, choose49([
@@ -128673,7 +128782,9 @@ var FAMILIES178 = [
     S12("Pauline says a project needs no plan, just start. Which step has the mistake?", ["Step 1: Pauline is keen to begin.", "!Step 2: She says planning wastes time.", "Step 3: She writes start now."], "A plan lists the work, materials, people and cost, and helps avoid waste.", "EP_NO_PLAN"),
     S12("Edwin says a dry school field is good for growing rice in water. Which step has the mistake?", ["Step 1: Edwin sees the dry field.", "!Step 2: He says rice in water will grow there.", "Step 3: He writes rice."], "A dry field with no water does not suit rice. Choose a project that fits.", "EP_UNSUITABLE"),
     S12("Violet says the class can buy all the materials first and plan later. Which step has the mistake?", ["Step 1: Violet has a little money.", "!Step 2: She says to buy first and plan later.", "Step 3: She writes buy."], "Plan first, so you only buy what the project needs.", "EP_NO_PLAN"),
-    S12("Gideon says a school with no land should start a big vegetable farm. Which step has the mistake?", ["Step 1: Gideon likes vegetables.", "!Step 2: He says vegetables can grow without land.", "Step 3: He writes farm."], "A farm needs land. The school should choose a project that suits it.", "EP_UNSUITABLE")
+    S12("Gideon says a school with no land should start a big vegetable farm. Which step has the mistake?", ["Step 1: Gideon likes vegetables.", "!Step 2: He says vegetables can grow without land.", "Step 3: He writes farm."], "A farm needs land. The school should choose a project that suits it.", "EP_UNSUITABLE"),
+    S12("The class plans a school project. Which step has the mistake?", ["Step 1: The class has a dry, sunny plot with no tap.", "Step 2: They want to start a project.", "!Step 3: They choose fish farming."], "Fish need a lot of water. A dry plot suits a project such as rearing rabbits or a tree nursery with water carried in.", "EP_UNSUITABLE"),
+    S12("The 4-H club starts a kitchen garden. Which step has the mistake?", ["Step 1: The club gets seeds.", "Step 2: They clear a plot.", "!Step 3: They start planting without deciding who will water it."], "A project needs a plan first: who does each job and when.", "EP_NO_PLAN")
   ], { h: ["Which step says something that is not true?", "Plan first and choose what suits you."], s1: "Check each step against what the school has." })),
   // ---------------------------------------------------------------- EP_ETHICS
   fam27("ep.eth.which", `${EP}EP_ETHICS`, "direct", 1, choose49([
@@ -128695,7 +128806,9 @@ var FAMILIES178 = [
     S12("Anne says a group should hide a loss to avoid blame. Which step has the mistake?", ["Step 1: Anne sees that 100 shillings is lost.", "!Step 2: She says it is best not to tell anyone.", "Step 3: She writes hide."], "Honest groups report losses and learn from them.", "EP_HIDE_LOSS"),
     S12("Duncan says the leader should decide everything. Which step has the mistake?", ["Step 1: Duncan sees a strong leader.", "!Step 2: He says the others should not give ideas.", "Step 3: He writes the leader decides."], "Teams share ideas and decide together.", "EP_ONE_PERSON"),
     S12("Lucy says it is fine to borrow from the project box without asking. Which step has the mistake?", ["Step 1: Lucy needs a little money.", "!Step 2: She says the box can be used without asking.", "Step 3: She writes borrow."], "Project money belongs to the project, so nobody may take it for themselves.", "EP_PROFIT_SELF"),
-    S12("Hassan says records are a waste of time. Which step has the mistake?", ["Step 1: Hassan finds writing boring.", "!Step 2: He says nobody needs to know where the money went.", "Step 3: He writes no records."], "Records show that money was used honestly and help find mistakes.", "EP_HIDE_LOSS")
+    S12("Hassan says records are a waste of time. Which step has the mistake?", ["Step 1: Hassan finds writing boring.", "!Step 2: He says nobody needs to know where the money went.", "Step 3: He writes no records."], "Records show that money was used honestly and help find mistakes.", "EP_HIDE_LOSS"),
+    S12("A school club sells eggs. Which step has the mistake?", ["Step 1: The club sells 40 eggs.", "Step 2: The treasurer counts the money.", "!Step 3: He keeps the profit for himself."], "The profit belongs to the club. The treasurer keeps it safe and records it.", "EP_PROFIT_SELF"),
+    S12("The club's kale project made less money than it spent. Which step has the mistake?", ["Step 1: The club spends money on seeds.", "Step 2: It earns less than it spent.", "!Step 3: The chairperson tells members it made a profit."], "Members must be told the truth. Honest records show the loss.", "EP_HIDE_LOSS")
   ], { h: ["Which step says something that is not true?", "Be honest with money and share work and decisions."], s1: "Check each step against honest, shared work." }))
 ];
 
@@ -128728,7 +128841,9 @@ var FAMILIES179 = [
     S12("Felix says a good citizen never speaks up. Which step has the mistake?", ["Step 1: Felix sees a quiet learner.", "!Step 2: He says speaking is bad.", "Step 3: He writes never speak."], "A good citizen follows fair rules and speaks up politely when something is wrong.", "GC_OBEY_ONLY"),
     S12("Irene says telling a teacher about bullying is telling tales. Which step has the mistake?", ["Step 1: Irene sees a child being bullied.", "!Step 2: She says reporting it is telling tales.", "Step 3: She says nothing."], "Telling a teacher about harm helps keep everyone safe. It is not telling tales.", "GC_REPORT_BAD"),
     S12("Joshua says the best citizen is the one who answers every question. Which step has the mistake?", ["Step 1: Joshua sees a learner with every answer.", "!Step 2: He says answering makes a citizen good.", "Step 3: He writes the clever one."], "Good citizens are respectful, honest and helpful, however clever they are.", "GC_CLEVER_ONLY"),
-    S12("Kui says a good citizen obeys every order, even a harmful one. Which step has the mistake?", ["Step 1: Kui thinks about rules.", "!Step 2: She says obeying a harmful order is good citizenship.", "Step 3: She writes obey all."], "A good citizen follows fair rules and tells a trusted adult about harm.", "GC_OBEY_ONLY")
+    S12("Kui says a good citizen obeys every order, even a harmful one. Which step has the mistake?", ["Step 1: Kui thinks about rules.", "!Step 2: She says obeying a harmful order is good citizenship.", "Step 3: She writes obey all."], "A good citizen follows fair rules and tells a trusted adult about harm.", "GC_OBEY_ONLY"),
+    S12("Kendi thinks about a good citizen. Which step has the mistake?", ["Step 1: Kendi sees a learner picking up litter.", "Step 2: No teacher asked her to do it.", "!Step 3: Kendi says only learners with top marks are good citizens."], "A good citizen is honest, helpful and caring. Marks do not decide it.", "GC_CLEVER_ONLY"),
+    S12("Shiru sees older learners writing on a classroom wall. Which step has the mistake?", ["Step 1: Shiru sees the writing on the wall.", "Step 2: She knows it damages school property.", "!Step 3: She says a good citizen keeps quiet about it."], "A good citizen tells a teacher, so school property is cared for.", "GC_REPORT_BAD")
   ], { h: ["Which step says something that is not true?", "Good citizenship is about character."], s1: "Check each step against the qualities of a good citizen." })),
   // ---------------------------------------------------------------- PE_FACTORS
   fam27("pe.fac.which", `${PE3}PE_FACTORS`, "direct", 1, choose49([
@@ -128765,7 +128880,9 @@ var FAMILIES179 = [
     S12("Tabitha says friends who quarrel should never speak again. Which step has the mistake?", ["Step 1: Tabitha is angry with her friend.", "!Step 2: She says silence settles it.", "Step 3: She writes never speak."], "Silence does not settle a quarrel. Talk, say sorry and forgive.", "PE_AVOID"),
     S12("Walter says the first step is to shout until the other listens. Which step has the mistake?", ["Step 1: Walter wants the quarrel to end.", "!Step 2: He says shouting comes first.", "Step 3: He writes shout."], "First calm down and listen.", "PE_ORDER"),
     S12("Yvonne says you should take revenge so that the other learns a lesson. Which step has the mistake?", ["Step 1: Yvonne was hurt by a classmate.", "!Step 2: She says revenge teaches a lesson.", "Step 3: She writes revenge."], "Revenge makes a quarrel last. Talk and forgive.", "PE_FIGHT_BACK"),
-    S12("Zakayo says sorry comes before listening. Which step has the mistake?", ["Step 1: Zakayo knows saying sorry matters.", "!Step 2: He says to apologise before hearing the other.", "Step 3: He writes sorry first."], "Calm down and listen first, then say sorry and forgive.", "PE_ORDER")
+    S12("Zakayo says sorry comes before listening. Which step has the mistake?", ["Step 1: Zakayo knows saying sorry matters.", "!Step 2: He says to apologise before hearing the other.", "Step 3: He writes sorry first."], "Calm down and listen first, then say sorry and forgive.", "PE_ORDER"),
+    S12("Two learners quarrel over a ball. Which step has the mistake?", ["Step 1: Both learners want the ball at break.", "Step 2: They start shouting.", "!Step 3: Musa says the best way to settle it is to push the other learner."], "Talk it out, take turns or ask a teacher. Pushing makes the quarrel worse.", "PE_FIGHT_BACK"),
+    S12("Amina and her friend disagree about a game. Which step has the mistake?", ["Step 1: Amina feels upset.", "Step 2: Her friend wants to talk about it.", "!Step 3: Amina says the best way is to never speak to her again."], "Avoiding the friend does not solve it. Talking calmly brings back peace.", "PE_AVOID")
   ], { h: ["Which step says something that is not true?", "Calm down, listen, talk, say sorry, forgive."], s1: "Check each step against the peaceful way." })),
   // ---------------------------------------------------------------- CR_FORMS
   fam27("cr.forms.which", `${CR2}CR_FORMS`, "direct", 1, choose49([
@@ -128787,7 +128904,9 @@ var FAMILIES179 = [
     S12("Brenda says a child working all day in a mine is just helping. Which step has the mistake?", ["Step 1: Brenda sees a child at a mine.", "!Step 2: She says it is only a chore.", "Step 3: She writes helping."], "Heavy work that stops school is child labour.", "CR_WORK_OK"),
     S12("Cosmas says only beating counts as child abuse. Which step has the mistake?", ["Step 1: Cosmas knows beating hurts.", "!Step 2: He says nothing else is abuse.", "Step 3: He writes only beating."], "Child abuse takes many forms, such as forced marriage, trafficking and neglect.", "CR_ONLY_BEATING"),
     S12("Diana says washing a plate at home is child labour. Which step has the mistake?", ["Step 1: Diana washes a plate after supper.", "!Step 2: She says light chores are child labour.", "Step 3: She writes labour."], "A light chore that does not harm or stop school is fine.", "CR_WORK_OK"),
-    S12("Elias says a hard caning for coming late is good discipline. Which step has the mistake?", ["Step 1: Elias sees a late learner.", "!Step 2: He says a hard caning is discipline.", "Step 3: He writes caning."], "Hurting a child is abuse. Fair, kind ways teach better.", "CR_DISCIPLINE")
+    S12("Elias says a hard caning for coming late is good discipline. Which step has the mistake?", ["Step 1: Elias sees a late learner.", "!Step 2: He says a hard caning is discipline.", "Step 3: He writes caning."], "Hurting a child is abuse. Fair, kind ways teach better.", "CR_DISCIPLINE"),
+    S12("Mercy learns about forms of child abuse. Which step has the mistake?", ["Step 1: Mercy learns that hurting a child's body is abuse.", "Step 2: She learns that insulting a child all the time hurts the child too.", "!Step 3: She writes that only beating is abuse."], "Abuse can be physical, but also words that hurt, neglect, or making a child do heavy work.", "CR_ONLY_BEATING"),
+    S12("Jabali learns about children and work. Which step has the mistake?", ["Step 1: Jabali knows children can help with light chores at home.", "Step 2: He hears of a child kept from school to work in a quarry all day.", "!Step 3: He says this is fine because it is work."], "Keeping a child from school for heavy work is child labour. It is abuse.", "CR_WORK_OK")
   ], { h: ["Which step says something that is not true?", "Harming a child is abuse; light chores are fine."], s1: "Check each step: is the child harmed?" })),
   // ---------------------------------------------------------------- CR_CAUSES
   fam27("cr.cau.which", `${CR2}CR_CAUSES`, "direct", 1, choose49([
@@ -128839,7 +128958,9 @@ var FAMILIES179 = [
     S12("Grace says voting comes before the campaign. Which step has the mistake?", ["Step 1: Grace lists the steps of an election.", "!Step 2: She puts voting before the campaign.", "Step 3: She writes the order."], "The order is nomination, campaign, voting, counting and announcing.", "DS_ORDER"),
     S12("Hudson says the loudest candidate wins. Which step has the mistake?", ["Step 1: Hudson hears a loud speech.", "!Step 2: He says loudness decides the winner.", "Step 3: He writes loudest."], "The candidate with the most votes wins.", "DS_LOUD_WINS"),
     S12("Imelda says counting comes before voting. Which step has the mistake?", ["Step 1: Imelda knows votes must be counted.", "!Step 2: She says counting comes first.", "Step 3: She writes counting first."], "Voting comes first, then counting.", "DS_ORDER"),
-    S12("Jabali says the head teacher can pick the winner if he likes. Which step has the mistake?", ["Step 1: Jabali respects the head teacher.", "!Step 2: He says the head teacher can pick the winner of an election.", "Step 3: He writes the head teacher picks."], "In an election the votes of the learners decide.", "DS_APPOINT")
+    S12("Jabali says the head teacher can pick the winner if he likes. Which step has the mistake?", ["Step 1: Jabali respects the head teacher.", "!Step 2: He says the head teacher can pick the winner of an election.", "Step 3: He writes the head teacher picks."], "In an election the votes of the learners decide.", "DS_APPOINT"),
+    S12("Class 4 chooses a class prefect. Which step has the mistake?", ["Step 1: Learners name the candidates.", "Step 2: Each candidate speaks to the class.", "!Step 3: The learner who shouts loudest is made prefect."], "In an election every learner votes, and the one with the most votes wins.", "DS_LOUD_WINS"),
+    S12("Wairimu lists the steps of a class election. Which step has the mistake?", ["Step 1: Candidates are named.", "Step 2: Candidates campaign.", "Step 3: Votes are counted.", "!Step 4: Learners vote after the votes are counted."], "Learners vote before the votes are counted. Voting comes first, then counting.", "DS_ORDER")
   ], { h: ["Which step says something that is not true?", "An election: nominate, campaign, vote, count, announce."], s1: "Check each step against how a fair election works." })),
   // ---------------------------------------------------------------- DS_BENEFITS
   fam27("ds.ben.which", `${DS}DS_BENEFITS`, "direct", 1, choose49([
@@ -128936,7 +129057,9 @@ var FAMILIES179 = [
     S12("Linet says the Governor sits in the county assembly. Which step has the mistake?", ["Step 1: Linet knows the Governor is in the county government.", "!Step 2: She says the Governor is an MCA.", "Step 3: She writes assembly."], "The Governor heads the county executive. The assembly has the MCAs and Speaker.", "CO_ASSEMBLY_MIX"),
     S12("Moses says MPs form the county assembly. Which step has the mistake?", ["Step 1: Moses knows MPs make laws.", "!Step 2: He says they make county laws too.", "Step 3: He writes MPs."], "MPs sit in Parliament. The county assembly has MCAs.", "CO_NATIONAL"),
     S12("Nelly says the Speaker is part of the county executive. Which step has the mistake?", ["Step 1: Nelly knows the Speaker is important.", "!Step 2: She says the Speaker leads the executive.", "Step 3: She writes executive."], "The Speaker presides in the county assembly.", "CO_ASSEMBLY_MIX"),
-    S12("Oscar says the Deputy Governor works for the nation. Which step has the mistake?", ["Step 1: Oscar knows the Deputy Governor has a high post.", "!Step 2: He says the post is national.", "Step 3: He writes national."], "The Deputy Governor is in the county executive.", "CO_NATIONAL")
+    S12("Oscar says the Deputy Governor works for the nation. Which step has the mistake?", ["Step 1: Oscar knows the Deputy Governor has a high post.", "!Step 2: He says the post is national.", "Step 3: He writes national."], "The Deputy Governor is in the county executive.", "CO_NATIONAL"),
+    S12("Lokwei lists who is in the county executive. Which step has the mistake?", ["Step 1: Lokwei names the Governor.", "Step 2: He names the Deputy Governor.", "!Step 3: He writes that the President is in the county executive too."], "The President leads the national government. The county executive is led by the Governor.", "CO_NATIONAL"),
+    S12("Moraa lists the parts of a county government. Which step has the mistake?", ["Step 1: Moraa names the county executive.", "Step 2: She names the county assembly.", "!Step 3: She says the Governor sits in the county assembly as an MCA."], "The Governor leads the executive. MCAs sit in the county assembly.", "CO_ASSEMBLY_MIX")
   ], { h: ["Which step says something that is not true?", "Sort each person into county or national, executive or assembly."], s1: "Check each step against the structure." })),
   // ---------------------------------------------------------------- CO_GOVERNOR
   fam27("co.gov.which", `${CO4}CO_GOVERNOR`, "direct", 1, choose49([
@@ -128958,7 +129081,9 @@ var FAMILIES179 = [
     S12("Queen says the Governor is the head of Kenya. Which step has the mistake?", ["Step 1: Queen knows the Governor is elected.", "!Step 2: She says the Governor leads the whole country.", "Step 3: She writes Kenya."], "The Governor leads the county. The President leads the country.", "CO_GOV_PRESIDENT"),
     S12("Rashid says the Governor sits with MPs in Parliament. Which step has the mistake?", ["Step 1: Rashid knows the Governor is a leader.", "!Step 2: He says the Governor sits in Parliament.", "Step 3: He writes Parliament."], "The Governor heads the county executive, not Parliament.", "CO_GOV_PRESIDENT"),
     S12("Sheila says the county assembly only carries out the Governor\u2019s laws. Which step has the mistake?", ["Step 1: Sheila knows the assembly meets.", "!Step 2: She says the Governor makes the laws.", "Step 3: She writes the Governor."], "The assembly makes county laws, and the Governor carries them out.", "CO_GOV_LAWS"),
-    S12("Tito says the President elects the Governor. Which step has the mistake?", ["Step 1: Tito knows the Governor has a term.", "!Step 2: He says the President picks him.", "Step 3: He writes the President."], "The people of the county elect the Governor.", "CO_GOV_PRESIDENT")
+    S12("Tito says the President elects the Governor. Which step has the mistake?", ["Step 1: Tito knows the Governor has a term.", "!Step 2: He says the President picks him.", "Step 3: He writes the President."], "The people of the county elect the Governor.", "CO_GOV_PRESIDENT"),
+    S12("Ruto learns what the Governor does. Which step has the mistake?", ["Step 1: Ruto knows the Governor leads the county executive.", "Step 2: He knows the county assembly passes county laws.", "!Step 3: He writes that the Governor makes the county laws alone."], "The county assembly makes county laws. The Governor leads the executive that carries them out.", "CO_GOV_LAWS"),
+    S12("Wanjiku learns who the Governor answers to. Which step has the mistake?", ["Step 1: Wanjiku knows the people of the county elect the Governor.", "Step 2: She knows the Governor leads the county.", "!Step 3: She says the Governor is chosen by the President."], "The Governor is elected by the voters of the county, not chosen by the President.", "CO_GOV_PRESIDENT")
   ], { h: ["Which step says something that is not true?", "The assembly makes laws; the Governor carries them out in the county."], s1: "Check each step against the Governor\u2019s role." })),
   // ---------------------------------------------------------------- CO_MCA
   fam27("co.mca.which", `${CO4}CO_MCA`, "direct", 1, choose49([
@@ -128980,7 +129105,9 @@ var FAMILIES179 = [
     S12("Victor says an MCA speaks for the whole country. Which step has the mistake?", ["Step 1: Victor knows an MCA is elected.", "!Step 2: He says the MCA represents all Kenyans.", "Step 3: He writes the country."], "An MCA represents a ward.", "CO_MCA_WHOLE"),
     S12("Winnie says an MCA heads the county executive. Which step has the mistake?", ["Step 1: Winnie knows an MCA is important.", "!Step 2: She says an MCA runs the executive.", "Step 3: She writes executive."], "The Governor heads the executive. An MCA is in the assembly.", "CO_MCA_ENFORCES"),
     S12("Xavier says an MCA sits in Parliament. Which step has the mistake?", ["Step 1: Xavier knows an MCA makes laws.", "!Step 2: He says the laws are made in Parliament.", "Step 3: He writes Parliament."], "An MCA sits in the county assembly and makes county laws.", "CO_MCA_WHOLE"),
-    S12("Yusuf says an MCA carries out the county laws. Which step has the mistake?", ["Step 1: Yusuf knows county laws exist.", "!Step 2: He says the MCA carries them out.", "Step 3: He writes carries out."], "The MCA makes the laws. The county executive carries them out.", "CO_MCA_ENFORCES")
+    S12("Yusuf says an MCA carries out the county laws. Which step has the mistake?", ["Step 1: Yusuf knows county laws exist.", "!Step 2: He says the MCA carries them out.", "Step 3: He writes carries out."], "The MCA makes the laws. The county executive carries them out.", "CO_MCA_ENFORCES"),
+    S12("Kariuki learns what an MCA does. Which step has the mistake?", ["Step 1: Kariuki knows an MCA is elected in a ward.", "Step 2: He knows MCAs sit in the county assembly.", "!Step 3: He says the MCA arrests people who break county laws."], "An MCA makes laws and speaks for the ward. Enforcing laws is done by county officers and police.", "CO_MCA_ENFORCES"),
+    S12("Adhiambo learns about her MCA. Which step has the mistake?", ["Step 1: Adhiambo knows the MCA is elected by her ward.", "Step 2: She knows there are many wards in the county.", "!Step 3: She says her MCA speaks for the whole county."], "Each MCA speaks for one ward. Many MCAs together speak for the county.", "CO_MCA_WHOLE")
   ], { h: ["Which step says something that is not true?", "MCAs make county laws, approve the budget and speak for a ward."], s1: "Check each step against the MCA\u2019s role." }))
 ];
 
@@ -128997,105 +129124,135 @@ var FAMILIES180 = [
     SP8("Bonde lies east of Pwani (imaginary counties). Kimani says Pwani is east of Bonde.", "Step 1: Kimani finds Bonde east of Pwani.", "Step 2: He says Pwani is east of Bonde too.", "Step 3: He writes east.", "Pwani is west of Bonde.", "LS_DIR_REVERSE"),
     SP8("Neema says a county two counties away is a neighbour of hers.", "Step 1: Neema looks at a map of counties.", "Step 2: She says a county with another county between is a neighbour.", "Step 3: She writes neighbour.", "A neighbour shares a boundary. A county with another county between is not a neighbour.", "LS_NOT_TOUCHING"),
     SP8("Omari says every county on the map is a neighbour of his county.", "Step 1: Omari sees many counties on the map.", "Step 2: He says all of them touch his county.", "Step 3: He writes all.", "Only the counties that share a boundary with it are neighbours.", "LS_NOT_TOUCHING"),
-    SP8("Kilima is north of Tana-Juu. Pili says Tana-Juu is north of Kilima.", "Step 1: Pili reads the map.", "Step 2: She says the direction is the same both ways.", "Step 3: She writes north.", "Tana-Juu is south of Kilima. Turn the direction round.", "LS_DIR_REVERSE")
+    SP8("Kilima is north of Tana-Juu. Pili says Tana-Juu is north of Kilima.", "Step 1: Pili reads the map.", "Step 2: She says the direction is the same both ways.", "Step 3: She writes north.", "Tana-Juu is south of Kilima. Turn the direction round.", "LS_DIR_REVERSE"),
+    S12("Kalia lies east of Mwangaza. Which step has the mistake?", ["Step 1: Zuri reads that Kalia is east of Mwangaza.", "Step 2: She knows east is opposite west.", "!Step 3: She says Mwangaza is east of Kalia."], "If Kalia is east of Mwangaza, then Mwangaza is west of Kalia.", "LS_DIR_REVERSE"),
+    S12("On a map, Tumaini County touches Amani County. Bahari County is far away. Which step has the mistake?", ["Step 1: Kipkemoi sees Tumaini share a border with Amani.", "Step 2: He sees Bahari far from Tumaini, with other counties between.", "!Step 3: He writes that Bahari is a neighbouring county of Tumaini."], "A neighbouring county shares a border. Bahari does not touch Tumaini.", "LS_NOT_TOUCHING")
   ], OPT4("Turn the direction round; neighbours share a boundary.", "Check each step against the map."))),
   fam27("ph.imp.spot", `${N2}PHYSICAL_FEATURES_IN_THE.PH_IMPORTANCE`, "spot", 3, spot49([
     SP8("Nasra says a river is only nice to look at.", "Step 1: Nasra sees a river near her home.", "Step 2: She says it gives people nothing.", "Step 3: She writes only nice to look at.", "Rivers give water for drinking and farming, and fish.", "PH_NO_USE"),
     SP8("Oliver says a plain is the best place to fish.", "Step 1: Oliver thinks about a wide plain.", "Step 2: He says fish live on dry flat land.", "Step 3: He writes fishing.", "Fish live in water. A plain is good for farming and building.", "PH_WRONG_USE"),
     SP8("Priscilla says a mountain only blocks the road.", "Step 1: Priscilla sees a mountain in the picture.", "Step 2: She says it does no good at all.", "Step 3: She writes it blocks the road.", "Mountains bring rain, feed rivers and bring visitors.", "PH_HARM_ONLY"),
     SP8("Quincy says a lake is good for growing tea on its surface.", "Step 1: Quincy sees a big lake.", "Step 2: He says tea can grow on the water.", "Step 3: He writes tea.", "A lake gives fish and water. Tea grows in soil on the slopes.", "PH_WRONG_USE"),
-    SP8("Ruth says hills are useless.", "Step 1: Ruth sees a hill.", "Step 2: She says hills give nothing to people.", "Step 3: She writes useless.", "Hills can give rain, grazing, stone and a view for visitors.", "PH_NO_USE")
+    SP8("Ruth says hills are useless.", "Step 1: Ruth sees a hill.", "Step 2: She says hills give nothing to people.", "Step 3: She writes useless.", "Hills can give rain, grazing, stone and a view for visitors.", "PH_NO_USE"),
+    S12("Lekishon writes about the hills near his home. Which step has the mistake?", ["Step 1: Lekishon sees trees growing on the hills.", "Step 2: He sees streams start on the hills.", "!Step 3: He writes that hills are of no use to people."], "Hills give water, trees and grazing, and can draw tourists.", "PH_NO_USE"),
+    S12("Achola writes about the lake near her home. Which step has the mistake?", ["Step 1: Achola sees fishermen on the lake.", "Step 2: She sees boats carrying people across.", "!Step 3: She writes that the lake only brings floods and harm."], "The lake gives fish, transport and water, as Achola saw.", "PH_HARM_ONLY")
   ], OPT4("Each feature gives people something useful.", "Check each step against what the feature gives."))),
   fam27("se.act.spot", `${N2}SEASONS_IN_THE_COUNTY.SE_ACTIVITIES`, "spot", 3, spot49([
     SP8("Samuel says farmers plant maize in the middle of the dry season.", "Step 1: Samuel sees dry fields.", "Step 2: He says seeds grow best with no rain.", "Step 3: He writes plant now.", "Seeds need water, so farmers plant when the rains begin.", "SE_PLANT_DRY"),
     SP8("Tabitha says people wear thick sweaters in the hot season.", "Step 1: Tabitha thinks about clothes.", "Step 2: She says sweaters suit hot weather.", "Step 3: She writes sweaters.", "People wear sweaters in the cold season and light clothes when it is hot.", "SE_ACT_MISMATCH"),
     SP8("Uchenna says seasons change nothing in what people do.", "Step 1: Uchenna lives in a town.", "Step 2: He says farmers and traders do the same all year.", "Step 3: He writes nothing changes.", "Seasons change when farmers plant and harvest, what people wear and what traders sell.", "SE_NO_EFFECT"),
     SP8("Violet says a juice seller sells most hot tea in the hot season.", "Step 1: Violet sees a juice seller.", "Step 2: She says people want hot drinks when it is hot.", "Step 3: She writes hot tea.", "In hot weather people buy more cold drinks.", "SE_ACT_MISMATCH"),
-    SP8("Wafula says farmers should harvest and dry their maize in the rainy season.", "Step 1: Wafula sees ripe maize.", "Step 2: He says wet weather is the best time to dry it.", "Step 3: He writes harvest in the rain.", "Dry weather is best for harvesting and drying grain.", "SE_PLANT_DRY")
+    SP8("Wafula says farmers should harvest and dry their maize in the rainy season.", "Step 1: Wafula sees ripe maize.", "Step 2: He says wet weather is the best time to dry it.", "Step 3: He writes harvest in the rain.", "Dry weather is best for harvesting and drying grain.", "SE_PLANT_DRY"),
+    S12("Gitau plans when to plant beans. Which step has the mistake?", ["Step 1: Gitau knows seeds need water to grow.", "Step 2: He sees the long rains are about to start.", "!Step 3: He says he will wait until the dry season to plant."], "Plant at the start of the rains, so the seeds get water.", "SE_PLANT_DRY"),
+    S12("Wekesa matches activities to seasons. Which step has the mistake?", ["Step 1: Wekesa knows the dry season is good for drying grain.", "Step 2: He knows the rains are good for planting.", "!Step 3: He says harvesting and drying maize is done in the heavy rains."], "Maize is harvested and dried in the dry season. Rain spoils drying grain.", "SE_ACT_MISMATCH")
   ], OPT4("Match the activity to the weather of the season.", "Check each step against the season."))),
   fam27("hb.kinds.spot", `${N2}HISTORIC_BUILT_ENVIRONME.HB_KINDS`, "spot", 3, spot49([
     SP8("Yasmin says a monument is a place that keeps old objects in glass cases.", "Step 1: Yasmin knows a monument is old.", "Step 2: She says it keeps old objects inside.", "Step 3: She writes monument.", "A museum keeps old objects. A monument is built to remember a person or an event.", "HB_MUSEUM_MONUMENT"),
     SP8("Zadock says the biggest new shopping mall is a historic place.", "Step 1: Zadock sees a huge mall.", "Step 2: He says big and famous means historic.", "Step 3: He writes historic.", "A historic place is old and tells about the past. A new mall is not historic.", "HB_NEW_IS_HISTORIC"),
     SP8("Abigail says a cultural centre is a market where goods are sold.", "Step 1: Abigail hears the word centre.", "Step 2: She says a centre is a place for buying and selling.", "Step 3: She writes market.", "A cultural centre shows the way of life of communities.", "HB_CENTRE_MARKET"),
     SP8("Brighton says a museum is built to remember a hero.", "Step 1: Brighton knows museums are old.", "Step 2: He says a museum is a memorial.", "Step 3: He writes memorial.", "A museum keeps and shows old objects. A monument remembers a hero.", "HB_MUSEUM_MONUMENT"),
-    SP8("Charity says a block of flats built last year is a historic building.", "Step 1: Charity sees a tall new building.", "Step 2: She says new buildings are historic.", "Step 3: She writes historic.", "Historic places are old and tell about the past.", "HB_NEW_IS_HISTORIC")
+    SP8("Charity says a block of flats built last year is a historic building.", "Step 1: Charity sees a tall new building.", "Step 2: She says new buildings are historic.", "Step 3: She writes historic.", "Historic places are old and tell about the past.", "HB_NEW_IS_HISTORIC"),
+    S12("Naserian visits the Nairobi National Museum. Which step has the mistake?", ["Step 1: Naserian sees old objects in glass cases.", "Step 2: She sees a guide explaining them.", "!Step 3: She writes that the place is a monument."], "A building that keeps and shows old objects is a museum. A monument is a structure that remembers a person or event.", "HB_MUSEUM_MONUMENT"),
+    S12("Mwangi sees a shopping centre that opened last year. Which step has the mistake?", ["Step 1: Mwangi sees the new shopping centre.", "Step 2: He sees many people visit it.", "!Step 3: He writes that it is a historic building."], "A historic building is old and tells about our past. A new building is not historic.", "HB_NEW_IS_HISTORIC")
   ], OPT4("Museum keeps objects, monument remembers, cultural centre shows ways of life.", "Check each step against what the place is."))),
   fam27("id.ben.spot", `${P13}INTERDEPENDENCE_OF_PEOPL.ID_BENEFITS`, "spot", 3, spot49([
     SP8("Daudi says depending on other people shows that you are weak.", "Step 1: Daudi thinks about a farmer who buys cloth.", "Step 2: He says needing others is a weakness.", "Step 3: He writes weak.", "Depending on each other lets everyone use their skills and gain more.", "ID_WEAKNESS"),
     SP8("Eunice says trade gives people only money.", "Step 1: Eunice sees a trader at the market.", "Step 2: She says money is the only gain.", "Step 3: She writes only money.", "Trade also gives goods, services and friendships.", "ID_MONEY_ONLY"),
     SP8("Fidel says it is better for every person to do every job alone.", "Step 1: Fidel likes to be independent.", "Step 2: He says nobody should depend on anyone.", "Step 3: He writes alone.", "No one can do every job well, so sharing skills benefits everyone.", "ID_WEAKNESS"),
     SP8("Gladys says the only benefit of the hospital to a farmer is the fee the farmer pays.", "Step 1: Gladys thinks about a hospital.", "Step 2: She says the gain is only about money.", "Step 3: She writes fees.", "A hospital gives care, and the farmer gives food: both gain more than money.", "ID_MONEY_ONLY"),
-    SP8("Harun says strong people never need to trade.", "Step 1: Harun is proud of strong people.", "Step 2: He says strong people need nobody.", "Step 3: He writes never.", "Everyone needs goods and skills that others have.", "ID_WEAKNESS")
+    SP8("Harun says strong people never need to trade.", "Step 1: Harun is proud of strong people.", "Step 2: He says strong people need nobody.", "Step 3: He writes never.", "Everyone needs goods and skills that others have.", "ID_WEAKNESS"),
+    S12("Wanza thinks about her village. Which step has the mistake?", ["Step 1: Wanza's mother sells vegetables to the teacher.", "Step 2: The teacher teaches Wanza's brother.", "!Step 3: Wanza says needing each other shows that people are weak."], "Depending on each other helps everyone get what they need. It is not weakness.", "ID_WEAKNESS"),
+    S12("Oduor thinks about the benefits of depending on others. Which step has the mistake?", ["Step 1: Oduor's neighbours help build his grandmother's house.", "Step 2: Nobody is paid for the help.", "!Step 3: He says people gain from each other only through money."], "People also gain help, friendship and skills from each other, not only money.", "ID_MONEY_ONLY")
   ], OPT4("Depending on each other is a strength.", "Check each step against what people gain."))),
   fam27("ea.imp.spot", `${R8}ECONOMIC_ACTIVITIES_IN_T.EA_IMPORTANCE`, "spot", 3, spot49([
     SP8("Immaculate says farming helps only rich people.", "Step 1: Immaculate sees a big farm.", "Step 2: She says only the rich gain from farming.", "Step 3: She writes rich.", "Farmers, workers, traders and everyone who eats gain from farming.", "EA_RICH_ONLY"),
     SP8("Jonah says mining gives a county only food.", "Step 1: Jonah thinks about what people need.", "Step 2: He says mining gives only food.", "Step 3: He writes food.", "Mining gives jobs, income and raw materials.", "EA_FOOD_ONLY"),
     SP8("Karimi says fishing helps only the boat owner.", "Step 1: Karimi sees a boat at the lake.", "Step 2: She says nobody else gains.", "Step 3: She writes owner.", "Fishermen, traders and people who eat fish all gain.", "EA_RICH_ONLY"),
     SP8("Leonard says tourism gives only food to a county.", "Step 1: Leonard sees visitors at a hotel.", "Step 2: He says all visitors give is food.", "Step 3: He writes food.", "Tourism gives jobs and income to guides, drivers and traders.", "EA_FOOD_ONLY"),
-    SP8("Mary says trading helps only the people who already have money.", "Step 1: Mary sees a busy market.", "Step 2: She says the poor do not gain.", "Step 3: She writes rich only.", "Many families earn an income from trade.", "EA_RICH_ONLY")
+    SP8("Mary says trading helps only the people who already have money.", "Step 1: Mary sees a busy market.", "Step 2: She says the poor do not gain.", "Step 3: She writes rich only.", "Many families earn an income from trade.", "EA_RICH_ONLY"),
+    S12("Jepkosgei thinks about a tea farm. Which step has the mistake?", ["Step 1: Jepkosgei sees workers picking tea.", "Step 2: She knows the workers are paid.", "!Step 3: She says only the farm owner gains from tea farming."], "Workers, transporters, traders and the county all gain from farming.", "EA_RICH_ONLY"),
+    S12("Mwende thinks about why economic activities matter. Which step has the mistake?", ["Step 1: Mwende sees a fisherman sell fish.", "Step 2: He uses the money to pay school fees.", "!Step 3: She says economic activities only give us food."], "They also give jobs, money, and things we need such as fees and clothes.", "EA_FOOD_ONLY")
   ], OPT4("Activities give jobs, income, food and raw materials to many people.", "Check each step against who gains."))),
   fam27("in.ben.spot", `${R8}INDUSTRIES_IN_THE_COUNTY.IN_BENEFITS`, "spot", 3, spot49([
     SP8("Nelson says a factory helps only its owner.", "Step 1: Nelson sees a big factory.", "Step 2: He says nobody else gains.", "Step 3: He writes the owner.", "Workers, farmers, shoppers and the county also gain.", "IN_OWNER_ONLY"),
     SP8("Olivia says smoke from a factory is a benefit of industry.", "Step 1: Olivia sees a chimney.", "Step 2: She says smoke is good for the county.", "Step 3: She writes smoke.", "Smoke is a problem that factories must control. Jobs and goods are benefits.", "IN_POLLUTION_BENEFIT"),
     SP8("Peter says the farmers near a milk factory gain nothing.", "Step 1: Peter sees farmers delivering milk.", "Step 2: He says the factory gives them nothing.", "Step 3: He writes nothing.", "The factory buys their milk, so they earn an income.", "IN_OWNER_ONLY"),
     SP8("Rachael says the noise of a workshop is a benefit.", "Step 1: Rachael hears a workshop.", "Step 2: She says noise is good for the area.", "Step 3: She writes noise.", "Noise is a problem to control. Jobs and goods are the benefits.", "IN_POLLUTION_BENEFIT"),
-    SP8("Silas says shoppers gain nothing from factories.", "Step 1: Silas sees a shop full of goods.", "Step 2: He says the goods are not made by industries.", "Step 3: He writes nothing.", "Industries make the goods that shoppers buy.", "IN_OWNER_ONLY")
+    SP8("Silas says shoppers gain nothing from factories.", "Step 1: Silas sees a shop full of goods.", "Step 2: He says the goods are not made by industries.", "Step 3: He writes nothing.", "Industries make the goods that shoppers buy.", "IN_OWNER_ONLY"),
+    S12("A dairy factory opens in the county. Which step has the mistake?", ["Step 1: Farmers sell their milk to the factory.", "Step 2: People in town get jobs there.", "!Step 3: Kamau says only the owner of the factory gains."], "Farmers, workers and shoppers all gain, as the steps show.", "IN_OWNER_ONLY"),
+    S12("Smoke comes out of a factory near Wairimu's home. Which step has the mistake?", ["Step 1: Wairimu sees thick smoke from the chimney.", "Step 2: She knows smoke dirties the air.", "!Step 3: She says the smoke is a benefit of the factory."], "Smoke is pollution, a problem. Benefits are things such as jobs and goods.", "IN_POLLUTION_BENEFIT")
   ], OPT4("Industries give jobs, income, a market for farmers and goods to many people.", "Check each step against who gains."))),
   fam27("pe.fac.spot", `${C21}PEACE.PE_FACTORS`, "spot", 3, spot49([
     SP8("Terry says peace means there is never a disagreement.", "Step 1: Terry sees two friends who disagree.", "Step 2: He says they cannot have peace.", "Step 3: He writes no disagreement.", "People disagree sometimes. Peace is settling it without harm.", "PE_NO_DISAGREE"),
     SP8("Ursula says fear of punishment keeps a school peaceful.", "Step 1: Ursula sees a quiet class.", "Step 2: She says fear is what makes peace.", "Step 3: She writes fear.", "Peace grows from respect and fairness, not fear.", "PE_THREAT"),
     SP8("Victor says passing on a rumour helps peace.", "Step 1: Victor hears a rumour.", "Step 2: He says telling others is good for peace.", "Step 3: He writes pass it on.", "Rumours break peace. Do not pass them on.", "PE_GOSSIP"),
     SP8("Winnie says everyone must stay silent to keep peace.", "Step 1: Winnie wants calm in class.", "Step 2: She says nobody should ever speak up.", "Step 3: She writes silence.", "Peace is settling disagreements kindly. Silence is not the same as peace.", "PE_NO_DISAGREE"),
-    SP8("Xena says strict punishment is the best way to make peace.", "Step 1: Xena thinks about a rowdy class.", "Step 2: She says fear makes peace.", "Step 3: She writes strict.", "Respect, fairness and listening make peace.", "PE_THREAT")
+    SP8("Xena says strict punishment is the best way to make peace.", "Step 1: Xena thinks about a rowdy class.", "Step 2: She says fear makes peace.", "Step 3: She writes strict.", "Respect, fairness and listening make peace.", "PE_THREAT"),
+    S12("Two neighbours disagree about a boundary. Which step has the mistake?", ["Step 1: The neighbours talk calmly.", "Step 2: They ask the village elder to help.", "!Step 3: Chepkoech says there can be no peace because they disagreed."], "People can disagree and still keep peace by talking it through.", "PE_NO_DISAGREE"),
+    S12("Kanini hears a story about a classmate. Which step has the mistake?", ["Step 1: Kanini does not know if the story is true.", "Step 2: She knows the story could hurt her classmate.", "!Step 3: She tells it to the whole class."], "Spreading gossip breaks peace. Peace grows when we do not spread stories.", "PE_GOSSIP")
   ], OPT4("Peace is respect, fairness and settling quarrels kindly.", "Check each step against what peace is."))),
   fam27("cr.cau.spot", `${C21}CHILD_RIGHTS.CR_CAUSES`, "spot", 3, spot49([
     SP8("Yvette says a child causes abuse by being naughty.", "Step 1: Yvette hears of a child who was hurt.", "Step 2: She says the child caused it.", "Step 3: She writes the child.", "Abuse is never the child\u2019s fault. The adult is responsible.", "CR_CHILD_FAULT"),
     SP8("Zach says a harmful custom is fine because it is old.", "Step 1: Zach respects old customs.", "Step 2: He says age makes any custom right.", "Step 3: He writes keep it.", "No custom makes harm to a child right.", "CR_TRADITION_OK"),
     SP8("Agnes says a child who is slow in class deserves to be hurt.", "Step 1: Agnes hears about a slow learner.", "Step 2: She says being slow is a reason for harm.", "Step 3: She writes deserves.", "Nothing a child does makes it right to harm the child.", "CR_CHILD_FAULT"),
     SP8("Boaz says a custom must be kept even if a girl is harmed.", "Step 1: Boaz loves tradition.", "Step 2: He says the custom comes before the girl\u2019s safety.", "Step 3: He writes keep.", "Harmful customs must stop, so children are safe.", "CR_TRADITION_OK"),
-    SP8("Celine says children ask for abuse when they cry.", "Step 1: Celine sees a crying child.", "Step 2: She says crying invites harm.", "Step 3: She writes asks for it.", "Children never ask for abuse. Adults must protect them.", "CR_CHILD_FAULT")
+    SP8("Celine says children ask for abuse when they cry.", "Step 1: Celine sees a crying child.", "Step 2: She says crying invites harm.", "Step 3: She writes asks for it.", "Children never ask for abuse. Adults must protect them.", "CR_CHILD_FAULT"),
+    S12("Biko hears that a child was hurt by an adult. Which step has the mistake?", ["Step 1: Biko hears that the child had made a mistake.", "Step 2: He knows adults are there to keep children safe.", "!Step 3: He says the child caused the abuse."], "Abuse is never the child's fault. The adult who hurts the child is responsible.", "CR_CHILD_FAULT"),
+    S12("Rehema learns about practices that harm children. Which step has the mistake?", ["Step 1: Rehema learns that some old practices hurt children's bodies.", "Step 2: She learns that the law protects children from them.", "!Step 3: She says a practice is fine if it is a tradition."], "A practice that harms a child is wrong even if it is old. The law protects children.", "CR_TRADITION_OK")
   ], OPT4("Abuse is never the child\u2019s fault, and no custom makes it right.", "Check each step: who is responsible?"))),
   fam27("cr.eff.spot", `${C21}CHILD_RIGHTS.CR_EFFECTS`, "spot", 3, spot49([
     SP8("Dennis says children soon forget abuse and are not changed by it.", "Step 1: Dennis sees a child smiling.", "Step 2: He says abuse leaves no mark.", "Step 3: He writes forget.", "Abuse can leave fear, sadness and illness for a long time.", "CR_NO_EFFECT"),
     SP8("Edith says a child who is hurt should keep it a secret.", "Step 1: Edith hears of a child being hurt.", "Step 2: She says telling will only make trouble.", "Step 3: She writes secret.", "Tell a trusted adult or call Childline on 116.", "CR_SECRET"),
     SP8("Felix says abuse only hurts the body, never the feelings.", "Step 1: Felix sees a bruise.", "Step 2: He says feelings are never hurt.", "Step 3: He writes the body only.", "Abuse can cause fear, sadness and low confidence as well.", "CR_NO_EFFECT"),
     SP8("Grace says a friend who is being hurt must be left alone.", "Step 1: Grace sees a sad friend.", "Step 2: She says nobody should be told.", "Step 3: She writes leave her.", "Tell a trusted adult so that the friend can be helped.", "CR_SECRET"),
-    SP8("Henry says leaving school has no effect on an abused child.", "Step 1: Henry hears the child left school.", "Step 2: He says school does not matter.", "Step 3: He writes no effect.", "Leaving school limits the child\u2019s future.", "CR_NO_EFFECT")
+    SP8("Henry says leaving school has no effect on an abused child.", "Step 1: Henry hears the child left school.", "Step 2: He says school does not matter.", "Step 3: He writes no effect.", "Leaving school limits the child\u2019s future.", "CR_NO_EFFECT"),
+    S12("Tom learns about the effects of abuse. Which step has the mistake?", ["Step 1: Tom learns that abuse can make a child afraid.", "Step 2: He learns that it can make a child do poorly at school.", "!Step 3: He writes that abuse leaves no mark on a child."], "Abuse can hurt a child's body, feelings and learning, as the steps show.", "CR_NO_EFFECT"),
+    S12("A child tells Kawira that an adult hurt her. Which step has the mistake?", ["Step 1: Kawira listens to her friend.", "Step 2: She knows the friend needs help.", "!Step 3: She promises to keep it a secret."], "Tell a trusted adult such as a teacher or parent, so the child can be helped.", "CR_SECRET")
   ], OPT4("Abuse has lasting effects, and harm is never kept secret.", "Check each step against what abuse does and what to do."))),
   fam27("ds.ben.spot", `${C21}DEMOCRACY_IN_SCHOOL.DS_BENEFITS`, "spot", 3, spot49([
     SP8("Irene says learners who lost the vote have no say.", "Step 1: Irene sees the result of a vote.", "Step 2: She says the losing side is ignored.", "Step 3: She writes ignore.", "The majority choice is followed, and the others are still respected.", "DS_MINORITY_IGNORED"),
     SP8("Job says democracy wastes time, so one person should decide.", "Step 1: Job sees a long class meeting.", "Step 2: He says one person is better.", "Step 3: He writes one person.", "Democracy gives everyone a voice and makes fair decisions.", "DS_SLOW_BAD"),
     SP8("Kate says the learners who lost an election should be sent away.", "Step 1: Kate sees the losing candidates.", "Step 2: She says they are not part of the school now.", "Step 3: She writes send away.", "Everyone is still a member of the school, and their views matter.", "DS_MINORITY_IGNORED"),
     SP8("Luka says it is quicker if the head teacher chooses the class rules alone.", "Step 1: Luka wants it to be quick.", "Step 2: He says speed matters more than fairness.", "Step 3: He writes alone.", "Rules that learners helped to make are easier to follow.", "DS_SLOW_BAD"),
-    SP8("Mildred says the majority may silence everyone else.", "Step 1: Mildred sees a vote.", "Step 2: She says the minority may never speak.", "Step 3: She writes silence.", "In a democracy the minority is still heard.", "DS_MINORITY_IGNORED")
+    SP8("Mildred says the majority may silence everyone else.", "Step 1: Mildred sees a vote.", "Step 2: She says the minority may never speak.", "Step 3: She writes silence.", "In a democracy the minority is still heard.", "DS_MINORITY_IGNORED"),
+    S12("Grade 4 votes for a class trip. Which step has the mistake?", ["Step 1: Most learners vote for the museum.", "Step 2: Some learners voted for the park.", "!Step 3: Ali says the learners who voted for the park have no say at all."], "The majority decides, but everyone may still share ideas and be heard.", "DS_MINORITY_IGNORED"),
+    S12("The class takes time to vote on a rule. Which step has the mistake?", ["Step 1: Every learner gives a view.", "Step 2: Votes are counted.", "!Step 3: Njambi says voting is bad because it takes time."], "Voting takes time, but it is fair and everyone agrees to follow the choice.", "DS_SLOW_BAD")
   ], OPT4("Democracy gives everyone a voice; the minority is respected.", "Check each step against fairness to everyone."))),
   fam27("cg.com.spot", `${C21}CHILDREN_S_GOVERNMENT_IN.CG_COMPOSITION`, "spot", 3, spot49([
     SP8("Naomi says the Children\u2019s Government is made up of teachers.", "Step 1: Naomi knows it has a patron.", "Step 2: She says the members are teachers.", "Step 3: She writes teachers.", "It is made of learners chosen by learners, with a teacher patron to guide them.", "CG_TEACHERS_ONLY"),
     SP8("Obadiah says the head teacher picks all the ministers.", "Step 1: Obadiah sees the new ministers.", "Step 2: He says the head teacher chose all of them.", "Step 3: He writes the head teacher.", "Learners vote for their leaders.", "CG_APPOINTED"),
     SP8("Priya says parents form the Children\u2019s Government.", "Step 1: Priya sees parents at a meeting.", "Step 2: She says they are the Children\u2019s Government.", "Step 3: She writes parents.", "The Children\u2019s Government is made up of learners.", "CG_TEACHERS_ONLY"),
     SP8("Quentin says the oldest learners choose the ministers.", "Step 1: Quentin sees the oldest learners.", "Step 2: He says they choose for everyone.", "Step 3: He writes the oldest.", "All learners vote for their leaders.", "CG_APPOINTED"),
-    SP8("Rose says the staff meeting is the Children\u2019s Government.", "Step 1: Rose sees teachers meeting.", "Step 2: She says it is the Children\u2019s Government.", "Step 3: She writes the staff.", "The Children\u2019s Government is made up of learners.", "CG_TEACHERS_ONLY")
+    SP8("Rose says the staff meeting is the Children\u2019s Government.", "Step 1: Rose sees teachers meeting.", "Step 2: She says it is the Children\u2019s Government.", "Step 3: She writes the staff.", "The Children\u2019s Government is made up of learners.", "CG_TEACHERS_ONLY"),
+    S12("Wanjiru learns about the Children's Government. Which step has the mistake?", ["Step 1: Wanjiru knows a teacher is the patron.", "Step 2: She sees learners chosen as ministers.", "!Step 3: She writes that the members are teachers."], "Learners are the members. The teacher is only the patron who guides them.", "CG_TEACHERS_ONLY"),
+    S12("Emuria learns how the Children's Government is chosen. Which step has the mistake?", ["Step 1: Candidates campaign in school.", "Step 2: Learners vote in an election.", "!Step 3: Emuria writes that the head teacher appoints the members."], "Learners elect the members of the Children's Government.", "CG_APPOINTED")
   ], OPT4("Learners, chosen by learners, with a patron teacher.", "Check each step against who forms the Children\u2019s Government."))),
   fam27("cg.fun.spot", `${C21}CHILDREN_S_GOVERNMENT_IN.CG_FUNCTIONS`, "spot", 3, spot49([
     SP8("Samir says prefects in the Children\u2019s Government may punish late learners.", "Step 1: Samir sees late learners.", "Step 2: He says prefects may punish them.", "Step 3: He writes punish.", "The Children\u2019s Government helps keep order but does not punish.", "CG_PUNISH"),
     SP8("Tanya says the Children\u2019s Government runs the school.", "Step 1: Tanya sees the Children\u2019s Government at work.", "Step 2: She says it takes the place of the head teacher.", "Step 3: She writes runs the school.", "The head teacher runs the school. The Children\u2019s Government helps.", "CG_RUN_SCHOOL"),
     SP8("Umar says the minister of health may punish learners who litter.", "Step 1: Umar sees litter.", "Step 2: He says the minister may punish.", "Step 3: He writes punish.", "The minister leads clean-up activities. Teachers handle punishment.", "CG_PUNISH"),
     SP8("Vera says the Children\u2019s Government sets the teachers\u2019 pay.", "Step 1: Vera knows leaders make decisions.", "Step 2: She says they decide the pay of teachers.", "Step 3: She writes pay.", "School management, not learners, runs the school.", "CG_RUN_SCHOOL"),
-    SP8("Wesley says the Children\u2019s Government may punish a learner who disagrees.", "Step 1: Wesley sees a disagreement.", "Step 2: He says punishment is the answer.", "Step 3: He writes punish.", "It helps settle quarrels and calls a teacher if needed.", "CG_PUNISH")
+    SP8("Wesley says the Children\u2019s Government may punish a learner who disagrees.", "Step 1: Wesley sees a disagreement.", "Step 2: He says punishment is the answer.", "Step 3: He writes punish.", "It helps settle quarrels and calls a teacher if needed.", "CG_PUNISH"),
+    S12("Ochieng learns what the Children's Government does. Which step has the mistake?", ["Step 1: Ochieng knows it speaks for learners.", "Step 2: He knows it helps keep the school clean.", "!Step 3: He says it may cane learners who break rules."], "The Children's Government may not punish learners. It reports to teachers.", "CG_PUNISH"),
+    S12("Imani learns about the Children's Government. Which step has the mistake?", ["Step 1: Imani knows it has a president and ministers.", "Step 2: She knows the head teacher leads the school.", "!Step 3: She says the Children's Government runs the whole school."], "It helps the school and speaks for learners. The head teacher runs the school.", "CG_RUN_SCHOOL")
   ], OPT4("It speaks for learners and helps; it does not punish or run the school.", "Check each step against what the Children\u2019s Government may do."))),
   fam27("cl.lea.spot", `${C21}COMMUNITY_LEADERSHIP.CL_LEADERS`, "spot", 3, spot49([
     SP8("Xavier says only politicians are leaders.", "Step 1: Xavier hears about politicians on the radio.", "Step 2: He says nobody else leads.", "Step 3: He writes politicians.", "Elders, religious leaders and the chief also lead.", "CL_POLITICIAN_ONLY"),
     SP8("Yolanda says the chief guides people in prayer.", "Step 1: Yolanda knows the chief is a leader.", "Step 2: She says the chief leads the prayers.", "Step 3: She writes the chief.", "Religious leaders guide in prayer. The chief keeps law and order.", "CL_DUTY_SWAP"),
     SP8("Zainab says a religious leader keeps law and order in the location.", "Step 1: Zainab knows religious leaders are respected.", "Step 2: She says they keep order in the location.", "Step 3: She writes religious leader.", "The chief keeps law and order.", "CL_DUTY_SWAP"),
     SP8("Alfred says only people on television can be leaders.", "Step 1: Alfred watches the news.", "Step 2: He says only they lead.", "Step 3: He writes television.", "Every community has leaders such as elders and religious leaders.", "CL_POLITICIAN_ONLY"),
-    SP8("Bertha says a village elder is the one who gives medicine to the sick.", "Step 1: Bertha knows elders are wise.", "Step 2: She says elders treat the sick.", "Step 3: She writes elder.", "Elders settle disputes and guard customs. Doctors and nurses treat the sick.", "CL_DUTY_SWAP")
+    SP8("Bertha says a village elder is the one who gives medicine to the sick.", "Step 1: Bertha knows elders are wise.", "Step 2: She says elders treat the sick.", "Step 3: She writes elder.", "Elders settle disputes and guard customs. Doctors and nurses treat the sick.", "CL_DUTY_SWAP"),
+    S12("Gakii lists leaders in her community. Which step has the mistake?", ["Step 1: Gakii names the chief.", "Step 2: She names a church elder.", "!Step 3: She writes that only politicians are leaders."], "Chiefs, elders, religious leaders and teachers are leaders too.", "CL_POLITICIAN_ONLY"),
+    S12("Kioko learns what community leaders do. Which step has the mistake?", ["Step 1: Kioko knows the chief keeps law and order.", "Step 2: He knows religious leaders guide worship.", "!Step 3: He writes that the chief leads worship."], "The religious leader guides worship. The chief keeps law and order.", "CL_DUTY_SWAP")
   ], OPT4("Match each leader to the duty.", "Check each step against what the leader does.")), "b"),
   fam27("cl.qua.spot", `${C21}COMMUNITY_LEADERSHIP.CL_QUALITIES`, "spot", 3, spot49([
     SP8("Caleb says the strongest man is always the best leader.", "Step 1: Caleb sees a strong man.", "Step 2: He says strength makes a leader.", "Step 3: He writes strongest.", "A good leader is honest, fair and listens.", "CL_STRONG_RICH"),
     SP8("Doris says a leader may keep part of the village money.", "Step 1: Doris sees a leader holding the money.", "Step 2: She says he may keep some.", "Step 3: She writes keep.", "A good leader uses community money only for the community.", "CL_OWN_BENEFIT"),
     SP8("Elijah says the richest person should be the leader.", "Step 1: Elijah sees a rich man.", "Step 2: He says money makes a leader.", "Step 3: He writes richest.", "Honesty and fairness make a good leader, not money.", "CL_STRONG_RICH"),
     SP8("Faith says leaders should favour their own families when sharing relief food.", "Step 1: Faith sees a leader with food to share.", "Step 2: She says relatives come first.", "Step 3: She writes relatives.", "A good leader shares fairly with everyone.", "CL_OWN_BENEFIT"),
-    SP8("Gideon says the loudest person is the best leader.", "Step 1: Gideon hears a loud speaker.", "Step 2: He says loud means good.", "Step 3: He writes loudest.", "A good leader listens and is fair.", "CL_STRONG_RICH")
+    SP8("Gideon says the loudest person is the best leader.", "Step 1: Gideon hears a loud speaker.", "Step 2: He says loud means good.", "Step 3: He writes loudest.", "A good leader listens and is fair.", "CL_STRONG_RICH"),
+    S12("Nyokabi thinks about a good leader. Which step has the mistake?", ["Step 1: Nyokabi's village elder listens to everyone.", "Step 2: He is honest and fair.", "!Step 3: She says the richest person is always the best leader."], "A good leader is honest, fair and listens. Wealth does not make a good leader.", "CL_STRONG_RICH"),
+    S12("A new chairperson is chosen for the women's group. Which step has the mistake?", ["Step 1: She promises to serve all members.", "Step 2: Members trust her.", "!Step 3: She uses the group's money for her own house."], "A good leader serves the group, not herself.", "CL_OWN_BENEFIT")
   ], OPT4("A good leader is honest, fair and serves everyone.", "Check each step against what makes a good leader.")))
 ];
 
@@ -130831,7 +130988,9 @@ var FAMILIES181 = [
     ["Juma says Mount Kilimanjaro is the highest mountain in Kenya. Which step has the mistake?", [["Step 1: Juma has seen Kilimanjaro from Amboseli.", true], ["Step 2: He decides the mountain must be inside Kenya.", false], ["Step 3: He writes his answer.", true]], "Mount Kilimanjaro stands in Tanzania. Mount Kenya, at 5,199 metres, is Kenya's highest mountain.", "M_PF_KILIMANJARO"],
     ["Chebet says Lake Turkana is a river. Which step has the mistake?", [["Step 1: Chebet reads the name Lake Turkana.", true], ["Step 2: She decides that all water in Kenya flows.", false], ["Step 3: She writes her answer.", true]], "A lake is water with land all round it. Lake Turkana is a lake, not a river.", "M_PF_TYPE_MIX"],
     ["Otieno says the Tana is a lake because it has much water. Which step has the mistake?", [["Step 1: Otieno sees that the Tana has a lot of water.", true], ["Step 2: He decides that a lot of water means a lake.", false], ["Step 3: He writes his answer.", true]], "The Tana flows in a line to the Indian Ocean, so it is a river.", "M_PF_TYPE_MIX"],
-    ["Wanjiru says Mount Elgon is a lake. Which step has the mistake?", [["Step 1: Wanjiru finds Mount Elgon on the map.", true], ["Step 2: She decides every Kenyan feature with a name is a lake.", false], ["Step 3: She writes her answer.", true]], 'The word "Mount" tells us it is a mountain. Lakes have the word "Lake".', "M_PF_TYPE_MIX"]
+    ["Wanjiru says Mount Elgon is a lake. Which step has the mistake?", [["Step 1: Wanjiru finds Mount Elgon on the map.", true], ["Step 2: She decides every Kenyan feature with a name is a lake.", false], ["Step 3: She writes her answer.", true]], 'The word "Mount" tells us it is a mountain. Lakes have the word "Lake".', "M_PF_TYPE_MIX"],
+    ["Mwangi describes Mount Kilimanjaro. Which step has the mistake?", [["Step 1: Mwangi sees Kilimanjaro from Amboseli in Kenya.", true], ["Step 2: He finds on the map that the mountain is across the border.", true], ["Step 3: He writes that Kilimanjaro is the highest mountain in Kenya.", false]], "Kilimanjaro is in Tanzania. Mount Kenya is the highest mountain in Kenya.", "M_PF_KILIMANJARO"],
+    ["Akinyi names a feature. Which step has the mistake?", [["Step 1: Akinyi finds Lake Naivasha on the map.", true], ["Step 2: She sees it has land all round it.", true], ["Step 3: She writes that Naivasha is a river.", false]], "Water with land all round it is a lake. Lake Naivasha is a lake.", "M_PF_TYPE_MIX"]
   ], { h: ["Which step says something that is not true?", "Use the word in the name: Lake, River or Mount."], s1: "Check each step against what you know about Kenya's features." })),
   // ---------------------------------------------------------------- FEATURE_WHERE
   fam28("pw.where", `${PF2}FEATURE_WHERE`, "direct", 1, choose50([
@@ -131140,7 +131299,9 @@ var FAMILIES182 = [
     ["Juma draws a school chart. He says the deputy is above the headteacher. Which step has the mistake?", [["Step 1: Juma knows the school has a headteacher and a deputy.", true], ["Step 2: He puts the deputy above the headteacher.", false], ["Step 3: He puts the class teachers below.", true]], "The headteacher is at the top. The deputy comes directly under the head.", "M_SA_ORDER_REVERSED"],
     ["Amina says prefects are above teachers. Which step has the mistake?", [["Step 1: Amina sees prefects help keep order.", true], ["Step 2: She decides prefects are above teachers.", false], ["Step 3: She draws the chart.", true]], "Prefects are learners. They report to teachers, so they come below them.", "M_SA_PREFECT_ABOVE"],
     ["Kamau says class teachers report to prefects. Which step has the mistake?", [["Step 1: Kamau sees that prefects help teachers.", true], ["Step 2: He decides class teachers report to prefects.", false], ["Step 3: He draws the chart.", true]], "Prefects report to teachers. The order is head, deputy, teachers, then learners and prefects.", "M_SA_PREFECT_ABOVE"],
-    ["Wairimu says the headteacher is below the class teachers on the chart. Which step has the mistake?", [["Step 1: Wairimu knows class teachers work with learners daily.", true], ["Step 2: She decides the head is below them.", false], ["Step 3: She draws the chart.", true]], "The headteacher is at the top of the staff chart.", "M_SA_ORDER_REVERSED"]
+    ["Wairimu says the headteacher is below the class teachers on the chart. Which step has the mistake?", [["Step 1: Wairimu knows class teachers work with learners daily.", true], ["Step 2: She decides the head is below them.", false], ["Step 3: She draws the chart.", true]], "The headteacher is at the top of the staff chart.", "M_SA_ORDER_REVERSED"],
+    ["Kibet draws the school chart. Which step has the mistake?", [["Step 1: Kibet puts the headteacher at the top.", true], ["Step 2: He puts the deputy headteacher below the head.", true], ["Step 3: He puts the learners above the class teachers.", false]], "Learners are at the bottom. Class teachers are above them.", "M_SA_ORDER_REVERSED"],
+    ["Nafula draws the school chart. Which step has the mistake?", [["Step 1: Nafula puts the headteacher at the top.", true], ["Step 2: She puts the teachers below the deputy.", true], ["Step 3: She puts the prefects above the teachers.", false]], "Prefects are learners. They report to teachers, so they go below them.", "M_SA_PREFECT_ABOVE"]
   ], { h: ["Which step says the wrong order?", "The head is at the top. The learners are at the bottom."], s1: "Check the order step by step." })),
   // ---------------------------------------------------------------- RESOURCE_TYPES
   fam28("rt.which", `${RK}RESOURCE_TYPES`, "direct", 1, choose50([
@@ -131584,7 +131745,9 @@ var FAMILIES184 = [
     ["Juma says Kenyans had no government before colonial rule. Which step has the mistake?", [["Step 1: Juma knows the colonial government started later.", true], ["Step 2: He decides that nobody ruled before it.", false], ["Step 3: He writes his answer.", true]], "Communities had councils of elders, age-sets and other leaders long before colonial rule.", "M_EG_NO_GOVT"],
     ["Amina says every Kenyan community had a king. Which step has the mistake?", [["Step 1: Amina has heard of the Wanga king.", true], ["Step 2: She decides all communities had a king.", false], ["Step 3: She writes her answer.", true]], "Only some, such as the Wanga, had a king. Most had councils of elders.", "M_EG_KING_ALL"],
     ["Kamau says the laibon ruled the Maasai alone like a king. Which step has the mistake?", [["Step 1: Kamau knows the laibon was an important leader.", true], ["Step 2: He decides the laibon made every decision alone.", false], ["Step 3: He writes his answer.", true]], "The laibon gave spiritual guidance. Elders and age-sets made decisions.", "M_EG_ONE_RULER"],
-    ["Wanjiru says that the Njuri Ncheke was a Maasai council. Which step has the mistake?", [["Step 1: Wanjiru knows the Njuri Ncheke is a council of elders.", true], ["Step 2: She decides it belongs to the Maasai.", false], ["Step 3: She writes her answer.", true]], "The Njuri Ncheke is the council of elders of the Ameru.", "M_EG_NO_GOVT"]
+    ["Wanjiru says that the Njuri Ncheke was a Maasai council. Which step has the mistake?", [["Step 1: Wanjiru knows the Njuri Ncheke is a council of elders.", true], ["Step 2: She decides it belongs to the Maasai.", false], ["Step 3: She writes her answer.", true]], "The Njuri Ncheke is the council of elders of the Ameru.", "M_EG_NO_GOVT"],
+    ["Kioko learns about the Ameru long ago. Which step has the mistake?", [["Step 1: Kioko learns the Ameru had the Njuri Ncheke.", true], ["Step 2: He learns it was a council of elders that settled disputes.", true], ["Step 3: He writes that the Ameru had no government before colonial rule.", false]], "The Njuri Ncheke was a form of government. Communities governed themselves long before colonial rule.", "M_EG_NO_GOVT"],
+    ["Achieng learns about the Wanga. Which step has the mistake?", [["Step 1: Achieng learns the Wanga had a king called the Nabongo.", true], ["Step 2: She learns the Maasai were led by elders and the laibon.", true], ["Step 3: She writes that the Maasai also had a king.", false]], "Only some communities, such as the Wanga, had a king. The Maasai did not.", "M_EG_KING_ALL"]
   ], { h: ["Which step says something that is not true?", "Think about how communities governed themselves."], s1: "Check each step against what you know." })),
   // ---------------------------------------------------------------- MAASAI_AMERU
   fam28("ma.which", `${EG}MAASAI_AMERU`, "direct", 1, choose50([
@@ -131823,7 +131986,9 @@ var FAMILIES184 = [
     ["Juma says that a class vote by raising hands is representative democracy. Which step has the mistake?", [["Step 1: Juma sees every learner raising a hand.", true], ["Step 2: He decides that is representative democracy.", false], ["Step 3: He writes his answer.", true]], "When every person votes, it is direct democracy.", "M_DM_TYPE_MIX"],
     ["Amina says that voting for a Member of Parliament is direct democracy. Which step has the mistake?", [["Step 1: Amina sees voters choosing a person.", true], ["Step 2: She decides that is direct democracy.", false], ["Step 3: She writes her answer.", true]], "Voters choose a person to decide for them. This is representative democracy.", "M_DM_TYPE_MIX"],
     ["Wafula says a leader who rules for life without elections is a democrat. Which step has the mistake?", [["Step 1: Wafula sees a leader with a lot of power.", true], ["Step 2: He decides that makes him a democrat.", false], ["Step 3: He writes his answer.", true]], "In a democracy, people choose their leaders by voting.", "M_DM_NOT_DEMOCRACY"],
-    ["Njeri says a school where the head picks the prefects alone has an election. Which step has the mistake?", [["Step 1: Njeri sees the head choosing prefects.", true], ["Step 2: She decides this is an election.", false], ["Step 3: She writes her answer.", true]], "An election needs the learners to vote.", "M_DM_NOT_DEMOCRACY"]
+    ["Njeri says a school where the head picks the prefects alone has an election. Which step has the mistake?", [["Step 1: Njeri sees the head choosing prefects.", true], ["Step 2: She decides this is an election.", false], ["Step 3: She writes her answer.", true]], "An election needs the learners to vote.", "M_DM_NOT_DEMOCRACY"],
+    ["Grade 5 chooses a game for Friday. Which step has the mistake?", [["Step 1: Every learner in the class votes on which game to play.", true], ["Step 2: The game with the most votes is played.", true], ["Step 3: Wekesa writes that the class used representative democracy.", false]], "Every learner voted on the matter themselves, so it is direct democracy.", "M_DM_TYPE_MIX"],
+    ["A leader stays in power for many years. Which step has the mistake?", [["Step 1: The leader stops holding elections.", true], ["Step 2: People cannot choose a new leader.", true], ["Step 3: Moraa writes that this is a democracy.", false]], "In a democracy people choose their leaders in elections.", "M_DM_NOT_DEMOCRACY"]
   ], { h: ["Which step says something that is not true?", "Direct: everyone votes. Representative: elected leaders decide."], s1: "Check each step against the meaning of democracy." })),
   // ---------------------------------------------------------------- BENEFITS_PRACTICE
   fam28("db.which", `${DM}BENEFITS_PRACTICE`, "direct", 1, choose50([
@@ -133774,7 +133939,9 @@ var FAMILIES185 = [
     S13("Halima says the countries of Eastern Africa end at Kenya's borders. Which step has the mistake?", ["Step 1: Halima lists Kenya, Uganda and Tanzania.", "!Step 2: She says Ethiopia and Somalia are outside the region.", "Step 3: She stops her list."], "Ethiopia, Somalia, Djibouti and Eritrea are also in Eastern Africa.", "PS_MISS_HORN"),
     S13("Kiprop says Egypt is in Eastern Africa. Which step has the mistake?", ["Step 1: Kiprop knows Egypt is in Africa.", "!Step 2: He says it is in the east because it touches the Red Sea.", "Step 3: He writes Egypt on the list."], "Egypt is in North Africa, along the Mediterranean Sea.", "PS_NORTH_AFRICA"),
     S13("Atieno says Malawi is in Eastern Africa. Which step has the mistake?", ["Step 1: Atieno remembers Malawi is south of Tanzania.", "!Step 2: She says all countries near the East African coast are in the region.", "Step 3: She adds Malawi to her map."], "Malawi is in Southern Africa. Eastern Africa has ten countries, from Eritrea to Tanzania.", "PS_ADD_NEIGHBOUR"),
-    S13("Baraka says Nigeria is in Eastern Africa. Which step has the mistake?", ["Step 1: Baraka sees Nigeria on a map of Africa.", "!Step 2: He says it must be east because it is big.", "Step 3: He writes Nigeria in the list."], "Nigeria is in West Africa. The size of a country does not tell its region.", "PS_NORTH_AFRICA")
+    S13("Baraka says Nigeria is in Eastern Africa. Which step has the mistake?", ["Step 1: Baraka sees Nigeria on a map of Africa.", "!Step 2: He says it must be east because it is big.", "Step 3: He writes Nigeria in the list."], "Nigeria is in West Africa. The size of a country does not tell its region.", "PS_NORTH_AFRICA"),
+    S13("Wanjiru lists countries of Eastern Africa. Which step has the mistake?", ["Step 1: Wanjiru writes Kenya, Uganda and Tanzania.", "Step 2: She knows Mozambique is south of Tanzania.", "!Step 3: She adds Mozambique because it borders Tanzania."], "Bordering Tanzania does not put a country in Eastern Africa. Mozambique is in Southern Africa.", "PS_ADD_NEIGHBOUR"),
+    S13("Omar lists countries of Eastern Africa. Which step has the mistake?", ["Step 1: Omar writes Kenya, Uganda, Tanzania, Rwanda and Burundi.", "Step 2: He sees Somalia, Ethiopia, Eritrea and Djibouti on the Horn of Africa.", "!Step 3: He says the Horn of Africa is not part of Eastern Africa."], "The countries of the Horn of Africa are part of Eastern Africa too.", "PS_MISS_HORN")
   ], { h: ["Which step names a country of the wrong region?", "Check where the country lies on the map of Africa."], s1: "Check each step against the countries of Eastern Africa." })),
   // ---------------------------------------------------------------- PS_POSITION_SIZE
   fam29("ps.pos.size", `${PS2}PS_POSITION_SIZE`, "table", 1, choose51([
@@ -133826,7 +133993,9 @@ var FAMILIES185 = [
     S13("Juma says Uganda has a sea coast. Which step has the mistake?", ["Step 1: Juma sees that Uganda has Lake Victoria.", "!Step 2: He says a big lake is a sea coast.", "Step 3: He writes that Uganda has a coast."], "Uganda has lakes but no sea coast. It is landlocked.", "PS_LANDLOCKED"),
     S13("Chebet says Somalia is to the west of Kenya. Which step has the mistake?", ["Step 1: Chebet finds Kenya on the map.", "!Step 2: She puts Somalia on the left side.", "Step 3: She writes that Somalia is west."], "Somalia lies to the east of Kenya, along the Indian Ocean.", "PS_DIRECTION_SWAP"),
     S13("Njeri says Rwanda is bigger than Tanzania because it has more people on a square kilometre. Which step has the mistake?", ["Step 1: Njeri knows Rwanda is crowded.", "!Step 2: She says crowded means large in area.", "Step 3: She writes that Rwanda is bigger."], "Rwanda has about 26,000 square kilometres. Tanzania has about 945,000.", "PS_SIZE_NAME"),
-    S13("Said says Ethiopia has a port on the Indian Ocean, so it is not landlocked. Which step has the mistake?", ["Step 1: Said knows Ethiopia trades through the sea.", "!Step 2: He decides this means it has its own coast.", "Step 3: He writes that Ethiopia is not landlocked."], "Ethiopia has no coast. Its goods go through the port of Djibouti.", "PS_LANDLOCKED")
+    S13("Said says Ethiopia has a port on the Indian Ocean, so it is not landlocked. Which step has the mistake?", ["Step 1: Said knows Ethiopia trades through the sea.", "!Step 2: He decides this means it has its own coast.", "Step 3: He writes that Ethiopia is not landlocked."], "Ethiopia has no coast. Its goods go through the port of Djibouti.", "PS_LANDLOCKED"),
+    S13("Kerubo compares the sizes of countries. Which step has the mistake?", ["Step 1: Kerubo reads that Tanzania covers about 945,000 square kilometres.", "Step 2: She reads that Kenya covers about 580,000 square kilometres.", "!Step 3: She writes that Kenya is larger than Tanzania."], "945,000 is more than 580,000, so Tanzania is larger.", "PS_SIZE_NAME"),
+    S13("Mutai describes Uganda's position. Which step has the mistake?", ["Step 1: Mutai sees that Uganda has no coastline.", "Step 2: He sees it reaches the sea only through Kenya or Tanzania.", "!Step 3: He writes that Uganda has its own sea port."], "Uganda is landlocked: it has no coast, so it uses ports in Kenya and Tanzania.", "PS_LANDLOCKED")
   ], { h: ["Which step makes a wrong claim about size, coast or direction?", "Check a table of areas or a map."], s1: "Check each step against the map." })),
   // ---------------------------------------------------------------- LL_MEANING
   fam29("ll.mean.which", `${PS2}LL_MEANING`, "direct", 1, choose51([
@@ -133848,7 +134017,9 @@ var FAMILIES185 = [
     S13("Brian says the equator is 0 degrees longitude. Which step has the mistake?", ["Step 1: Brian knows the equator is 0 degrees.", "!Step 2: He says it measures east and west.", "Step 3: He writes 0 degrees longitude."], "The equator is 0 degrees latitude. It measures north and south.", "LL_ZERO_LINES"),
     S13("Akinyi says longitude is measured from the equator. Which step has the mistake?", ["Step 1: Akinyi reads 36 degrees E.", "!Step 2: She says the number is measured from the equator.", "Step 3: She writes that the place is 36 degrees from the equator."], "Longitude is the distance east or west of the Prime Meridian. Latitude is from the equator.", "LL_MEASURES"),
     S13("Kamau says the Prime Meridian is the equator. Which step has the mistake?", ["Step 1: Kamau remembers both lines are 0 degrees.", "!Step 2: He decides they are the same line.", "Step 3: He writes they are one line."], "The equator runs east to west. The Prime Meridian runs north to south. They are different lines.", "LL_ZERO_LINES"),
-    S13("Zawadi says lines of latitude meet at the poles. Which step has the mistake?", ["Step 1: Zawadi looks at a globe.", "!Step 2: She sees lines meeting at the poles and calls them latitudes.", "Step 3: She writes that latitudes meet at the poles."], "Lines that meet at the poles are longitudes. Latitudes never meet.", "LL_SWAP")
+    S13("Zawadi says lines of latitude meet at the poles. Which step has the mistake?", ["Step 1: Zawadi looks at a globe.", "!Step 2: She sees lines meeting at the poles and calls them latitudes.", "Step 3: She writes that latitudes meet at the poles."], "Lines that meet at the poles are longitudes. Latitudes never meet.", "LL_SWAP"),
+    S13("Achieng describes the lines on a globe. Which step has the mistake?", ["Step 1: Achieng sees lines that run east to west.", "Step 2: She sees them get shorter towards the poles.", "!Step 3: She writes that these lines are longitudes."], "Lines that run east to west are latitudes. Longitudes run from pole to pole.", "LL_SWAP"),
+    S13("Kiprotich learns about the main lines. Which step has the mistake?", ["Step 1: Kiprotich knows the equator is 0 degrees latitude.", "Step 2: He knows the Prime Meridian passes through Greenwich.", "!Step 3: He writes that the Prime Meridian is 0 degrees latitude."], "The Prime Meridian is 0 degrees longitude. The equator is 0 degrees latitude.", "LL_ZERO_LINES")
   ], { h: ["Which step says the wrong direction or the wrong line?", "Latitude: east to west. Longitude: north to south."], s1: "Check each step against the definitions." })),
   // ---------------------------------------------------------------- LL_LOCATE
   fam29("ll.loc.ns", `${PS2}LL_LOCATE`, "table", 1, choose51([
@@ -133900,7 +134071,9 @@ var FAMILIES185 = [
     S13("Oscar says Kampala at 32 E is west of the Prime Meridian. Which step has the mistake?", ["Step 1: Oscar reads 32 E.", "!Step 2: He thinks Africa is in the west.", "Step 3: He writes west."], "E means east. All of Eastern Africa is east of the Prime Meridian.", "LL_EAST_WEST"),
     S13("Lilian says a position of 2 S, 30 E has its latitude as 30. Which step has the mistake?", ["Step 1: Lilian looks at the numbers.", "!Step 2: She reads the longitude first.", "Step 3: She says the latitude is 30."], "Latitude is given first. In 2 S, 30 E the latitude is 2 S.", "LL_ORDER"),
     S13("Hassan says Mogadishu at 2 N is on the south side of the equator. Which step has the mistake?", ["Step 1: Hassan reads 2 N.", "!Step 2: He takes N to mean south.", "Step 3: He writes south."], "N means north. Mogadishu is north of the equator.", "LL_NORTH_SOUTH"),
-    S13("Rose says a town at 40 E is west of the Prime Meridian. Which step has the mistake?", ["Step 1: Rose sees 40 E.", "!Step 2: She says all numbers above 36 are west.", "Step 3: She writes west."], "The letter E shows it is east. The size of the number does not change the side.", "LL_EAST_WEST")
+    S13("Rose says a town at 40 E is west of the Prime Meridian. Which step has the mistake?", ["Step 1: Rose sees 40 E.", "!Step 2: She says all numbers above 36 are west.", "Step 3: She writes west."], "The letter E shows it is east. The size of the number does not change the side.", "LL_EAST_WEST"),
+    S13("Kisumu is at about 0 degrees, 6 minutes S. Which step has the mistake?", ["Step 1: Musa reads S after the latitude.", "Step 2: He knows S means south of the equator.", "!Step 3: He writes that Kisumu is just north of the equator."], "S means south, so Kisumu is just south of the equator.", "LL_NORTH_SOUTH"),
+    S13("Mombasa is at about 39 degrees E. Which step has the mistake?", ["Step 1: Neema reads 39 E for Mombasa.", "Step 2: She knows E means east of the Prime Meridian.", "!Step 3: She writes that Mombasa is west of the Prime Meridian."], "E means east, so Mombasa is east of the Prime Meridian.", "LL_EAST_WEST")
   ], { h: ["Which step reads the letter or the order wrongly?", "N, S, E and W tell the side. Latitude comes first."], s1: "Check each step against the letters." })),
   // ---------------------------------------------------------------- PF_FEATURES
   fam29("pf.ft.kind", `${PF3}PF_FEATURES`, "direct", 1, choose51([
@@ -133922,7 +134095,9 @@ var FAMILIES185 = [
     S13("Wairimu says Lake Tanganyika is a river. Which step has the mistake?", ["Step 1: Wairimu reads the name Lake Tanganyika.", "!Step 2: She says all big water in Africa flows.", "Step 3: She writes river."], "The name says it is a lake. A lake has land all round it.", "PF_TYPE_MIX"),
     S13("Ibrahim says Lake Victoria belongs to Kenya only. Which step has the mistake?", ["Step 1: Ibrahim has seen the Kenyan shore at Kisumu.", "!Step 2: He says that shore is the whole lake.", "Step 3: He writes Kenya only."], "Lake Victoria is shared by Kenya, Uganda and Tanzania.", "PF_VICTORIA_COUNTRY"),
     S13("Naomi says the Serengeti is a mountain. Which step has the mistake?", ["Step 1: Naomi has heard the name Serengeti.", "!Step 2: She decides all famous places are mountains.", "Step 3: She writes mountain."], "The Serengeti is a wide plain in Tanzania.", "PF_TYPE_MIX"),
-    S13("Peter says the Rwenzori Mountains are in Tanzania. Which step has the mistake?", ["Step 1: Peter knows the Rwenzori are high.", "!Step 2: He says all high mountains are in Tanzania.", "Step 3: He writes Tanzania."], "The Rwenzori are in Uganda, on the border of the DR Congo.", "PF_KILI_COUNTRY")
+    S13("Peter says the Rwenzori Mountains are in Tanzania. Which step has the mistake?", ["Step 1: Peter knows the Rwenzori are high.", "!Step 2: He says all high mountains are in Tanzania.", "Step 3: He writes Tanzania."], "The Rwenzori are in Uganda, on the border of the DR Congo.", "PF_KILI_COUNTRY"),
+    S13("Chebet locates Lake Victoria. Which step has the mistake?", ["Step 1: Chebet sees that Lake Victoria touches Kenya.", "Step 2: She sees that it also touches Uganda and Tanzania.", "!Step 3: She writes that Lake Victoria lies only in Kenya."], "Lake Victoria is shared by Kenya, Uganda and Tanzania. Most of it is in Uganda and Tanzania.", "PF_VICTORIA_COUNTRY"),
+    S13("Otieno sorts physical features. Which step has the mistake?", ["Step 1: Otieno names Mount Elgon.", "Step 2: He knows it rises high above the land around it.", "!Step 3: He sorts Mount Elgon as a lake."], "Mount Elgon is a mountain. It is high land, not water.", "PF_TYPE_MIX")
   ], { h: ["Which step says a wrong kind or a wrong place?", "Use the name and the map."], s1: "Check each step against the features of the region." })),
   // ---------------------------------------------------------------- PF_FORMATION
   fam29("pf.form.which", `${PF3}PF_FORMATION`, "direct", 1, choose51([
@@ -133944,7 +134119,9 @@ var FAMILIES185 = [
     S13("Wangari says a river cut out the Great Rift Valley. Which step has the mistake?", ["Step 1: Wangari sees a river in the valley.", "!Step 2: She says the river dug the whole valley.", "Step 3: She writes that a river made it."], "The Rift Valley formed when the land between faults dropped.", "PF_RIFT_RIVER"),
     S13("Hamisi says Lake Victoria lies in the floor of the Rift Valley. Which step has the mistake?", ["Step 1: Hamisi knows Turkana is in the Rift.", "!Step 2: He puts Victoria in the Rift floor as well.", "Step 3: He writes Victoria is a Rift lake."], "Lake Victoria lies in a shallow bowl between the two arms of the Rift.", "PF_LAKE_VICTORIA_RIFT"),
     S13("Beatrice says Mount Elgon is a block mountain. Which step has the mistake?", ["Step 1: Beatrice remembers the Rwenzori are block mountains.", "!Step 2: She says all mountains on the border are block mountains.", "Step 3: She writes that Elgon is a block mountain."], "Mount Elgon is a volcanic mountain.", "PF_ALL_VOLCANIC"),
-    S13("Daudi says the Rift Valley formed when the land between faults rose up. Which step has the mistake?", ["Step 1: Daudi draws two faults.", "!Step 2: He says the land between them was pushed up.", "Step 3: He writes that the valley rose up."], "In a rift valley the land between the faults drops. In a block mountain it rises.", "PF_RIFT_RIVER")
+    S13("Daudi says the Rift Valley formed when the land between faults rose up. Which step has the mistake?", ["Step 1: Daudi draws two faults.", "!Step 2: He says the land between them was pushed up.", "Step 3: He writes that the valley rose up."], "In a rift valley the land between the faults drops. In a block mountain it rises.", "PF_RIFT_RIVER"),
+    S13("Wambui explains how the Rift Valley formed. Which step has the mistake?", ["Step 1: Wambui knows the Rift Valley is long and deep.", "Step 2: She knows the land on each side is higher.", "!Step 3: She writes that a river cut the Rift Valley."], "The Rift Valley formed when the land cracked and sank between faults, not by a river.", "PF_RIFT_RIVER"),
+    S13("Juma explains how Lake Victoria formed. Which step has the mistake?", ["Step 1: Juma knows Lake Victoria is wide and shallow.", "Step 2: He knows it lies between the two arms of the Rift Valley.", "!Step 3: He writes that Lake Victoria is a rift valley lake."], "Lake Victoria formed in a downwarped basin. Rift valley lakes are long and deep, such as Lake Tanganyika.", "PF_LAKE_VICTORIA_RIFT")
   ], { h: ["Which step gives the wrong cause?", "Volcanic mountains: eruptions. Block mountains: land up. Rift valley: land down."], s1: "Check each step against how the feature formed." })),
   // ---------------------------------------------------------------- CR_REGIONS
   fam29("cr.reg.place", `${CR3}CR_REGIONS`, "direct", 1, choose51([
@@ -133978,7 +134155,9 @@ var FAMILIES185 = [
     S13("Sarah says the highland region is along the coast. Which step has the mistake?", ["Step 1: Sarah thinks of cool breezes at the coast.", "!Step 2: She says cool places are on the coast.", "Step 3: She writes the coast is highland."], "Highland is found on high land such as mountains and plateaus, not at the coast.", "CR_HIGHLAND_PLACE"),
     S13("Dennis says Lodwar is equatorial because it is in Kenya. Which step has the mistake?", ["Step 1: Dennis finds Lodwar in northern Kenya.", "!Step 2: He decides Kenya has only an equatorial climate.", "Step 3: He writes equatorial."], "Lodwar is arid. Kenya has several climatic regions.", "CR_ARID_EQUATOR"),
     S13("Violet says Mount Kilimanjaro has an arid climate. Which step has the mistake?", ["Step 1: Violet knows the base of the mountain can be dry.", "!Step 2: She says the whole mountain is arid.", "Step 3: She writes arid."], "The slopes are highland, with cool wet weather. Climate changes with height.", "CR_HIGHLAND_PLACE"),
-    S13("Ali says the Ethiopian Highlands are in the arid region. Which step has the mistake?", ["Step 1: Ali knows Ethiopia has dry places.", "!Step 2: He puts the whole country in the arid region.", "Step 3: He writes arid for the Highlands."], "The Ethiopian Highlands are high and cool, so their climate is highland.", "CR_HIGHLAND_PLACE")
+    S13("Ali says the Ethiopian Highlands are in the arid region. Which step has the mistake?", ["Step 1: Ali knows Ethiopia has dry places.", "!Step 2: He puts the whole country in the arid region.", "Step 3: He writes arid for the Highlands."], "The Ethiopian Highlands are high and cool, so their climate is highland.", "CR_HIGHLAND_PLACE"),
+    S13("Abdi describes the climate of Mandera. Which step has the mistake?", ["Step 1: Abdi knows Mandera is in northern Kenya.", "Step 2: He knows it gets very little rain and is hot.", "!Step 3: He writes that Mandera has an equatorial climate."], "Little rain and great heat mean a desert or semi-desert climate. Equatorial places get rain all year.", "CR_ARID_EQUATOR"),
+    S13("Nyambura describes the climate of Kericho. Which step has the mistake?", ["Step 1: Nyambura knows Kericho is high above sea level.", "Step 2: She knows it is cool with plenty of rain.", "!Step 3: She writes that Kericho has a hot desert climate."], "Cool and wet high land has a highland climate.", "CR_HIGHLAND_PLACE")
   ], { h: ["Which step puts the wrong region on a place?", "Check rainfall and height."], s1: "Check each step against the climatic regions." })),
   // ---------------------------------------------------------------- CR_TRAITS
   fam29("cr.tr.which", `${CR3}CR_TRAITS`, "direct", 1, choose51([
@@ -134052,7 +134231,9 @@ var FAMILIES185 = [
     S13("Grace says a drought causes floods. Which step has the mistake?", ["Step 1: Grace knows both are about water.", "!Step 2: She says too little rain causes floods.", "Step 3: She writes floods."], "A drought is too little rain. It causes crop failure and hunger.", "CR_DROUGHT_FLOOD"),
     S13("Hillary says farmers in a dry area should grow rice without irrigation. Which step has the mistake?", ["Step 1: Hillary knows rice is a good crop.", "!Step 2: He says rice grows in any weather.", "Step 3: He writes rice for the dry area."], "Rice needs much water. In a dry area it needs irrigation.", "CR_FARM_ALL"),
     S13("Janet says heavy rain causes drought. Which step has the mistake?", ["Step 1: Janet watches a long rainy season.", "!Step 2: She says too much rain makes the land dry.", "Step 3: She writes drought."], "Too much rain can cause floods. A drought is a long dry spell.", "CR_DROUGHT_FLOOD"),
-    S13("Leonard says the same crops grow in the highlands and the arid north. Which step has the mistake?", ["Step 1: Leonard sees maize in both places.", "!Step 2: He decides every crop grows the same in both.", "Step 3: He writes the crops are the same."], "Crops need different weather. Tea suits the highlands, but not the dry north.", "CR_FARM_ALL")
+    S13("Leonard says the same crops grow in the highlands and the arid north. Which step has the mistake?", ["Step 1: Leonard sees maize in both places.", "!Step 2: He decides every crop grows the same in both.", "Step 3: He writes the crops are the same."], "Crops need different weather. Tea suits the highlands, but not the dry north.", "CR_FARM_ALL"),
+    S13("Kamau thinks about where coffee grows. Which step has the mistake?", ["Step 1: Kamau knows coffee needs cool weather and plenty of rain.", "Step 2: He knows Turkana is hot and dry.", "!Step 3: He says coffee will grow well in Turkana."], "Coffee needs a cool, wet climate such as the highlands, not a hot, dry one.", "CR_FARM_ALL"),
+    S13("Mueni studies a long dry spell. Which step has the mistake?", ["Step 1: Mueni sees no rain for many months.", "Step 2: She sees rivers dry up and pasture die.", "!Step 3: She writes that this is a flood."], "A long time with no rain is a drought. A flood is too much water.", "CR_DROUGHT_FLOOD")
   ], { h: ["Which step says weather does not matter, or mixes drought and flood?", "Match crops to rain and heat."], s1: "Check each step against what weather does." })),
   // ---------------------------------------------------------------- VG_TYPES
   fam29("vg.ty.which", `${VG}VG_TYPES`, "direct", 1, choose51([
@@ -134074,7 +134255,9 @@ var FAMILIES185 = [
     S13("Osman says mangroves grow in the desert. Which step has the mistake?", ["Step 1: Osman hears the word mangrove.", "!Step 2: He decides it is a desert plant.", "Step 3: He writes the desert."], "Mangroves grow in salt water along the coast.", "VG_MANGROVE_PLACE"),
     S13("Elizabeth says rain forest grows in the dry north. Which step has the mistake?", ["Step 1: Elizabeth knows rain forests have many trees.", "!Step 2: She puts them where it is hot and dry.", "Step 3: She writes the dry north."], "Rain forest needs rain in every month. The dry north is desert scrub.", "VG_RAINFOREST_DRY"),
     S13("Fred says savanna grows only at the coast. Which step has the mistake?", ["Step 1: Fred knows grass grows at the coast.", "!Step 2: He decides savanna is only a coast plant.", "Step 3: He writes the coast."], "Savanna grows on plains such as the Serengeti and the Maasai Mara.", "VG_SAVANNA_WHERE"),
-    S13("Mary says mangroves are found on the shores of Lake Naivasha. Which step has the mistake?", ["Step 1: Mary knows mangroves grow in water.", "!Step 2: She says any water will do.", "Step 3: She writes Lake Naivasha."], "Mangroves need salt water at the sea coast. Lake Naivasha is fresh water.", "VG_MANGROVE_PLACE")
+    S13("Mary says mangroves are found on the shores of Lake Naivasha. Which step has the mistake?", ["Step 1: Mary knows mangroves grow in water.", "!Step 2: She says any water will do.", "Step 3: She writes Lake Naivasha."], "Mangroves need salt water at the sea coast. Lake Naivasha is fresh water.", "VG_MANGROVE_PLACE"),
+    S13("Rehema describes vegetation at the coast. Which step has the mistake?", ["Step 1: Rehema sees trees growing in salty water at Lamu.", "Step 2: She sees their roots stick up out of the mud.", "!Step 3: She writes that these trees grow on the top of Mount Kenya."], "These are mangroves. They grow in salty, muddy water along the coast.", "VG_MANGROVE_PLACE"),
+    S13("Kibet describes Kakamega Forest. Which step has the mistake?", ["Step 1: Kibet knows Kakamega gets heavy rain all year.", "Step 2: He sees tall trees close together.", "!Step 3: He writes that this forest grows in a dry place."], "Tall, thick forest like Kakamega needs heavy rain. It is a tropical rainforest.", "VG_RAINFOREST_DRY")
   ], { h: ["Which step puts a vegetation in the wrong place?", "Match vegetation to the weather and land."], s1: "Check each step against where the vegetation grows." })),
   // ---------------------------------------------------------------- VG_TRAITS
   fam29("vg.tr.which", `${VG}VG_TRAITS`, "direct", 1, choose51([
@@ -134096,7 +134279,9 @@ var FAMILIES185 = [
     S13("Isaac says savanna is thick forest. Which step has the mistake?", ["Step 1: Isaac has seen the Mara on a film.", "!Step 2: He says it has trees close together.", "Step 3: He writes thick forest."], "Savanna is grassland with scattered trees.", "VG_SAVANNA_TREES"),
     S13("Faith says Mount Kilimanjaro has the same plants from bottom to top. Which step has the mistake?", ["Step 1: Faith sees farms at the foot of the mountain.", "!Step 2: She says the same plants grow all the way up.", "Step 3: She writes the same."], "Plants change with height, from forest to moorland to bare rock.", "VG_MOUNTAIN_SAME"),
     S13("Moses says desert plants have shallow roots. Which step has the mistake?", ["Step 1: Moses knows deserts have little water.", "!Step 2: He says shallow roots find more water.", "Step 3: He writes shallow."], "Many desert plants have long roots that reach water deep down.", "VG_DESERT_BROAD"),
-    S13("Salma says a rain forest has scattered flat-topped trees. Which step has the mistake?", ["Step 1: Salma remembers savanna trees.", "!Step 2: She uses the same picture for rain forest.", "Step 3: She writes scattered flat-topped trees."], "Rain forest has tall evergreen trees close together. Scattered flat-topped trees are savanna.", "VG_SAVANNA_TREES")
+    S13("Salma says a rain forest has scattered flat-topped trees. Which step has the mistake?", ["Step 1: Salma remembers savanna trees.", "!Step 2: She uses the same picture for rain forest.", "Step 3: She writes scattered flat-topped trees."], "Rain forest has tall evergreen trees close together. Scattered flat-topped trees are savanna.", "VG_SAVANNA_TREES"),
+    S13("Nekesa describes savanna in the Maasai Mara. Which step has the mistake?", ["Step 1: Nekesa sees tall grass.", "Step 2: She sees acacia trees spread far apart.", "!Step 3: She writes that savanna has thick trees close together."], "Savanna is grassland with scattered trees, such as the acacia.", "VG_SAVANNA_TREES"),
+    S13("Wekesa climbs Mount Kenya. Which step has the mistake?", ["Step 1: Wekesa sees forest on the lower slopes.", "Step 2: He sees bamboo and then short grass higher up.", "!Step 3: He writes that the vegetation is the same all the way up."], "Vegetation changes with height, as Wekesa saw: forest, bamboo, then moorland.", "VG_MOUNTAIN_SAME")
   ], { h: ["Which step gives the wrong feature for the vegetation?", "Match the feature to its place."], s1: "Check each step against the vegetation." })),
   // ---------------------------------------------------------------- VG_CONSERVE
   fam29("vg.con.which", `${VG}VG_CONSERVE`, "direct", 1, choose51([
@@ -134118,7 +134303,9 @@ var FAMILIES185 = [
     S13("Roseline says cutting forest for charcoal does not harm the land. Which step has the mistake?", ["Step 1: Roseline sees families earn money from charcoal.", "!Step 2: She says the land is not harmed.", "Step 3: She writes it is fine."], "When trees are cut, the soil is exposed. Rain washes it away.", "VG_CUT_FOR_MONEY"),
     S13("George says clearing the hill of trees makes the soil safe. Which step has the mistake?", ["Step 1: George looks at the hill.", "!Step 2: He says bare soil holds itself.", "Step 3: He writes clear the hill."], "Tree roots hold the soil. Without trees, soil is washed away.", "VG_CUT_FOR_MONEY"),
     S13("Agnes says burning dry grass before the rains helps vegetation. Which step has the mistake?", ["Step 1: Agnes sees green shoots after a burn.", "!Step 2: She says fire has no cost.", "Step 3: She writes burn the grass."], "Fires kill young trees and small animals and weaken the soil.", "VG_BURN_OK"),
-    S13("Paul says a forest is useless unless it is cut. Which step has the mistake?", ["Step 1: Paul knows timber earns money.", "!Step 2: He says standing trees give nothing.", "Step 3: He writes cut it all."], "Standing forests give rain, shelter, soil protection and homes for animals.", "VG_CUT_FOR_MONEY")
+    S13("Paul says a forest is useless unless it is cut. Which step has the mistake?", ["Step 1: Paul knows timber earns money.", "!Step 2: He says standing trees give nothing.", "Step 3: He writes cut it all."], "Standing forests give rain, shelter, soil protection and homes for animals.", "VG_CUT_FOR_MONEY"),
+    S13("Kariuki plans to protect the forest near his school. Which step has the mistake?", ["Step 1: Kariuki knows trees hold the soil.", "Step 2: He knows the forest gives water to streams.", "!Step 3: He says cutting the trees for money is a good way to conserve them."], "Conserving means protecting and replanting trees, not cutting them for money.", "VG_CUT_FOR_MONEY"),
+    S13("A farmer wants new grass for his cattle. Which step has the mistake?", ["Step 1: The farmer sees dry grass.", "Step 2: He knows the cattle need fresh pasture.", "!Step 3: He sets fire to the bush to conserve it."], "Burning destroys plants and soil life. Rotational grazing conserves the pasture.", "VG_BURN_OK")
   ], { h: ["Which step says harm is good?", "Fire and clearing harm soil and plants."], s1: "Check each step against what protects the land." })),
   // ---------------------------------------------------------------- HB_SITES
   fam29("hb.si.which", `${HB2}HB_SITES`, "direct", 1, choose51([
@@ -134140,7 +134327,9 @@ var FAMILIES185 = [
     S13("Kelvin says Lalibela is in Kenya. Which step has the mistake?", ["Step 1: Kelvin remembers the churches in the rock.", "!Step 2: He places them in his own country.", "Step 3: He writes Kenya."], "The Lalibela churches are in Ethiopia.", "HB_COUNTRY"),
     S13("Rehema says the British built Fort Jesus. Which step has the mistake?", ["Step 1: Rehema knows Fort Jesus is old.", "!Step 2: She says all old forts were British.", "Step 3: She writes the British built it."], "The Portuguese built Fort Jesus in the 1590s.", "HB_FORT_JESUS"),
     S13("Pius says the Kasubi Tombs are in Tanzania. Which step has the mistake?", ["Step 1: Pius knows the tombs are of kings.", "!Step 2: He says all royal tombs are in Tanzania.", "Step 3: He writes Tanzania."], "The Kasubi Tombs are in Kampala, Uganda.", "HB_COUNTRY"),
-    S13("Linda says Lake Victoria is a historic built environment because it is old. Which step has the mistake?", ["Step 1: Linda knows Lake Victoria is very old.", "!Step 2: She says old things are built places.", "Step 3: She writes it is built."], "Lake Victoria is a natural feature. People did not build it.", "HB_BUILT_NATURAL")
+    S13("Linda says Lake Victoria is a historic built environment because it is old. Which step has the mistake?", ["Step 1: Linda knows Lake Victoria is very old.", "!Step 2: She says old things are built places.", "Step 3: She writes it is built."], "Lake Victoria is a natural feature. People did not build it.", "HB_BUILT_NATURAL"),
+    S13("Mohamed visits Fort Jesus. Which step has the mistake?", ["Step 1: Mohamed sees the thick stone walls.", "Step 2: He learns the Portuguese built it in the 1590s.", "!Step 3: He writes that Fort Jesus is in Tanzania."], "Fort Jesus is in Mombasa, Kenya.", "HB_FORT_JESUS"),
+    S13("Wanjala sorts sites. Which step has the mistake?", ["Step 1: Wanjala names the Gedi Ruins.", "Step 2: He names Lake Turkana.", "!Step 3: He writes that Lake Turkana is a historic built environment."], "People did not build Lake Turkana. It is a natural feature. Gedi was built by people.", "HB_BUILT_NATURAL")
   ], { h: ["Which step says a natural place is built, or names the wrong country or builder?", "Check who built it and where it is."], s1: "Check each step against what you know about the site." })),
   // ---------------------------------------------------------------- HB_VALUE
   fam29("hb.va.why", `${HB2}HB_VALUE`, "direct", 1, choose51([
@@ -134162,7 +134351,9 @@ var FAMILIES185 = [
     S13("Everlyne says writing names on old walls shows love for a site. Which step has the mistake?", ["Step 1: Everlyne visits Fort Jesus.", "!Step 2: She says leaving a mark is a way of caring.", "Step 3: She writes her name on the wall."], "Writing on walls damages them. Following the rules protects the site.", "HB_TOUCH_ALL"),
     S13("Mark says taking a small stone from a ruin does no harm. Which step has the mistake?", ["Step 1: Mark sees many stones on the ground.", "!Step 2: He says one stone does not matter.", "Step 3: He takes it home."], "If every visitor took a stone, the ruin would be lost.", "HB_TOUCH_ALL"),
     S13("Janet says historic sites do not help the economy. Which step has the mistake?", ["Step 1: Janet counts the entry fee.", "!Step 2: She says tourists spend nothing in the area.", "Step 3: She writes no help."], "Tourists pay fees and spend on hotels, guides and food, so sites give income.", "HB_NO_VALUE"),
-    S13("Hassan says climbing on old walls is safe because they are strong. Which step has the mistake?", ["Step 1: Hassan sees thick walls.", "!Step 2: He says old walls cannot break.", "Step 3: He climbs up."], "Old walls can crumble. Climbing damages them and is dangerous.", "HB_TOUCH_ALL")
+    S13("Hassan says climbing on old walls is safe because they are strong. Which step has the mistake?", ["Step 1: Hassan sees thick walls.", "!Step 2: He says old walls cannot break.", "Step 3: He climbs up."], "Old walls can crumble. Climbing damages them and is dangerous.", "HB_TOUCH_ALL"),
+    S13("Class 6 visits the Gedi Ruins. Which step has the mistake?", ["Step 1: They learn about the town that stood there long ago.", "Step 2: They see signs asking visitors not to climb the walls.", "!Step 3: Baraka climbs a wall to take a photo."], "Visitors must not climb or touch old walls. They wear away and fall.", "HB_TOUCH_ALL"),
+    S13("Moraa learns about Lamu Old Town. Which step has the mistake?", ["Step 1: Moraa learns it is a World Heritage Site.", "Step 2: She learns tourists come to see it.", "!Step 3: She says the old town gives Kenya nothing."], "Historic sites keep our history, bring tourists and earn money for the country.", "HB_NO_VALUE")
   ], { h: ["Which step says harming a site is fine?", "Old sites are fragile and valuable."], s1: "Check each step against why sites matter." }))
 ];
 
@@ -134193,7 +134384,9 @@ var FAMILIES186 = [
     S13("Hussein says the Somali are Nilotic. Which step has the mistake?", ["Step 1: Hussein knows the Somali herd camels.", "!Step 2: He thinks all herders are Nilotic.", "Step 3: He writes Nilotic."], "The Somali are Cushitic. Herding does not decide the language group.", "LG_SOMALI"),
     S13("Jacob says the Kalenjin are Plain Nilotes. Which step has the mistake?", ["Step 1: Jacob knows the Kalenjin are Nilotic.", "!Step 2: He says all Nilotes are Plain Nilotes.", "Step 3: He writes Plain Nilotes."], "The Kalenjin are Highland Nilotes. The Maasai and Turkana are Plain Nilotes.", "LG_SUBGROUP"),
     S13("Anne says the Maasai are Bantu because they live in Kenya with Bantu neighbours. Which step has the mistake?", ["Step 1: Anne knows the Maasai live among Bantu people.", "!Step 2: She says living nearby makes them Bantu.", "Step 3: She writes Bantu."], "The Maasai speak a Nilotic language.", "LG_GROUP_SWAP"),
-    S13("Nelson says the Oromo are Bantu. Which step has the mistake?", ["Step 1: Nelson knows the Oromo live in Ethiopia.", "!Step 2: He thinks all Africans in the east are Bantu.", "Step 3: He writes Bantu."], "The Oromo are Cushitic.", "LG_SOMALI")
+    S13("Nelson says the Oromo are Bantu. Which step has the mistake?", ["Step 1: Nelson knows the Oromo live in Ethiopia.", "!Step 2: He thinks all Africans in the east are Bantu.", "Step 3: He writes Bantu."], "The Oromo are Cushitic.", "LG_SOMALI"),
+    S13("Achola sorts language groups. Which step has the mistake?", ["Step 1: Achola knows the Kalenjin speak a Nilotic language.", "Step 2: She knows the Kikuyu speak a Bantu language.", "!Step 3: She writes that the Kalenjin are Bantu."], "The Kalenjin are Nilotes. Groups are sorted by language.", "LG_GROUP_SWAP"),
+    S13("Hassan sorts the Somali. Which step has the mistake?", ["Step 1: Hassan knows the Somali live in north-eastern Kenya.", "Step 2: He knows their language is Cushitic.", "!Step 3: He writes that the Somali are Nilotes."], "The Somali are Cushites.", "LG_SOMALI")
   ], { h: ["Which step sorts a community by place instead of by language?", "The groups are about language."], s1: "Check each step against the language group." })),
   // ---------------------------------------------------------------- LG_REASONS_ROUTES
   fam29("lg.rr.reason", `${LG2}LG_REASONS_ROUTES`, "direct", 1, choose51([
@@ -134221,7 +134414,9 @@ var FAMILIES186 = [
     S13("Phoebe says the Cushites moved north into Kenya. Which step has the mistake?", ["Step 1: Phoebe finds Kenya and Ethiopia on a map.", "!Step 2: She puts Ethiopia south of Kenya.", "Step 3: She writes the Cushites moved north."], "Ethiopia is north of Kenya, so the Cushites moved south.", "LG_CUSH_DIRECTION"),
     S13("Brian says people moved only for fun. Which step has the mistake?", ["Step 1: Brian thinks of people travelling.", "!Step 2: He says travel is always for pleasure.", "Step 3: He writes only for fun."], "People moved to find pasture, water and land, and to escape drought, war and disease.", "LG_NO_REASON"),
     S13("Mwanaisha says the Nilotes came from the Congo Basin. Which step has the mistake?", ["Step 1: Mwanaisha knows the Bantu came from the Congo.", "!Step 2: She says all groups came from there.", "Step 3: She writes Congo Basin."], "The Nilotes came from the Nile region of South Sudan.", "LG_BANTU_ORIGIN"),
-    S13("Kevin says herders move when the grass is plentiful. Which step has the mistake?", ["Step 1: Kevin knows herders move often.", "!Step 2: He says they move when food is plentiful.", "Step 3: He writes plentiful."], "Herders move when pasture and water are short.", "LG_NO_REASON")
+    S13("Kevin says herders move when the grass is plentiful. Which step has the mistake?", ["Step 1: Kevin knows herders move often.", "!Step 2: He says they move when food is plentiful.", "Step 3: He writes plentiful."], "Herders move when pasture and water are short.", "LG_NO_REASON"),
+    S13("Kendi traces the Bantu migration. Which step has the mistake?", ["Step 1: Kendi learns the Bantu began in West and Central Africa.", "Step 2: She learns they moved east into the region.", "!Step 3: She writes that the Bantu came from Egypt."], "The Bantu came from the Congo Basin area of West and Central Africa.", "LG_BANTU_ORIGIN"),
+    S13("Lekishon traces the Cushites. Which step has the mistake?", ["Step 1: Lekishon learns the Cushites came from Ethiopia.", "Step 2: He learns Ethiopia is north of Kenya.", "!Step 3: He writes that the Cushites moved north into Kenya."], "Ethiopia is north of Kenya, so the Cushites moved south into Kenya.", "LG_CUSH_DIRECTION")
   ], { h: ["Which step gives a wrong homeland or a wrong reason?", "Check the homeland and direction."], s1: "Check each step against the homelands." })),
   // ---------------------------------------------------------------- LG_EFFECTS
   fam29("lg.ef.which", `${LG2}LG_EFFECTS`, "direct", 1, choose51([
@@ -134291,7 +134486,9 @@ var FAMILIES186 = [
     S13("Lucy says Rwanda has few people because it is small. Which step has the mistake?", ["Step 1: Lucy sees that Rwanda is small.", "!Step 2: She says small countries have few people for their land.", "Step 3: She writes Rwanda is thinly populated."], "Rwanda has many people on a small land, so its density is high.", "PD_RWANDA_EMPTY"),
     S13("Salim says northern Kenya is densely populated because it is large. Which step has the mistake?", ["Step 1: Salim sees a large area on the map.", "!Step 2: He says a large area means many people.", "Step 3: He writes densely populated."], "Northern Kenya is large but dry, so it has few people for each square kilometre.", "PD_DENSITY_TOTAL"),
     S13("Dorcas says density is the number of people in the whole country. Which step has the mistake?", ["Step 1: Dorcas reads the word density.", "!Step 2: She counts all the people in the country.", "Step 3: She writes the total."], "Density is the number of people for each square kilometre.", "PD_DENSITY_TOTAL"),
-    S13("Joseph says Burundi is thinly populated because it is a small country. Which step has the mistake?", ["Step 1: Joseph finds Burundi on the map.", "!Step 2: He says small means few people.", "Step 3: He writes thinly populated."], "Burundi has many people on a small land, so its density is high.", "PD_RWANDA_EMPTY")
+    S13("Joseph says Burundi is thinly populated because it is a small country. Which step has the mistake?", ["Step 1: Joseph finds Burundi on the map.", "!Step 2: He says small means few people.", "Step 3: He writes thinly populated."], "Burundi has many people on a small land, so its density is high.", "PD_RWANDA_EMPTY"),
+    S13("Mwende compares two countries. Which step has the mistake?", ["Step 1: Mwende reads that Rwanda is small.", "Step 2: She reads that it has many people for its size.", "!Step 3: She writes that Rwanda has few people per square kilometre."], "Many people in a small area means a high density. Rwanda is densely populated.", "PD_RWANDA_EMPTY"),
+    S13("Oduor works out density. Which step has the mistake?", ["Step 1: Oduor knows density is people per square kilometre.", "Step 2: He reads that Country A has more people but much more land than Country B.", "!Step 3: He writes that Country A must have the higher density."], "Density depends on land too. More land can mean fewer people per square kilometre.", "PD_DENSITY_TOTAL")
   ], { h: ["Which step mixes density with size or total people?", "Density is people for each square kilometre."], s1: "Check each step against the meaning of density." })),
   // ---------------------------------------------------------------- PD_EFFECTS
   fam29("pd.ef.which", `${PD3}PD_EFFECTS`, "direct", 1, choose51([
@@ -134313,7 +134510,9 @@ var FAMILIES186 = [
     S13("Francis says a crowded area has too few learners for its schools. Which step has the mistake?", ["Step 1: Francis sees a school in a crowded town.", "!Step 2: He says crowded means empty classrooms.", "Step 3: He writes too few learners."], "Crowded areas often have too many learners for the school.", "PD_SERVICES"),
     S13("Wilson says farms grow bigger when families grow larger. Which step has the mistake?", ["Step 1: Wilson sees families grow.", "!Step 2: He says land grows with the family.", "Step 3: He writes bigger farms."], "Land does not grow, so it is divided into smaller plots.", "PD_MORE_LAND"),
     S13("Ruth says hospitals in crowded areas have too little work. Which step has the mistake?", ["Step 1: Ruth thinks of a busy town.", "!Step 2: She says many people means few patients.", "Step 3: She writes too little work."], "Many people mean many patients, so hospitals are under pressure.", "PD_SERVICES"),
-    S13("Stephen says unemployment falls when a town gets more crowded. Which step has the mistake?", ["Step 1: Stephen sees many people moving to town.", "!Step 2: He says jobs grow as fast as people.", "Step 3: He writes unemployment falls."], "Jobs do not grow as fast as people, so unemployment can rise.", "PD_SERVICES")
+    S13("Stephen says unemployment falls when a town gets more crowded. Which step has the mistake?", ["Step 1: Stephen sees many people moving to town.", "!Step 2: He says jobs grow as fast as people.", "Step 3: He writes unemployment falls."], "Jobs do not grow as fast as people, so unemployment can rise.", "PD_SERVICES"),
+    S13("Wairimu studies a crowded area. Which step has the mistake?", ["Step 1: Wairimu sees many families on small plots.", "Step 2: She sees farms getting smaller.", "!Step 3: She writes that high density gives each person more land."], "High density means less land for each person.", "PD_MORE_LAND"),
+    S13("Gitau studies a town that is growing fast. Which step has the mistake?", ["Step 1: Gitau sees long queues at the clinic.", "Step 2: He sees crowded classrooms.", "!Step 3: He writes that more people make services easier to give."], "More people put pressure on services such as schools, clinics and water.", "PD_SERVICES")
   ], { h: ["Which step says crowding makes things easier?", "Crowding puts pressure on land and services."], s1: "Check each step against what crowding does." })),
   // ---------------------------------------------------------------- CS_AGE
   fam29("cs.ag.which", `${CS4}CS_AGE`, "direct", 1, choose51([
@@ -134350,7 +134549,9 @@ var FAMILIES186 = [
     S13("Esther says a clan is one family. Which step has the mistake?", ["Step 1: Esther thinks of her own family.", "!Step 2: She says a clan is the same size.", "Step 3: She writes one family."], "A clan is many families with a common ancestor.", "CS_CLAN_FAMILY"),
     S13("Duncan says a clan has no part in settling quarrels. Which step has the mistake?", ["Step 1: Duncan sees a modern court.", "!Step 2: He says only courts settle quarrels.", "Step 3: He writes the clan has no part."], "Clan elders settled disputes in traditional society.", "CS_CLAN_FAMILY"),
     S13("Gladys says clans were made of people who just lived close by. Which step has the mistake?", ["Step 1: Gladys thinks of neighbours.", "!Step 2: She says neighbours form a clan.", "Step 3: She writes lived close by."], "A clan is formed by descent from one ancestor, not by living close by.", "CS_CLAN_FAMILY"),
-    S13("Moses says a man can marry a woman from his own clan. Which step has the mistake?", ["Step 1: Moses meets a woman he likes.", "!Step 2: He says clan does not matter for marriage.", "Step 3: He writes he can marry her."], "Many clan systems forbid marriage within the clan.", "CS_MARRY_CLAN")
+    S13("Moses says a man can marry a woman from his own clan. Which step has the mistake?", ["Step 1: Moses meets a woman he likes.", "!Step 2: He says clan does not matter for marriage.", "Step 3: He writes he can marry her."], "Many clan systems forbid marriage within the clan.", "CS_MARRY_CLAN"),
+    S13("Jepchumba learns about the clan. Which step has the mistake?", ["Step 1: Jepchumba knows a clan shares one ancestor.", "Step 2: She knows many families belong to one clan.", "!Step 3: She writes that a clan is one family in one home."], "A clan is many families who share an ancestor, bigger than one family.", "CS_CLAN_FAMILY"),
+    S13("Mutiso learns about clan rules. Which step has the mistake?", ["Step 1: Mutiso knows clan members are related.", "Step 2: He learns that many communities forbid marriage within the clan.", "!Step 3: He writes that clan members are expected to marry each other."], "Members of a clan are related, so they marry outside their clan.", "CS_MARRY_CLAN")
   ], { h: ["Which step gives a wrong idea of clan or marriage?", "A clan has one ancestor and members marry outside."], s1: "Check each step against what a clan is." })),
   // ---------------------------------------------------------------- CS_PRESERVE
   fam29("cs.pr.which", `${CS4}CS_PRESERVE`, "direct", 1, choose51([
@@ -134372,7 +134573,9 @@ var FAMILIES186 = [
     S13("Hellen says all traditional culture is old-fashioned and should be dropped. Which step has the mistake?", ["Step 1: Hellen sees new things in town.", "!Step 2: She says old means bad.", "Step 3: She writes drop it all."], "Good customs such as respect for elders and community work should be kept.", "CS_ALL_BAD"),
     S13("Abdi says early marriage of girls is part of culture so it should be preserved. Which step has the mistake?", ["Step 1: Abdi knows early marriage is a custom.", "!Step 2: He says all customs help people.", "Step 3: He writes preserve it."], "Early marriage harms girls and takes away their right to learn.", "CS_ALL_GOOD"),
     S13("Beth says folktales should be dropped because they are old. Which step has the mistake?", ["Step 1: Beth likes new films.", "!Step 2: She says old stories teach nothing.", "Step 3: She writes drop folktales."], "Folktales teach values and keep history.", "CS_ALL_BAD"),
-    S13("Collins says respect for elders should end because times have changed. Which step has the mistake?", ["Step 1: Collins sees modern life.", "!Step 2: He says new times mean no need for respect.", "Step 3: He writes end it."], "Respect for elders is a good value in any time.", "CS_ALL_BAD")
+    S13("Collins says respect for elders should end because times have changed. Which step has the mistake?", ["Step 1: Collins sees modern life.", "!Step 2: He says new times mean no need for respect.", "Step 3: He writes end it."], "Respect for elders is a good value in any time.", "CS_ALL_BAD"),
+    S13("Naserian thinks about customs. Which step has the mistake?", ["Step 1: Naserian knows some customs teach respect for elders.", "Step 2: She knows some customs harm children.", "!Step 3: She says every custom should be kept."], "Keep customs that help people and drop those that harm them.", "CS_ALL_GOOD"),
+    S13("Kioko thinks about traditional customs. Which step has the mistake?", ["Step 1: Kioko sees traditional dances at a festival.", "Step 2: He sees elders settle a quarrel by talking.", "!Step 3: He says all traditional customs are bad."], "Many customs are good, such as dances and elders settling quarrels.", "CS_ALL_BAD")
   ], { h: ["Which step keeps a harmful custom or drops a good one?", "Judge each custom by whether it helps or harms."], s1: "Check each step for help or harm." })),
   // ---------------------------------------------------------------- SC_WAYS
   fam29("sc.wa.which", `${SC4}SC_WAYS`, "direct", 1, choose51([
@@ -134483,7 +134686,9 @@ var FAMILIES187 = [
     S13("Dorothy says more cattle on the land solve overgrazing. Which step has the mistake?", ["Step 1: Dorothy sees bare ground.", "!Step 2: She says more animals will make the grass grow.", "Step 3: She writes more cattle."], "Overgrazing is reduced by rotating grazing and keeping fewer cattle.", "BF_GRAZE_MORE"),
     S13("Sam says boreholes stop cattle diseases. Which step has the mistake?", ["Step 1: Sam knows cattle get diseases.", "!Step 2: He says water prevents every disease.", "Step 3: He writes boreholes."], "Vaccines and dips fight disease. Boreholes give water.", "BF_SOLUTION_SWAP"),
     S13("Linet says burning the grass will cure overgrazing. Which step has the mistake?", ["Step 1: Linet sees dry grass.", "!Step 2: She says fire will make better grass at once.", "Step 3: She writes burn it."], "Resting the land and keeping fewer cattle cure overgrazing.", "BF_GRAZE_MORE"),
-    S13("Peter says better roads will stop cattle rustling. Which step has the mistake?", ["Step 1: Peter knows rustling is a problem.", "!Step 2: He says roads will catch the thieves.", "Step 3: He writes roads."], "Security and peace talks help stop rustling. Roads help with markets.", "BF_SOLUTION_SWAP")
+    S13("Peter says better roads will stop cattle rustling. Which step has the mistake?", ["Step 1: Peter knows rustling is a problem.", "!Step 2: He says roads will catch the thieves.", "Step 3: He writes roads."], "Security and peace talks help stop rustling. Roads help with markets.", "BF_SOLUTION_SWAP"),
+    S13("Lokwei faces a long drought. Which step has the mistake?", ["Step 1: Lokwei sees his pasture dry up.", "Step 2: He sees the water pan empty.", "!Step 3: He decides to keep more cattle on the same land."], "More cattle cause overgrazing. Keep fewer cattle and store water and hay.", "BF_GRAZE_MORE"),
+    S13("Kipkemoi's cattle have ticks. Which step has the mistake?", ["Step 1: Kipkemoi sees ticks on his cattle.", "Step 2: He knows ticks spread disease.", "!Step 3: He says building a water pan will kill the ticks."], "Dipping or spraying kills ticks. A water pan stores water.", "BF_SOLUTION_SWAP")
   ], { h: ["Which step pairs a problem with the wrong solution?", "Match problem to its own cure."], s1: "Check each pair of problem and solution." })),
   // ---------------------------------------------------------------- FI_GROUNDS
   fam29("fi.gr.which", `${FI}FI_GROUNDS`, "direct", 1, choose51([
@@ -134541,7 +134746,9 @@ var FAMILIES187 = [
     S13("Mwajuma says sea patrols keep fish fresh. Which step has the mistake?", ["Step 1: Mwajuma knows patrols help fishermen.", "!Step 2: She says patrols preserve the catch.", "Step 3: She writes patrols."], "Cold rooms keep fish fresh. Patrols stop piracy and illegal fishing.", "FI_SOLUTION_MIX"),
     S13("Kassim says smaller nets will cure overfishing. Which step has the mistake?", ["Step 1: Kassim sees falling catches.", "!Step 2: He says smaller nets catch fewer young fish.", "Step 3: He writes smaller nets."], "Smaller nets catch young fish and make overfishing worse.", "FI_OVER_OK"),
     S13("Rehema says cold rooms stop pirates. Which step has the mistake?", ["Step 1: Rehema knows pirates attack boats.", "!Step 2: She says a cold room guards the sea.", "Step 3: She writes cold rooms."], "Sea patrols stop pirates. Cold rooms keep fish fresh.", "FI_SOLUTION_MIX"),
-    S13("Hamza says fish stocks cannot fall, so fishing rules are pointless. Which step has the mistake?", ["Step 1: Hamza sees full boats today.", "!Step 2: He says fish stocks cannot fall.", "Step 3: He writes rules are pointless."], "Fish stocks can fall when too many are taken.", "FI_OVER_OK")
+    S13("Hamza says fish stocks cannot fall, so fishing rules are pointless. Which step has the mistake?", ["Step 1: Hamza sees full boats today.", "!Step 2: He says fish stocks cannot fall.", "Step 3: He writes rules are pointless."], "Fish stocks can fall when too many are taken.", "FI_OVER_OK"),
+    S13("A fisherman on Lake Victoria uses a net with very small holes. Which step has the mistake?", ["Step 1: He catches many small fish.", "Step 2: Most of them are too young to breed.", "!Step 3: He says this does no harm to the lake."], "Catching young fish leaves fewer to breed. It overfishes the lake.", "FI_OVER_OK"),
+    S13("Water hyacinth covers part of Lake Victoria. Which step has the mistake?", ["Step 1: Akinyi sees boats stuck in the weed.", "Step 2: She knows the weed blocks the landing beaches.", "!Step 3: She says catching more fish will clear the weed."], "The weed is removed by machines or by hand. More fishing does not clear it.", "FI_SOLUTION_MIX")
   ], { h: ["Which step pairs a problem with the wrong solution?", "Rules, cold rooms and patrols each have a different job."], s1: "Check each pair of problem and solution." })),
   // ---------------------------------------------------------------- WT_FACTORS
   fam29("wt.fa.which", `${WT3}WT_FACTORS`, "direct", 1, choose51([
@@ -134599,7 +134806,9 @@ var FAMILIES187 = [
     S13("Anita says building roads will stop poaching. Which step has the mistake?", ["Step 1: Anita knows poaching is a problem.", "!Step 2: She says roads will catch poachers.", "Step 3: She writes roads."], "Patrols and strong laws stop poaching. Roads help visitors reach parks.", "WT_SOLUTION_SWAP"),
     S13("Isaac says insecurity brings more tourists. Which step has the mistake?", ["Step 1: Isaac sees armed guards at a hotel.", "!Step 2: He says guards attract visitors.", "Step 3: He writes more tourists."], "Insecurity frightens tourists away.", "WT_INSECURITY"),
     S13("Brenda says advertising will stop human-wildlife conflict. Which step has the mistake?", ["Step 1: Brenda knows animals raid farms.", "!Step 2: She says posters will stop elephants.", "Step 3: She writes advertising."], "Fences and compensation reduce conflict. Advertising brings visitors.", "WT_SOLUTION_SWAP"),
-    S13("Charles says killing animals has no effect on tourism. Which step has the mistake?", ["Step 1: Charles sees many animals in the park.", "!Step 2: He says tourists do not care about animals.", "Step 3: He writes no effect."], "Tourists come to see wildlife, so killing animals harms tourism.", "WT_POACH_OK")
+    S13("Charles says killing animals has no effect on tourism. Which step has the mistake?", ["Step 1: Charles sees many animals in the park.", "!Step 2: He says tourists do not care about animals.", "Step 3: He writes no effect."], "Tourists come to see wildlife, so killing animals harms tourism.", "WT_POACH_OK"),
+    S13("Rangers find a dead elephant with no tusks. Which step has the mistake?", ["Step 1: They see that poachers took the tusks.", "Step 2: They know fewer elephants means fewer tourists.", "!Step 3: Nduta says poaching helps tourism."], "Poaching kills wildlife, so fewer tourists come. It harms tourism.", "WT_POACH_OK"),
+    S13("Elephants raid farms near a park. Which step has the mistake?", ["Step 1: Farmers see their crops eaten.", "Step 2: They know the elephants come from the park.", "!Step 3: Njoroge says building more hotels will stop the raids."], "Electric fences and moats keep wildlife from farms. Hotels do not.", "WT_SOLUTION_SWAP")
   ], { h: ["Which step pairs a problem with the wrong solution, or says harm is good?", "Match problem to its own cure."], s1: "Check each pair of problem and solution." }))
 ];
 
@@ -134636,7 +134845,9 @@ var FAMILIES188 = [
     S13("Kelvin says heavy goods are best sent by air. Which step has the mistake?", ["Step 1: Kelvin knows air travel is fast.", "!Step 2: He says fast means best for heavy loads.", "Step 3: He writes air."], "Air freight is costly. Railways carry heavy goods cheaply.", "TR_MODE_LOAD"),
     S13("Brenda says Uganda has its own sea port. Which step has the mistake?", ["Step 1: Brenda knows Uganda has Lake Victoria.", "!Step 2: She says a lake port is a sea port.", "Step 3: She writes Uganda has a sea port."], "Uganda is landlocked and uses Mombasa and Dar es Salaam.", "TR_LANDLOCKED_PORT"),
     S13("Hassan says Mombasa is in Tanzania. Which step has the mistake?", ["Step 1: Hassan remembers Mombasa is a coast town.", "!Step 2: He says all coast ports are in Tanzania.", "Step 3: He writes Tanzania."], "Mombasa is Kenya's port. Dar es Salaam is Tanzania's.", "TR_PORT_COUNTRY"),
-    S13("Janet says Ethiopia ships goods through its own sea port. Which step has the mistake?", ["Step 1: Janet knows Ethiopia trades overseas.", "!Step 2: She says it has a coast of its own.", "Step 3: She writes its own port."], "Ethiopia is landlocked and uses Djibouti.", "TR_LANDLOCKED_PORT")
+    S13("Janet says Ethiopia ships goods through its own sea port. Which step has the mistake?", ["Step 1: Janet knows Ethiopia trades overseas.", "!Step 2: She says it has a coast of its own.", "Step 3: She writes its own port."], "Ethiopia is landlocked and uses Djibouti.", "TR_LANDLOCKED_PORT"),
+    S13("Zawadi plans how to move a big load of oil. Which step has the mistake?", ["Step 1: Zawadi knows oil is heavy and bulky.", "Step 2: She knows a pipeline runs from Mombasa to Nairobi.", "!Step 3: She says a motorcycle is the best way to carry it."], "Pipelines, lorries and trains carry bulky oil. A motorcycle carries small loads.", "TR_MODE_LOAD"),
+    S13("Mwangi studies how Rwanda gets goods from overseas. Which step has the mistake?", ["Step 1: Mwangi knows Rwanda has no coast.", "Step 2: He sees goods go through Mombasa and Dar es Salaam.", "!Step 3: He writes that Rwanda has its own sea port."], "Rwanda is landlocked, so it uses ports in Kenya and Tanzania.", "TR_LANDLOCKED_PORT")
   ], { h: ["Which step puts a port in the wrong country, or says a landlocked country has a port?", "Check the map."], s1: "Check each step against the map." })),
   // ---------------------------------------------------------------- TR_PROBLEMS
   fam29("tr.pr.pair", `${TR2}TR_PROBLEMS`, "direct", 1, choose51([
@@ -134739,7 +134950,9 @@ var FAMILIES188 = [
     S13("Sylvia says the best repair for a mine is to leave the pit open. Which step has the mistake?", ["Step 1: Sylvia sees a finished pit.", "!Step 2: She says an open pit repairs itself.", "Step 3: She writes leave it open."], "Refilling pits and planting trees repair mined land.", "MN_REPAIR"),
     S13("Moses says chemicals from a gold mine make rivers cleaner. Which step has the mistake?", ["Step 1: Moses knows chemicals are used in gold mining.", "!Step 2: He says chemicals clean the water.", "Step 3: He writes cleaner rivers."], "Chemicals such as mercury poison water and fish.", "MN_NO_HARM"),
     S13("Irene says Haller Park shows that quarries can never be repaired. Which step has the mistake?", ["Step 1: Irene hears Haller Park was a quarry.", "!Step 2: She says quarries stay as holes for ever.", "Step 3: She writes never repaired."], "Haller Park was a limestone quarry that was repaired with trees and animals.", "MN_REPAIR"),
-    S13("Duncan says dust from a quarry is good for the lungs. Which step has the mistake?", ["Step 1: Duncan lives near a quarry.", "!Step 2: He says dust has no effect on health.", "Step 3: He writes dust is good."], "Dust from mining can harm breathing and health.", "MN_NO_HARM")
+    S13("Duncan says dust from a quarry is good for the lungs. Which step has the mistake?", ["Step 1: Duncan lives near a quarry.", "!Step 2: He says dust has no effect on health.", "Step 3: He writes dust is good."], "Dust from mining can harm breathing and health.", "MN_NO_HARM"),
+    S13("Stone is quarried near Machakos. Which step has the mistake?", ["Step 1: Wanza sees deep pits left behind.", "Step 2: She sees dust over the nearby farms.", "!Step 3: She writes that the quarry does no harm."], "Open pits and dust harm land, crops and health.", "MN_NO_HARM"),
+    S13("A mine closes. Which step has the mistake?", ["Step 1: The pits are left open.", "Step 2: Rain fills them with water.", "!Step 3: Kamau says the land will repair itself, so nothing needs to be done."], "Old pits should be filled and planted with trees so the land is safe again.", "MN_REPAIR")
   ], { h: ["Which step says mining never harms, or that it cannot be repaired?", "Mining harms land and water but repair is possible."], s1: "Check each step against the effects of mining." })),
   // ---------------------------------------------------------------- TG_BUGANDA
   fam29("tg.bu.which", `${TG}TG_BUGANDA`, "direct", 1, choose51([
@@ -134797,7 +135010,9 @@ var FAMILIES188 = [
     S13("Prisca says the Nyamwezi had no council to advise the Ntemi. Which step has the mistake?", ["Step 1: Prisca knows Buganda had a Lukiiko.", "!Step 2: She says only Buganda had advisers.", "Step 3: She writes no council."], "The Ntemi was advised by a council of elders.", "TG_NO_COUNCIL"),
     S13("Tom says the Kabaka and Ntemi were the same title. Which step has the mistake?", ["Step 1: Tom knows both led their people.", "!Step 2: He says both names mean the same ruler.", "Step 3: He writes the same title."], "The Kabaka ruled Buganda. The Ntemi ruled a Nyamwezi chiefdom.", "TG_KABAKA"),
     S13("Lydia says Buganda had no council. Which step has the mistake?", ["Step 1: Lydia knows the Kabaka was powerful.", "!Step 2: She says a powerful king needs no advisers.", "Step 3: She writes no council."], "Buganda had the Lukiiko, a council that advised the Kabaka.", "TG_NO_COUNCIL"),
-    S13("Fred says the Nyamwezi were one large kingdom like Buganda. Which step has the mistake?", ["Step 1: Fred knows Buganda was one large kingdom.", "!Step 2: He says the Nyamwezi were the same.", "Step 3: He writes one large kingdom."], "The Nyamwezi lived in many small chiefdoms.", "TG_NTEMI_KING")
+    S13("Fred says the Nyamwezi were one large kingdom like Buganda. Which step has the mistake?", ["Step 1: Fred knows Buganda was one large kingdom.", "!Step 2: He says the Nyamwezi were the same.", "Step 3: He writes one large kingdom."], "The Nyamwezi lived in many small chiefdoms.", "TG_NTEMI_KING"),
+    S13("Nafula learns about the Kabaka of Buganda. Which step has the mistake?", ["Step 1: Nafula learns the Kabaka ruled Buganda.", "Step 2: She learns he had a council called the Lukiiko.", "!Step 3: She writes that the Kabaka ruled with no council."], "The Lukiiko advised the Kabaka.", "TG_NO_COUNCIL"),
+    S13("Juma learns about the Nyamwezi. Which step has the mistake?", ["Step 1: Juma learns they lived in many chiefdoms.", "Step 2: He learns each chiefdom had its own leader.", "!Step 3: He writes that the Ntemi was king of all the Nyamwezi."], "Each Ntemi ruled one chiefdom. There was no single king.", "TG_NTEMI_KING")
   ], { h: ["Which step says the two were the same, or says one had no council?", "They were alike in some ways and different in others."], s1: "Check each step against the two systems." }))
 ];
 
@@ -134890,7 +135105,9 @@ var FAMILIES189 = [
     S13("Rachel says paying a bribe is good citizenship because it gets things done. Which step has the mistake?", ["Step 1: Rachel wants the work done quickly.", "!Step 2: She says dishonesty serves the country.", "Step 3: She writes pay the bribe."], "A good citizen is honest. Refusing a bribe and reporting it protects the country.", "CZ_CORRUPT"),
     S13("Collins says waving the flag is all a patriot has to do. Which step has the mistake?", ["Step 1: Collins waves the flag on Jamhuri Day.", "!Step 2: He says waving is enough for loyalty.", "Step 3: He writes enough."], "Patriotism needs actions such as work, honesty and helping others.", "CZ_PATRIOT"),
     S13("Beatrice says it is smart to give a gift to jump a queue. Which step has the mistake?", ["Step 1: Beatrice sees a long queue.", "!Step 2: She says a hidden gift is fair.", "Step 3: She writes give the gift."], "Jumping a queue with a gift is a bribe and is unfair and dishonest.", "CZ_CORRUPT"),
-    S13("Elijah says a patriot has no need to obey the law. Which step has the mistake?", ["Step 1: Elijah loves his country.", "!Step 2: He says love means freedom from laws.", "Step 3: He writes no need."], "A patriot respects and obeys the law.", "CZ_PATRIOT")
+    S13("Elijah says a patriot has no need to obey the law. Which step has the mistake?", ["Step 1: Elijah loves his country.", "!Step 2: He says love means freedom from laws.", "Step 3: He writes no need."], "A patriot respects and obeys the law.", "CZ_PATRIOT"),
+    S13("Kemunto thinks about patriotism. Which step has the mistake?", ["Step 1: Kemunto sings the national anthem.", "Step 2: She also plants trees and keeps her town clean.", "!Step 3: She says only singing the anthem is patriotism."], "Patriotism is also caring for the country, its people and its property.", "CZ_PATRIOT"),
+    S13("An official is offered money to give out a job. Which step has the mistake?", ["Step 1: The official knows the job should go to the best person.", "Step 2: He is offered money by one applicant.", "!Step 3: He takes it and gives the job."], "Taking money to give a job is corruption. A good citizen refuses.", "CZ_CORRUPT")
   ], { h: ["Which step makes patriotism only words, or praises a bribe?", "Good citizens show honesty and loyalty in action."], s1: "Check each step against good citizenship." })),
   // ---------------------------------------------------------------- HR_CATEGORIES
   fam29("hr.ca.which", `${HR2}HR_CATEGORIES`, "direct", 1, choose51([
@@ -134927,7 +135144,9 @@ var FAMILIES189 = [
     S13("Hellen says Human Rights Day is on 1 June. Which step has the mistake?", ["Step 1: Hellen knows 1 June is a national holiday.", "!Step 2: She says all national days are about rights.", "Step 3: She writes 1 June."], "Human Rights Day is on 10 December.", "HR_DAY"),
     S13("Wilfred says a citizen has no part in protecting rights. Which step has the mistake?", ["Step 1: Wilfred sees officials at work.", "!Step 2: He says officials are the only ones to act.", "Step 3: He writes no part."], "Every citizen helps by respecting and reporting abuses.", "HR_ONLY_POLICE"),
     S13("Gloria says Human Rights Day is on 25 December. Which step has the mistake?", ["Step 1: Gloria remembers a December date.", "!Step 2: She says the big December day is Human Rights Day.", "Step 3: She writes 25 December."], "Human Rights Day is on 10 December. 25 December is Christmas Day.", "HR_DAY"),
-    S13("Said says the courts have no part in protecting rights. Which step has the mistake?", ["Step 1: Said sees courts as places of punishment.", "!Step 2: He says courts cannot protect rights.", "Step 3: He writes no part."], "Courts decide cases and protect rights under the Bill of Rights.", "HR_ONLY_POLICE")
+    S13("Said says the courts have no part in protecting rights. Which step has the mistake?", ["Step 1: Said sees courts as places of punishment.", "!Step 2: He says courts cannot protect rights.", "Step 3: He writes no part."], "Courts decide cases and protect rights under the Bill of Rights.", "HR_ONLY_POLICE"),
+    S13("Mwikali lists who protects human rights. Which step has the mistake?", ["Step 1: Mwikali names the courts.", "Step 2: She names the Kenya National Commission on Human Rights.", "!Step 3: She writes that only the police protect rights."], "Courts, commissions, groups and every citizen protect rights too.", "HR_ONLY_POLICE"),
+    S13("Ochieng learns about Human Rights Day. Which step has the mistake?", ["Step 1: Ochieng learns the day is kept every year.", "Step 2: He learns it falls on 10 December.", "!Step 3: He writes that Human Rights Day is on 12 December."], "Human Rights Day is 10 December. 12 December is Jamhuri Day.", "HR_DAY")
   ], { h: ["Which step names one body only or the wrong date?", "Many people and bodies protect rights."], s1: "Check each step against who protects rights." })),
   // ---------------------------------------------------------------- PC_CAUSES
   fam29("pc.ca.which", `${PC4}PC_CAUSES`, "direct", 1, choose51([
@@ -134964,7 +135183,9 @@ var FAMILIES189 = [
     S13("Kenneth says the only way to settle a dispute is in court. Which step has the mistake?", ["Step 1: Kenneth knows courts settle cases.", "!Step 2: He says nothing else can settle a dispute.", "Step 3: He writes only court."], "Councils of elders, mediation and talks also settle disputes peacefully.", "PC_COURT_ONLY"),
     S13("Lucy says arbitration means the two sides agree alone. Which step has the mistake?", ["Step 1: Lucy remembers arbitration is peaceful.", "!Step 2: She says no third person is involved.", "Step 3: She writes alone."], "In arbitration a third person decides.", "PC_MED_ARB"),
     S13("Hussein says elders have no part in settling disputes. Which step has the mistake?", ["Step 1: Hussein sees a modern court.", "!Step 2: He says only the courts can settle disputes.", "Step 3: He writes no part."], "Councils of elders such as the Njuri Ncheke settle disputes.", "PC_COURT_ONLY"),
-    S13("Wendy says negotiation needs a judge. Which step has the mistake?", ["Step 1: Wendy knows negotiation is peaceful.", "!Step 2: She says a judge must decide.", "Step 3: She writes a judge."], "In negotiation the two sides talk and agree themselves.", "PC_MED_ARB")
+    S13("Wendy says negotiation needs a judge. Which step has the mistake?", ["Step 1: Wendy knows negotiation is peaceful.", "!Step 2: She says a judge must decide.", "Step 3: She writes a judge."], "In negotiation the two sides talk and agree themselves.", "PC_MED_ARB"),
+    S13("Two farmers ask an elder to help them settle a boundary. Which step has the mistake?", ["Step 1: The elder listens to both farmers.", "Step 2: He helps them talk.", "!Step 3: He tells them what they must do, and they must obey."], "In mediation the farmers agree on their own answer. A person who decides is an arbitrator.", "PC_MED_ARB"),
+    S13("Two neighbours quarrel over a goat. Which step has the mistake?", ["Step 1: They meet with an elder.", "Step 2: They agree on a way forward.", "!Step 3: Wafula says only a court can settle a conflict."], "Elders, mediation and talking also settle conflicts, as the neighbours did.", "PC_COURT_ONLY")
   ], { h: ["Which step mixes mediation with arbitration, or says only courts settle disputes?", "Mediator helps, arbitrator decides."], s1: "Check each step against the methods." })),
   // ---------------------------------------------------------------- PC_PROMOTE
   fam29("pc.pr.which", `${PC4}PC_PROMOTE`, "direct", 1, choose51([
@@ -135046,7 +135267,9 @@ var FAMILIES189 = [
     S13("Brenda says heritage is money in the bank. Which step has the mistake?", ["Step 1: Brenda has heard of inheritance.", "!Step 2: She says inheritance means only money.", "Step 3: She writes money in the bank."], "Heritage is what we receive from the past and hand on, such as culture and the environment.", "PR_HERITAGE"),
     S13("Duncan says the preamble is the last part of the Constitution. Which step has the mistake?", ["Step 1: Duncan has a copy of the Constitution.", "!Step 2: He says the opening statement is at the back.", "Step 3: He writes the end."], "The preamble is at the beginning. Pre means before.", "PR_WHAT"),
     S13("Janet says the President holds the sovereign power in the preamble. Which step has the mistake?", ["Step 1: Janet reads the word sovereign.", "!Step 2: She says the leader holds the power.", "Step 3: She writes the President."], "The preamble begins with We, the people of Kenya. The people hold sovereign power.", "PR_SOVEREIGN_WHO"),
-    S13("Stephen says an indivisible country can be split into two. Which step has the mistake?", ["Step 1: Stephen reads indivisible.", "!Step 2: He says indivisible means able to split.", "Step 3: He writes can be split."], "Indivisible means that it cannot be divided.", "PR_INDIVISIBLE")
+    S13("Stephen says an indivisible country can be split into two. Which step has the mistake?", ["Step 1: Stephen reads indivisible.", "!Step 2: He says indivisible means able to split.", "Step 3: He writes can be split."], "Indivisible means that it cannot be divided.", "PR_INDIVISIBLE"),
+    S13("Ali reads the preamble. Which step has the mistake?", ["Step 1: Ali reads that Kenya is one indivisible nation.", "Step 2: He knows indivisible means it cannot be split.", "!Step 3: He writes that indivisible means split into counties."], "Indivisible means Kenya cannot be divided. Counties are part of one nation.", "PR_INDIVISIBLE"),
+    S13("Wangari reads the preamble. Which step has the mistake?", ['Step 1: Wangari reads "We, the people of Kenya".', "Step 2: She knows it says the people give themselves the Constitution.", "!Step 3: She writes that power belongs to the President alone."], "The preamble says power belongs to the people of Kenya.", "PR_SOVEREIGN_WHO")
   ], { h: ["Which step gives a wrong meaning of the word?", "Use the parts of the word and its use in the preamble."], s1: "Check each step against the word meanings." }))
 ];
 
@@ -135076,203 +135299,261 @@ var FAMILIES190 = [
     mk7("mixing of groups", "Lilian", "after settling together all groups became the same", "She says mixing makes every custom alike.", "Groups traded and mixed but kept their own languages and customs.", "LG_ALL_SAME"),
     mk7("trade", "Hassan", "settlement had only bad effects", "He says there was no trade or sharing of skills.", "Settlement also brought trade, intermarriage and the spread of skills.", "LG_NO_CONFLICT"),
     mk7("languages", "Grace", "the Kikuyu and the Maasai now speak one language", "She says living near each other joins languages.", "Neighbours learn words from each other, but each group keeps its language.", "LG_ALL_SAME"),
-    mk7("land and pasture", "Peter", "sharing the same river caused no trouble", "He says two herds at one river never clash.", "Competition for water and pasture could lead to quarrels.", "LG_NO_CONFLICT")
+    mk7("land and pasture", "Peter", "sharing the same river caused no trouble", "He says two herds at one river never clash.", "Competition for water and pasture could lead to quarrels.", "LG_NO_CONFLICT"),
+    S13("Odera thinks about the effects of settlement. Which step has the mistake?", ["Step 1: Odera learns groups traded with each other.", "Step 2: He learns some married into other groups.", "!Step 3: He writes that settlement had only bad effects."], "Settlement also brought trade, intermarriage and shared skills.", "LG_NO_CONFLICT"),
+    S13("Nasimiyu thinks about groups that settled near each other. Which step has the mistake?", ["Step 1: Nasimiyu learns the Luo and Luhya are neighbours.", "Step 2: She learns they traded and intermarried.", "!Step 3: She writes that they became the same people with one language."], "They mixed but each kept its own language and customs.", "LG_ALL_SAME")
   ], H45("Which step says there was no trouble, or that all groups became alike?", "Settlement had good and bad effects.", "Check each step against the effects of settlement."))),
   fam29("pd.fa.spot", `${PD4}PD_FACTORS`, "spot", 3, spot51([
     mk7("deserts", "Mercy", "many people live in deserts because land is cheap", "She says price of land draws people to dry places.", "Few people live in deserts because there is too little water and food.", "PD_PEOPLE_DESERT"),
     mk7("mountains", "Brian", "people crowd on steep rocky mountain tops", "He says cool weather matters more than farmland.", "People crowd on gentle land with fertile soil and rain.", "PD_MOUNTAIN_TOP"),
     mk7("thin population", "Akinyi", "a dry plain has a high density of people", "She says dry land attracts farmers.", "A dry plain has few people because crops fail there.", "PD_PEOPLE_DESERT"),
     mk7("crowded land", "Kamau", "the best place to farm is a rocky steep slope", "He says steep land is easy to plough.", "Gentle land with deep soil and rain is best for farming and settling.", "PD_MOUNTAIN_TOP"),
-    mk7("swamps", "Zawadi", "a swamp with tsetse flies attracts many people", "She says disease does not keep people away.", "Disease, swamps and tsetse flies keep people away.", "PD_PEOPLE_DESERT")
+    mk7("swamps", "Zawadi", "a swamp with tsetse flies attracts many people", "She says disease does not keep people away.", "Disease, swamps and tsetse flies keep people away.", "PD_PEOPLE_DESERT"),
+    S13("Abdi studies where people live. Which step has the mistake?", ["Step 1: Abdi knows the Chalbi Desert gets very little rain.", "Step 2: He knows crops do not grow well there.", "!Step 3: He writes that many people live there."], "Few people live in deserts because water and food are scarce.", "PD_PEOPLE_DESERT"),
+    S13("Wambui studies Mount Kenya. Which step has the mistake?", ["Step 1: Wambui knows the peak is very cold.", "Step 2: She knows nothing grows on the snow.", "!Step 3: She writes that many people live on the top."], "Few or no people live on cold mountain tops. Many live on the warm, wet lower slopes.", "PD_MOUNTAIN_TOP")
   ], H45("Which step gives a reason that does not draw people?", "People settle where there is water, soil and safety.", "Check each step against what attracts people."))),
   fam29("cs.ag.spot", `${CS5}CS_AGE`, "spot", 3, spot51([
     mk7("age-sets", "Titus", "an age-set is any group born in the same month", "He says birthdays make an age-set.", "An age-set is a group initiated together.", "CS_SET_GROUP"),
     mk7("warriors", "Esther", "the warrior age-set looked after the sick at home", "She says warriors stayed to nurse patients.", "Warriors defended the community and its cattle.", "CS_WARRIOR"),
     mk7("age-groups", "Duncan", "an age-group is people who were initiated together", "He says age-group and age-set mean the same.", "An age-group is people of about the same age. Initiation forms an age-set.", "CS_SET_GROUP"),
     mk7("duties", "Gladys", "the main duty of warriors was teaching small children letters", "She says warriors ran the classes.", "Warriors defended the community. Elders and parents taught the young.", "CS_WARRIOR"),
-    mk7("age-sets", "Moses", "a school class is an age-set", "He says any group of the same age is an age-set.", "An age-set is formed by initiation and stays together for life.", "CS_SET_GROUP")
+    mk7("age-sets", "Moses", "a school class is an age-set", "He says any group of the same age is an age-set.", "An age-set is formed by initiation and stays together for life.", "CS_SET_GROUP"),
+    S13("Ole Sankale learns about age-sets. Which step has the mistake?", ["Step 1: He learns young men are initiated together.", "Step 2: He learns they then belong to one group for life.", "!Step 3: He writes that an age-set is any group born in the same month."], "An age-set is a group initiated at the same time.", "CS_SET_GROUP"),
+    S13("Kiprono learns the duties of age-sets. Which step has the mistake?", ["Step 1: Kiprono learns elders settle disputes.", "Step 2: He learns the young men defend the community.", "!Step 3: He writes that elders are the warriors."], "The young men are the warriors. Elders advise and settle disputes.", "CS_WARRIOR")
   ], H45("Which step mixes up age-set and age-group, or gives a wrong duty?", "Age-set: initiated together. Age-group: same stage of life.", "Check each step against age-sets and their duties."))),
   fam29("sc.wa.spot", `${SC5}SC_WAYS`, "spot", 3, spot51([
     mk7("collaboration", "Gilbert", "teachers marking books alone is the school working with the community", "He says any school task involves the community.", "Collaboration needs the community to take part.", "SC_SCHOOL_ALONE"),
     mk7("what a school gives", "Hellen", "a school gives the community nothing", "She says only the community gives.", "A school lends its hall and field and trains learners who serve.", "SC_ONE_WAY"),
     mk7("working together", "Abdi", "a head teacher signing forms is a way of working with the community", "He says paperwork brings the community in.", "Working with the community means parents or villagers take part.", "SC_SCHOOL_ALONE"),
     mk7("helping each other", "Beth", "only the community helps the school", "She says the school gives nothing back.", "The school also serves the community, for example as a polling station.", "SC_ONE_WAY"),
-    mk7("collaboration", "Collins", "learners sweeping their own classroom is working with the community", "He says any cleaning counts.", "No one from the community took part, so it is not collaboration.", "SC_SCHOOL_ALONE")
+    mk7("collaboration", "Collins", "learners sweeping their own classroom is working with the community", "He says any cleaning counts.", "No one from the community took part, so it is not collaboration.", "SC_SCHOOL_ALONE"),
+    S13("Kerubo thinks about the school and the community. Which step has the mistake?", ["Step 1: Parents give time to plant trees at school.", "Step 2: Teachers mark the learners' books.", "!Step 3: She writes that the teachers marking books is the school working with the community."], "Collaboration is the school and the community working together, like the tree planting.", "SC_SCHOOL_ALONE"),
+    S13("Biko lists ways the school and community work together. Which step has the mistake?", ["Step 1: The school lends its field for community meetings.", "Step 2: Parents help build a classroom.", "!Step 3: He writes that only the community helps the school."], "Help goes both ways: the school lends its field to the community.", "SC_ONE_WAY")
   ], H45("Which step says the school works alone, or that only one side gives?", "Collaboration needs both sides.", "Check each step against working together."))),
   fam29("sc.be.spot", `${SC5}SC_BENEFITS`, "spot", 3, spot51([
     mk7("benefits", "Dan", "only the school gains from collaboration", "He says the community gets nothing.", "The community gains better learners and shared facilities.", "SC_BENEFIT_ONLY_SCHOOL"),
     mk7("keeping it going", "Everlyne", "never inviting parents keeps collaboration going", "She says silence keeps people involved.", "Open days and meetings keep collaboration going.", "SC_STRATEGY_STOP"),
     mk7("benefits", "Mark", "the community gains nothing from a school field it can use", "He says a shared field has no value.", "A shared field and hall are a real benefit to the community.", "SC_BENEFIT_ONLY_SCHOOL"),
     mk7("strategies", "Janet", "hiding the school budget is a good strategy to sustain support", "She says parents should not know.", "Sharing reports and plans keeps parents involved and trusting.", "SC_STRATEGY_STOP"),
-    mk7("who gains", "Hassan", "collaboration helps teachers but not learners", "He says learners gain nothing.", "Learners gain from the extra resources, security and support.", "SC_BENEFIT_ONLY_SCHOOL")
+    mk7("who gains", "Hassan", "collaboration helps teachers but not learners", "He says learners gain nothing.", "Learners gain from the extra resources, security and support.", "SC_BENEFIT_ONLY_SCHOOL"),
+    S13("The school and community build a water tank together. Which step has the mistake?", ["Step 1: Learners get clean water at school.", "Step 2: Neighbours fetch water from the tank in the holidays.", "!Step 3: Shiru writes that only the school gains."], "The community gains too, as the neighbours do.", "SC_BENEFIT_ONLY_SCHOOL"),
+    S13("Parents and teachers meet each term. Which step has the mistake?", ["Step 1: They share ideas about learners.", "Step 2: Learners do better.", "!Step 3: Mutua says they should stop meeting once things go well."], "Working together must go on, or the gains are lost.", "SC_STRATEGY_STOP")
   ], H45("Which step says only one side gains, or ends collaboration?", "Both sides gain, and talking keeps it going.", "Check each step against the benefits."))),
   fam29("bf.fa.spot", `${BF2}BF_FACTORS`, "spot", 3, spot51([
     mk7("ranching", "Chelimo", "beef ranching suits a small crop farm in a wet highland", "She says cattle need heavy rain and small plots.", "Beef cattle need large grassland and enough water.", "BF_RAIN_CROP"),
     mk7("vets", "Dorothy", "vets are not needed on a beef farm", "She says cattle never fall sick.", "Vets control diseases such as foot-and-mouth that kill cattle.", "BF_DISEASE_NO"),
     mk7("a good area", "Sam", "the best area for beef is a thick forest", "He says trees feed cattle.", "Beef cattle need open grassland.", "BF_RAIN_CROP"),
     mk7("diseases", "Linet", "tsetse flies are no problem for cattle", "She says the flies do not harm animals.", "Tsetse flies spread a disease that kills cattle.", "BF_DISEASE_NO"),
-    mk7("ranches", "Peter", "a ranch is best sited on a wet crop-growing slope", "He says crop land is best for ranching.", "Ranches need wide grassland, not small crop land.", "BF_RAIN_CROP")
+    mk7("ranches", "Peter", "a ranch is best sited on a wet crop-growing slope", "He says crop land is best for ranching.", "Ranches need wide grassland, not small crop land.", "BF_RAIN_CROP"),
+    S13("Ole Kina plans a beef ranch. Which step has the mistake?", ["Step 1: He knows beef cattle need wide grassland.", "Step 2: He knows they need water and grazing all year.", "!Step 3: He chooses a small plot in a wet highland tea area."], "Beef ranching needs large grasslands, such as Laikipia, not small plots.", "BF_RAIN_CROP"),
+    S13("Lokwei's cattle fall sick. Which step has the mistake?", ["Step 1: Lokwei sees ticks on them.", "Step 2: He knows tick-borne diseases kill cattle.", "!Step 3: He says disease does not affect beef farming."], "Disease kills cattle and lowers meat sales. Farmers dip and vaccinate.", "BF_DISEASE_NO")
   ], H45("Which step puts beef cattle in the wrong place or ignores disease?", "Cattle need grass, water and health care.", "Check each step against what cattle need."))),
   fam29("bf.pl.spot", `${BF2}BF_PLACES`, "spot", 3, spot51([
     mk7("Kenyan ranches", "Victor", "the main ranching area of Kenya is the tea highlands of Kericho", "He says tea land is cattle land.", "Laikipia and Kajiado are the big ranching areas.", "BF_BEEF_COAST"),
     mk7("Somalia", "Anita", "Somalia exports no animals because it is dry", "She says dry land has no herds.", "Somalia exports live animals from its dry lands.", "BF_SOMALIA"),
     mk7("beef areas", "Isaac", "Mombasa island is a main beef ranching area", "He says the coast strip is good for ranches.", "Beef areas are on wide grassland such as Laikipia and Kajiado.", "BF_BEEF_COAST"),
     mk7("Somali herds", "Brenda", "Somalia earns its money from tea and flowers", "She says dry land grows tea.", "Livestock is a main export of Somalia.", "BF_SOMALIA"),
-    mk7("grazing land", "Charles", "the wet slopes of Mount Kenya are Kenya's ranching land", "He says rainy slopes suit big herds.", "Mount Kenya's slopes are farms. Ranches are on dry grassland.", "BF_BEEF_COAST")
+    mk7("grazing land", "Charles", "the wet slopes of Mount Kenya are Kenya's ranching land", "He says rainy slopes suit big herds.", "Mount Kenya's slopes are farms. Ranches are on dry grassland.", "BF_BEEF_COAST"),
+    S13("Jabali lists Kenya's ranching areas. Which step has the mistake?", ["Step 1: Jabali names Laikipia.", "Step 2: He names Kajiado.", "!Step 3: He adds the coast as the main ranching area."], "The main ranching areas are dry grasslands such as Laikipia and Kajiado.", "BF_BEEF_COAST"),
+    S13("Halima lists countries of Eastern Africa that keep many beef cattle. Which step has the mistake?", ["Step 1: Halima names Kenya and Tanzania.", "Step 2: She knows Somalia is mostly dry grassland.", "!Step 3: She writes that Somalia keeps no cattle."], "Somalia keeps many cattle, camels and goats on its grasslands.", "BF_SOMALIA")
   ], H45("Which step puts ranching or herds in the wrong place?", "Beef areas are dry grasslands.", "Check each step against where beef is raised."))),
   fam29("bf.ec.spot", `${BF2}BF_ECONOMY`, "spot", 3, spot51([
     mk7("beef", "Alex", "beef farming gives only meat", "He says cattle give nothing else.", "Beef farming also gives hides, jobs, manure and exports.", "BF_MEAT_ONLY"),
     mk7("jobs", "Sylvia", "beef farming gives no jobs", "She says only the owner works.", "Herders, vets, butchers and drivers all earn from beef.", "BF_NO_JOBS"),
     mk7("hides", "Moses", "hides and skins are thrown away", "He says only meat is used.", "Hides and skins are made into leather goods.", "BF_MEAT_ONLY"),
     mk7("workers", "Irene", "nobody earns a living from the beef industry", "She says beef is only for food at home.", "Many people earn a living from beef, from the ranch to the shop.", "BF_NO_JOBS"),
-    mk7("exports", "Duncan", "a country earns nothing from selling beef abroad", "He says exports bring no money.", "Beef exports earn foreign exchange.", "BF_MEAT_ONLY")
+    mk7("exports", "Duncan", "a country earns nothing from selling beef abroad", "He says exports bring no money.", "Beef exports earn foreign exchange.", "BF_MEAT_ONLY"),
+    S13("Kipchirchir thinks about beef farming. Which step has the mistake?", ["Step 1: He knows cattle give meat.", "Step 2: He sees hides sold to a tannery.", "!Step 3: He writes that beef farming gives only meat."], "It also gives hides, manure and jobs.", "BF_MEAT_ONLY"),
+    S13("A ranch in Laikipia hires herders and vets. Which step has the mistake?", ["Step 1: The ranch sells cattle to the abattoir.", "Step 2: Lorry drivers carry the meat to towns.", "!Step 3: Wanza writes that beef farming gives no jobs."], "Herders, vets, drivers and butchers all have jobs from beef farming.", "BF_NO_JOBS")
   ], H45("Which step says beef gives only meat or no jobs?", "Beef gives meat, hides, jobs, manure and exports.", "Check each step against what beef farming gives."))),
   fam29("fi.gr.spot", `${FI2}FI_GROUNDS`, "spot", 3, spot51([
     mk7("fishing grounds", "Daniel", "Lake Victoria is a marine fishing ground", "He says any big water is the sea.", "Lake Victoria is inland. Marine grounds are in the sea.", "FI_LAKE_SEA"),
     mk7("fish", "Mwajuma", "Nile perch comes from the Indian Ocean", "She says all fish are from the sea.", "Nile perch lives in lakes such as Victoria and Turkana.", "FI_FISH_PLACE"),
     mk7("marine", "Kassim", "Lake Turkana is a marine fishing ground", "He says a very large lake is marine.", "Marine means from the sea. Lake Turkana is a lake.", "FI_LAKE_SEA"),
     mk7("sea fish", "Rehema", "tuna is caught in Lake Albert", "She says tuna lives in lakes.", "Tuna is caught in the sea, such as the Indian Ocean.", "FI_FISH_PLACE"),
-    mk7("inland", "Hamza", "the Indian Ocean is an inland fishing ground", "He says the ocean is on land.", "Inland grounds are lakes and rivers. The ocean is marine.", "FI_LAKE_SEA")
+    mk7("inland", "Hamza", "the Indian Ocean is an inland fishing ground", "He says the ocean is on land.", "Inland grounds are lakes and rivers. The ocean is marine.", "FI_LAKE_SEA"),
+    S13("Achieng sorts fishing grounds. Which step has the mistake?", ["Step 1: Achieng knows the Indian Ocean is salty.", "Step 2: She knows Lake Naivasha is fresh water inland.", "!Step 3: She writes that Lake Naivasha is a marine fishing ground."], "Marine fishing is in the sea. Lake Naivasha is an inland fishing ground.", "FI_LAKE_SEA"),
+    S13("Omondi lists fish and where they are caught. Which step has the mistake?", ["Step 1: Omondi knows Nile perch live in Lake Victoria.", "Step 2: He knows tuna live in the ocean.", "!Step 3: He writes that tuna are caught in Lake Victoria."], "Tuna are sea fish, caught in the Indian Ocean.", "FI_FISH_PLACE")
   ], H45("Which step mixes the sea with a lake or puts a fish in the wrong water?", "Marine: sea. Inland: lakes and rivers.", "Check each step against the fishing grounds."))),
   fam29("fi.me.spot", `${FI2}FI_METHODS`, "spot", 3, spot51([
     mk7("trawling", "Aisha", "trawling means fishing with a hook and line", "She says trawl means a single hook.", "Trawling is dragging a large net behind a boat.", "FI_TRAWL"),
     mk7("modern fishing", "Kelvin", "a basket trap from a canoe is a modern method", "He says all small boats are modern.", "Basket traps and canoes are traditional. Trawlers are modern.", "FI_TRAD_MODERN"),
     mk7("nets", "Brenda", "a trawl net is thrown from the shore by hand", "She says a trawl is a hand net.", "A trawl net is dragged behind a boat.", "FI_TRAWL"),
     mk7("traditional fishing", "Hassan", "a ship with a freezer is a traditional method", "He says freezers belong to old methods.", "Ships with freezers are modern. Hooks and dhows are traditional.", "FI_TRAD_MODERN"),
-    mk7("trawlers", "Janet", "trawling means spearing fish from a canoe", "She says spears and trawls are the same.", "Trawling drags a net. Spearing is a traditional method.", "FI_TRAWL")
+    mk7("trawlers", "Janet", "trawling means spearing fish from a canoe", "She says spears and trawls are the same.", "Trawling drags a net. Spearing is a traditional method.", "FI_TRAWL"),
+    S13("Juma watches a boat at sea. Which step has the mistake?", ["Step 1: Juma sees a big net tied behind the boat.", "Step 2: He sees the boat drag it through the water.", "!Step 3: He writes that this is fishing with a hook and line."], "Dragging a net behind a boat is trawling.", "FI_TRAWL"),
+    S13("Mwanaisha sorts fishing methods. Which step has the mistake?", ["Step 1: She sees a man fishing with a basket trap.", "Step 2: She sees a trawler with a large net.", "!Step 3: She writes that the basket trap is a modern method."], "Basket traps are traditional. Trawling is modern.", "FI_TRAD_MODERN")
   ], H45("Which step gives a wrong meaning of trawling, or calls an old method modern?", "Trawling means dragging a net.", "Check each step against the fishing methods."))),
   fam29("wt.fa.spot", `${WT4}WT_FACTORS`, "spot", 3, spot51([
     mk7("tourism", "Victor", "tourists do not need roads, airports or hotels", "He says visitors reach parks without them.", "Roads, airports and hotels bring visitors in and house them.", "WT_TOURIST_ROADS"),
     mk7("security", "Anita", "insecurity brings more tourists", "She says danger attracts visitors.", "Insecurity frightens tourists away.", "WT_INSECURITY"),
     mk7("hotels", "Isaac", "a park with no hotels will still fill with visitors", "He says visitors will sleep anywhere.", "Few tourists will come if they have nowhere to stay.", "WT_TOURIST_ROADS"),
     mk7("safety", "Brenda", "tourists visit places where fighting has just started", "She says war draws tourists.", "Fighting and insecurity make tourists stay away.", "WT_INSECURITY"),
-    mk7("roads", "Charles", "a park with a bad road to it gets the most visitors", "He says rough roads attract tourists.", "Good roads and airports make a park easy to reach.", "WT_TOURIST_ROADS")
+    mk7("roads", "Charles", "a park with a bad road to it gets the most visitors", "He says rough roads attract tourists.", "Good roads and airports make a park easy to reach.", "WT_TOURIST_ROADS"),
+    S13("Many tourists visit the Maasai Mara. Which step has the mistake?", ["Step 1: They land at an airstrip.", "Step 2: They stay in lodges near the park.", "!Step 3: Kipkemoi says tourism does not need airports or hotels."], "Tourists need transport and places to stay, as the steps show.", "WT_TOURIST_ROADS"),
+    S13("There is fighting near a national park. Which step has the mistake?", ["Step 1: Tourists hear the area is not safe.", "Step 2: They cancel their visits.", "!Step 3: Nekesa says security does not affect tourism."], "Tourists stay away from unsafe places. Peace and security help tourism.", "WT_INSECURITY")
   ], H45("Which step says tourism does not need transport or safety?", "Tourists need access, comfort and safety.", "Check each step against what draws tourists."))),
   fam29("wt.pa.spot", `${WT4}WT_PARKS`, "spot", 3, spot51([
     mk7("the Serengeti", "Wekesa", "the Serengeti National Park is in Kenya", "He says the wildebeest park is Kenyan.", "The Serengeti is in Tanzania. The Maasai Mara is in Kenya.", "WT_PARK_COUNTRY"),
     mk7("gorillas", "Halima", "mountain gorillas live in the Maasai Mara", "She says big wildlife lives on the plains.", "Mountain gorillas live in the forests of Bwindi in Uganda and Volcanoes in Rwanda.", "WT_GORILLA"),
     mk7("the Maasai Mara", "Kiprop", "the Maasai Mara is in Tanzania", "He says the Mara and Serengeti are both in Tanzania.", "The Maasai Mara is in Kenya, beside the Serengeti.", "WT_PARK_COUNTRY"),
     mk7("gorilla parks", "Atieno", "Amboseli is the park of the mountain gorillas", "She says the park with elephants has gorillas.", "Amboseli has elephants. Gorillas live in Bwindi and Volcanoes.", "WT_GORILLA"),
-    mk7("Queen Elizabeth", "Baraka", "Queen Elizabeth National Park is in Kenya", "He says famous parks are all Kenyan.", "Queen Elizabeth National Park is in Uganda.", "WT_PARK_COUNTRY")
+    mk7("Queen Elizabeth", "Baraka", "Queen Elizabeth National Park is in Kenya", "He says famous parks are all Kenyan.", "Queen Elizabeth National Park is in Uganda.", "WT_PARK_COUNTRY"),
+    S13("Mwangi lists parks of Eastern Africa. Which step has the mistake?", ["Step 1: Mwangi names Tsavo in Kenya.", "Step 2: He names the Serengeti, where wildebeest graze.", "!Step 3: He writes that the Serengeti is in Kenya."], "The Serengeti is in Tanzania. The Maasai Mara joins it on the Kenya side.", "WT_PARK_COUNTRY"),
+    S13("Imani learns about mountain gorillas. Which step has the mistake?", ["Step 1: Imani knows gorillas live in thick mountain forests.", "Step 2: She learns tourists visit them in Rwanda and Uganda.", "!Step 3: She writes that gorillas are seen in Tsavo."], "Mountain gorillas live in the forests of Rwanda, Uganda and the DR Congo, not Tsavo.", "WT_GORILLA")
   ], H45("Which step puts a park or an animal in the wrong country or place?", "Mara is in Kenya, Serengeti is in Tanzania.", "Check each step against the parks."))),
   fam29("tr.pr.spot", `${TR3}TR_PROBLEMS`, "spot", 3, spot51([
     mk7("border delays", "Mercy", "a one-stop border post makes lorries wait longer", "She says one stop means more checks.", "A one-stop post lets both countries check once, so crossing is faster.", "TR_BORDER"),
     mk7("crashes", "Kenneth", "higher speeds will reduce road crashes", "He says faster cars crash less.", "Speed limits and driver training reduce crashes.", "TR_CRASH_SOLVE"),
     mk7("border posts", "Lucy", "a one-stop border post is a place where lorries stop at every office", "She says it has many separate checks.", "At a one-stop post both countries check once in one place.", "TR_BORDER"),
     mk7("road safety", "Hussein", "removing speed limit signs makes roads safer", "He says signs cause crashes.", "Speed limits make roads safer.", "TR_CRASH_SOLVE"),
-    mk7("delays", "Wendy", "adding more checks at the border speeds trade", "She says more checks make it faster.", "Fewer, joint checks such as a one-stop post speed trade.", "TR_BORDER")
+    mk7("delays", "Wendy", "adding more checks at the border speeds trade", "She says more checks make it faster.", "Fewer, joint checks such as a one-stop post speed trade.", "TR_BORDER"),
+    S13("Lorries wait for days at a border. Which step has the mistake?", ["Step 1: Each country checks the lorries separately.", "Step 2: A one-stop border post is opened.", "!Step 3: Ali says the lorries will now wait longer."], "A one-stop post means one check for both countries, so lorries cross faster.", "TR_BORDER"),
+    S13("There are many crashes on a busy road. Which step has the mistake?", ["Step 1: Drivers go too fast.", "Step 2: Some lorries carry too much.", "!Step 3: Kendi says more lorries on the road will solve it."], "Speed limits, weighbridges and good roads cut crashes.", "TR_CRASH_SOLVE")
   ], H45("Which step says delays or crashes would be solved by the wrong action?", "One-stop posts cut delays. Limits and training cut crashes.", "Check each step against the solutions."))),
   fam29("cm.mo.spot", `${CM3}CM_MODES`, "spot", 3, spot51([
     mk7("drums", "Aden", "the drum is a modern way of communicating", "He says drums need electricity.", "The drum is traditional. The mobile phone is modern.", "CM_TRAD_MODERN"),
     mk7("letters", "Grace", "a letter reaches many people at once", "She says a letter is mass communication.", "Radio and television reach many people at once. A letter reaches one.", "CM_MASS"),
     mk7("messengers", "Hillary", "a messenger on foot is a modern means of communication", "He says all human messengers are modern.", "Messengers are a traditional means.", "CM_TRAD_MODERN"),
     mk7("phone calls", "Janet", "a phone call reaches the whole country at once", "She says a call is mass media.", "A call is between two people. Radio and television reach the country.", "CM_MASS"),
-    mk7("smoke signals", "Leonard", "smoke signals are a modern means", "He says anything with fire is modern.", "Smoke signals are a traditional means.", "CM_TRAD_MODERN")
+    mk7("smoke signals", "Leonard", "smoke signals are a modern means", "He says anything with fire is modern.", "Smoke signals are a traditional means.", "CM_TRAD_MODERN"),
+    S13("Otieno sorts means of communication. Which step has the mistake?", ["Step 1: Otieno names the mobile phone.", "Step 2: He names the horn blown to call a meeting.", "!Step 3: He writes that the horn is modern."], "The horn is traditional. The mobile phone is modern.", "CM_TRAD_MODERN"),
+    S13("Wanjiru sorts means of communication. Which step has the mistake?", ["Step 1: Wanjiru knows a radio reaches millions at once.", "Step 2: She knows a letter goes to one person.", "!Step 3: She writes that a letter is mass media."], "Mass media reach many people at once, such as radio. A letter reaches one person.", "CM_MASS")
   ], H45("Which step calls a traditional means modern, or a one-to-one means mass media?", "Drums and messengers are traditional. Radio reaches many.", "Check each step against the modes."))),
   fam29("cm.pr.spot", `${CM3}CM_PROBLEMS`, "spot", 3, spot51([
     mk7("power", "Aden", "electricity has nothing to do with communication", "He says phones work without power.", "Phones, radios and the internet need power.", "CM_ELEC"),
     mk7("theft", "Grace", "training in digital skills stops theft of masts", "She says skills catch thieves.", "Laws and guards stop theft of masts. Training builds skills.", "CM_SOLUTION_SWAP"),
     mk7("charging", "Hillary", "villages with no electricity can use phones without charging", "He says phones never run down.", "Phones need charging, so solar points help.", "CM_ELEC"),
     mk7("false news", "Janet", "more masts will stop false news", "She says signal ends rumours.", "Laws and digital skills deal with false news. Masts bring signal.", "CM_SOLUTION_SWAP"),
-    mk7("solutions", "Leonard", "lowering the price of data stops cable theft", "He says cheap data guards cables.", "Guards and laws protect cables. Lower prices help cost.", "CM_SOLUTION_SWAP")
+    mk7("solutions", "Leonard", "lowering the price of data stops cable theft", "He says cheap data guards cables.", "Guards and laws protect cables. Lower prices help cost.", "CM_SOLUTION_SWAP"),
+    S13("A village has no electricity. Which step has the mistake?", ["Step 1: People cannot charge their phones.", "Step 2: The radio needs new batteries.", "!Step 3: Kamau says electricity has nothing to do with communication."], "Phones, radios and the internet need power, as the steps show.", "CM_ELEC"),
+    S13("A phone mast is vandalised. Which step has the mistake?", ["Step 1: People lose network.", "Step 2: They cannot call or send money.", "!Step 3: Wekesa says building more roads will fix the network."], "Guarding and repairing the mast fixes it. Roads do not.", "CM_SOLUTION_SWAP")
   ], H45("Which step pairs a problem with the wrong solution?", "Match each problem to its own cure.", "Check each pair of problem and solution."))),
   fam29("mn.mi.spot", `${MN2}MN_MINERALS`, "spot", 3, spot51([
     mk7("soda ash", "Vincent", "soda ash is mined at Lake Naivasha", "He says all Rift lakes give soda ash.", "Soda ash is mined at Lake Magadi.", "MN_MINERAL_PLACE"),
     mk7("tanzanite", "Hannah", "tanzanite is mined in Kenya", "She says gems come from the nearest country.", "Tanzanite is mined only in Tanzania.", "MN_TANZANITE"),
     mk7("minerals", "Zachary", "coffee is a mineral", "He says any export is a mineral.", "Coffee is a crop. Minerals are dug from the ground.", "MN_NOT_MINERAL"),
     mk7("gold", "Mercy", "Geita in Tanzania is famous for soda ash", "She says Geita is a lake.", "Geita is famous for gold. Soda ash is at Lake Magadi.", "MN_MINERAL_PLACE"),
-    mk7("gems", "Samuel", "tanzanite is mined in Uganda", "He says all coloured gems are Ugandan.", "Tanzanite is mined only in Tanzania.", "MN_TANZANITE")
+    mk7("gems", "Samuel", "tanzanite is mined in Uganda", "He says all coloured gems are Ugandan.", "Tanzanite is mined only in Tanzania.", "MN_TANZANITE"),
+    S13("Kerubo lists minerals and where they are found. Which step has the mistake?", ["Step 1: Kerubo knows soda ash is a mineral.", "Step 2: She knows it is mined at Lake Magadi.", "!Step 3: She writes that soda ash is mined at Lake Victoria."], "Soda ash is mined at Lake Magadi in Kenya.", "MN_MINERAL_PLACE"),
+    S13("Nduta learns about tanzanite. Which step has the mistake?", ["Step 1: Nduta knows tanzanite is a blue gemstone.", "Step 2: She learns it is mined near Arusha.", "!Step 3: She writes that tanzanite is mined in Kenya."], "Tanzanite is mined only in Tanzania, in the Mererani hills south-east of Arusha.", "MN_TANZANITE")
   ], H45("Which step puts a mineral in the wrong place, or calls a crop a mineral?", "Soda ash: Magadi. Tanzanite: Tanzania.", "Check each step against the minerals."))),
   fam29("mn.me.spot", `${MN2}MN_METHODS`, "spot", 3, spot51([
     mk7("limestone", "Alex", "limestone is mined in deep shafts", "He says all minerals need shafts.", "Limestone is quarried from an open pit near the surface.", "MN_METHOD_SWAP"),
     mk7("panning", "Sylvia", "panning means blasting rock with explosives", "She says panning is a loud method.", "Panning is washing gravel in water to find mineral bits.", "MN_PANNING"),
     mk7("quarrying", "Moses", "a quarry is a deep underground tunnel", "He says every mine is underground.", "A quarry is an open pit cut from the surface.", "MN_METHOD_SWAP"),
     mk7("gold panning", "Irene", "a pan is a machine that crushes rock", "She says panning needs a large machine.", "A pan is a simple dish used to wash gravel.", "MN_PANNING"),
-    mk7("shafts", "Duncan", "a shaft is used to quarry limestone", "He says shafts are for stone.", "Shafts reach deep minerals. Limestone is quarried in open pits.", "MN_METHOD_SWAP")
+    mk7("shafts", "Duncan", "a shaft is used to quarry limestone", "He says shafts are for stone.", "Shafts reach deep minerals. Limestone is quarried in open pits.", "MN_METHOD_SWAP"),
+    S13("Mohamed watches gold mining in a river. Which step has the mistake?", ["Step 1: Mohamed sees miners scoop sand into a pan.", "Step 2: They swirl it with water.", "!Step 3: He writes that this is shaft mining."], "Washing sand in a pan is panning. Shaft mining digs deep under the ground.", "MN_PANNING"),
+    S13("Achola learns how limestone is mined. Which step has the mistake?", ["Step 1: Achola knows limestone is near the surface.", "Step 2: She sees it dug from a wide open pit.", "!Step 3: She writes that limestone is mined in deep shafts."], "Limestone near the surface is quarried from open pits.", "MN_METHOD_SWAP")
   ], H45("Which step gives the wrong method for the mineral?", "Pit for near the surface, shaft for deep, pan for gravel.", "Check each step against the methods."))),
   fam29("tg.bu.spot", `${TG2}TG_BUGANDA`, "spot", 3, spot51([
     mk7("Buganda", "Henry", "the ruler of Buganda was called the Ntemi", "He says the king of Buganda was a Ntemi.", "The ruler of Buganda was the Kabaka. The Ntemi ruled a Nyamwezi chiefdom.", "TG_KABAKA"),
     mk7("the Katikkiro", "Prisca", "the Katikkiro was the village priest", "She says the title belongs to a priest.", "The Katikkiro was the Kabaka's chief minister.", "TG_KATIKKIRO"),
     mk7("titles", "Tom", "the Kabaka was a chief of a small Nyamwezi chiefdom", "He says Kabaka and Ntemi are the same.", "The Kabaka ruled the whole kingdom of Buganda.", "TG_KABAKA"),
     mk7("advisers", "Lydia", "the Katikkiro was the army leader at the border", "She says the chief minister led the army.", "The Katikkiro was the chief minister who helped the Kabaka rule.", "TG_KATIKKIRO"),
-    mk7("the king", "Fred", "the king of Buganda was called the Katikkiro", "He says the chief minister was the king.", "The king was the Kabaka. The Katikkiro was his chief minister.", "TG_KABAKA")
+    mk7("the king", "Fred", "the king of Buganda was called the Katikkiro", "He says the chief minister was the king.", "The king was the Kabaka. The Katikkiro was his chief minister.", "TG_KABAKA"),
+    S13("Mukasa learns about Buganda. Which step has the mistake?", ["Step 1: He learns the Kabaka was the king.", "Step 2: He learns the Katikkiro helped run the kingdom.", "!Step 3: He writes that the Katikkiro was the king."], "The Kabaka was king. The Katikkiro was his chief minister.", "TG_KATIKKIRO"),
+    S13("Nafula learns about Buganda. Which step has the mistake?", ["Step 1: She learns Buganda was a kingdom.", "Step 2: She learns it had one ruler at the top.", "!Step 3: She writes that the ruler was called the Ntemi."], "The ruler of Buganda was the Kabaka.", "TG_KABAKA")
   ], H45("Which step gives the wrong title or job in Buganda?", "Kabaka: king. Katikkiro: chief minister. Lukiiko: council.", "Check each step against the Buganda titles."))),
   fam29("tg.ny.spot", `${TG2}TG_NYAMWEZI`, "spot", 3, spot51([
     mk7("the Nyamwezi", "Aisha", "the Nyamwezi lived in one large kingdom like Buganda", "She says all of them had one king.", "The Nyamwezi had many small chiefdoms, each under a Ntemi.", "TG_NTEMI_KING"),
     mk7("a Ntemi", "Kelvin", "a Ntemi was voted into office by all the people", "He says every Ntemi was elected.", "A Ntemi inherited the position and was advised by elders.", "TG_NTEMI_CHOSEN"),
     mk7("the chiefdoms", "Brenda", "one Ntemi ruled all of the Nyamwezi land", "She says one chief ruled all.", "Each Ntemi ruled his own small chiefdom.", "TG_NTEMI_KING"),
     mk7("choosing a Ntemi", "Hassan", "a Ntemi was chosen by the Kabaka", "He says Buganda chose Nyamwezi chiefs.", "A Ntemi inherited his place within his own family.", "TG_NTEMI_CHOSEN"),
-    mk7("size", "Janet", "the Nyamwezi had one centralised kingdom", "She says they were one large state.", "The Nyamwezi lived in many small chiefdoms.", "TG_NTEMI_KING")
+    mk7("size", "Janet", "the Nyamwezi had one centralised kingdom", "She says they were one large state.", "The Nyamwezi lived in many small chiefdoms.", "TG_NTEMI_KING"),
+    S13("Juma learns how a Ntemi got power. Which step has the mistake?", ["Step 1: Juma learns the Ntemi came from a ruling family.", "Step 2: He learns elders took part in choosing him.", "!Step 3: He writes that any man could make himself Ntemi."], "A Ntemi came from the ruling family and was chosen with the elders.", "TG_NTEMI_CHOSEN"),
+    S13("Aisha studies the Nyamwezi. Which step has the mistake?", ["Step 1: Aisha learns they had many chiefdoms.", "Step 2: She learns each had its own Ntemi.", "!Step 3: She writes that one king ruled them all like the Kabaka."], "There were many Ntemi, one for each chiefdom.", "TG_NTEMI_KING")
   ], H45("Which step makes the Nyamwezi one kingdom or says a Ntemi was elected?", "Many small chiefdoms, a Ntemi who inherited.", "Check each step against the Nyamwezi."))),
   fam29("rc.ob.spot", `${RC2}RC_OBJECTIVES`, "spot", 3, spot51([
     mk7("the headquarters", "Collins", "the EAC headquarters is in Nairobi", "He says the biggest city holds it.", "The EAC headquarters is in Arusha, Tanzania.", "RC_HQ"),
     mk7("a customs union", "Lilian", "in a customs union each country taxes its partners' goods", "She says partners charge each other duty.", "In a customs union partners trade without duty and share an outside tariff.", "RC_CUSTOMS"),
     mk7("the Secretariat", "Hassan", "the EAC Secretariat sits in Kampala", "He says the Secretariat is in Uganda.", "The EAC Secretariat is in Arusha.", "RC_HQ"),
     mk7("duty", "Grace", "a customs union means goods pay duty every time they cross a border", "She says borders always tax partners.", "Partners trade freely without duty inside a customs union.", "RC_CUSTOMS"),
-    mk7("the offices", "Peter", "the main EAC office is in Kigali", "He says it is in the smallest capital.", "The main EAC office is in Arusha.", "RC_HQ")
+    mk7("the offices", "Peter", "the main EAC office is in Kigali", "He says it is in the smallest capital.", "The main EAC office is in Arusha.", "RC_HQ"),
+    S13("Odhiambo learns about the EAC. Which step has the mistake?", ["Step 1: He learns the EAC has members such as Kenya and Tanzania.", "Step 2: He learns its headquarters is in Tanzania.", "!Step 3: He writes that the headquarters is in Dar es Salaam."], "The EAC headquarters is in Arusha, Tanzania.", "RC_HQ"),
+    S13("Wanjiku learns about the EAC customs union. Which step has the mistake?", ["Step 1: She learns goods move between members.", "Step 2: She learns the members agreed on trade rules.", "!Step 3: She writes that each member charges high taxes on goods from the others."], "A customs union removes taxes on goods traded between members.", "RC_CUSTOMS")
   ], H45("Which step gives the wrong headquarters or the wrong meaning of customs union?", "Arusha is the headquarters.", "Check each step against the EAC."))),
   fam29("rc.be.spot", `${RC2}RC_BENEFITS`, "spot", 3, spot51([
     mk7("a common market", "Dan", "only the biggest country gains from the EAC", "He says small partners lose.", "All members gain a bigger market.", "RC_BENEFIT_ONE"),
     mk7("workers", "Everlyne", "people cannot move to work in another EAC country", "She says the market allows no movement.", "The common market allows free movement of people, goods and services.", "RC_NO_MOVE"),
     mk7("who gains", "Mark", "Rwanda gains nothing from a bigger market", "He says only large countries benefit.", "Small countries gain most from a larger market.", "RC_BENEFIT_ONE"),
     mk7("travel", "Janet", "a Kenyan cannot do business in Tanzania in the common market", "She says business stops at the border.", "The common market lets people set up business across borders.", "RC_NO_MOVE"),
-    mk7("trade", "Hassan", "only one member gains from shared roads", "He says shared roads help one country only.", "Shared roads help all the members trade.", "RC_BENEFIT_ONE")
+    mk7("trade", "Hassan", "only one member gains from shared roads", "He says shared roads help one country only.", "Shared roads help all the members trade.", "RC_BENEFIT_ONE"),
+    S13("Kariuki learns about the EAC common market. Which step has the mistake?", ["Step 1: Rwandan goods sell in Kenya.", "Step 2: Kenyan goods sell in Rwanda.", "!Step 3: He writes that only Kenya gains."], "All members gain a bigger market, as the steps show.", "RC_BENEFIT_ONE"),
+    S13("Mutheu learns what EAC citizens can do. Which step has the mistake?", ["Step 1: She learns a Kenyan can travel to Uganda with an ID.", "Step 2: She learns people can work in other member states.", "!Step 3: She writes that EAC citizens may not move between members."], "The EAC lets citizens move and work across member states.", "RC_NO_MOVE")
   ], H45("Which step says only one country gains, or that people cannot move?", "All members gain and people can move.", "Check each step against the benefits."))),
   fam29("rc.pr.spot", `${RC2}RC_PROBLEMS`, "spot", 3, spot51([
     mk7("border delays", "Henry", "singing the anthem at the gate cuts border delays", "He says songs speed up lorries.", "One-stop border posts cut delays.", "RC_PROBLEM_SOLUTION"),
     mk7("disputes", "Prisca", "a dispute between partner states should be settled by force", "She says soldiers should decide.", "Disputes are settled by talks and the EAC Court of Justice.", "RC_WAR"),
     mk7("trade barriers", "Tom", "adding more forms to fill in helps trade between partners", "He says forms speed up trade.", "Removing non-tariff barriers and fewer checks help trade.", "RC_PROBLEM_SOLUTION"),
     mk7("quarrels", "Lydia", "closing the border for ever ends a quarrel", "She says no contact means no quarrel.", "Talks and the Court of Justice settle quarrels peacefully.", "RC_WAR"),
-    mk7("roads", "Fred", "cutting the number of lorries solves poor roads", "He says fewer lorries mend roads.", "Building and linking roads and railways helps trade.", "RC_PROBLEM_SOLUTION")
+    mk7("roads", "Fred", "cutting the number of lorries solves poor roads", "He says fewer lorries mend roads.", "Building and linking roads and railways helps trade.", "RC_PROBLEM_SOLUTION"),
+    S13("EAC members do not always agree. Which step has the mistake?", ["Step 1: Some members fear others gain more.", "Step 2: This slows trade.", "!Step 3: Barasa says closing all the borders will solve it."], "Talking and fair rules solve it. Closing borders stops trade.", "RC_PROBLEM_SOLUTION"),
+    S13("Fighting breaks out in one member state. Which step has the mistake?", ["Step 1: People flee across the border.", "Step 2: Trade slows.", "!Step 3: Mwende says conflict helps the EAC."], "Conflict harms the EAC: it slows trade and drives people from their homes.", "RC_WAR")
   ], H45("Which step pairs a problem with the wrong solution, or uses force?", "Match each EAC problem to its cure.", "Check each step against the solutions."))),
   fam29("cz.rr.spot", `${CZ3}CZ_RIGHTS_RESP`, "spot", 3, spot51([
     mk7("duties", "Gilbert", "paying taxes is a right of a citizen", "He says paying is something received.", "Paying taxes is a responsibility. Free movement is a right.", "CZ_RIGHT_RESP"),
     mk7("voting", "Hellen", "a Kenyan citizen can vote at 14 years", "She says children can vote.", "A Kenyan citizen can vote at 18.", "CZ_VOTE_AGE"),
     mk7("rights", "Abdi", "obeying the law is a right of a citizen", "He says obeying is something we receive.", "Obeying the law is a responsibility.", "CZ_RIGHT_RESP"),
     mk7("voting age", "Beth", "a Kenyan citizen can vote at 21 years only", "She says only adults over 21 vote.", "A Kenyan citizen can vote at 18.", "CZ_VOTE_AGE"),
-    mk7("responsibility", "Collins", "owning property is a responsibility of a citizen", "He says owning is a duty.", "Owning property is a right.", "CZ_RIGHT_RESP")
+    mk7("responsibility", "Collins", "owning property is a responsibility of a citizen", "He says owning is a duty.", "Owning property is a right.", "CZ_RIGHT_RESP"),
+    S13("Wanza lists rights and responsibilities. Which step has the mistake?", ["Step 1: She names the right to education.", "Step 2: She names obeying the law as a responsibility.", "!Step 3: She writes that obeying the law is a right."], "Obeying the law is a responsibility, something a citizen does.", "CZ_RIGHT_RESP"),
+    S13("Lekishon learns about voting. Which step has the mistake?", ["Step 1: Lekishon knows citizens vote in elections.", "Step 2: He knows they must have an ID card.", "!Step 3: He writes that a citizen may vote at 12."], "A Kenyan citizen may vote at 18.", "CZ_VOTE_AGE")
   ], H45("Which step sorts a right or duty wrongly, or gives the wrong voting age?", "Rights are what we may enjoy. Duties are what we must do.", "Check each step against rights and duties."))),
   fam29("hr.ca.spot", `${HR3}HR_CATEGORIES`, "spot", 3, spot51([
     mk7("the vote", "Patrick", "the right to vote is an economic right", "He says voting is about money.", "The right to vote is a political right.", "HR_CAT_SWAP"),
     mk7("school", "Hellen", "the right to education is a political right", "She says school is about politics.", "Education is a social right.", "HR_EDU"),
     mk7("standing for office", "Wilfred", "standing for election is an economic right", "He says candidates earn money.", "Standing for election is a political right.", "HR_CAT_SWAP"),
     mk7("health", "Gloria", "the right to health care is a political right", "She says hospitals are political.", "Health care is a social right.", "HR_EDU"),
-    mk7("work", "Said", "the right to work is a political right", "He says jobs are political.", "The right to work is an economic right.", "HR_CAT_SWAP")
+    mk7("work", "Said", "the right to work is a political right", "He says jobs are political.", "The right to work is an economic right.", "HR_CAT_SWAP"),
+    S13("Achieng sorts rights. Which step has the mistake?", ["Step 1: She knows the right to own property is economic.", "Step 2: She knows the right to vote is political.", "!Step 3: She writes that the right to own property is political."], "Owning property is an economic right. Voting is a political right.", "HR_CAT_SWAP"),
+    S13("Kibet learns about the right to education. Which step has the mistake?", ["Step 1: He learns every child has this right.", "Step 2: He learns basic education is free and compulsory.", "!Step 3: He writes that only some children have it."], "Every child has the right to education.", "HR_EDU")
   ], H45("Which step puts a right in the wrong category?", "Political: vote. Social: school, health. Economic: work, property.", "Check each step against the categories."))),
   fam29("pc.ca.spot", `${PC5}PC_CAUSES`, "spot", 3, spot51([
     mk7("causes", "Edwin", "conflicts have no cause and just happen", "He says there is never a reason.", "Conflicts have causes such as quarrels over land and water.", "PC_NO_CAUSE"),
     mk7("settling quarrels", "Lucy", "fighting is the best way to settle a quarrel", "She says the winner is right.", "Quarrels are settled by talking and listening.", "PC_VIOLENCE_SOLVE"),
     mk7("reasons", "Salim", "competition for water causes no trouble", "He says sharing is never a problem.", "Competition for scarce water and pasture causes conflict.", "PC_NO_CAUSE"),
     mk7("quarrels", "Dorcas", "a fight ends a quarrel for ever", "She says violence ends all trouble.", "Fighting hurts people and makes the quarrel worse.", "PC_VIOLENCE_SOLVE"),
-    mk7("unfairness", "Joseph", "unfair sharing of resources has nothing to do with conflict", "He says people do not mind unfairness.", "Unfair sharing makes people angry and can cause conflict.", "PC_NO_CAUSE")
+    mk7("unfairness", "Joseph", "unfair sharing of resources has nothing to do with conflict", "He says people do not mind unfairness.", "Unfair sharing makes people angry and can cause conflict.", "PC_NO_CAUSE"),
+    S13("Two communities quarrel. Which step has the mistake?", ["Step 1: Both want the same water point in a dry season.", "Step 2: Their cattle need water.", "!Step 3: Nyokabi writes that the conflict had no cause."], "The cause was the shared water point, as the steps show.", "PC_NO_CAUSE"),
+    S13("Two clans quarrel over a boundary. Which step has the mistake?", ["Step 1: Elders call a meeting.", "Step 2: Both sides are angry.", "!Step 3: Mutai says fighting is the best way to settle it."], "Fighting makes it worse. Talking, mediation or the courts settle it.", "PC_VIOLENCE_SOLVE")
   ], H45("Which step says conflict has no cause, or that fighting is the answer?", "Conflicts have causes and talk settles them.", "Check each step against the causes."))),
   fam29("pc.pr.spot", `${PC5}PC_PROMOTE`, "spot", 3, spot51([
     mk7("peace", "Christine", "taking revenge promotes peace", "She says hitting back ends trouble.", "Forgiving and talking promote peace.", "PC_REVENGE"),
     mk7("rumours", "Francis", "spreading rumours is harmless", "He says words cannot hurt.", "Rumours start or increase conflict.", "PC_RUMOUR"),
     mk7("hurt", "Wilson", "paying back a wrong with a wrong keeps peace", "He says an eye for an eye is peace.", "Revenge brings more conflict. Talking and forgiving bring peace.", "PC_REVENGE"),
     mk7("gossip", "Ruth", "telling everyone a story you have not checked helps peace", "She says sharing news is good.", "Unchecked stories can start conflict.", "PC_RUMOUR"),
-    mk7("revenge", "Stephen", "attacking those who hurt you shows love for peace", "He says strength proves peace.", "Peaceful people forgive and settle things by talk.", "PC_REVENGE")
+    mk7("revenge", "Stephen", "attacking those who hurt you shows love for peace", "He says strength proves peace.", "Peaceful people forgive and settle things by talk.", "PC_REVENGE"),
+    S13("A boy's bicycle is taken. Which step has the mistake?", ["Step 1: He finds out who took it.", "Step 2: He feels angry.", "!Step 3: He decides to damage the other boy's bicycle to keep peace."], "Revenge brings more conflict. Report it and talk it through.", "PC_REVENGE"),
+    S13("Otieno hears a story about a neighbour. Which step has the mistake?", ["Step 1: He does not know if it is true.", "Step 2: He knows it could cause anger.", "!Step 3: He spreads the story on WhatsApp."], "Spreading rumours causes conflict. Check facts and keep quiet.", "PC_RUMOUR")
   ], H45("Which step says revenge or rumours help peace?", "Talk, forgive and check the facts.", "Check each step against what builds peace."))),
   fam29("gr.so.spot", `${GR3}GR_SOURCES`, "spot", 3, spot51([
     mk7("taxes", "Titus", "a bank loan is a tax", "He says all money for government is tax.", "A tax is compulsory and not repaid. A loan must be repaid.", "GR_LOAN_TAX"),
     mk7("collecting tax", "Rachel", "the police collect national taxes", "She says the police take tax from shops.", "The Kenya Revenue Authority collects national taxes.", "GR_COLLECTOR"),
     mk7("revenue", "Collins", "a loan from another country is a tax", "He says borrowed money is tax.", "A loan is borrowed and must be repaid. A tax is not repaid.", "GR_LOAN_TAX"),
     mk7("the collector", "Beatrice", "the county assembly collects the national income tax", "She says the assembly collects it.", "The Kenya Revenue Authority collects national taxes.", "GR_COLLECTOR"),
-    mk7("tax", "Elijah", "a gift from a friend is a tax", "He says money from anywhere is tax.", "A tax is a compulsory payment to the government.", "GR_LOAN_TAX")
+    mk7("tax", "Elijah", "a gift from a friend is a tax", "He says money from anywhere is tax.", "A tax is a compulsory payment to the government.", "GR_LOAN_TAX"),
+    S13("Wambui learns about government revenue. Which step has the mistake?", ["Step 1: She learns the government collects tax.", "Step 2: She learns it borrows money from other countries.", "!Step 3: She writes that the borrowed money is a tax."], "A loan must be paid back. A tax is not paid back.", "GR_LOAN_TAX"),
+    S13("Baraka learns who collects taxes. Which step has the mistake?", ["Step 1: Baraka knows the national government collects income tax.", "Step 2: He knows it uses an authority to do this.", "!Step 3: He writes that the Central Bank of Kenya collects taxes."], "The Kenya Revenue Authority collects taxes.", "GR_COLLECTOR")
   ], H45("Which step calls a loan or a gift a tax, or names the wrong collector?", "KRA collects taxes. A loan is repaid.", "Check each step against the sources of revenue."))),
   fam29("gr.sp.spot", `${GR3}GR_SPENDING`, "spot", 3, spot51([
     mk7("teachers", "Allan", "the county government pays the teachers", "He says counties run all schools.", "The national government pays teachers through the Teachers Service Commission.", "GR_LEVEL_SWAP"),
     mk7("taxes", "Brenda", "tax money is kept by officials and not spent on services", "She says tax pays nothing.", "Tax money pays for roads, schools, hospitals and security.", "GR_TAX_WASTE"),
     mk7("defence", "Duncan", "the county government pays for the army", "He says counties run the defence forces.", "Defence is paid for by the national government.", "GR_LEVEL_SWAP"),
     mk7("services", "Janet", "taxes are not used to build schools", "She says schools are paid for in other ways.", "Tax money helps build schools and pay teachers.", "GR_TAX_WASTE"),
-    mk7("dispensaries", "Stephen", "the national government builds every village dispensary", "He says county clinics are national.", "County governments run county health services such as dispensaries.", "GR_LEVEL_SWAP")
+    mk7("dispensaries", "Stephen", "the national government builds every village dispensary", "He says county clinics are national.", "County governments run county health services such as dispensaries.", "GR_LEVEL_SWAP"),
+    S13("Amina learns who pays for what. Which step has the mistake?", ["Step 1: She knows the county runs Early Childhood Education centres.", "Step 2: She knows the national government runs the army.", "!Step 3: She writes that the county pays the army."], "The national government pays for defence. Counties pay for things such as ECDE and county roads.", "GR_LEVEL_SWAP"),
+    S13("Kioko learns what taxes pay for. Which step has the mistake?", ["Step 1: Kioko sees a new road built.", "Step 2: He sees a new classroom at school.", "!Step 3: He writes that taxes are wasted and give nothing back."], "Taxes pay for roads, schools and hospitals.", "GR_TAX_WASTE")
   ], H45("Which step gives the wrong level of government, or says taxes pay for nothing?", "National: defence, teachers. County: local health, roads.", "Check each step against who pays for what."))),
   fam29("pr.kw.spot", `${PR4}PR_KEYWORDS`, "spot", 3, spot51([
     mk7("the preamble", "Duncan", "the preamble is the last part of the Constitution", "He says the opening statement is at the back.", "The preamble is at the beginning. Pre means before.", "PR_WHAT"),
     mk7("power", "Janet", "the President holds the sovereign power in the preamble", "She says the leader holds the power.", "The preamble begins with We, the people of Kenya. The people hold sovereign power.", "PR_SOVEREIGN_WHO"),
     mk7("position", "Moses", "the preamble comes at the end as a closing note", "He says every document ends with the preamble.", "The preamble opens the Constitution.", "PR_WHAT"),
     mk7("who rules", "Ruth", "sovereign power belongs to the Parliament of Kenya", "She says the lawmakers hold all power.", "The people of Kenya hold the sovereign power.", "PR_SOVEREIGN_WHO"),
-    mk7("the preamble", "Allan", "the preamble is a list of counties", "He says it names the 47 counties.", "The preamble is the opening statement of the aims and values of the Constitution.", "PR_WHAT")
+    mk7("the preamble", "Allan", "the preamble is a list of counties", "He says it names the 47 counties.", "The preamble is the opening statement of the aims and values of the Constitution.", "PR_WHAT"),
+    S13("Mercy reads the Constitution. Which step has the mistake?", ["Step 1: Mercy turns to the first page.", 'Step 2: She reads "We, the people of Kenya".', "!Step 3: She writes that the preamble is the last part."], "The preamble is the opening statement. Pre means before.", "PR_WHAT"),
+    S13("Kipchirchir reads the preamble. Which step has the mistake?", ["Step 1: He reads that the people adopt the Constitution.", "Step 2: He knows sovereign power is the power to decide.", "!Step 3: He writes that this power belongs to Parliament alone."], "Sovereign power belongs to the people of Kenya.", "PR_SOVEREIGN_WHO")
   ], H45("Which step puts the preamble in the wrong place or gives the wrong holder of power?", "It opens the Constitution. The people hold sovereign power.", "Check each step against the preamble.")))
 ];
 
@@ -137990,161 +138271,207 @@ var FAMILIES197 = [
     SP9("SE_REVENGE", "Brenda", "a broken pencil", "Brenda says she should break her friend's pencil too.", "Hitting back makes things worse. Breathe, calm down and talk."),
     SP9("SE_REVENGE", "Charles", "being teased", "Charles says the best way to stop teasing is to shout and push.", "Shouting and pushing make a quarrel bigger. Walk away and tell a teacher."),
     SP9("SE_ANGER_BAD", "Dorcas", "feeling afraid before a test", "Dorcas says she should hide her fear and never tell anyone.", "Fear is normal. Sharing it with someone you trust helps."),
-    SP9("SE_REVENGE", "Evans", "losing a match", "Evans says it is fine to kick the ball away in anger.", "Kicking the ball away hurts the game. Calm down and congratulate the winners.")
+    SP9("SE_REVENGE", "Evans", "losing a match", "Evans says it is fine to kick the ball away in anger.", "Kicking the ball away hurts the game. Calm down and congratulate the winners."),
+    S14("A classmate takes Wanjiru's seat at lunch. Which step has the mistake?", ["Step 1: Wanjiru feels angry.", "Step 2: She takes three slow breaths before she speaks.", "!Step 3: She tells herself she is a bad person for feeling angry."], "Anger is a normal feeling. What matters is what we do with it, as she did.", "SE_ANGER_BAD"),
+    S14("Kiprop's friend spills water on his book. Which step has the mistake?", ["Step 1: Kiprop feels angry.", "Step 2: He walks away to calm down.", "!Step 3: He comes back and pours water on his friend's book."], "Getting back at someone makes things worse. Calm down, then talk about it.", "SE_REVENGE")
   ], HINT)),
   fam30("eo.op.spot", `${EO2}EO_OPPORTUNITY`, "spot", 3, spot52([
     SP9("EO_CAPITAL_ONLY", "Faith", "starting a business", "Faith says a business needs only a lot of money.", "A business begins with a need that people have and a plan, as well as money."),
     SP9("EO_SOCIAL_PROFIT", "Gideon", "social entrepreneurs", "Gideon says a social entrepreneur only wants the most profit.", "A social entrepreneur earns by solving a community problem."),
     SP9("EO_CAPITAL_ONLY", "Halima", "a snack stall", "Halima says she can open a stall without checking that people want snacks.", "Check that customers need the product before you spend money."),
     SP9("EO_SOCIAL_PROFIT", "Ian", "a water project", "Ian says a social enterprise must never earn any money.", "A social enterprise earns money while it solves a community problem."),
-    SP9("EO_CAPITAL_ONLY", "Joy", "a poultry plan", "Joy says no plan is needed if she buys many hens.", "A plan is needed so that the business can last.")
+    SP9("EO_CAPITAL_ONLY", "Joy", "a poultry plan", "Joy says no plan is needed if she buys many hens.", "A plan is needed so that the business can last."),
+    S14("Nekesa plans a business. Which step has the mistake?", ["Step 1: Nekesa sees that parents near the school have nowhere to buy exercise books.", "Step 2: She writes a plan for a small stationery stall.", "!Step 3: She decides the only thing she needs is a lot of money."], "A business starts from a need and a plan. Money is only one part.", "EO_CAPITAL_ONLY"),
+    S14("A group starts a business that collects plastic and turns it into fencing posts. Which step has the mistake?", ["Step 1: The group sees plastic littering the estate.", "Step 2: They sell the posts and use the money to collect more plastic.", "!Step 3: Mutua says they are not entrepreneurs because they do not chase the most profit."], "Social entrepreneurs earn money by solving a community problem.", "EO_SOCIAL_PROFIT")
   ], HINT)),
   fam30("ec.fa.spot", `${EC3}EC_FACTORS`, "spot", 3, spot52([
     SP9("EC_NILE_EVERY", "Kamau", "Great Zimbabwe", "Kamau says Great Zimbabwe grew because of the Nile floods.", "Great Zimbabwe grew from cattle, gold and trade. The Nile is in Egypt."),
     SP9("EC_WHITE_BUILT", "Lucy", "the stone walls of Great Zimbabwe", "Lucy says visitors from other lands built the walls.", "The walls were built by the ancestors of the Shona. A teacher should confirm."),
     SP9("EC_NILE_EVERY", "Moses", "the Kingdom of Kongo", "Moses says Kongo grew on the yearly floods of the Nile.", "Kongo grew on the Congo River area, farming, metal work and trade."),
     SP9("EC_WHITE_BUILT", "Naomi", "African kingdoms", "Naomi says Africans could not have built a great stone city.", "Africans built Great Zimbabwe. The evidence shows it."),
-    SP9("EC_NILE_EVERY", "Omondi", "ancient Egypt", "Omondi says Egypt grew because of cattle and gold at Zimbabwe.", "Egypt grew on the fertile Nile valley.")
+    SP9("EC_NILE_EVERY", "Omondi", "ancient Egypt", "Omondi says Egypt grew because of cattle and gold at Zimbabwe.", "Egypt grew on the fertile Nile valley."),
+    S14("Odera explains why ancient Egypt grew. Which step has the mistake?", ["Step 1: Odera learns the Nile flooded every year.", "Step 2: He learns the flood left fertile silt on the farms.", "!Step 3: He writes that Great Zimbabwe grew for the same reason."], "Great Zimbabwe grew from cattle, gold and trade. The Nile is in Egypt.", "EC_NILE_EVERY"),
+    S14("Rehema studies Great Zimbabwe. Which step has the mistake?", ["Step 1: Rehema learns the walls were built of stone without mortar.", "Step 2: She learns the Shona live in that area today.", "!Step 3: She writes that visitors from other lands built the walls."], "The ancestors of the Shona built Great Zimbabwe.", "EC_WHITE_BUILT")
   ], HINT)),
   fam30("ec.co.spot", `${EC3}EC_CONTRIB`, "spot", 3, spot52([
     SP9("EC_MIX_GIFT", "Pendo", "hieroglyphs", "Pendo says Great Zimbabwe gave the world hieroglyphs.", "Hieroglyphs and papyrus came from ancient Egypt."),
     SP9("EC_NO_GIFT", "Quentin", "ancient African kingdoms", "Quentin says they gave the world nothing.", "Writing, a calendar and metal work from Africa are still used today."),
     SP9("EC_MIX_GIFT", "Rose", "dry stone walls", "Rose says ancient Egypt is famous for stone walls built without mortar.", "Great Zimbabwe is famous for its stone walls."),
     SP9("EC_MIX_GIFT", "Sam", "copper and iron work", "Sam says Great Zimbabwe was famed for copper crosses and cloth.", "Kongo was famed for metal work and cloth."),
-    SP9("EC_NO_GIFT", "Tabitha", "the 365-day calendar", "Tabitha says it has no link with ancient Africa.", "The Egyptians made a calendar of 365 days.")
+    SP9("EC_NO_GIFT", "Tabitha", "the 365-day calendar", "Tabitha says it has no link with ancient Africa.", "The Egyptians made a calendar of 365 days."),
+    S14("Kemunto lists gifts of ancient Egypt. Which step has the mistake?", ["Step 1: She names hieroglyphs.", "Step 2: She names paper made from papyrus.", "!Step 3: She writes that both came from Great Zimbabwe."], "Hieroglyphs and papyrus came from ancient Egypt.", "EC_MIX_GIFT"),
+    S14("Omondi thinks about ancient African kingdoms. Which step has the mistake?", ["Step 1: Omondi learns Egypt made a calendar of 365 days.", "Step 2: He learns African smiths worked iron and gold.", "!Step 3: He writes that ancient African kingdoms gave the world nothing."], "The calendar, writing and metal work from Africa are still used today.", "EC_NO_GIFT")
   ], HINT)),
   fam30("sl.fo.spot", `${SL3}SL_FORMS`, "spot", 3, spot52([
     SP9("SL_ONLY_PAST", "Umi", "slavery today", "Umi says slavery ended completely long ago.", "Slavery still exists in forms such as trafficking and forced labour."),
     SP9("SL_SERVANT_PAID", "Victor", "servitude", "Victor says any hard job is servitude.", "Servitude means a person is forced and cannot leave. Hard work that is chosen is not servitude."),
     SP9("SL_ONLY_PAST", "Wanjiku", "child labour", "Wanjiku says child labour is not a kind of slavery today.", "Forced child labour takes away freedom, so it is a modern form of slavery."),
     SP9("SL_SERVANT_PAID", "Xavier", "a paid farm job", "Xavier says a paid job where a worker may leave is servitude.", "A person who is paid and free to leave is not in servitude."),
-    SP9("SL_ONLY_PAST", "Yusuf", "trafficking", "Yusuf says trafficking happens only in books about the past.", "Trafficking exists today and is a modern form of slavery.")
+    SP9("SL_ONLY_PAST", "Yusuf", "trafficking", "Yusuf says trafficking happens only in books about the past.", "Trafficking exists today and is a modern form of slavery."),
+    S14("Wambui reads a news report. Which step has the mistake?", ["Step 1: Wambui reads about people taken to another country.", "Step 2: They were forced to work and could not leave.", "!Step 3: She writes that slavery ended completely long ago."], "Trafficking and forced labour are forms of slavery today.", "SL_ONLY_PAST"),
+    S14("Kamau thinks about servitude. Which step has the mistake?", ["Step 1: Kamau's uncle works long hours as a mason.", "Step 2: He is paid and can leave the job when he wants.", "!Step 3: Kamau writes that his uncle is in servitude."], "Servitude means being forced and unable to leave. Chosen, paid work is not servitude.", "SL_SERVANT_PAID")
   ], HINT)),
   fam30("sl.in.spot", `${SL3}SL_INDIAN`, "spot", 3, spot52([
     SP9("SL_ONLY_EUROPE", "Zawadi", "the Indian Ocean slave trade", "Zawadi says it was run only by Europeans.", "Traders from Arabia and the coast and some inland leaders took part."),
     SP9("SL_NO_DEMAND", "Aisha", "why captives were bought", "Aisha says nobody wanted to buy captives.", "Captives were bought to work on plantations, in homes and on ships."),
     SP9("SL_ONLY_EUROPE", "Baraka", "the trade routes", "Baraka says the traders used railways built by Europeans.", "Caravans carried captives to the coast and dhows carried them across the ocean."),
     SP9("SL_NO_DEMAND", "Cheptoo", "Zanzibar", "Cheptoo says Zanzibar needed no workers.", "Clove plantations on Zanzibar needed many workers."),
-    SP9("SL_ONLY_EUROPE", "Daudi", "the winds", "Daudi says European steamships carried the dhows.", "Dhows sailed with the monsoon winds.")
+    SP9("SL_ONLY_EUROPE", "Daudi", "the winds", "Daudi says European steamships carried the dhows.", "Dhows sailed with the monsoon winds."),
+    S14("Ali studies the Indian Ocean slave trade. Which step has the mistake?", ["Step 1: Ali learns captives were taken to the coast.", "Step 2: He learns Arab and Swahili traders shipped them to Arabia.", "!Step 3: He writes that only Europeans ran this trade."], "Traders from Arabia and the coast and some inland leaders took part.", "SL_ONLY_EUROPE"),
+    S14("Nasimiyu studies why the trade grew. Which step has the mistake?", ["Step 1: She learns there were clove plantations on Zanzibar.", "Step 2: She learns the plantation owners wanted workers.", "!Step 3: She writes that nobody wanted to buy captives."], "Captives were bought to work on plantations, so demand made the trade grow.", "SL_NO_DEMAND")
   ], HINT)),
   fam30("mt.co.spot", `${MT6}MT_COMPARE`, "spot", 3, spot52([
     SP9("MT_BARTER_MONEY", "Esther", "barter", "Esther says barter means buying goods with coins.", "Barter is swapping goods for goods with no money."),
     SP9("MT_BARTER_NO_PROBLEM", "Felix", "barter", "Felix says barter never had any problems.", "Barter needs both people to want what the other has, which is hard."),
     SP9("MT_BARTER_MONEY", "Grace", "a fish and maize swap", "Grace says a fish for maize swap is a sale with money.", "It is barter because goods are swapped and no money is used."),
     SP9("MT_BARTER_NO_PROBLEM", "Hassan", "swapping a goat", "Hassan says a goat can be divided easily to pay for small things.", "A goat cannot be divided, which is a problem of barter."),
-    SP9("MT_BARTER_NO_PROBLEM", "Irene", "money", "Irene says money is not needed because barter works perfectly.", "Money is a common measure of value that all accept.")
+    SP9("MT_BARTER_NO_PROBLEM", "Irene", "money", "Irene says money is not needed because barter works perfectly.", "Money is a common measure of value that all accept."),
+    S14("Achieng explains barter. Which step has the mistake?", ["Step 1: Achieng's grandmother gave a basket of millet.", "Step 2: She got a pot in return.", "!Step 3: Achieng writes that her grandmother bought the pot with coins."], "Swapping goods for goods with no money is barter.", "MT_BARTER_MONEY"),
+    S14("A fisherman wants maize but the maize farmer does not want fish. Which step has the mistake?", ["Step 1: The fisherman offers fish.", "Step 2: The farmer says no.", "!Step 3: Juma writes that barter had no problems."], "Barter needs both people to want what the other has, as this shows.", "MT_BARTER_NO_PROBLEM")
   ], HINT)),
   fam30("mt.mo.spot", `${MT6}MT_MONEY`, "spot", 3, spot52([
     SP9("MT_COINS_FIRST", "Jelani", "early money", "Jelani says coins were the first money in Africa.", "Cowrie shells, beads, salt and iron tools were used before coins."),
     SP9("MT_ALL_GOOD", "Kendi", "the effects of money", "Kendi says money brought only good effects.", "Money also brought debt and a gap between rich and poor."),
     SP9("MT_COINS_FIRST", "Linet", "cowrie shells", "Linet says cowrie shells were never used as money.", "Cowrie shells were accepted as money in many places."),
     SP9("MT_ALL_GOOD", "Mark", "a farmer's loan", "Mark says a loan can never cause trouble.", "A loan that cannot be repaid becomes a debt."),
-    SP9("MT_ALL_GOOD", "Nelima", "taxes in money", "Nelima says taxes in money never changed how people lived.", "Taxes in money pushed many people to earn wages.")
+    SP9("MT_ALL_GOOD", "Nelima", "taxes in money", "Nelima says taxes in money never changed how people lived.", "Taxes in money pushed many people to earn wages."),
+    S14("Imani traces early money in Africa. Which step has the mistake?", ["Step 1: Imani learns people first swapped goods.", "Step 2: She learns cowrie shells and iron tools were used later.", "!Step 3: She writes that coins were the first money in Africa."], "Cowrie shells, beads, salt and iron tools were used before coins.", "MT_COINS_FIRST"),
+    S14("Kibet thinks about the effects of money. Which step has the mistake?", ["Step 1: Kibet knows money made trade easier.", "Step 2: He knows some people borrowed and fell into debt.", "!Step 3: He writes that money brought only good effects."], "Money also brought debt and a gap between rich and poor.", "MT_ALL_GOOD")
   ], HINT)),
   fam30("dv.sk.spot", `${DV2}DV_SKILLS`, "spot", 3, spot52([
     SP9("DV_ASSERT_RUDE", "Odhiambo", "assertiveness", "Odhiambo says being assertive means being loud and rude.", "Assertive means saying what you need clearly and respectfully."),
     SP9("DV_EMPATHY_PITY", "Purity", "empathy", "Purity says empathy means feeling sorry and doing nothing.", "Empathy is trying to understand how another feels and responding kindly."),
     SP9("DV_ASSERT_RUDE", "Quincy", "saying no to a friend", "Quincy says the best way to say no is to shout.", "You can say no calmly and firmly without shouting."),
     SP9("DV_EMPATHY_PITY", "Rehema", "a crying classmate", "Rehema says the empathetic thing is to laugh and walk away.", "Sit with the classmate, listen and comfort her."),
-    SP9("DV_ASSERT_RUDE", "Stephen", "negotiation", "Stephen says negotiation means shouting until the other gives in.", "Negotiation means talking until both sides agree.")
+    SP9("DV_ASSERT_RUDE", "Stephen", "negotiation", "Stephen says negotiation means shouting until the other gives in.", "Negotiation means talking until both sides agree."),
+    S14("Wafula is asked to lend his calculator again. Which step has the mistake?", ["Step 1: Wafula needs it for his own test.", "Step 2: He wants to say no.", "!Step 3: He shouts at his classmate to show he is assertive."], "Assertive means saying no clearly and calmly, with respect.", "DV_ASSERT_RUDE"),
+    S14("Njeri's friend has lost her grandmother. Which step has the mistake?", ["Step 1: Njeri sees her friend crying.", "Step 2: She imagines how her friend feels.", "!Step 3: She feels sorry and says nothing to her."], "Empathy means understanding how she feels and responding kindly.", "DV_EMPATHY_PITY")
   ], HINT)),
   fam30("pe.re.spot", `${PE5}PE_RESOLVE`, "spot", 3, spot52([
     SP9("PE_TAKE_SIDES", "Titus", "a mediator", "Titus says a mediator takes the side of the person who asked.", "A mediator is neutral and helps both sides agree."),
     SP9("PE_SOLVE_FIRST", "Ursula", "solving a quarrel", "Ursula says the first step is to decide who is guilty.", "First stay calm and listen to each side."),
     SP9("PE_TAKE_SIDES", "Vincent", "a village dispute", "Vincent says the mediator should tell the other side they are wrong at once.", "A mediator listens to both sides without taking a side."),
     SP9("PE_SOLVE_FIRST", "Wambui", "a quarrel over a pen", "Wambui says the teacher should punish the loudest learner first.", "The teacher should listen to both learners first."),
-    SP9("PE_SOLVE_FIRST", "Yohana", "peaceful steps", "Yohana says solutions come before listening.", "Listening comes first, then naming the problem, then solutions.")
+    SP9("PE_SOLVE_FIRST", "Yohana", "peaceful steps", "Yohana says solutions come before listening.", "Listening comes first, then naming the problem, then solutions."),
+    S14("Abdi asks Halima to settle his quarrel with Musa. Which step has the mistake?", ["Step 1: Halima meets both boys.", "Step 2: She listens to each side.", "!Step 3: She supports Abdi because he asked her first."], "A mediator stays neutral and helps both sides agree.", "PE_TAKE_SIDES"),
+    S14("Ursula helps two friends who quarrel. Which step has the mistake?", ["Step 1: Both friends calm down.", "Step 2: Ursula listens to each side.", "!Step 3: She says she should have decided who was guilty before listening."], "First stay calm and listen to each side. Blaming first makes the quarrel worse.", "PE_SOLVE_FIRST")
   ], HINT)),
   fam30("cs.st.spot", `${CS7}CS_STEPS`, "spot", 3, spot52([
     SP9("CS_ACT_FIRST", "Zainab", "a CSL project", "Zainab says the first step is to start the activity.", "The first step is to identify the need."),
     SP9("CS_NO_REPORT", "Abel", "the end of a project", "Abel says the project is over when the work is done, with no report.", "The class should report and reflect on what was learnt."),
     SP9("CS_ACT_FIRST", "Beatrice", "planting trees", "Beatrice says the class can plant before checking what the school needs.", "First find the need, then plan, then plant."),
     SP9("CS_NO_REPORT", "Collins", "reflection", "Collins says reflection is a waste of time.", "Reflection shows what worked and what to improve."),
-    SP9("CS_ACT_FIRST", "Diana", "the order of steps", "Diana says the order is act, need, plan, report.", "The order is need, plan, act, report.")
+    SP9("CS_ACT_FIRST", "Diana", "the order of steps", "Diana says the order is act, need, plan, report.", "The order is need, plan, act, report."),
+    S14("Zainab orders the steps of a CSL project. Which step has the mistake?", ["Step 1: She plans the activity.", "Step 2: She carries it out with the class.", "!Step 3: She finds out what the community needs last of all."], "The first step is to identify the need. Planning comes after.", "CS_ACT_FIRST"),
+    S14("Grade 7 finishes a tree-planting project. Which step has the mistake?", ["Step 1: The class finds the school compound is bare.", "Step 2: They plant 50 seedlings.", "!Step 3: They end the project without a report."], "The class should report and reflect on what was learnt.", "CS_NO_REPORT")
   ], HINT)),
   fam30("hi.so.spot", `${HI2}HI_SOURCES`, "spot", 3, spot52([
     SP9("HI_ONLY_BOOKS", "Edwin", "sources of history", "Edwin says history comes only from books.", "History comes from oral stories, objects, buildings, writings and pictures."),
     SP9("HI_ARCH_ORAL", "Florence", "old pots dug from the ground", "Florence says old pots are an oral source.", "Things dug from the ground are archaeological sources."),
     SP9("HI_ONLY_BOOKS", "George", "elders' stories", "George says elders' stories are not a source of history.", "Oral stories are an important source of history."),
     SP9("HI_ARCH_ORAL", "Hellen", "a song about a clan's journey", "Hellen says the song is an archaeological source.", "A song is an oral source."),
-    SP9("HI_ONLY_BOOKS", "Isaac", "fossils", "Isaac says fossils tell us nothing about the past.", "Fossils are archaeological sources that tell us about the past.")
+    SP9("HI_ONLY_BOOKS", "Isaac", "fossils", "Isaac says fossils tell us nothing about the past.", "Fossils are archaeological sources that tell us about the past."),
+    S14("Kariuki finds out about his village's past. Which step has the mistake?", ["Step 1: Kariuki listens to his grandfather's stories.", "Step 2: He visits an old fort nearby.", "!Step 3: He writes that history comes only from books."], "Oral stories and buildings are sources of history too, as he used.", "HI_ONLY_BOOKS"),
+    S14("Mwende finds old pots on a farm. Which step has the mistake?", ["Step 1: Mwende sees they are very old.", "Step 2: Experts dig them out carefully.", "!Step 3: She writes that the pots are an oral source."], "Things dug from the ground are archaeological sources.", "HI_ARCH_ORAL")
   ], HINT)),
   fam30("hi.pr.spot", `${HI2}HI_PRIMARY`, "spot", 3, spot52([
     SP9("HI_NEW_PRIMARY", "Jackline", "a 2024 textbook on the Berlin Conference", "Jackline says the textbook is a primary source.", "The author was not there, so it is a secondary source."),
     SP9("HI_PHOTO_SECONDARY", "Kevin", "a soldier's diary from a war", "Kevin says the diary is a secondary source.", "The soldier wrote it at the time, so it is primary."),
     SP9("HI_NEW_PRIMARY", "Lilian", "a documentary made last year", "Lilian says the documentary is primary.", "It was made later by people who were not there, so it is secondary."),
     SP9("HI_PHOTO_SECONDARY", "Martin", "a photograph taken in 1963", "Martin says an old photograph is secondary because it is old.", "A photograph taken at the time is primary."),
-    SP9("HI_NEW_PRIMARY", "Nancy", "an old book", "Nancy says an old book is always primary.", "It depends on whether the author was there.")
+    SP9("HI_NEW_PRIMARY", "Nancy", "an old book", "Nancy says an old book is always primary.", "It depends on whether the author was there."),
+    S14("Otieno finds a photo of Jomo Kenyatta at independence in 1963. Which step has the mistake?", ["Step 1: Otieno sees the photo was taken on the day.", "Step 2: He knows a primary source comes from the time.", "!Step 3: He writes that the photo is a secondary source."], "The photo was taken at the time, so it is a primary source.", "HI_PHOTO_SECONDARY"),
+    S14("Chebet reads a book about the Mau Mau written in 2015. Which step has the mistake?", ["Step 1: Chebet sees the author was born long after.", "Step 2: She knows the author used older sources.", "!Step 3: She writes that the book is a primary source."], "The author was not there, so the book is a secondary source.", "HI_NEW_PRIMARY")
   ], HINT)),
   fam30("ea.ni.spot", `${EA5}EA_NILE`, "spot", 3, spot52([
     SP9("EA_FLOOD_BAD", "Oscar", "the Nile flood", "Oscar says the flood only destroyed farms.", "The flood left rich silt that made the soil fertile."),
     SP9("EA_NO_SURPLUS", "Pauline", "a food surplus", "Pauline says a food surplus changed nothing.", "A surplus fed scribes, builders and traders."),
     SP9("EA_FLOOD_BAD", "Rashid", "farmers waiting for the flood", "Rashid says farmers feared the flood and wanted it to stop.", "Farmers welcomed the flood for its rich silt."),
     SP9("EA_NO_SURPLUS", "Sylvia", "scribes", "Sylvia says scribes grew the wheat.", "Scribes kept records. Farmers grew the wheat."),
-    SP9("EA_NO_SURPLUS", "Tom", "towns", "Tom says towns grew with no extra food.", "Extra food let people become builders and traders in towns.")
+    SP9("EA_NO_SURPLUS", "Tom", "towns", "Tom says towns grew with no extra food.", "Extra food let people become builders and traders in towns."),
+    S14("Juma studies farming in ancient Egypt. Which step has the mistake?", ["Step 1: Juma learns the Nile flooded each year.", "Step 2: He learns the water left black silt on the land.", "!Step 3: He writes that the flood only destroyed farms."], "The silt made the soil fertile, so the flood helped farming.", "EA_FLOOD_BAD"),
+    S14("Mohamed studies ancient Egypt. Which step has the mistake?", ["Step 1: Farmers grew more food than they needed.", "Step 2: The extra food was stored.", "!Step 3: He writes that the surplus changed nothing."], "A surplus fed scribes, builders and traders, so towns grew.", "EA_NO_SURPLUS")
   ], HINT)),
   fam30("mm.fe.spot", `${MM2}MM_FEATURES`, "spot", 3, spot52([
     SP9("MM_KENYA_HIGHEST", "Ugo", "the highest mountain in Africa", "Ugo says Mount Kenya is the highest.", "Kilimanjaro in Tanzania is the highest. Mount Kenya is second."),
     SP9("MM_SAHARA_COLD", "Violet", "the largest hot desert", "Violet says the Kalahari is the largest hot desert.", "The Sahara is the largest hot desert."),
     SP9("MM_KENYA_HIGHEST", "Wilson", "the largest lake in Africa", "Wilson says Lake Turkana is the largest.", "Lake Victoria is the largest lake in Africa."),
     SP9("MM_SAHARA_COLD", "Yvonne", "the longest river", "Yvonne says the Congo is the longest river.", "The Nile is the longest river in Africa."),
-    SP9("MM_SAHARA_COLD", "Zack", "the Sahara", "Zack says the Sahara is in the south of Africa.", "The Sahara is in the north of Africa.")
+    SP9("MM_SAHARA_COLD", "Zack", "the Sahara", "Zack says the Sahara is in the south of Africa.", "The Sahara is in the north of Africa."),
+    S14("Wangari lists Africa's highest mountains. Which step has the mistake?", ["Step 1: Wangari reads Kilimanjaro is about 5,895 m.", "Step 2: She reads Mount Kenya is about 5,199 m.", "!Step 3: She writes that Mount Kenya is the highest."], "5,895 is more than 5,199, so Kilimanjaro is the highest.", "MM_KENYA_HIGHEST"),
+    S14("Baraka compares deserts. Which step has the mistake?", ["Step 1: Baraka knows the Sahara covers much of North Africa.", "Step 2: He knows it is far larger than the Kalahari.", "!Step 3: He writes that the Kalahari is the largest hot desert."], "The Sahara is the largest hot desert.", "MM_SAHARA_COLD")
   ], HINT)),
   fam30("es.st.spot", `${ES2}ES_STRUCTURE`, "spot", 3, spot52([
     SP9("ES_CRUST_THICK", "Alice", "the layers of the earth", "Alice says the crust is the thickest layer.", "The crust is the thinnest layer."),
     SP9("ES_CORE_COLD", "Bernard", "the inner core", "Bernard says the inner core is cold and hollow.", "The inner core is solid and very hot."),
     SP9("ES_CRUST_THICK", "Carol", "where people live", "Carol says people live on the mantle.", "People live on the crust."),
     SP9("ES_CORE_COLD", "Dennis", "the core", "Dennis says the core is made of ice.", "The core is mostly iron and nickel and is very hot."),
-    SP9("ES_CRUST_THICK", "Elsie", "the order of layers", "Elsie says the mantle is above the crust.", "The crust is on top, then the mantle, outer core and inner core.")
+    SP9("ES_CRUST_THICK", "Elsie", "the order of layers", "Elsie says the mantle is above the crust.", "The crust is on top, then the mantle, outer core and inner core."),
+    S14("Kerubo learns the layers of the earth. Which step has the mistake?", ["Step 1: She learns we live on the crust.", "Step 2: She learns the mantle is much deeper.", "!Step 3: She writes that the crust is the thickest layer."], "The crust is the thinnest layer.", "ES_CRUST_THICK"),
+    S14("Mutai learns about the core. Which step has the mistake?", ["Step 1: Mutai learns the core is at the centre.", "Step 2: He learns it is made of iron and nickel.", "!Step 3: He writes that the inner core is cold and hollow."], "The inner core is solid and very hot.", "ES_CORE_COLD")
   ], HINT)),
   fam30("we.el.spot", `${WE5}WE_ELEMENTS`, "spot", 3, spot52([
     SP9("WE_TEMP_BAROMETER", "Fred", "weather instruments", "Fred says a barometer measures temperature.", "A thermometer measures temperature. A barometer measures air pressure."),
     SP9("WE_WEATHER_CLIMATE", "Gloria", "the climate of Nairobi", "Gloria says one sunny day tells the climate of Nairobi.", "Climate is the pattern of weather over many years."),
     SP9("WE_TEMP_BAROMETER", "Henry", "wind speed", "Henry says a wind vane measures wind speed.", "An anemometer measures speed. A wind vane shows direction."),
     SP9("WE_WEATHER_CLIMATE", "Imani", "weather and climate", "Imani says weather and climate mean the same.", "Weather is short term. Climate is the long-term pattern."),
-    SP9("WE_TEMP_BAROMETER", "Jonah", "rainfall", "Jonah says a hygrometer measures rainfall.", "A rain gauge measures rainfall. A hygrometer measures humidity.")
+    SP9("WE_TEMP_BAROMETER", "Jonah", "rainfall", "Jonah says a hygrometer measures rainfall.", "A rain gauge measures rainfall. A hygrometer measures humidity."),
+    S14("The weather station has several instruments. Which step has the mistake?", ["Step 1: Lilian reads the thermometer.", "Step 2: She reads the barometer.", "!Step 3: She writes that the barometer shows the temperature."], "A barometer measures air pressure. The thermometer shows temperature.", "WE_TEMP_BAROMETER"),
+    S14("Kipkemoi records the weather for a week in Nairobi. Which step has the mistake?", ["Step 1: Each day he notes rain and temperature.", "Step 2: Five days are sunny.", "!Step 3: He writes that Nairobi's climate is sunny and dry."], "Climate is the weather pattern over many years, not one week.", "WE_WEATHER_CLIMATE")
   ], HINT)),
   fam30("fw.me.spot", `${FW2}FW_METHODS`, "spot", 3, spot52([
     SP9("FW_QUESTION_OBS", "Kate", "counting vehicles", "Kate says counting vehicles at a gate is an interview.", "Counting what we see is observation."),
     SP9("FW_OPINION_OBS", "Leo", "the views of drivers", "Leo says observation alone shows what drivers think.", "Opinions must be asked for, with an interview or a questionnaire."),
     SP9("FW_OPINION_OBS", "Mary", "a road study", "Mary says you can see why drivers speed just by watching.", "To know why, ask the drivers."),
     SP9("FW_QUESTION_OBS", "Nick", "a questionnaire", "Nick says a questionnaire is a single spoken question.", "A questionnaire is a set of written questions."),
-    SP9("FW_QUESTION_OBS", "Olive", "a focus group", "Olive says a focus group is one person counting cars.", "A focus group is a small group talking about a topic.")
+    SP9("FW_QUESTION_OBS", "Olive", "a focus group", "Olive says a focus group is one person counting cars.", "A focus group is a small group talking about a topic."),
+    S14("Grade 7 studies traffic at the school gate. Which step has the mistake?", ["Step 1: Zuri stands at the gate.", "Step 2: She counts the matatus that pass.", "!Step 3: She records this as an interview."], "Counting what we see is observation.", "FW_QUESTION_OBS"),
+    S14("Grade 7 wants to know what traders think of the new market. Which step has the mistake?", ["Step 1: Musa watches the market.", "Step 2: He notes how many stalls are open.", "!Step 3: He says his notes show what traders think."], "Opinions must be asked for, with an interview or questionnaire.", "FW_OPINION_OBS")
   ], HINT)),
   fam30("pd.be.spot", `${PD6}PD_BERLIN`, "spot", 3, spot52([
     SP9("PD_BERLIN_DIVIDED", "Paul", "the Berlin Conference", "Paul says every African border was drawn at Berlin.", "Berlin set the rules for claiming land. Borders were drawn after."),
     SP9("PD_BERLIN_AFRICANS", "Queen", "who attended", "Queen says African chiefs attended and voted.", "No African leaders were invited to Berlin."),
     SP9("PD_BERLIN_DIVIDED", "Ronald", "the aim of the conference", "Ronald says Berlin gave Africa its independence.", "Berlin set rules for European powers to claim African land."),
     SP9("PD_BERLIN_AFRICANS", "Sharon", "the host", "Sharon says the host was an African king.", "Germany hosted the conference under Bismarck."),
-    SP9("PD_BERLIN_DIVIDED", "Thomas", "effective occupation", "Thomas says a power could claim land just by writing its name.", "Effective occupation meant real control of the land.")
+    SP9("PD_BERLIN_DIVIDED", "Thomas", "effective occupation", "Thomas says a power could claim land just by writing its name.", "Effective occupation meant real control of the land."),
+    S14("Achola studies the Berlin Conference of 1884 to 1885. Which step has the mistake?", ["Step 1: She learns European powers met in Berlin.", "Step 2: She learns they agreed rules for claiming land in Africa.", "!Step 3: She writes that every African border was drawn at Berlin."], "Berlin set the rules. Most borders were drawn later by treaties.", "PD_BERLIN_DIVIDED"),
+    S14("Kioko studies who went to Berlin. Which step has the mistake?", ["Step 1: Kioko learns 14 countries sent people.", "Step 2: He learns they were European countries and the United States.", "!Step 3: He writes that African chiefs voted there."], "No African leaders were invited to Berlin.", "PD_BERLIN_AFRICANS")
   ], HINT)),
   fam30("pd.im.spot", `${PD6}PD_IMPLICATIONS`, "spot", 3, spot52([
     SP9("PD_ALL_GOOD", "Ursula", "colonial rule", "Ursula says colonial rule brought only benefits.", "It took land and independence, and some roads served colonial interests."),
     SP9("PD_BORDERS_FAIR", "Victor", "colonial borders", "Victor says borders kept every community together.", "Borders split some communities and joined others."),
     SP9("PD_ALL_GOOD", "Winnie", "railways", "Winnie says railways were built mainly to serve African farmers.", "Railways mainly carried raw materials to the ports for the colonial economy."),
     SP9("PD_BORDERS_FAIR", "Xolani", "a divided community", "Xolani says a border cannot split a people.", "Many peoples were split by colonial borders."),
-    SP9("PD_ALL_GOOD", "Yasmin", "colonial taxes", "Yasmin says taxes helped Africans become richer.", "Taxes in money pushed many people to work for wages or grow cash crops.")
+    SP9("PD_ALL_GOOD", "Yasmin", "colonial taxes", "Yasmin says taxes helped Africans become richer.", "Taxes in money pushed many people to work for wages or grow cash crops."),
+    S14("Wekesa studies colonial rule in Kenya. Which step has the mistake?", ["Step 1: Wekesa learns the railway was built.", "Step 2: He learns Africans lost land in the highlands.", "!Step 3: He writes that colonial rule brought only benefits."], "It also took land and independence.", "PD_ALL_GOOD"),
+    S14("Moraa studies the Kenya-Tanzania border. Which step has the mistake?", ["Step 1: Moraa learns the Maasai live on both sides.", "Step 2: She learns the border was drawn by colonial powers.", "!Step 3: She writes that colonial borders kept every community together."], "Borders split some communities, such as the Maasai.", "PD_BORDERS_FAIR")
   ], HINT)),
   fam30("ck.up.spot", `${CK3}CK_UPHOLD`, "spot", 3, spot52([
     SP9("CK_BRIBE_OK", "Zephania", "a small bribe", "Zephania says a small bribe does not hurt the Constitution.", "Even a small bribe breaks the rule of law and integrity."),
     SP9("CK_ONLY_LEADERS", "Agnes", "who must protect the Constitution", "Agnes says only leaders must protect it.", "Every citizen must protect the Constitution."),
     SP9("CK_BRIBE_OK", "Brian", "a police officer", "Brian says it is fine to give a bribe to avoid a fine.", "Giving a bribe breaks the law and the national values."),
     SP9("CK_ONLY_LEADERS", "Clara", "learners", "Clara says learners have no part in upholding the Constitution.", "Learners uphold it by respecting rights and obeying rules."),
-    SP9("CK_BRIBE_OK", "Dan", "a court order", "Dan says a court order may be ignored if it is inconvenient.", "Obeying the courts upholds the rule of law.")
+    SP9("CK_BRIBE_OK", "Dan", "a court order", "Dan says a court order may be ignored if it is inconvenient.", "Obeying the courts upholds the rule of law."),
+    S14("A driver is stopped by traffic police. Which step has the mistake?", ["Step 1: The driver has no licence.", "Step 2: He offers a small amount of money.", "!Step 3: Nduta says a small bribe does not hurt the Constitution."], "Any bribe breaks the rule of law and integrity.", "CK_BRIBE_OK"),
+    S14("Grade 7 learns who protects the Constitution. Which step has the mistake?", ["Step 1: They learn leaders take an oath to protect it.", "Step 2: They learn citizens obey the law.", "!Step 3: Njoroge writes that only leaders must protect it."], "Every citizen must protect the Constitution.", "CK_ONLY_LEADERS")
   ], HINT)),
   fam30("hr.eq.spot", `${HR5}HR_EQUITY`, "spot", 3, spot52([
     SP9("HR_EQUAL_EQUITY", "Elijah", "equity", "Elijah says equity means everyone gets exactly the same.", "Equity means everyone gets what is fair for their need."),
     SP9("HR_EARNED", "Fiona", "human rights", "Fiona says rights are earned by good behaviour.", "Human rights belong to everyone and cannot be earned or taken away."),
     SP9("HR_EQUAL_EQUITY", "Gabriel", "a learner who cannot see the board", "Gabriel says she should sit at the back like everyone else.", "Equity gives her a seat near the front."),
     SP9("HR_EARNED", "Hope", "a child who steals", "Hope says such a child loses all rights.", "Human rights cannot be taken away."),
-    SP9("HR_EARNED", "Ivy", "who has rights", "Ivy says only adults have human rights.", "Human rights belong to every person, including children.")
+    SP9("HR_EARNED", "Ivy", "who has rights", "Ivy says only adults have human rights.", "Human rights belong to every person, including children."),
+    S14("A learner who uses a wheelchair joins the class. Which step has the mistake?", ["Step 1: The school builds a ramp.", "Step 2: Other learners use the stairs.", "!Step 3: Kendi says this is unfair because equity means everyone gets the same."], "Equity means each gets what is fair for their need.", "HR_EQUAL_EQUITY"),
+    S14("Biko learns about human rights. Which step has the mistake?", ["Step 1: Biko learns every person has rights.", "Step 2: He learns rights belong to people because they are human.", "!Step 3: He writes that only well-behaved people earn rights."], "Human rights belong to everyone. They cannot be earned.", "HR_EARNED")
   ], HINT)),
   fam30("cz.gl.spot", `${CZ5}CZ_GLOBAL`, "spot", 3, spot52([
     SP9("CZ_GLOBAL_ALL_GOOD", "Joseph", "globalisation", "Joseph says globalisation has only good effects.", "It can also harm local culture and firms."),
     SP9("CZ_GLOBAL_ONLINE", "Karen", "what globalisation is", "Karen says globalisation means only the internet.", "It includes trade, travel, money and the internet."),
     SP9("CZ_GLOBAL_ALL_GOOD", "Lawrence", "cheap imports", "Lawrence says cheap imports never hurt local weavers.", "Cheap imports can make local firms lose customers."),
     SP9("CZ_GLOBAL_ONLINE", "Maria", "the links between countries", "Maria says trade and travel are not part of globalisation.", "Trade, travel and money also link countries."),
-    SP9("CZ_GLOBAL_ALL_GOOD", "Noah", "the spread of disease", "Noah says globalisation can never spread disease.", "Quick travel can spread disease across the world.")
+    SP9("CZ_GLOBAL_ALL_GOOD", "Noah", "the spread of disease", "Noah says globalisation can never spread disease.", "Quick travel can spread disease across the world."),
+    S14("Shiru studies globalisation. Which step has the mistake?", ["Step 1: Shiru sees Kenyan tea sold in many countries.", "Step 2: She sees imported clothes sold cheaply at the market.", "!Step 3: She writes that globalisation has only good effects."], "Cheap imports can hurt local tailors and weavers.", "CZ_GLOBAL_ALL_GOOD"),
+    S14("Lekishon studies globalisation. Which step has the mistake?", ["Step 1: Lekishon sees flowers from Naivasha flown to Europe.", "Step 2: He sees tourists from many countries.", "!Step 3: He writes that globalisation means only the internet."], "Globalisation includes trade, travel and money too.", "CZ_GLOBAL_ONLINE")
   ], HINT))
 ];
 
@@ -139611,7 +139938,7 @@ var FAMILIES200 = [
 
 // src/ai-tutor/content/families/socialstudies_g8_d.js
 var M35 = (...s) => s.map((x4) => `M_G8_${x4}`);
-var STEP17 = "Which step is wrong?";
+var STEP18 = "Which step is wrong?";
 var FAMILIES201 = [
   ...T28(
     "cc",
@@ -139633,11 +139960,11 @@ var FAMILIES201 = [
       ["Rain in Machakos no longer comes when farmers expect it. Which response helps them most?", "Plant drought-resistant crops", "Do nothing, it does not affect them|2", "Cut the hillside trees|1", "Hope it is one bad day|0"]
     ],
     [
-      ["Kibet explains climate change. " + STEP17, "Weather is the condition of the air on a day.", "Climate is the usual weather over many years.", "So one very hot day means the climate has changed.", "Climate change is a long-term change, not one day.", 0],
-      ["Achieng explains causes. " + STEP17, "Burning fuels adds gases to the air.", "Cutting forests also adds to it.", "Planting trees is another cause.", "Trees take in carbon dioxide and help reduce it.", 1],
-      ["Musa explains effects. " + STEP17, "Rivers dry up in long droughts.", "Floods are heavier in some places.", "Farmers are not affected.", "Crops fail and animals lose pasture.", 2],
-      ["Faith explains responses. " + STEP17, "Climate change is a big problem.", "Countries make plans to fight it.", "So individuals can do nothing.", "People can plant trees, save energy and harvest water.", 3],
-      ["Juma explains a county plan. " + STEP17, "The county gives drought-resistant seed.", "It warns farmers early of drought.", "It also clears the forest on the hills to farm more.", "Clearing forests adds to climate change; keep and plant trees.", 1]
+      ["Kibet explains climate change. " + STEP18, "Weather is the condition of the air on a day.", "Climate is the usual weather over many years.", "So one very hot day means the climate has changed.", "Climate change is a long-term change, not one day.", 0],
+      ["Achieng explains causes. " + STEP18, "Burning fuels adds gases to the air.", "Cutting forests also adds to it.", "Planting trees is another cause.", "Trees take in carbon dioxide and help reduce it.", 1],
+      ["Musa explains effects. " + STEP18, "Rivers dry up in long droughts.", "Floods are heavier in some places.", "Farmers are not affected.", "Crops fail and animals lose pasture.", 2],
+      ["Faith explains responses. " + STEP18, "Climate change is a big problem.", "Countries make plans to fight it.", "So individuals can do nothing.", "People can plant trees, save energy and harvest water.", 3],
+      ["Juma explains a county plan. " + STEP18, "The county gives drought-resistant seed.", "It warns farmers early of drought.", "It also clears the forest on the hills to farm more.", "Clearing forests adds to climate change; keep and plant trees.", 1]
     ],
     ["e", "d", "d"]
   ),
@@ -139661,11 +139988,11 @@ var FAMILIES201 = [
       ["A class wants to raise the issue of a broken school toilet that girls cannot use. Which order is right?", "Facts, office, calm, follow up", "Shout first, facts later|1", "Gossip, then forget it|0", "Tell a secret friend only|3"]
     ],
     [
-      ["Brian explains how he raised a rights issue. " + STEP17, "He found out the facts.", "He went to the head teacher.", "He shouted and threatened so she would listen.", "Speak clearly and calmly with the facts.", 1],
-      ["Wairimu explains reporting. " + STEP17, "A girl was married off at 14.", "Wairimu knew it was wrong.", "Wairimu told everyone in the village as gossip.", "Tell a teacher, the chief or the children's office.", 0],
-      ["Omar explains the last step. " + STEP17, "He reported the issue to the chief.", "The chief listened.", "After that he forgot about it.", "Follow up politely or go to another office.", 2],
-      ["Lilian explains choosing who to tell. " + STEP17, "A boy in her estate is not allowed to go to school.", "She wanted to help.", "She told a classmate who keeps secrets.", "Tell someone who can act: a teacher, the chief or 116.", 3],
-      ["Daudi explains the steps. " + STEP17, "Get the facts.", "Choose the right person or office.", "Once it is reported, the job is finished.", "Listen to the reply and follow up.", 2]
+      ["Brian explains how he raised a rights issue. " + STEP18, "He found out the facts.", "He went to the head teacher.", "He shouted and threatened so she would listen.", "Speak clearly and calmly with the facts.", 1],
+      ["Wairimu explains reporting. " + STEP18, "A girl was married off at 14.", "Wairimu knew it was wrong.", "Wairimu told everyone in the village as gossip.", "Tell a teacher, the chief or the children's office.", 0],
+      ["Omar explains the last step. " + STEP18, "He reported the issue to the chief.", "The chief listened.", "After that he forgot about it.", "Follow up politely or go to another office.", 2],
+      ["Lilian explains choosing who to tell. " + STEP18, "A boy in her estate is not allowed to go to school.", "She wanted to help.", "She told a classmate who keeps secrets.", "Tell someone who can act: a teacher, the chief or 116.", 3],
+      ["Daudi explains the steps. " + STEP18, "Get the facts.", "Choose the right person or office.", "Once it is reported, the job is finished.", "Listen to the reply and follow up.", 2]
     ]
   )
 ];
@@ -141306,7 +141633,7 @@ var FAMILIES203 = [
 
 // src/ai-tutor/content/families/socialstudies_g9_c.js
 var M38 = (...s) => s.map((x4) => `M_SS9_${x4}`);
-var STEP18 = "Which step is wrong?";
+var STEP19 = "Which step is wrong?";
 var FAMILIES204 = [
   ...T29(
     "sc",
@@ -141328,11 +141655,11 @@ var FAMILIES204 = [
       ["A county has one counsellor for 3,000 learners. Which solution fits?", "Peer mentors and visitors", "More textbooks|3", "Online rumours|2", "Parents choosing for all|1"]
     ],
     [
-      ["Achieng explains support systems. " + STEP18, "Schools, parents and mentors support career choices.", "They help learners find their strengths.", "These systems have no challenges at all.", "They face challenges such as too few counsellors.", 0],
-      ["Musa explains career choice. " + STEP18, "His mother wants him to be a lawyer.", "He loves agriculture.", "He must follow his mother's choice without talking.", "Talk openly with the parent and a counsellor.", 1],
-      ["Faith explains online advice. " + STEP18, "She watched a career video.", "It made big promises.", "She believed every claim in it.", "Check claims with a counsellor or official source.", 2],
-      ["Juma pairs a challenge with a solution. " + STEP18, "The challenge is too few counsellors.", "Learners cannot get advice in time.", "The solution is to buy more textbooks.", "Train peer mentors and invite visiting counsellors.", 3],
-      ["Neema explains challenges. " + STEP18, "Mentorship can be costly.", "Some schools lack money.", "Money is the only challenge.", "Family pressure and misinformation are challenges too.", 4]
+      ["Achieng explains support systems. " + STEP19, "Schools, parents and mentors support career choices.", "They help learners find their strengths.", "These systems have no challenges at all.", "They face challenges such as too few counsellors.", 0],
+      ["Musa explains career choice. " + STEP19, "His mother wants him to be a lawyer.", "He loves agriculture.", "He must follow his mother's choice without talking.", "Talk openly with the parent and a counsellor.", 1],
+      ["Faith explains online advice. " + STEP19, "She watched a career video.", "It made big promises.", "She believed every claim in it.", "Check claims with a counsellor or official source.", 2],
+      ["Juma pairs a challenge with a solution. " + STEP19, "The challenge is too few counsellors.", "Learners cannot get advice in time.", "The solution is to buy more textbooks.", "Train peer mentors and invite visiting counsellors.", 3],
+      ["Neema explains challenges. " + STEP19, "Mentorship can be costly.", "Some schools lack money.", "Money is the only challenge.", "Family pressure and misinformation are challenges too.", 4]
     ],
     ["b", "c", "b"]
   ),
@@ -141356,11 +141683,11 @@ var FAMILIES204 = [
       ["Japan has many older people and few children. What does its government need to plan most?", "Pensions and care for the aged", "Many more primary schools|2", "Nothing for older people|1", "A pyramid with youngest on top|0"]
     ],
     [
-      ["Otieno reads a pyramid. " + STEP18, "Males are on one side.", "Females are on the other.", "The youngest group is at the top.", "The youngest group is at the base.", 0],
-      ["Mercy explains dependants. " + STEP18, "Dependants rely on working adults.", "Children are dependants.", "Older people are not dependants.", "Children and older people are both dependants.", 1],
-      ["Kamau explains resource planning. " + STEP18, "Kenya has a young population.", "Young people need schools and health care.", "So Kenya needs the same services as an older country.", "A young and an old population need different services.", 2],
-      ["Esther draws a pyramid. " + STEP18, "She drew the age groups up the middle.", "She put males left and females right.", "She drew the bars about the same length without a scale.", "Use a scale so bar lengths match the numbers.", 3],
-      ["Brian compares two pyramids. " + STEP18, "A wide base means many children.", "Kenya has a wide base.", "So Kenya mainly needs more homes for the aged.", "Many children means more schools and child health care.", 2]
+      ["Otieno reads a pyramid. " + STEP19, "Males are on one side.", "Females are on the other.", "The youngest group is at the top.", "The youngest group is at the base.", 0],
+      ["Mercy explains dependants. " + STEP19, "Dependants rely on working adults.", "Children are dependants.", "Older people are not dependants.", "Children and older people are both dependants.", 1],
+      ["Kamau explains resource planning. " + STEP19, "Kenya has a young population.", "Young people need schools and health care.", "So Kenya needs the same services as an older country.", "A young and an old population need different services.", 2],
+      ["Esther draws a pyramid. " + STEP19, "She drew the age groups up the middle.", "She put males left and females right.", "She drew the bars about the same length without a scale.", "Use a scale so bar lengths match the numbers.", 3],
+      ["Brian compares two pyramids. " + STEP19, "A wide base means many children.", "Kenya has a wide base.", "So Kenya mainly needs more homes for the aged.", "Many children means more schools and child health care.", 2]
     ],
     ["c", "d", "d"]
   ),
@@ -141384,11 +141711,11 @@ var FAMILIES204 = [
       ["Boda boda riders quarrel at a stage. Which step should the chairman take first?", "Listen to both sides", "Shout to show who is boss|2", "Pretend there is no quarrel|0", "Agree with the loudest|1"]
     ],
     [
-      ["Hassan explains managing anger. " + STEP18, "He felt angry when teased.", "He knew anger is a normal feeling.", "He decided managing it means pretending he is not angry.", "Notice the anger and calm down before acting.", 0],
-      ["Grace explains empathy. " + STEP18, "Her neighbour was upset about noise.", "Grace listened to her.", "To show empathy, Grace had to agree with everything.", "Empathy is understanding how she feels, not agreeing.", 1],
-      ["Peter explains a quarrel. " + STEP18, "A man insulted him at the market.", "Peter felt hot with anger.", "He shouted back at once to show strength.", "Pause, stay calm and answer respectfully or later.", 2],
-      ["Zawadi explains emotional intelligence. " + STEP18, "It includes knowing your feelings.", "It includes managing them.", "It does not include other people's feelings.", "Empathy and social skills are part of it.", 3],
-      ["Daniel explains a community meeting. " + STEP18, "People disagreed about a road.", "He listened to each side.", "When someone mocked him, he hit back with an angry reply.", "Pause and answer calmly; quick anger makes it worse.", 2]
+      ["Hassan explains managing anger. " + STEP19, "He felt angry when teased.", "He knew anger is a normal feeling.", "He decided managing it means pretending he is not angry.", "Notice the anger and calm down before acting.", 0],
+      ["Grace explains empathy. " + STEP19, "Her neighbour was upset about noise.", "Grace listened to her.", "To show empathy, Grace had to agree with everything.", "Empathy is understanding how she feels, not agreeing.", 1],
+      ["Peter explains a quarrel. " + STEP19, "A man insulted him at the market.", "Peter felt hot with anger.", "He shouted back at once to show strength.", "Pause, stay calm and answer respectfully or later.", 2],
+      ["Zawadi explains emotional intelligence. " + STEP19, "It includes knowing your feelings.", "It includes managing them.", "It does not include other people's feelings.", "Empathy and social skills are part of it.", 3],
+      ["Daniel explains a community meeting. " + STEP19, "People disagreed about a road.", "He listened to each side.", "When someone mocked him, he hit back with an angry reply.", "Pause and answer calmly; quick anger makes it worse.", 2]
     ],
     ["c", "d", "c"]
   ),
@@ -141412,11 +141739,11 @@ var FAMILIES204 = [
       ["The Rift Valley is where plates are slowly pulling apart. How long has it taken to form?", "Millions of years", "A few weeks|1", "It has always been there|0", "No one can tell, there is no evidence|2"]
     ],
     [
-      ["Kiprono explains continental drift. " + STEP18, "Alfred Wegener studied the continents.", "He said they were once one land mass.", "He said the continents have always been where they are now.", "He said they were once joined and slowly moved apart.", 0],
-      ["Nyambura explains plate movement. " + STEP18, "The crust is broken into plates.", "The plates move on the mantle.", "They move many kilometres each year.", "They move only a few centimetres a year.", 1],
-      ["Ali explains the evidence. " + STEP18, "Wegener had a theory.", "He needed evidence.", "But there is no evidence for continental drift.", "Fitting coasts and matching fossils are evidence.", 2],
-      ["Rose explains plates. " + STEP18, "The crust is made of plates.", "The African Plate is one of them.", "Each country sits on its own plate.", "One plate carries many countries and oceans.", 3],
-      ["Barasa explains the Rift Valley. " + STEP18, "Plates can pull apart.", "The land between them sinks.", "This happened in one year, very fast.", "It took millions of years; plates move slowly.", 1]
+      ["Kiprono explains continental drift. " + STEP19, "Alfred Wegener studied the continents.", "He said they were once one land mass.", "He said the continents have always been where they are now.", "He said they were once joined and slowly moved apart.", 0],
+      ["Nyambura explains plate movement. " + STEP19, "The crust is broken into plates.", "The plates move on the mantle.", "They move many kilometres each year.", "They move only a few centimetres a year.", 1],
+      ["Ali explains the evidence. " + STEP19, "Wegener had a theory.", "He needed evidence.", "But there is no evidence for continental drift.", "Fitting coasts and matching fossils are evidence.", 2],
+      ["Rose explains plates. " + STEP19, "The crust is made of plates.", "The African Plate is one of them.", "Each country sits on its own plate.", "One plate carries many countries and oceans.", 3],
+      ["Barasa explains the Rift Valley. " + STEP19, "Plates can pull apart.", "The land between them sinks.", "This happened in one year, very fast.", "It took millions of years; plates move slowly.", 1]
     ]
   ),
   ...T29(
@@ -141439,11 +141766,11 @@ var FAMILIES204 = [
       ["A dam on the Tana loses water in a drought. Which plan helps?", "Protect the catchment", "Build on a flat plain|0", "Choose a seasonal river|1", "Just raise the wall|2"]
     ],
     [
-      ["Kendi explains the Tana projects. " + STEP18, "The Tana is a permanent river.", "It has steep falls and gorges.", "The best dam site is a wide flat plain.", "A deep gorge with hard rock is the best site.", 0],
-      ["Ouma explains the river. " + STEP18, "Big dams need a lot of water.", "The water must flow all year.", "So any seasonal river would do.", "It needs a permanent river with water all year.", 1],
-      ["Halima explains silting. " + STEP18, "Soil washes into the river.", "It settles behind the dam.", "The fix is to build a higher wall.", "Plant trees and stop soil erosion in the catchment.", 2],
-      ["Wafula explains displacement. " + STEP18, "A dam floods land behind it.", "Families living there must move.", "They can just be moved with no plan.", "Consult them, compensate fairly and resettle them well.", 3],
-      ["Joyce explains the conditions. " + STEP18, "Hard rock makes strong foundations.", "Few people lived at the sites.", "A flat plain is better than a gorge for holding water.", "A gorge holds deep water behind a short wall.", 0]
+      ["Kendi explains the Tana projects. " + STEP19, "The Tana is a permanent river.", "It has steep falls and gorges.", "The best dam site is a wide flat plain.", "A deep gorge with hard rock is the best site.", 0],
+      ["Ouma explains the river. " + STEP19, "Big dams need a lot of water.", "The water must flow all year.", "So any seasonal river would do.", "It needs a permanent river with water all year.", 1],
+      ["Halima explains silting. " + STEP19, "Soil washes into the river.", "It settles behind the dam.", "The fix is to build a higher wall.", "Plant trees and stop soil erosion in the catchment.", 2],
+      ["Wafula explains displacement. " + STEP19, "A dam floods land behind it.", "Families living there must move.", "They can just be moved with no plan.", "Consult them, compensate fairly and resettle them well.", 3],
+      ["Joyce explains the conditions. " + STEP19, "Hard rock makes strong foundations.", "Few people lived at the sites.", "A flat plain is better than a gorge for holding water.", "A gorge holds deep water behind a short wall.", 0]
     ],
     ["b", "e", "e"]
   ),
@@ -141467,11 +141794,11 @@ var FAMILIES204 = [
       ["A county plans a culture week for its many communities. Which plan helps most?", "Festivals and food sharing", "Jokes about each community|0", "No contact at all|3", "Hateful posts online|2"]
     ],
     [
-      ["Achieng explains stereotypes. " + STEP18, "People come from many cultures.", "Some judge others quickly.", "Stereotypes help us understand other cultures.", "Stereotypes spread wrong ideas and disrespect.", 0],
-      ["Kimani explains languages. " + STEP18, "Kenya has many languages.", "The world has many more.", "Learning another language does not help cultural relationships.", "It helps people understand and respect each other.", 1],
-      ["Mueni explains the media. " + STEP18, "Media share news and culture.", "They reach many people.", "So all media spread healthy relationships.", "Media can also spread stereotypes or hate.", 2],
-      ["Baraka explains exchange. " + STEP18, "Exchange programmes send learners abroad.", "Sport brings teams together.", "Cultural exchange does not build relationships.", "People meet, share and learn to respect each other.", 3],
-      ["Lilian explains tolerance. " + STEP18, "Respect builds good relationships.", "Tolerance helps people live together.", "Mocking other accents is harmless fun that builds friendships.", "Mockery is a stereotype; it spreads disrespect.", 0]
+      ["Achieng explains stereotypes. " + STEP19, "People come from many cultures.", "Some judge others quickly.", "Stereotypes help us understand other cultures.", "Stereotypes spread wrong ideas and disrespect.", 0],
+      ["Kimani explains languages. " + STEP19, "Kenya has many languages.", "The world has many more.", "Learning another language does not help cultural relationships.", "It helps people understand and respect each other.", 1],
+      ["Mueni explains the media. " + STEP19, "Media share news and culture.", "They reach many people.", "So all media spread healthy relationships.", "Media can also spread stereotypes or hate.", 2],
+      ["Baraka explains exchange. " + STEP19, "Exchange programmes send learners abroad.", "Sport brings teams together.", "Cultural exchange does not build relationships.", "People meet, share and learn to respect each other.", 3],
+      ["Lilian explains tolerance. " + STEP19, "Respect builds good relationships.", "Tolerance helps people live together.", "Mocking other accents is harmless fun that builds friendships.", "Mockery is a stereotype; it spreads disrespect.", 0]
     ]
   )
 ];
@@ -157188,6 +157515,7 @@ var FAMILIES218 = [
       const p = person();
       return {
         question: `${p.name} writes ${commas2(t[0])} + ${commas2(t[1])} + ${commas2(t[2])} as one number. Which step has the first mistake?`,
+        opening: `The parts are ${commas2(t[0])}, ${commas2(t[1])} and ${commas2(t[2])}.`,
         working: [
           { text: `Step 1: Put the total values in order, largest place first: ${commas2(t[0])}, then ${commas2(t[1])}, then ${commas2(t[2])}.`, ok: true },
           { text: `Step 2: Write only the non-zero digits side by side: ${a}, ${b}, ${c8}.`, ok: false },
@@ -157255,6 +157583,7 @@ var FAMILIES218 = [
       const p = person();
       return {
         question: `${p.name} writes ${commas2(n)} in words. Which step has the first mistake?`,
+        opening: `The number is ${commas2(n)}.`,
         working: [{ text: `Step 1: Split the number into groups: ${th2} | ${r}.`, ok: true }, { text: `Step 2: Read the first group as ${words3(th2 / 10)} thousand.`, ok: false }, { text: `Step 3: Join it to the last group: ${bad}.`, ok: true }],
         fix: `The first group is ${th2}, so it is ${words3(th2)} thousand. The correct words are: ${right}.`,
         mis: "M_WORDS_OMITS_THOUSAND_GROUP",
@@ -157445,7 +157774,8 @@ var FAMILIES218 = [
       const wrongList2 = k === 0 ? list : [s[0], s[1], s[3], s[2]];
       const p = person();
       return {
-        question: `${p.name} arranges these numbers in increasing order: ${shuffle15(s).map(commas2).join("; ")}. Which step of ${p.her} working has the mistake?`,
+        question: `${p.name} arranges these numbers in increasing order: ${shuffle15(s).map(commas2).join("; ")}. Which step of ${p.her} working has the first mistake?`,
+        opening: `There are four numbers to put in order, from the smallest to the largest.`,
         working: [{ text: `Step 1: The four numbers share their first two digits, so look at the places after them.`, ok: true }, { text: `Step 2: Sort by the ones digit: ${[...s].sort((x4, y) => x4 % 10 - y % 10).map(commas2).join("; ")}`, ok: false }, { text: `Step 3: So the order is ${[...s].sort((x4, y) => x4 % 10 - y % 10).map(commas2).join("; ")}`, ok: true }],
         fix: `When the leading digits match, compare the next place, not the ones. The correct order is ${s.map(commas2).join("; ")}.`,
         mis: "M_ORDER_LAST_DIGIT",
@@ -157568,6 +157898,7 @@ var FAMILIES218 = [
       const th2 = randInt(10, 98) * 1e3, n = th2 + randInt(5, 9) * 100 + randInt(10, 90), p = person();
       return {
         question: `${p.name} rounds ${commas2(n)} to the nearest thousand. Which step has the first mistake?`,
+        opening: `The number is ${commas2(n)}.`,
         working: [{ text: `Step 1: The thousands digit is ${Math.floor(n / 1e3) % 10}, so the number lies between ${commas2(th2)} and ${commas2(th2 + 1e3)}.`, ok: true }, { text: `Step 2: The hundreds digit is ${Math.floor(n / 100) % 10}, which is 5 or more, so round down.`, ok: false }, { text: `Step 3: ${commas2(n)} rounds to ${commas2(th2)}.`, ok: true }],
         fix: `A hundreds digit of 5 or more rounds up. ${commas2(n)} rounds to ${commas2(th2 + 1e3)}.`,
         mis: "M_ROUND_FIVE_DOWN",
@@ -157806,6 +158137,7 @@ var FAMILIES218 = [
       const c8 = f(a).filter((x4) => b % x4 === 0), wrong = c8.filter((x4) => x4 !== 1);
       return {
         question: `${p.name} finds the common factors of ${a} and ${b}. Which step has the first mistake?`,
+        opening: `The numbers are ${a} and ${b}.`,
         working: [{ text: `Step 1: Factors of ${a}: ${f(a).join(", ")}.`, ok: true }, { text: `Step 2: Factors of ${b}: ${f(b).join(", ")}.`, ok: true }, { text: `Step 3: Common factors: ${wrong.join(", ")}.`, ok: false }],
         fix: `1 is a factor of every number, so it is a common factor too. The common factors are ${c8.join(", ")}.`,
         mis: "M_FACTORS_MISS_1_AND_SELF",
@@ -157973,6 +158305,7 @@ var FAMILIES218 = [
       const [a, b] = pick([[2, 6], [3, 9], [4, 12], [5, 10]]), p = person();
       return {
         question: `${p.name} checks whether ${b} is a common multiple of ${a} and ${b}. Which step has the first mistake?`,
+        opening: `A common multiple of ${a} and ${b} is a multiple of both numbers.`,
         working: [{ text: `Step 1: ${a} \xD7 ${b / a} = ${b}, so ${b} is a multiple of ${a}.`, ok: true }, { text: `Step 2: Multiples of ${b} start at ${2 * b}, because ${b} is the number itself.`, ok: false }, { text: `Step 3: So ${b} is not a common multiple of ${a} and ${b}.`, ok: true }],
         fix: `A number is a multiple of itself: ${b} \xD7 1 = ${b}. So ${b} is a common multiple of ${a} and ${b}.`,
         mis: "M_MULT_EXCLUDES_SELF",
@@ -158232,6 +158565,7 @@ var FAMILIES219 = [
       const wrong = a + Number(`${b}000`.slice(0, 6));
       return {
         question: `${p.name} adds ${commas2(a)} and ${commas2(b)}. Which step has the first mistake?`,
+        opening: `The numbers are ${commas2(a)} and ${commas2(b)}.`,
         working: [{ text: `Step 1: Write ${commas2(a)} first.`, ok: true }, { text: `Step 2: Write ${commas2(b)} under it, starting from the left edge, then add each column.`, ok: false }, { text: `Step 3: The sum is ${commas2(wrong)}.`, ok: true }],
         fix: `Numbers must be lined up from the ones on the right. The correct sum is ${commas2(a + b)}.`,
         mis: "M_LEFT_ALIGN",
@@ -158297,6 +158631,7 @@ var FAMILIES219 = [
       const p = person(), t = a + b;
       return {
         question: `${p.name} works out ${commas2(a)} + ${commas2(b)}. Which step has the first mistake?`,
+        opening: `The calculation is ${commas2(a)} + ${commas2(b)}.`,
         working: [{ text: `Step 1: Write the numbers with ones under ones.`, ok: true }, { text: `Step 2: Add each column and write the ones digit. Do not add the carried 1s.`, ok: false }, { text: `Step 3: The sum is ${commas2(addDropCarry2(a, b))}.`, ok: true }],
         fix: `The carried 1 must be added into the next column. The correct sum is ${commas2(t)}.`,
         mis: "M_DROP_CARRY",
@@ -158409,6 +158744,7 @@ var FAMILIES219 = [
       const a = randInt(3, 8) * 1e3 + randInt(1, 8) * 100 + randInt(5, 9) * 10 + randInt(0, 9), b = randInt(2, 8) * 1e3 + randInt(1, 9) * 100 + randInt(5, 9) * 10, p = person();
       return {
         question: `${p.name} estimates ${commas2(a)} + ${commas2(b)} to the nearest hundred. Which step has the first mistake?`,
+        opening: `Round each number to the nearest hundred, then add.`,
         working: [{ text: `Step 1: ${commas2(a)} has tens digit ${Math.floor(a / 10) % 10}, so it rounds up to ${commas2(rnd3(a, 100))}.`, ok: true }, { text: `Step 2: ${commas2(b)} has tens digit ${Math.floor(b / 10) % 10}, so it rounds down to ${commas2(fl3(b, 100))}.`, ok: false }, { text: `Step 3: Estimate: ${commas2(rnd3(a, 100))} + ${commas2(fl3(b, 100))} = ${commas2(rnd3(a, 100) + fl3(b, 100))}.`, ok: true }],
         fix: `A tens digit of 5 or more rounds up, so ${commas2(b)} rounds to ${commas2(rnd3(b, 100))}. The estimate is ${commas2(rnd3(a, 100) + rnd3(b, 100))}.`,
         mis: "M_ROUND_BY_TRUNCATING",
@@ -158463,6 +158799,7 @@ var FAMILIES219 = [
       const a = randInt(20, 80) * 1e3 + randInt(6, 9) * 100 + randInt(1, 9) * 10, b = randInt(10, 60) * 1e3 + randInt(1, 4) * 100 + randInt(1, 9) * 10 + randInt(5, 9), p = person();
       return {
         question: `${p.name} rounds each addend of ${commas2(a)} + ${commas2(b)} to the nearest thousand. Which step has the first mistake?`,
+        opening: `Round each number to the nearest thousand, then add.`,
         working: [{ text: `Step 1: ${commas2(a)}: the hundreds digit is ${Math.floor(a / 100) % 10}, so it rounds to ${commas2(rnd3(a, 1e3))}.`, ok: true }, { text: `Step 2: ${commas2(b)}: the ones digit is ${b % 10}, so it rounds up to ${commas2(fl3(b, 1e3) + 1e3)}.`, ok: false }, { text: `Step 3: Estimate ${commas2(rnd3(a, 1e3))} + ${commas2(fl3(b, 1e3) + 1e3)} = ${commas2(rnd3(a, 1e3) + fl3(b, 1e3) + 1e3)}.`, ok: true }],
         fix: `The hundreds digit decides, not the ones digit. ${commas2(b)} rounds to ${commas2(rnd3(b, 1e3))}, so the estimate is ${commas2(rnd3(a, 1e3) + rnd3(b, 1e3))}.`,
         mis: "M_DECIDE_BY_LAST_DIGIT",
@@ -158629,6 +158966,7 @@ var FAMILIES219 = [
       const good = [s, s + st4, s + 2 * st4, s + 3 * st4], bad = [s, s + st4, s + 2 * st4 + 5e3, s + 3 * st4 + 5e3];
       return {
         question: `${p.name} writes a pattern that starts at ${commas2(s)} and adds ${commas2(st4)} each time. Which step has the first mistake?`,
+        opening: `The pattern starts at ${commas2(s)} and goes up by ${commas2(st4)} each time.`,
         working: [{ text: `Step 1: First term ${commas2(s)}.`, ok: true }, { text: `Step 2: Second term ${commas2(good[1])}. Third term ${commas2(bad[2])}.`, ok: false }, { text: `Step 3: Fourth term ${commas2(bad[3])}.`, ok: true }],
         fix: `Each step must add exactly ${commas2(st4)}. The third term should be ${commas2(good[2])} and the fourth ${commas2(good[3])}.`,
         mis: "M_PATTERN_RULE_DRIFT",
@@ -158688,6 +159026,7 @@ var FAMILIES219 = [
       if (bad === a - b) return null;
       return {
         question: `${p.name} subtracts ${commas2(b)} from ${commas2(a)}. Which step has the first mistake?`,
+        opening: `The calculation is ${commas2(a)} \u2212 ${commas2(b)}.`,
         working: [{ text: "Step 1: Write the numbers with ones under ones.", ok: true }, { text: "Step 2: Where the bottom digit is 0, write 0 in the answer, because 0 takes everything away.", ok: false }, { text: `Step 3: Difference ${commas2(bad)}.`, ok: true }],
         fix: `Taking 0 away leaves the top digit unchanged. The difference is ${commas2(a - b)}.`,
         mis: "M_DIGIT_MINUS_ZERO_IS_ZERO",
@@ -158747,6 +159086,7 @@ var FAMILIES219 = [
       const p = person();
       return {
         question: `${p.name} works out ${commas2(a)} \u2212 ${commas2(b)}. Which step has the first mistake?`,
+        opening: `The calculation is ${commas2(a)} \u2212 ${commas2(b)}.`,
         working: [{ text: "Step 1: Write the numbers with ones under ones.", ok: true }, { text: "Step 2: In each column, take the smaller digit from the larger one.", ok: false }, { text: `Step 3: The difference is ${commas2(subSmaller2(a, b))}.`, ok: true }],
         fix: `When the top digit is smaller you must regroup, taking 1 from the next column. The difference is ${commas2(a - b)}.`,
         mis: "M_SMALLER_FROM_LARGER",
@@ -158821,6 +159161,7 @@ var FAMILIES219 = [
       if (ten.some((v) => v < 0 || v > 9)) return null;
       return {
         question: `${p.name} works out ${commas2(a)} \u2212 ${commas2(b)}. Which step has the first mistake?`,
+        opening: `The calculation is ${commas2(a)} \u2212 ${commas2(b)}.`,
         working: [{ text: `Step 1: The first digit ${lead} is reduced by 1.`, ok: true }, { text: "Step 2: Every zero becomes 10, and each is worked as 10 minus the digit below it.", ok: false }, { text: `Step 3: The difference is ${commas2(num3(ten))}.`, ok: true }],
         fix: `Each middle zero becomes 9, and only the ones column becomes 10. The difference is ${commas2(a - b)}.`,
         mis: "M_ZEROS_ALL_BECOME_TEN",
@@ -159036,6 +159377,7 @@ var FAMILIES219 = [
       const a = randInt(40, 90) * 1e3, b = randInt(10, 30) * 1e3, c8 = randInt(5, 25) * 1e3, p = person();
       return {
         question: `${p.name} works out ${commas2(a)} \u2212 ${commas2(b)} + ${commas2(c8)}. Which step has the first mistake?`,
+        opening: `The calculation is ${commas2(a)} \u2212 ${commas2(b)} + ${commas2(c8)}.`,
         working: [{ text: `Step 1: Add ${commas2(b)} and ${commas2(c8)} first to get ${commas2(b + c8)}.`, ok: false }, { text: `Step 2: Take ${commas2(b + c8)} from ${commas2(a)} to get ${commas2(a - b - c8)}.`, ok: true }, { text: `Step 3: The answer is ${commas2(a - b - c8)}.`, ok: true }],
         fix: `Work from left to right: ${commas2(a)} \u2212 ${commas2(b)} = ${commas2(a - b)}, then add ${commas2(c8)} to get ${commas2(a - b + c8)}.`,
         mis: "M_ADD_BEFORE_SUBTRACT",
@@ -159203,6 +159545,7 @@ var FAMILIES219 = [
       const good = [0, 1, 2, 3].map((i) => s - i * st4);
       return {
         question: `${p.name} writes a pattern that starts at ${commas2(s)} and subtracts ${commas2(st4)} each time. Which step has the first mistake?`,
+        opening: `The pattern starts at ${commas2(s)} and goes down by ${commas2(st4)} each time.`,
         working: [{ text: `Step 1: First term ${commas2(s)}, second term ${commas2(good[1])}.`, ok: true }, { text: `Step 2: Third term ${commas2(good[2] - st4)}, because the step grows each time.`, ok: false }, { text: `Step 3: Fourth term ${commas2(good[2] - 2 * st4)}.`, ok: true }],
         fix: `The step stays ${commas2(st4)} every time. The terms are ${good.map(commas2).join("; ")}.`,
         mis: "M_PATTERN_STEP_NOT_CONSTANT",
@@ -159306,6 +159649,7 @@ var FAMILIES220 = [
       if (n % 10 === 0 || carryFirst(n, m9) === t) return null;
       return {
         question: `${p.name} multiplies ${n} \xD7 ${m9}. Which step has the first mistake?`,
+        opening: `The calculation is ${n} \xD7 ${m9}.`,
         working: [{ text: `Step 1: Multiply the ones: ${n % 10} \xD7 ${m9} = ${n % 10 * m9}. Write ${n % 10 * m9 % 10} and carry ${Math.floor(n % 10 * m9 / 10)}.`, ok: true }, { text: `Step 2: Tens: add the carry to the tens digit first, then multiply by ${m9}.`, ok: false }, { text: `Step 3: The answer is ${commas2(carryFirst(n, m9))}.`, ok: true }],
         fix: `Multiply the digit by ${m9} first, then add the carry. The correct answer is ${commas2(t)}.`,
         mis: "M_ADD_CARRY_BEFORE_MULTIPLY",
@@ -159364,6 +159708,7 @@ var FAMILIES220 = [
       if (n % 10 === 0 || m9 % 10 === 0) return null;
       return {
         question: `${p.name} works out ${n} \xD7 ${m9}. Which step has the first mistake?`,
+        opening: `The calculation is ${n} \xD7 ${m9}.`,
         working: [{ text: `Step 1: ${n} \xD7 ${m9 % 10} = ${commas2(n * (m9 % 10))}.`, ok: true }, { text: `Step 2: For the tens digit, ${n} \xD7 ${Math.floor(m9 / 10)} = ${commas2(n * Math.floor(m9 / 10))}, written without a zero.`, ok: false }, { text: `Step 3: ${commas2(n * (m9 % 10))} + ${commas2(n * Math.floor(m9 / 10))} = ${commas2(noShift(n, m9))}.`, ok: true }],
         fix: `The tens row is ${n} \xD7 ${Math.floor(m9 / 10) * 10} = ${commas2(n * Math.floor(m9 / 10) * 10)}. The correct product is ${commas2(n * m9)}.`,
         mis: "M_NO_PLACEHOLDER_ZERO",
@@ -159471,6 +159816,7 @@ var FAMILIES220 = [
       const a = randInt(2, 8) * 100 + randInt(4, 9) * 10 + randInt(5, 9), b = randInt(1, 6) * 10 + randInt(5, 9), p = person();
       return {
         question: `${p.name} estimates ${a} \xD7 ${b} by rounding to the nearest ten. Which step has the first mistake?`,
+        opening: `Round each number to the nearest ten, then multiply.`,
         working: [{ text: `Step 1: ${a} rounds to ${rnd3(a, 10)}.`, ok: true }, { text: `Step 2: ${b} has ones digit ${b % 10}, so it rounds down to ${fl3(b, 10)}.`, ok: false }, { text: `Step 3: Estimate ${rnd3(a, 10)} \xD7 ${fl3(b, 10)} = ${commas2(rnd3(a, 10) * fl3(b, 10))}.`, ok: true }],
         fix: `A ones digit of 5 or more rounds up, so ${b} rounds to ${rnd3(b, 10)}. The estimate is ${commas2(rnd3(a, 10) * rnd3(b, 10))}.`,
         mis: "M_TRUNCATE_NOT_ROUND",
@@ -159643,6 +159989,7 @@ var FAMILIES220 = [
       const r = pick([2, 3]), s = pick([2, 3, 4]), g = [0, 1, 2, 3].map((i) => s * r ** i), p = person();
       return {
         question: `${p.name} writes a pattern that starts at ${s} with the rule multiply by ${r}. Which step has the first mistake?`,
+        opening: `The pattern starts at ${s}, and each number is the one before it times ${r}.`,
         working: [{ text: `Step 1: ${s} \xD7 ${r} = ${g[1]}.`, ok: true }, { text: `Step 2: Next, add ${g[1] - s} to ${g[1]} to get ${g[1] + g[1] - s}.`, ok: false }, { text: `Step 3: So the pattern is ${s}, ${g[1]}, ${2 * g[1] - s}.`, ok: true }],
         fix: `The rule is multiply by ${r} every time. The pattern is ${g.join(", ")}.`,
         mis: "M_RULE_CHANGES_MIDWAY",
@@ -159701,6 +160048,7 @@ var FAMILIES220 = [
       if (wrongQ === q || n > 999 || wrongQ < 10) return null;
       return {
         question: `${p.name} uses short division to work out ${n} \xF7 ${d}. Which step has the first mistake?`,
+        opening: `The calculation is ${n} \xF7 ${d}.`,
         working: [{ text: `Step 1: Divide each digit of ${n} by ${d} in turn.`, ok: true }, { text: "Step 2: When a digit does not divide exactly, drop the leftover and move to the next digit without carrying it.", ok: false }, { text: `Step 3: The quotient is ${wrongQ}.`, ok: true }],
         fix: `The leftover from one digit must be carried to the next. The correct quotient is ${q}.`,
         mis: "M_SHORT_DIV_NO_CARRY",
@@ -159756,6 +160104,7 @@ var FAMILIES220 = [
       if (n > 999) return null;
       return {
         question: `${p.name} works out ${n} \xF7 ${d} by long division. Which step has the first mistake?`,
+        opening: `The calculation is ${n} \xF7 ${d}.`,
         working: [{ text: `Step 1: ${d} \xD7 ${q - 1} = ${d * (q - 1)}, which is close to ${n}.`, ok: true }, { text: `Step 2: The remainder is ${d}, and that is allowed.`, ok: false }, { text: `Step 3: So ${n} \xF7 ${d} = ${q - 1} remainder ${d}.`, ok: true }],
         fix: `A remainder cannot equal the divisor. One more group of ${d} fits, so ${n} \xF7 ${d} = ${q}.`,
         mis: "M_TRIAL_DIGIT_TOO_SMALL",
@@ -160082,6 +160431,7 @@ var FAMILIES220 = [
       const c8 = randInt(2, 6), b = c8 * randInt(2, 6), a = randInt(10, 40), p = person();
       return {
         question: `${p.name} works out ${a} + ${b} \xF7 ${c8}. Which step has the first mistake?`,
+        opening: `The calculation is ${a} + ${b} \xF7 ${c8}.`,
         working: [{ text: `Step 1: Work from left to right.`, ok: false }, { text: `Step 2: ${a} + ${b} = ${a + b}.`, ok: true }, { text: `Step 3: ${a + b} \xF7 ${c8} = ${(a + b) / c8}.`, ok: true }],
         fix: `Division comes before addition. ${b} \xF7 ${c8} = ${b / c8}, then ${a} + ${b / c8} = ${a + b / c8}.`,
         mis: "M_LEFT_TO_RIGHT_ALL",
@@ -160273,6 +160623,7 @@ var FAMILIES221 = [
       const half = g % 2 === 0 ? 2 : 3;
       return {
         question: `${p.name} simplifies ${fr4(n, d)}. Which step has the first mistake?`,
+        opening: `The fraction is ${fr4(n, d)}.`,
         working: [{ text: `Step 1: ${n} and ${d} are both divisible by ${half}.`, ok: true }, { text: `Step 2: ${n} \xF7 ${half} = ${n / half} and ${d} \xF7 ${half} = ${d / half}.`, ok: true }, { text: `Step 3: The fraction is now in its simplest form: ${fr4(n / half, d / half)}.`, ok: false }],
         fix: `${n / half} and ${d / half} both still divide by ${g / half}. The simplest form is ${fr4(sn2, sd2)}.`,
         mis: "M_SIMPLIFY_STOPS_EARLY",
@@ -160409,6 +160760,7 @@ var FAMILIES221 = [
       const l = x4[1] * y[1], vx = x4[0] * y[1], vy = y[0] * x4[1];
       return {
         question: `${p.name} says ${fr4(...x4)} = ${fr4(...y)} because each is one part short of a whole. Which step has the first mistake?`,
+        opening: `The fractions are ${fr4(...x4)} and ${fr4(...y)}.`,
         working: [{ text: `Step 1: ${fr4(...x4)} is 1 part short of a whole, and so is ${fr4(...y)}.`, ok: true }, { text: "Step 2: The missing parts are the same size, so the fractions are equal.", ok: false }, { text: `Step 3: So ${fr4(...x4)} = ${fr4(...y)}.`, ok: true }],
         fix: `The missing parts are different sizes. In ${l}ths, ${fr4(vx, l)} < ${fr4(vy, l)}, so ${fr4(...x4)} < ${fr4(...y)}.`,
         mis: "M_COMPARE_GAP_THINKING",
@@ -160475,6 +160827,7 @@ var FAMILIES221 = [
       const set = [[5, 12], [2, 3], [3, 4]], p = person();
       return {
         question: `${p.name} arranges 2/3, 3/4 and 5/12 in increasing order. Which step has the first mistake?`,
+        opening: `The fractions are 2/3, 3/4 and 5/12.`,
         working: [{ text: "Step 1: Look at the numerators 2, 3 and 5.", ok: false }, { text: "Step 2: Put the smallest numerator first: 2/3, 3/4, 5/12.", ok: true }, { text: "Step 3: This is the increasing order.", ok: true }],
         fix: "Compare after renaming to the same denominator: 8/12, 9/12, 5/12. The increasing order is 5/12, 2/3, 3/4.",
         mis: "M_ORDER_BY_NUMERATOR",
@@ -160533,6 +160886,7 @@ var FAMILIES221 = [
       if (a + b >= d) return null;
       return {
         question: `${p.name} works out ${fr4(a, d)} + ${fr4(b, d)}. Which step has the first mistake?`,
+        opening: `The calculation is ${fr4(a, d)} + ${fr4(b, d)}.`,
         working: [{ text: `Step 1: The bottom numbers are the same: ${d} and ${d}.`, ok: true }, { text: `Step 2: Add the tops, ${a} + ${b} = ${a + b}, and add the bottoms, ${d} + ${d} = ${2 * d}.`, ok: false }, { text: `Step 3: The answer is ${fr4(a + b, 2 * d)}.`, ok: true }],
         fix: `The pieces stay the same size, so the bottom number stays ${d}. The answer is ${fr4(a + b, d)}.`,
         mis: "M_ADD_DENOMINATORS",
@@ -160646,6 +161000,7 @@ var FAMILIES221 = [
       if (n1 * k + n2 >= d2 || d2 - d1 === 0) return null;
       return {
         question: `${p.name} works out ${fr4(n1, d1)} + ${fr4(n2, d2)}. Which step has the first mistake?`,
+        opening: `The calculation is ${fr4(n1, d1)} + ${fr4(n2, d2)}.`,
         working: [{ text: `Step 1: Rename ${fr4(n1, d1)} to ${d2}ths by adding ${d2 - d1} to the top and bottom: ${fr4(n1 + d2 - d1, d2)}.`, ok: false }, { text: `Step 2: Add: ${fr4(n1 + d2 - d1, d2)} + ${fr4(n2, d2)} = ${fr4(n1 + d2 - d1 + n2, d2)}.`, ok: true }, { text: `Step 3: The sum is ${fr4(n1 + d2 - d1 + n2, d2)}.`, ok: true }],
         fix: `Renaming means multiplying the top and bottom by ${k}: ${fr4(n1, d1)} = ${fr4(n1 * k, d2)}. The sum is ${fr4(n1 * k + n2, d2)}.`,
         mis: "M_RENAME_ADDITIVE",
@@ -160701,6 +161056,7 @@ var FAMILIES221 = [
       const [d1, d2] = pick([[2, 4], [3, 6], [4, 8], [2, 6], [3, 12], [4, 12]]), n1 = randInt(1, d1 - 1), k = d2 / d1, n2 = randInt(1, n1 * k - 1), p = person();
       return {
         question: `${p.name} works out ${fr4(n1, d1)} \u2212 ${fr4(n2, d2)}. Which step has the first mistake?`,
+        opening: `The calculation is ${fr4(n1, d1)} \u2212 ${fr4(n2, d2)}.`,
         working: [{ text: `Step 1: Rename only the bottom number of ${fr4(n1, d1)} to ${d2}, keeping the top: ${fr4(n1, d2)}.`, ok: false }, { text: `Step 2: Subtract: ${fr4(n1, d2)} \u2212 ${fr4(n2, d2)} = ${fr4(Math.abs(n1 - n2), d2)}.`, ok: true }, { text: `Step 3: The answer is ${fr4(Math.abs(n1 - n2), d2)}.`, ok: true }],
         fix: `Renaming changes the top as well: ${fr4(n1, d1)} = ${fr4(n1 * k, d2)}. The answer is ${fr4(n1 * k - n2, d2)}.`,
         mis: "M_RENAME_SUB_DENOMINATOR_ONLY",
@@ -160877,6 +161233,7 @@ var FAMILIES221 = [
       if (!(a > b)) return null;
       return {
         question: `${p.name} says ${b} is greater than ${a}. Which step has the first mistake?`,
+        opening: `The two numbers are ${b} and ${a}.`,
         working: [{ text: `Step 1: ${b} has three digits after the point and ${a} has one.`, ok: true }, { text: `Step 2: More digits after the point means a larger number.`, ok: false }, { text: `Step 3: So ${b} is greater than ${a}.`, ok: true }],
         fix: `Compare tenths first. ${a} = ${a.toFixed(3)} is greater than ${b.toFixed(3)}. The number of digits does not decide.`,
         mis: "M_LONGER_IS_LARGER",
@@ -160992,6 +161349,7 @@ var FAMILIES221 = [
       const sep = `${Math.floor(a) + Math.floor(b)}.${Math.round(a * 10) % 10 + Math.round(b * 10) % 10}`;
       return {
         question: `${p.name} works out ${a} + ${b}. Which step has the first mistake?`,
+        opening: `The calculation is ${a} + ${b}.`,
         working: [{ text: `Step 1: Add the whole numbers: ${Math.floor(a)} + ${Math.floor(b)} = ${Math.floor(a) + Math.floor(b)}.`, ok: true }, { text: `Step 2: Add the tenths as a separate whole number: ${Math.round(a * 10) % 10} + ${Math.round(b * 10) % 10} = ${Math.round(a * 10) % 10 + Math.round(b * 10) % 10}. Write it after the point.`, ok: false }, { text: `Step 3: The sum is ${sep}.`, ok: true }],
         fix: `More than 9 tenths must be regrouped into ones. The sum is ${dp(a + b)}.`,
         mis: "M_ADD_PARTS_SEPARATELY",
@@ -161107,6 +161465,7 @@ var FAMILIES221 = [
       if (places(a) !== 2 || places(b) !== 2 || subCols(a, b, 2) === dp(a - b)) return null;
       return {
         question: `${p.name} works out ${a.toFixed(2)} \u2212 ${b.toFixed(2)}. Which step has the first mistake?`,
+        opening: `The calculation is ${a.toFixed(2)} \u2212 ${b.toFixed(2)}.`,
         working: [{ text: "Step 1: Line up the decimal points.", ok: true }, { text: "Step 2: In each column, subtract the smaller digit from the bigger one.", ok: false }, { text: `Step 3: The difference is ${subCols(a, b, 2).toFixed(2)}.`, ok: true }],
         fix: `When the top digit is smaller, exchange 1 tenth for 10 hundredths. The difference is ${dp(a - b).toFixed(2)}.`,
         mis: "M_SMALLER_FROM_LARGER",
@@ -161217,6 +161576,7 @@ var FAMILIES221 = [
       const x4 = pick([2.45, 3.2, 0.375, 1.8]), p = person(), t = dp(x4 * 1e3);
       return {
         question: `${p.name} works out ${x4} \xD7 1000. Which step has the first mistake?`,
+        opening: `The calculation is ${x4} \xD7 1000.`,
         working: [{ text: "Step 1: Multiplying by 1000 makes the number bigger.", ok: true }, { text: `Step 2: Write three zeros on the end of ${x4}.`, ok: false }, { text: `Step 3: The answer is ${x4}000.`, ok: true }],
         fix: `Move each digit three places to the left. The answer is ${commas2(t)}.`,
         mis: "M_ANNEX_ZEROS",
@@ -161381,8 +161741,9 @@ var FAMILIES222 = [
       const l = pick(["p", "n"]), a = randInt(5, 15), t = a + randInt(8, 30), p = person();
       return {
         question: `A matatu had some passengers. At Kisumu ${a} more got in, making ${t}. Let ${l} be the number at first. ${p.name} forms the equation. Which step has the first mistake?`,
+        opening: `The matatu ends with ${t} passengers.`,
         working: [{ text: `Step 1: Start with ${l} passengers.`, ok: true }, { text: `Step 2: ${a} got in, so add ${a}.`, ok: true }, { text: `Step 3: Write ${l} \u2212 ${a} = ${t}.`, ok: false }],
-        fix: `Step 2 says add ${a}, but Step 3 takes ${a} away. ${a} more got in, so the number went up: ${l} + ${a} = ${t}.`,
+        fix: `The working says add ${a}, but the equation takes ${a} away. ${a} more got in, so the number went up: ${l} + ${a} = ${t}.`,
         mis: "M_OPERATION_OPPOSITE_TO_STORY",
         hints: ["Is this an equation that shows the story?"],
         steps: [`${l} + ${a} = ${t}.`]
@@ -161490,6 +161851,7 @@ var FAMILIES222 = [
       const l = L17(), a = randInt(10, 40), b = randInt(10, 40), p = person();
       return {
         question: `${p.name} solves ${l} \u2212 ${a} = ${b}. Which step has the first mistake?`,
+        opening: `Find the number ${l} that makes the equation true.`,
         working: [{ text: `Step 1: ${l} \u2212 ${a} = ${b}.`, ok: true }, { text: `Step 2: Take the smaller number from the larger: ${Math.max(a, b)} \u2212 ${Math.min(a, b)} = ${Math.abs(a - b)}.`, ok: false }, { text: `Step 3: ${l} = ${Math.abs(a - b)}.`, ok: true }],
         fix: `${l} is bigger than ${b}. Add ${a} to both sides: ${l} = ${b} + ${a} = ${a + b}.`,
         mis: "M_SUBTRACTS_FOR_X_MINUS",
@@ -161544,6 +161906,7 @@ var FAMILIES222 = [
       const k = randInt(3, 9), x4 = randInt(4, 15), t = k * x4, l = L17(), p = person();
       return {
         question: `${p.name} solves ${k}${l} = ${t}. Which step has the first mistake?`,
+        opening: `The equation is ${k}${l} = ${t}.`,
         working: [{ text: `Step 1: ${k}${l} = ${t} means ${k} times ${l} is ${t}.`, ok: true }, { text: `Step 2: To find ${l}, multiply ${t} by ${k}.`, ok: false }, { text: `Step 3: ${l} = ${t * k}.`, ok: true }],
         fix: `Undo multiplying by dividing: ${l} = ${t} \xF7 ${k} = ${x4}.`,
         mis: "M_MULTIPLIES_FOR_AX",
@@ -161658,6 +162021,7 @@ var FAMILIES222 = [
       if (c8 % k !== 0) return null;
       return {
         question: `${p.name} solves ${k}x + ${b} = ${c8}. Which step has the first mistake?`,
+        opening: `The equation is ${k}x + ${b} = ${c8}.`,
         working: [{ text: `Step 1: Divide both sides by ${k} first: x + ${b} \xF7 ${k} = ${c8 / k}.`, ok: false }, { text: `Step 2: Take ${b} from ${c8 / k}: x = ${c8 / k - b}.`, ok: true }, { text: `Step 3: x = ${c8 / k - b}.`, ok: true }],
         fix: `Undo the addition first: ${k}x = ${c8 - b}, then divide: x = ${x4}.`,
         mis: "M_UNDOES_IN_WRONG_ORDER",
@@ -161913,6 +162277,7 @@ function build2(name) {
       const b = randInt(2, 9), s = f === 60 ? randInt(10, 55) : randInt(11, 99), t = plain(b, s, f), p = person();
       return {
         question: `${p.name} changes ${fmt2(b, s)} into ${small}. Which step has the first mistake?`,
+        opening: `The amount is ${fmt2(b, s)}.`,
         working: [{ text: `Step 1: ${b} ${big} = ${b * f} ${small}.`, ok: true }, { text: `Step 2: Write the ${big} and ${small} digits side by side: ${b}${s}.`, ok: false }, { text: `Step 3: So the answer is ${b}${s} ${small}.`, ok: true }],
         fix: `Add the ${small} to the converted ${big}: ${b * f} + ${s} = ${t} ${small}.`,
         mis: mis.k2sconcat,
@@ -161970,6 +162335,7 @@ function build2(name) {
       const b = randInt(2, 9), s = f === 60 ? randInt(10, 55) : randInt(101, 900), t = plain(b, s, f), p = person();
       return {
         question: `${p.name} writes ${t} ${small} in ${big} and ${small}. Which step has the first mistake?`,
+        opening: `The amount is ${t} ${small}.`,
         working: [{ text: `Step 1: Look for whole ${big} in ${t} ${small}.`, ok: true }, { text: `Step 2: Split the number after the hundreds digit: ${Math.floor(t / 100)} and ${t % 100}.`, ok: false }, { text: `Step 3: ${fmt2(Math.floor(t / 100), t % 100)}.`, ok: true }],
         fix: `${f} ${small} make 1 ${big}, so divide by ${f}: ${fmt2(b, s)}.`,
         mis: mis.s2kd100,
@@ -162046,6 +162412,7 @@ function build2(name) {
       const rb2 = b1 + b2 + (f === 60 ? 1 : 0), rs = f === 60 ? sum3 - 60 : sum3, wb = f === 60 ? b1 + b2 : b1 + b2 + 1, ws6 = f === 60 ? sum3 : sum3 - 100, p = person();
       return {
         question: `${p.name} adds ${fmt2(b1, s1)} and ${fmt2(b2, s2)}. Which step has the first mistake?`,
+        opening: `The calculation is ${fmt2(b1, s1)} + ${fmt2(b2, s2)}.`,
         working: [{ text: `Step 1: ${s1} + ${s2} = ${sum3} ${small}.`, ok: true }, { text: f === 60 ? `Step 2: ${sum3} is less than 100, so no regrouping is needed.` : `Step 2: ${sum3} is 100 or more, so change 100 ${small} into 1 ${big}.`, ok: false }, { text: `Step 3: ${fmt2(wb, ws6)}.`, ok: true }],
         fix: `${f} ${small} make 1 ${big}. ${fmt2(b1 + b2 + Math.floor(sum3 / f), sum3 % f)} is the sum.`,
         mis: mis.add100,
@@ -162109,6 +162476,7 @@ function build2(name) {
       const [rb2, rs] = norm9(t, f), p = person();
       return {
         question: `${p.name} works out ${fmt2(b1, s1)} \u2212 ${fmt2(b2, s2)}. Which step has the first mistake?`,
+        opening: `The calculation is ${fmt2(b1, s1)} \u2212 ${fmt2(b2, s2)}.`,
         working: [{ text: `Step 1: ${s1} ${small} is less than ${s2} ${small}, so exchange 1 ${big} for ${f} ${small}.`, ok: true }, { text: `Step 2: ${s1} + ${f} \u2212 ${s2} = ${s1 + f - s2} ${small}. Keep ${b1} ${big}.`, ok: false }, { text: `Step 3: ${b1} \u2212 ${b2} = ${b1 - b2} ${big}. Answer ${fmt2(b1 - b2, s1 + f - s2)}.`, ok: true }],
         fix: `After the exchange the ${big} go down by 1: ${b1 - 1} \u2212 ${b2} = ${b1 - 1 - b2}. The answer is ${fmt2(rb2, rs)}.`,
         mis: mis.subNoRed,
@@ -162172,6 +162540,7 @@ function build2(name) {
       const cb2 = Math.floor(sm3 / f), p = person();
       return {
         question: `${p.name} works out ${fmt2(b, s)} \xD7 ${n}. Which step has the first mistake?`,
+        opening: `The calculation is ${fmt2(b, s)} \xD7 ${n}.`,
         working: [{ text: `Step 1: ${b} \xD7 ${n} = ${b * n} ${big}.`, ok: true }, { text: `Step 2: ${s} \xD7 ${n} = ${sm3} ${small}. Copy ${sm3} ${small} into the answer.`, ok: false }, { text: `Step 3: ${fmt2(b * n, sm3)}.`, ok: true }],
         fix: `${sm3} ${small} = ${cb2} ${big} ${sm3 % f} ${small}. The answer is ${fmt2(b * n + cb2, sm3 % f)}.`,
         mis: mis.mulNo,
@@ -162241,6 +162610,7 @@ function build2(name) {
       const [rb2, rs] = norm9(t / n, f), rem = b % n, p = person();
       return {
         question: `${p.name} divides ${fmt2(b, s)} by ${n}. Which step has the first mistake?`,
+        opening: `The calculation is ${fmt2(b, s)} \xF7 ${n}.`,
         working: [{ text: `Step 1: ${b} \xF7 ${n} = ${Math.floor(b / n)} remainder ${rem}.`, ok: true }, { text: `Step 2: Ignore the remainder and divide the ${small}: ${s} \xF7 ${n} = ${s / n}.`, ok: false }, { text: `Step 3: ${fmt2(Math.floor(b / n), s / n)}.`, ok: true }],
         fix: `The ${rem} left ${big} is ${rem * f} ${small}. Add it to ${s}: ${rem * f + s} \xF7 ${n} = ${(rem * f + s) / n}. The answer is ${fmt2(rb2, rs)}.`,
         mis: mis.divIgn,
@@ -162629,6 +162999,7 @@ var FAMILIES224 = [
       const n = pick([250, 500, 100]), p = person();
       return {
         question: `A packet of tea leaves is labelled ${n} g. ${p.name} describes it. Which step has the first mistake?`,
+        opening: `The label says ${n} g.`,
         working: [{ text: "Step 1: The label has a number and a unit.", ok: true }, { text: `Step 2: The unit g is kilogrammes, so the packet has a mass of ${n} kg.`, ok: false }, { text: `Step 3: A ${n} kg packet is a very heavy tea packet.`, ok: true }],
         fix: `g stands for grammes, not kilogrammes. The packet is ${n} g, a small light packet.`,
         mis: "M_G_KG_SYMBOL_SWAP",
@@ -162988,6 +163359,7 @@ var FAMILIES224 = [
       const n = randInt(2, 10), k = randInt(1, 4), p = person();
       return {
         question: `${p.name} reads the second hand, which is ${k} small marks past the ${n}. Which step has the first mistake?`,
+        opening: `There are ${k} small marks between the ${n} and the hand.`,
         working: [{ text: `Step 1: The hand is past the ${n}.`, ok: true }, { text: `Step 2: Add ${k} to ${n}, as the marks are worth 1 each. ${n} + ${k} = ${n + k}.`, ok: false }, { text: `Step 3: The clock shows ${n + k} seconds.`, ok: true }],
         fix: `The ${n} stands for ${n * 5} seconds. Add the ${k} marks to that: ${n * 5 + k} seconds.`,
         mis: "M_SMALL_MARKS_ADDED_TO_NUMERAL",
@@ -163143,6 +163515,7 @@ var FAMILIES224 = [
       const l = randInt(4, 7), w24 = randInt(3, 5), p = person();
       return {
         question: `${p.name} counts the squares in a ${l} by ${w24} rectangle on 1 cm grid paper. Which step has the first mistake?`,
+        opening: `Each square on the grid is 1 cm by 1 cm.`,
         working: [{ text: `Step 1: The rectangle is ${l} squares long and ${w24} squares wide.`, ok: true }, { text: `Step 2: Count only the squares along the edge: 2 \xD7 ${l} + 2 \xD7 ${w24} \u2212 4 = ${2 * l + 2 * w24 - 4}.`, ok: false }, { text: `Step 3: The area is ${2 * l + 2 * w24 - 4} cm\xB2.`, ok: true }],
         fix: `All the squares must be counted, inside and edge: ${l} \xD7 ${w24} = ${l * w24} cm\xB2.`,
         mis: "M_COUNT_BORDER_ONLY",
@@ -163561,6 +163934,7 @@ var FAMILIES224 = [
       const l = randInt(5, 9), w24 = randInt(3, 6), h = randInt(2, 5), p = person();
       return {
         question: `${p.name} works out the volume of a cuboid ${l} cm long, ${w24} cm wide and ${h} cm high. Which step has the first mistake?`,
+        opening: `The cuboid is ${l} cm long, ${w24} cm wide and ${h} cm high.`,
         working: [{ text: `Step 1: Volume uses length, width and height.`, ok: true }, { text: `Step 2: Add them: ${l} + ${w24} + ${h} = ${l + w24 + h}.`, ok: false }, { text: `Step 3: The volume is ${l + w24 + h} cm\xB3.`, ok: true }],
         fix: `Multiply the three: ${l} \xD7 ${w24} \xD7 ${h} = ${l * w24 * h} cm\xB3.`,
         mis: "M_ADD_DIMENSIONS",
@@ -163878,7 +164252,7 @@ var FAMILIES225 = [
     rung: 3,
     gen: () => {
       const p = person(), q = randInt(3, 6), pr3 = pick([45, 65, 85]);
-      return spot55(`${p.name} works out the cost of ${q} exercise books at ${sh(pr3)} each. Which step has the first mistake?`, [`Step 1: One book costs ${sh(pr3)}.`, `Step 2: The cost of ${q} books is ${pr3} + ${q} = ${pr3 + q}.`, `Step 3: The line costs ${sh(pr3 + q)}.`], 1, `Several equal items: multiply. ${q} \xD7 ${pr3} = ${q * pr3}, so the line costs ${sh(q * pr3)}.`, "M_ADD_QTY_AND_PRICE", "Is the cost of 5 books really close to the cost of 1?");
+      return { opening: `${p.name} buys ${q} exercise books.`, ...spot55(`${p.name} works out the cost of ${q} exercise books at ${sh(pr3)} each. Which step has the first mistake?`, [`Step 1: One book costs ${sh(pr3)}.`, `Step 2: The cost of ${q} books is ${pr3} + ${q} = ${pr3 + q}.`, `Step 3: The line costs ${sh(pr3 + q)}.`], 1, `Several equal items: multiply. ${q} \xD7 ${pr3} = ${q * pr3}, so the line costs ${sh(q * pr3)}.`, "M_ADD_QTY_AND_PRICE", "Is the cost of 5 books really close to the cost of 1?") };
     }
   }),
   // ---------------------------------------------------------------- BUDGET_TOTAL_BALANCE
@@ -163963,7 +164337,7 @@ var FAMILIES225 = [
     rung: 3,
     gen: () => {
       const p = person();
-      return spot55(`${p.name} explains tax. Which step has the first mistake?`, ["Step 1: Tax is money that people and businesses pay to the government.", "Step 2: The tax on a shop receipt is kept by the shop as extra profit.", "Step 3: The government uses tax for roads, schools and hospitals."], 1, "The shop collects the tax from the customer and passes it to the government. It is not extra profit for the shop.", "M_TAX_KEPT_BY_SHOP", "Who gets the tax money in the end?");
+      return { opening: "Shops add tax to the price of many goods.", ...spot55(`${p.name} explains tax. Which step has the first mistake?`, ["Step 1: Tax is money that people and businesses pay to the government.", "Step 2: The tax on a shop receipt is kept by the shop as extra profit.", "Step 3: The government uses tax for roads, schools and hospitals."], 1, "The shop collects the tax from the customer and passes it to the government. It is not extra profit for the shop.", "M_TAX_KEPT_BY_SHOP", "Who gets the tax money in the end?") };
     }
   }),
   // ---------------------------------------------------------------- TAX_ON_RECEIPT
@@ -164260,7 +164634,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), n = randInt(5, 10);
-      return spot56(`${p.name} draws a vertical line ${n} cm long. Which step has the first mistake?`, ["Step 1: Put the ruler on the paper.", `Step 2: Turn the book so that the ruler leans, and draw from the 1 mark to the ${n + 1} mark.`, `Step 3: Say the line is ${n} cm long.`], 1, `The page must be straight and measuring starts from 0. A vertical line goes straight up the page from the 0 mark to the ${n} mark.`, "M_DRAW_HV_DRIFT", "Is the line really upright?");
+      return { opening: `The line must be ${n} cm long.`, ...spot56(`${p.name} draws a vertical line ${n} cm long. Which step has the first mistake?`, ["Step 1: Put the ruler on the paper.", `Step 2: Turn the book so that the ruler leans, and draw from the 1 mark to the ${n + 1} mark.`, `Step 3: Say the line is ${n} cm long.`], 1, `The page must be straight and measuring starts from 0. A vertical line goes straight up the page from the 0 mark to the ${n} mark.`, "M_DRAW_HV_DRIFT", "Is the line really upright?") };
     }
   }),
   fam38({
@@ -164329,7 +164703,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person();
-      return spot56(`${p.name} draws a line perpendicular to a slanting line AB through P. Which step has the first mistake?`, ["Step 1: Mark the point P on AB.", "Step 2: Draw a straight upward line through P, because perpendicular means upright.", "Step 3: Say the lines are perpendicular."], 1, "Perpendicular means at a right angle to the given line, even when it slants. Use a set square on the line at P.", "M_DRAWPERP_ALWAYS_VERTICAL", "Is the new line at a right angle to AB?");
+      return { opening: "AB is a slanting line, and P is a point on it.", ...spot56(`${p.name} draws a line perpendicular to a slanting line AB through P. Which step has the first mistake?`, ["Step 1: Mark the point P on AB.", "Step 2: Draw a straight upward line through P, because perpendicular means upright.", "Step 3: Say the lines are perpendicular."], 1, "Perpendicular means at a right angle to the given line, even when it slants. Use a set square on the line at P.", "M_DRAWPERP_ALWAYS_VERTICAL", "Is the new line at a right angle to AB?") };
     }
   }),
   fam38({
@@ -164406,7 +164780,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), d = randInt(3, 5);
-      return spot56(`${p.name} draws a line parallel to AB, ${d} cm away. Which step has the first mistake?`, ["Step 1: Mark the line AB.", `Step 2: Measure ${d} cm from AB at one end only, mark it, and draw the new line by eye.`, "Step 3: Say the lines are parallel."], 1, `Measure ${d} cm in at least two places and join the marks so the line stays the same distance from AB.`, "M_DRAWPAR_ONE_MEASURE", "Is the distance the same all along?");
+      return { opening: `The new line must be ${d} cm from AB.`, ...spot56(`${p.name} draws a line parallel to AB, ${d} cm away. Which step has the first mistake?`, ["Step 1: Mark the line AB.", `Step 2: Measure ${d} cm from AB at one end only, mark it, and draw the new line by eye.`, "Step 3: Say the lines are parallel."], 1, `Measure ${d} cm in at least two places and join the marks so the line stays the same distance from AB.`, "M_DRAWPAR_ONE_MEASURE", "Is the distance the same all along?") };
     }
   }),
   // ================================================================ ANGLES
@@ -164553,7 +164927,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), a = randInt(4, 8) * 10 + randInt(1, 4);
-      return spot56(`${p.name} reads an angle of ${a}\xB0 on a protractor as ${180 - a}\xB0. Which step has the first mistake?`, ["Step 1: One arm lies along the baseline with the 0 on the right.", `Step 2: Read the scale that starts at 0 on the left, ${180 - a}.`, `Step 3: The angle is ${180 - a}\xB0.`], 1, `Read the scale that starts at 0 on the baseline arm. The angle is ${a}\xB0.`, "M_WRONG_SCALE", "Which scale starts at 0 on the baseline arm?");
+      return { opening: "A protractor has two scales, an inner one and an outer one.", ...spot56(`${p.name} reads an angle of ${a}\xB0 on a protractor as ${180 - a}\xB0. Which step has the first mistake?`, ["Step 1: One arm lies along the baseline with the 0 on the right.", `Step 2: Read the scale that starts at 0 on the left, ${180 - a}.`, `Step 3: The angle is ${180 - a}\xB0.`], 1, `Read the scale that starts at 0 on the baseline arm. The angle is ${a}\xB0.`, "M_WRONG_SCALE", "Which scale starts at 0 on the baseline arm?") };
     }
   }),
   fam38({
@@ -164591,7 +164965,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), a = randInt(3, 7) * 10;
-      return spot56(`${p.name} measures a ${a}\xB0 angle with arms 1 cm long. Which step has the first mistake?`, ["Step 1: Put the centre of the protractor on the vertex.", `Step 2: The arms are too short to reach the scale, so guess about ${a + 10}\xB0.`, `Step 3: Write ${a + 10}\xB0.`], 1, `Extend the arms with a ruler until they reach the scale, then read the angle: ${a}\xB0.`, "M_SHORT_ARMS_GUESS", "Should we guess a measurement?");
+      return { opening: `The angle is ${a}\xB0 and its arms are 1 cm long.`, ...spot56(`${p.name} measures a ${a}\xB0 angle with arms 1 cm long. Which step has the first mistake?`, ["Step 1: Put the centre of the protractor on the vertex.", `Step 2: The arms are too short to reach the scale, so guess about ${a + 10}\xB0.`, `Step 3: Write ${a + 10}\xB0.`], 1, `Extend the arms with a ruler until they reach the scale, then read the angle: ${a}\xB0.`, "M_SHORT_ARMS_GUESS", "Should we guess a measurement?") };
     }
   }),
   fam38({
@@ -164908,7 +165282,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), v = [11, 9, 8, 6];
-      return spot56(`${p.name} asked 30 classmates their favourite drink and recorded tea ${v[0]}, uji ${v[1]}, milk ${v[2]}, juice ${v[3]}. Which step has the first mistake?`, ["Step 1: Ask each of the 30 classmates one question.", `Step 2: Record the answers: ${v.join(", ")}. The record is finished without adding them.`, "Step 3: Say the record is correct."], 1, `The numbers add to ${v.reduce((a, b) => a + b, 0)}, not 30, so some answers were counted twice or missed. Check the total against the number asked.`, "M_DOUBLE_COUNTING", "Does the total equal 30?");
+      return { opening: "There are 30 classmates in all.", ...spot56(`${p.name} asked 30 classmates their favourite drink and recorded tea ${v[0]}, uji ${v[1]}, milk ${v[2]}, juice ${v[3]}. Which step has the first mistake?`, ["Step 1: Ask each of the 30 classmates one question.", `Step 2: Record the answers: ${v.join(", ")}. The record is finished without adding them.`, "Step 3: Say the record is correct."], 1, `The numbers add to ${v.reduce((a, b) => a + b, 0)}, not 30, so some answers were counted twice or missed. Check the total against the number asked.`, "M_DOUBLE_COUNTING", "Does the total equal 30?") };
     }
   }),
   fam38({
@@ -164991,7 +165365,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person(), n = randInt(7, 13);
-      return spot56(`${p.name} draws ${n} using tally marks. Which step has the first mistake?`, ["Step 1: Draw groups of five.", "Step 2: Draw five upright strokes and then one more crossing them, so each group has six strokes.", "Step 3: Add the single strokes left."], 1, "A group of five is four uprights with one stroke across them. Five uprights and a crossing stroke make six.", "M_GATE_SIX_STROKES", "How many strokes make a group of five?");
+      return { opening: `The number to show is ${n}.`, ...spot56(`${p.name} draws ${n} using tally marks. Which step has the first mistake?`, ["Step 1: Draw groups of five.", "Step 2: Draw five upright strokes and then one more crossing them, so each group has six strokes.", "Step 3: Add the single strokes left."], 1, "A group of five is four uprights with one stroke across them. Five uprights and a crossing stroke make six.", "M_GATE_SIX_STROKES", "How many strokes make a group of five?") };
     }
   }),
   fam38({
@@ -165045,7 +165419,7 @@ var FAMILIES226 = [
     rung: 3,
     gen: () => {
       const p = person();
-      return spot56(`${p.name} tallies the drinks: tea, uji, tea, milk, tea, uji, milk, tea, uji, tea. ${p.She} gets tea ||||, uji |||, milk ||. Which step has the first mistake?`, ["Step 1: Go through the list one by one.", "Step 2: Tally tea 4, uji 3, milk 2 and do not tick the items off.", "Step 3: The total is 9."], 1, "There are 10 items, so one was missed. Tick off each item as it is tallied. Tea has 5, uji 3 and milk 2.", "M_TALLY_SKIP_OR_REPEAT", "Does the total match the list?");
+      return { opening: "The list has 10 drinks in all.", ...spot56(`${p.name} tallies the drinks: tea, uji, tea, milk, tea, uji, milk, tea, uji, tea. ${p.She} gets tea ||||, uji |||, milk ||. Which step has the first mistake?`, ["Step 1: Go through the list one by one.", "Step 2: Tally tea 4, uji 3, milk 2 and do not tick the items off.", "Step 3: The total is 9."], 1, "There are 10 items, so one was missed. Tick off each item as it is tallied. Tea has 5, uji 3 and milk 2.", "M_TALLY_SKIP_OR_REPEAT", "Does the total match the list?") };
     }
   }),
   fam38({
@@ -165650,9 +166024,10 @@ var FAMILIES227 = [
     rung: 3,
     form: "spot",
     draw: () => {
-      const a = randInt(2100, 8900), b = randInt(21, 89), kind = pick(["round", "product"]);
+      const kind = pick(["round", "product"]), a = randInt(2100, 8900);
+      const b = kind === "round" ? randInt(2, 8) * 10 + randInt(6, 9) : randInt(21, 89);
       if (a % 1e3 > 400 && a % 1e3 < 600) return null;
-      if (b % 10 === 5 || b % 10 === 0 || kind === "round" && b % 10 < 5) return null;
+      if (b % 10 === 5 || b % 10 === 0) return null;
       return { a, b, kind, p: person() };
     },
     make: ({ a, b, kind, p }) => {
@@ -170087,7 +170462,7 @@ var ask3 = (right, wrongs, q, hints, steps, instruction = "Choose the best answe
   const options = mc14(right, wrongs);
   return options ? { question: q, options, instruction, hints, steps } : null;
 };
-var spot57 = (stem, steps3, badIdx, fix, mis, hints) => ({ question: stem, working: steps3.map((text, i) => ({ text, ok: i !== badIdx })), fix, mis, hints: [].concat(hints), steps: [fix] });
+var spot57 = (stem, steps3, badIdx, fix, mis, hints, opening) => ({ question: `${stem} Which step has the first mistake?`, working: steps3.map((text, i) => ({ text, ok: i !== badIdx })), fix, mis, hints: [].concat(hints), steps: [fix], ...opening ? { opening } : {} });
 
 // src/ai-tutor/content/families/g6d_num.js
 var W14 = "NUMBER.WHOLE_NUMBERS.";
@@ -170177,7 +170552,8 @@ var FAMILIES229 = [
         1,
         `Each group of three digits needs all its places: ${t} thousand is ${String(t).padStart(3, "0")} thousand and ${u2} is ${String(u2).padStart(3, "0")}. The number is ${good}.`,
         "M_JOIN_PARTS",
-        ["Look at how many digits each group after the millions should have.", "A group with fewer than three digits needs zeros in front."]
+        ["Look at how many digits each group after the millions should have.", "A group with fewer than three digits needs zeros in front."],
+        `The number has ${m9} millions, ${t} thousands and ${u2} ones.`
       );
     }
   }),
@@ -170251,7 +170627,8 @@ var FAMILIES229 = [
         1,
         `The ${t} in ${k} stands for ${t * 10}, so ${commas2(n)} \xD7 ${t * 10} = ${commas2(n * t * 10)}. Putting a zero in the ones place gives ${commas2(ans)} as the total.`,
         "M_NO_PLACE_HOLDER_ZERO",
-        ["Check what the tens digit really stands for.", "The second row is multiplied by tens, so it needs a zero in the ones place."]
+        ["Check what the tens digit really stands for.", "The second row is multiplied by tens, so it needs a zero in the ones place."],
+        `The calculation is ${commas2(n)} \xD7 ${k}.`
       );
     }
   }),
@@ -170306,7 +170683,8 @@ var FAMILIES229 = [
         1,
         `The brackets must be worked out first: ${y} + ${z} = ${y + z}. Then multiply: ${x4} \xD7 ${y + z} = ${commas2(good)}.`,
         "M_BRACKET_IGNORED",
-        ["Look at what is inside the brackets.", "Work out the brackets before anything else."]
+        ["Look at what is inside the brackets.", "Work out the brackets before anything else."],
+        `The calculation is ${x4} \xD7 (${y} + ${z}).`
       );
     }
   }),
@@ -170389,7 +170767,8 @@ var FAMILIES229 = [
         0,
         `The decimal points must be in line, not the right-hand digits. Write ${a} as ${pa3}, then add: the sum is ${sum3} m.`,
         "M_RIGHT_ALIGN",
-        ["Look at how the two numbers are written one under the other.", "The decimal points must be directly above each other."]
+        ["Look at how the two numbers are written one under the other.", "The decimal points must be directly above each other."],
+        `The lengths are ${a} m and ${pb} m.`
       );
     }
   })
@@ -170438,7 +170817,8 @@ var FAMILIES230 = [
         1,
         `There are 10 mm in 1 cm, not 100. So ${c8} cm is ${c8} \xD7 10 = ${c8 * 10} mm.`,
         "M_HUNDRED_NOT_TEN",
-        ["Count the small marks in one centimetre on a ruler.", "Check how many millimetres make one centimetre."]
+        ["Count the small marks in one centimetre on a ruler.", "Check how many millimetres make one centimetre."],
+        "The length is given in centimetres and is wanted in millimetres."
       );
     }
   }),
@@ -170500,7 +170880,8 @@ var FAMILIES230 = [
         2,
         `${m1 + m22} mm is 10 mm or more, so rename 10 mm as 1 cm: ${m1 + m22} mm is 1 cm ${m1 + m22 - 10} mm. The total is ${cmmm(c1 * 10 + m1 + c22 * 10 + m22)}.`,
         "M_MM_OVER_NINE_LEFT",
-        ["Look at the millimetres in the answer.", "A length in cm and mm never has 10 mm or more in the mm part."]
+        ["Look at the millimetres in the answer.", "A length in cm and mm never has 10 mm or more in the mm part."],
+        `The calculation is ${c1} cm ${m1} mm + ${c22} cm ${m22} mm.`
       );
     }
   }),
@@ -170517,7 +170898,8 @@ var FAMILIES230 = [
         1,
         `${m22} mm cannot be taken from ${m1} mm. Rename 1 cm as 10 mm, so ${c1} cm ${m1} mm is ${c1 - 1} cm ${m1 + 10} mm. The answer is ${cmmm(c1 * 10 + m1 - (c22 * 10 + m22))}.`,
         "M_SMALLER_FROM_LARGER_MM",
-        ["Which is the top mm number, and which is the bottom?", "The top number must be big enough to take away from."]
+        ["Which is the top mm number, and which is the bottom?", "The top number must be big enough to take away from."],
+        `The calculation is ${c1} cm ${m1} mm \u2212 ${c22} cm ${m22} mm.`
       );
     }
   }),
@@ -170534,7 +170916,8 @@ var FAMILIES230 = [
         2,
         `${m9 * k} mm is more than 10 mm, so rename it: ${m9 * k} mm is ${Math.floor(m9 * k / 10)} cm ${m9 * k % 10} mm. The answer is ${cmmm((c8 * 10 + m9) * k)}.`,
         "M_MM_NOT_RENAMED_AFTER_MULT",
-        ["Look at the millimetres in the answer.", "The mm part of an answer in cm and mm must be less than 10."]
+        ["Look at the millimetres in the answer.", "The mm part of an answer in cm and mm must be less than 10."],
+        `The calculation is ${c8} cm ${m9} mm \xD7 ${k}.`
       );
     }
   }),
@@ -170553,7 +170936,8 @@ var FAMILIES230 = [
         0,
         `The left-over ${c8 % k} cm is part of the rod and must be shared too. Change the whole rod to ${total} mm, then ${total} \xF7 ${k} = ${each} mm, which is ${cmmm(each)}.`,
         "M_REMAINDER_CM_LOST",
-        ["What happens to the centimetres that are left over?", "Change the whole length to millimetres before dividing."]
+        ["What happens to the centimetres that are left over?", "Change the whole length to millimetres before dividing."],
+        `The rod is ${c8} cm ${m9} mm long, and there are ${k} pieces.`
       );
     }
   }),
@@ -170743,12 +171127,13 @@ var FAMILIES230 = [
       const t1 = randInt(5, 9), k1 = pick([100, 200, 300]), t2 = randInt(1, t1 - 2), k2 = pick([600, 700, 800, 900]);
       const ans = t1 * 1e3 + k1 - (t2 * 1e3 + k2);
       return spot57(
-        `A store has ${t1} t ${k1} kg of rice. ${person().name} takes out ${t2} t ${k2} kg. How much is left?`,
+        `A store has ${t1} t ${k1} kg of rice. ${person().name} takes out ${t2} t ${k2} kg and works out how much is left.`,
         [`Step 1: ${k2} kg is more than ${k1} kg.`, `Step 2: Take ${k1} kg from ${k2} kg to get ${k2 - k1} kg.`, `Step 3: The tonnes: ${t1} \u2212 ${t2} = ${t1 - t2}, so ${t1 - t2} t ${k2 - k1} kg is left.`],
         1,
         `${k2} kg cannot be taken from ${k1} kg. Rename 1 t as 1,000 kg, so ${t1} t ${k1} kg is ${t1 - 1} t ${k1 + 1e3} kg. The answer is ${Math.floor(ans / 1e3)} t ${ans % 1e3} kg.`,
         "M_SMALLER_FROM_LARGER_KG",
-        ["Which is the top kg number and which is the bottom?", "The top number must be big enough to take away from."]
+        ["Which is the top kg number and which is the bottom?", "The top number must be big enough to take away from."],
+        `The calculation is ${t1} t ${k1} kg \u2212 ${t2} t ${k2} kg.`
       );
     }
   }),
@@ -170766,7 +171151,8 @@ var FAMILIES230 = [
         2,
         `${commas2(k * n)} kg is 1,000 kg or more, so rename it: ${commas2(k * n)} kg is ${Math.floor(k * n / 1e3)} t ${k * n % 1e3} kg. The total is ${Math.floor(tot / 1e3)} t ${tot % 1e3} kg.`,
         "M_KG_NOT_RENAMED_AFTER_MULT",
-        ["Look at the kilograms in the answer.", "The kg part of a mass in tonnes and kg must be less than 1,000."]
+        ["Look at the kilograms in the answer.", "The kg part of a mass in tonnes and kg must be less than 1,000."],
+        `The calculation is ${t} t ${k} kg \xD7 ${n}.`
       );
     }
   }),
@@ -170822,7 +171208,8 @@ var FAMILIES230 = [
         1,
         `Quarter to ${h} is 15 minutes before ${h}, which is 45 minutes past ${h - 1}. The time is written ${h - 1}:45 ${ap}`,
         "M_QUARTER_TO_WRONG_HOUR",
-        ["Which hour has the clock just passed at quarter to?", "Quarter to ${h} is 45 minutes past the hour before.".replace("${h}", h)]
+        ["Which hour has the clock just passed at quarter to?", "Quarter to ${h} is 45 minutes past the hour before.".replace("${h}", h)],
+        `The time is in the ${ev}.`
       );
     }
   }),
