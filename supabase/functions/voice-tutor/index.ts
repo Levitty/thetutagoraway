@@ -8218,7 +8218,7 @@ var KIND_GROUPS = [
   ["arc", "sector"],
   ["hire purchase", "vat", "paye", "commission", "discount", "standing charge"],
   ["p\\.m\\.", "a\\.m\\."]
-].map((g) => g.map((w14) => [w14, new RegExp(`\\b${w14}\\b`)]));
+].map((g) => g.map((w17) => [w17, new RegExp(`\\b${w17}\\b`)]));
 
 // src/ai-tutor/content/schema.js
 var randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
