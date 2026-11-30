@@ -8216,6 +8216,16 @@ ${transcript}
   };
 }
 
+// src/ai-tutor/content/exampleKind.js
+var KIND_GROUPS = [
+  ["cone", "cylinder", "sphere", "cuboid", "prism", "pyramid", "hemisphere"],
+  ["vertically opposite", "corresponding", "alternate", "co-interior", "allied"],
+  ["mean", "median", "mode", "range"],
+  ["arc", "sector"],
+  ["hire purchase", "vat", "paye", "commission", "discount", "standing charge"],
+  ["p\\.m\\.", "a\\.m\\."]
+].map((g) => g.map((w14) => [w14, new RegExp(`\\b${w14}\\b`)]));
+
 // src/ai-tutor/content/schema.js
 var randInt = (lo2, hi) => lo2 + Math.floor(Math.random() * (hi - lo2 + 1));
 var pick = (arr) => arr[Math.floor(Math.random() * arr.length)];

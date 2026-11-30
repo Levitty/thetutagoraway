@@ -34,6 +34,7 @@ import { withOpening } from './spot_openings.js';
 import { equivalentWrongs, sameValueWrongs } from './equation_check.js';
 import { kidNumbers, unitWords } from './child_text.js';
 import { fitProblem } from './feedback_fit.js';
+import { exampleMismatch, EXAMPLE_REDRAWS } from '../exampleKind.js';
 
 const num = (v) => Number(Number(v).toPrecision(12));
 export const fmtNum = (v) => String(num(v));
@@ -190,7 +191,9 @@ export function drawFamily(def, tries = 200) {
 // The problem a child gets: one draw, plus a separate solved example to study.
 export function serveFamily(def) {
   const { p } = drawFamily(def);
-  const { p: ex } = drawFamily(def);
+  // Same kind of question, not this one (F11, one rule with withWorkedExample).
+  let { p: ex } = drawFamily(def);
+  for (let i = 0; i < EXAMPLE_REDRAWS.max && exampleMismatch(p, ex); i++) ex = drawFamily(def).p;
   p.workedExample = {
     problem: ex.question,
     steps: ex.solutionSteps,
