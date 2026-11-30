@@ -85,7 +85,7 @@ export const FAMILIES = [
       const wrongNum = Number(`${a}${b}${c}`);
       const p = person();
       return { question: `${p.name} writes ${commas(t[0])} + ${commas(t[1])} + ${commas(t[2])} as one number. Which step has the first mistake?`,
-        working: [
+        opening: `The parts are ${commas(t[0])}, ${commas(t[1])} and ${commas(t[2])}.`, working: [
           { text: `Step 1: Put the total values in order, largest place first: ${commas(t[0])}, then ${commas(t[1])}, then ${commas(t[2])}.`, ok: true },
           { text: `Step 2: Write only the non-zero digits side by side: ${a}, ${b}, ${c}.`, ok: false },
           { text: `Step 3: The number is ${commas(wrongNum)}.`, ok: true },
@@ -125,7 +125,7 @@ export const FAMILIES = [
       const right = words(n), bad = `${words(th / 10)} thousand, ${words(r)}`;
       const p = person();
       return { question: `${p.name} writes ${commas(n)} in words. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Split the number into groups: ${th} | ${r}.`, ok: true }, { text: `Step 2: Read the first group as ${words(th / 10)} thousand.`, ok: false }, { text: `Step 3: Join it to the last group: ${bad}.`, ok: true }],
+        opening: `The number is ${commas(n)}.`, working: [{ text: `Step 1: Split the number into groups: ${th} | ${r}.`, ok: true }, { text: `Step 2: Read the first group as ${words(th / 10)} thousand.`, ok: false }, { text: `Step 3: Join it to the last group: ${bad}.`, ok: true }],
         fix: `The first group is ${th}, so it is ${words(th)} thousand. The correct words are: ${right}.`, mis: 'M_WORDS_OMITS_THOUSAND_GROUP',
         hints: ['Read the first group of digits again.'], steps: [`${th} thousand is ${words(th)} thousand.`, right] };
     }, check: () => true }),
@@ -232,8 +232,8 @@ export const FAMILIES = [
       const list = k === 0 ? [s[0], s[2], s[1], s[3]] : [s[0], s[1], s[2], s[3]];
       const wrongList = k === 0 ? list : [s[0], s[1], s[3], s[2]];
       const p = person();
-      return { question: `${p.name} arranges these numbers in increasing order: ${shuffle(s).map(commas).join('; ')}. Which step of ${p.her} working has the mistake?`,
-        working: [{ text: `Step 1: The four numbers share their first two digits, so look at the places after them.`, ok: true }, { text: `Step 2: Sort by the ones digit: ${[...s].sort((x, y) => x % 10 - y % 10).map(commas).join('; ')}`, ok: false }, { text: `Step 3: So the order is ${[...s].sort((x, y) => x % 10 - y % 10).map(commas).join('; ')}`, ok: true }],
+      return { question: `${p.name} arranges these numbers in increasing order: ${shuffle(s).map(commas).join('; ')}. Which step of ${p.her} working has the first mistake?`,
+        opening: `There are four numbers to put in order, from the smallest to the largest.`, working: [{ text: `Step 1: The four numbers share their first two digits, so look at the places after them.`, ok: true }, { text: `Step 2: Sort by the ones digit: ${[...s].sort((x, y) => x % 10 - y % 10).map(commas).join('; ')}`, ok: false }, { text: `Step 3: So the order is ${[...s].sort((x, y) => x % 10 - y % 10).map(commas).join('; ')}`, ok: true }],
         fix: `When the leading digits match, compare the next place, not the ones. The correct order is ${s.map(commas).join('; ')}.`, mis: 'M_ORDER_LAST_DIGIT', hints: ['Which digit should decide the order?'], steps: [`Correct order: ${s.map(commas).join('; ')}.`] };
     }, check: () => true }),
 
@@ -300,7 +300,7 @@ export const FAMILIES = [
     gen: () => {
       const th = randInt(10, 98) * 1000, n = th + randInt(5, 9) * 100 + randInt(10, 90), p = person();
       return { question: `${p.name} rounds ${commas(n)} to the nearest thousand. Which step has the first mistake?`,
-        working: [{ text: `Step 1: The thousands digit is ${Math.floor(n / 1000) % 10}, so the number lies between ${commas(th)} and ${commas(th + 1000)}.`, ok: true }, { text: `Step 2: The hundreds digit is ${Math.floor(n / 100) % 10}, which is 5 or more, so round down.`, ok: false }, { text: `Step 3: ${commas(n)} rounds to ${commas(th)}.`, ok: true }],
+        opening: `The number is ${commas(n)}.`, working: [{ text: `Step 1: The thousands digit is ${Math.floor(n / 1000) % 10}, so the number lies between ${commas(th)} and ${commas(th + 1000)}.`, ok: true }, { text: `Step 2: The hundreds digit is ${Math.floor(n / 100) % 10}, which is 5 or more, so round down.`, ok: false }, { text: `Step 3: ${commas(n)} rounds to ${commas(th)}.`, ok: true }],
         fix: `A hundreds digit of 5 or more rounds up. ${commas(n)} rounds to ${commas(th + 1000)}.`, mis: 'M_ROUND_FIVE_DOWN', hints: ['Which way does a digit of 5 or more round?'], steps: [`${commas(n)} rounds up to ${commas(th + 1000)}.`] };
     }, check: () => true }),
 
@@ -421,7 +421,7 @@ export const FAMILIES = [
       const f = (n) => [...Array(n)].map((_, i) => i + 1).filter(i => n % i === 0);
       const c = f(a).filter(x => b % x === 0), wrong = c.filter(x => x !== 1);
       return { question: `${p.name} finds the common factors of ${a} and ${b}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: Factors of ${a}: ${f(a).join(', ')}.`, ok: true }, { text: `Step 2: Factors of ${b}: ${f(b).join(', ')}.`, ok: true }, { text: `Step 3: Common factors: ${wrong.join(', ')}.`, ok: false }],
+        opening: `The numbers are ${a} and ${b}.`, working: [{ text: `Step 1: Factors of ${a}: ${f(a).join(', ')}.`, ok: true }, { text: `Step 2: Factors of ${b}: ${f(b).join(', ')}.`, ok: true }, { text: `Step 3: Common factors: ${wrong.join(', ')}.`, ok: false }],
         fix: `1 is a factor of every number, so it is a common factor too. The common factors are ${c.join(', ')}.`, mis: 'M_FACTORS_MISS_1_AND_SELF', hints: ['Is 1 a factor of both numbers?'], steps: [`Common factors: ${c.join(', ')}.`] };
     }, check: () => true }),
 
@@ -500,7 +500,7 @@ export const FAMILIES = [
     gen: () => {
       const [a, b] = pick([[2, 6], [3, 9], [4, 12], [5, 10]]), p = person();
       return { question: `${p.name} checks whether ${b} is a common multiple of ${a} and ${b}. Which step has the first mistake?`,
-        working: [{ text: `Step 1: ${a} × ${b / a} = ${b}, so ${b} is a multiple of ${a}.`, ok: true }, { text: `Step 2: Multiples of ${b} start at ${2 * b}, because ${b} is the number itself.`, ok: false }, { text: `Step 3: So ${b} is not a common multiple of ${a} and ${b}.`, ok: true }],
+        opening: `A common multiple of ${a} and ${b} is a multiple of both numbers.`, working: [{ text: `Step 1: ${a} × ${b / a} = ${b}, so ${b} is a multiple of ${a}.`, ok: true }, { text: `Step 2: Multiples of ${b} start at ${2 * b}, because ${b} is the number itself.`, ok: false }, { text: `Step 3: So ${b} is not a common multiple of ${a} and ${b}.`, ok: true }],
         fix: `A number is a multiple of itself: ${b} × 1 = ${b}. So ${b} is a common multiple of ${a} and ${b}.`, mis: 'M_MULT_EXCLUDES_SELF', hints: ['Is a number a multiple of itself?'], steps: [`${b} × 1 = ${b}.`, `${b} is a common multiple of ${a} and ${b}.`] };
     }, check: () => true }),
 

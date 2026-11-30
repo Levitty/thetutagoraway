@@ -51,4 +51,6 @@ export const fam = (d) => {
 import { mc } from './g5c_lib.js';
 export const ask = (right, wrongs, q, hints, steps, instruction = 'Choose the best answer.') => { const options = mc(right, wrongs); return options ? { question: q, options, instruction, hints, steps } : null; };
 // A find-the-mistake working: three steps, one false.
-export const spot = (stem, steps3, badIdx, fix, mis, hints) => ({ question: stem, working: steps3.map((text, i) => ({ text, ok: i !== badIdx })), fix, mis, hints: [].concat(hints), steps: [fix] });
+// The question asks for the first mistake (a Maths mistake is carried into later lines), and `opening`, a true line that
+// sets out what is given, goes in front in about half the draws so the false step moves (spot_openings.js, 28 Nov 2026).
+export const spot = (stem, steps3, badIdx, fix, mis, hints, opening) => ({ question: `${stem} Which step has the first mistake?`, working: steps3.map((text, i) => ({ text, ok: i !== badIdx })), fix, mis, hints: [].concat(hints), steps: [fix], ...(opening ? { opening } : {}) });

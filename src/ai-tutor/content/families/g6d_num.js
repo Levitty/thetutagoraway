@@ -46,7 +46,7 @@ export const FAMILIES = [
       const m = randInt(1, 9), t = randInt(11, 99), u = randInt(2, 9);
       const good = `${m},${String(t).padStart(3, '0')},${String(u).padStart(3, '0')}`, bad = `${m},${t}${u}`;
       return spot(`${person().name} writes ${m} million, ${t} thousand and ${u} in symbols.`, [`Step 1: The millions are ${m},000,000.`, `Step 2: The ${t} thousand and the ${u} are joined as ${t}${u}, with no zeros.`, `Step 3: So the number is ${bad}.`], 1,
-        `Each group of three digits needs all its places: ${t} thousand is ${String(t).padStart(3, '0')} thousand and ${u} is ${String(u).padStart(3, '0')}. The number is ${good}.`, 'M_JOIN_PARTS', ['Look at how many digits each group after the millions should have.', 'A group with fewer than three digits needs zeros in front.']);
+        `Each group of three digits needs all its places: ${t} thousand is ${String(t).padStart(3, '0')} thousand and ${u} is ${String(u).padStart(3, '0')}. The number is ${good}.`, 'M_JOIN_PARTS', ['Look at how many digits each group after the millions should have.', 'A group with fewer than three digits needs zeros in front.'], `The number has ${m} millions, ${t} thousands and ${u} ones.`);
     } }),
   fam({ id: 'g6d.whole.largest-crowd', cs: `${W}ORDER_100K`, form: 'why', rung: 2,
     gen: () => {
@@ -80,7 +80,7 @@ export const FAMILIES = [
       if (n < 1000 || n > 4999 || n % 10 === 0) return null;
       const r1 = n * u, r2 = n * t, ans = n * k;
       return spot(`${person().name} works out ${commas(n)} × ${k}.`, [`Step 1: ${commas(n)} × ${u} = ${commas(r1)}.`, `Step 2: ${commas(n)} × ${t} = ${commas(r2)}, written under ${commas(r1)} with no zero in the ones place.`, `Step 3: ${commas(r1)} + ${commas(r2)} = ${commas(r1 + r2)}.`], 1,
-        `The ${t} in ${k} stands for ${t * 10}, so ${commas(n)} × ${t * 10} = ${commas(n * t * 10)}. Putting a zero in the ones place gives ${commas(ans)} as the total.`, 'M_NO_PLACE_HOLDER_ZERO', ['Check what the tens digit really stands for.', 'The second row is multiplied by tens, so it needs a zero in the ones place.']);
+        `The ${t} in ${k} stands for ${t * 10}, so ${commas(n)} × ${t * 10} = ${commas(n * t * 10)}. Putting a zero in the ones place gives ${commas(ans)} as the total.`, 'M_NO_PLACE_HOLDER_ZERO', ['Check what the tens digit really stands for.', 'The second row is multiplied by tens, so it needs a zero in the ones place.'], `The calculation is ${commas(n)} × ${k}.`);
     } }),
 
   // ------------------------------------------------------------ DIVISION
@@ -105,7 +105,7 @@ export const FAMILIES = [
     gen: () => {
       const x = randInt(3, 9), y = randInt(11, 60), z = randInt(11, 60), good = x * (y + z), bad = x * y + z;
       return spot(`${person().name} works out ${x} × (${y} + ${z}).`, [`Step 1: The line has a number, a multiplication and a bracket.`, `Step 2: Multiply first: ${x} × ${y} = ${x * y}, then add ${z} to get ${bad}.`, `Step 3: The answer is ${commas(bad)}.`], 1,
-        `The brackets must be worked out first: ${y} + ${z} = ${y + z}. Then multiply: ${x} × ${y + z} = ${commas(good)}.`, 'M_BRACKET_IGNORED', ['Look at what is inside the brackets.', 'Work out the brackets before anything else.']);
+        `The brackets must be worked out first: ${y} + ${z} = ${y + z}. Then multiply: ${x} × ${y + z} = ${commas(good)}.`, 'M_BRACKET_IGNORED', ['Look at what is inside the brackets.', 'Work out the brackets before anything else.'], `The calculation is ${x} × (${y} + ${z}).`);
     } }),
 
   // ------------------------------------------------------------ DECIMALS
@@ -147,6 +147,6 @@ export const FAMILIES = [
       const wrongSum = (Number(a.toFixed(1).replace('.', '')) / 10000 + b).toFixed(4);
       if (wrongSum === sum) return null;
       return spot(`${person().name} adds ${a} m and ${pb} m of rope.`, [`Step 1: Write ${a} and ${pb} one under the other with the right-hand digits in line.`, `Step 2: Add the columns from the right, carrying when a column is 10 or more.`, `Step 3: The sum is ${wrongSum} m.`], 0,
-        `The decimal points must be in line, not the right-hand digits. Write ${a} as ${pa}, then add: the sum is ${sum} m.`, 'M_RIGHT_ALIGN', ['Look at how the two numbers are written one under the other.', 'The decimal points must be directly above each other.']);
+        `The decimal points must be in line, not the right-hand digits. Write ${a} as ${pa}, then add: the sum is ${sum} m.`, 'M_RIGHT_ALIGN', ['Look at how the two numbers are written one under the other.', 'The decimal points must be directly above each other.'], `The lengths are ${a} m and ${pb} m.`);
     } }),
 ];

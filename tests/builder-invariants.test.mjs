@@ -318,15 +318,25 @@ test('g8c.dec.to-standard-form shows the number its key is, and g8c.dec.recurrin
 //     asks for the FIRST mistake because a mistake is carried into later lines, and g7.construct.arc-reasons has one true reason.
 import { OPENINGS } from '../src/ai-tutor/content/families/spot_openings.js';
 const mathsSpot = (re) => ALL_FAMILIES.filter(f => (!f.subject || /^math/.test(f.subject)) && re.test(f.id));
-test('no Grade 7-9 Maths find-the-mistake family puts its false step in one place in more than 80% of draws', () => {
+test('no Grade 5-9 Maths find-the-mistake family puts its false step in one place in more than 80% of draws', () => {
   const stuck = [];
-  for (const f of mathsSpot(/^g[789]/)) {
+  for (const f of mathsSpot(/^(g[6789]|g5c\.)/)) {
     const at = {}; let n = 0;
     for (let i = 0; i < 40; i++) { let r; try { r = drawFamily(f, 200); } catch { break; } if (!r.p.workingTruth) break; n++; const b = r.p.workingTruth.indexOf(false); at[b] = (at[b] || 0) + 1; }
     if (n >= 20 && Math.max(...Object.values(at)) / n > 0.8) stuck.push(`${f.id} ${JSON.stringify(at)}`);
   }
   assert.deepEqual(stuck, []);
   for (const id of Object.keys(OPENINGS)) assert.ok(ALL_FAMILIES.some(f => f.id === id), `spot_openings.js names no family ${id}`);
+});
+test('an opening line given by gen() goes in front in about half the draws, and "Step N:" lines are renumbered', async () => {
+  const { withOpening } = await import('../src/ai-tutor/content/families/spot_openings.js');
+  const w = [{ text: 'Step 1: A.', ok: true }, { text: 'Step 2: B.', ok: false }];
+  let front = 0;
+  for (let i = 0; i < 200; i++) { const r = withOpening('no-such-family', {}, w, 'The sum is 3 + 4.');
+    if (r.length === 3) { front++; assert.deepEqual(r.map(s => s.text), ['Step 1: The sum is 3 + 4.', 'Step 2: A.', 'Step 3: B.']); assert.deepEqual(r.map(s => s.ok), [true, true, false]); }
+    else assert.deepEqual(r, w); }
+  assert.ok(front > 60 && front < 140, String(front));
+  assert.deepEqual(withOpening('no-such-family', {}, w), w);
 });
 test('the opening line is true, never the false step, and the steps are renumbered', () => {
   for (const id of Object.keys(OPENINGS)) {
