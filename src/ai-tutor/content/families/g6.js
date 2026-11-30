@@ -203,9 +203,12 @@ export const FAMILIES = [
 
   fam({ id: 'g6.mul.estimate-spot', skill: 'G6_MULTIPLICATION', cskill: 'MATH.G6.NUMBER.MULTIPLICATION.ESTIMATE_PRODUCT_ROUND10', outcome: 'MATH.G6.NUMBER.MULTIPLICATION.b', misMapped: false, reveals: ['M_ROUND_ONE_FACTOR'], rung: 3, form: 'spot',
     draw: () => {
-      const a = randInt(2100, 8900), b = randInt(21, 89), kind = pick(['round', 'product']);
+      // A 'round' case needs b to round up (units 6-9), so b is drawn from those for it; otherwise 'round' was
+      // refused twice as often as 'product' and the false step sat on line 3 in about two draws of three.
+      const kind = pick(['round', 'product']), a = randInt(2100, 8900);
+      const b = kind === 'round' ? randInt(2, 8) * 10 + randInt(6, 9) : randInt(21, 89);
       if (a % 1000 > 400 && a % 1000 < 600) return null;
-      if (b % 10 === 5 || b % 10 === 0 || (kind === 'round' && b % 10 < 5)) return null;
+      if (b % 10 === 5 || b % 10 === 0) return null;
       return { a, b, kind, p: person() };
     },
     make: ({ a, b, kind, p }) => {
