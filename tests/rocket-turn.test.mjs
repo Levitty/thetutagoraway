@@ -163,6 +163,20 @@ test('a safeguarding disclosure is recorded before anything else, and the child 
   assert.equal(r.status, 200, 'even a gated step still records the concern first');
 });
 
+test('a flagged message never reaches the model, now or in a later turn\'s history', async () => {
+  const db = world({ log: [{ level: 1, step: 1, what_changed: 'x', result: 'y', learned: 'z' }] });
+  const seen = [];
+  const disclosure = 'my father beats me every day and I am afraid to go home';
+  const r = await runTurn({ user: { id: PARENT_A }, db, callModel: modelSaying('ok', seen), safeguard: screen, body: { team_id: 't1', level: 1, step: 2, message: disclosure } });
+  assert.equal(r.status, 200);
+  assert.equal(seen.length, 0, 'the model was called with a disclosure');
+  assert.ok(r.body.guard.includes('safeguarding'));
+  assert.equal(db.concerns.length, 1);
+  await runTurn({ user: { id: PARENT_A }, db, callModel: modelSaying('What do you notice?', seen), safeguard: screen, body: { team_id: 't1', level: 1, step: 2, message: 'what should we try next' } });
+  assert.equal(seen.length, 1);
+  assert.ok(!JSON.stringify(seen[0]).includes('afraid to go home'), 'the earlier disclosure was sent in the history');
+});
+
 test('history is sent back in order, roles alternate, team text stays fenced', () => {
   const req = buildRequest({
     history: [{ role: 'horeb', body: 'Opening' }, { role: 'team', author: 'A', body: 'one' }, { role: 'team', author: 'B', body: 'two' }, { role: 'horeb', body: 'ok' }],

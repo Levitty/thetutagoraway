@@ -1181,14 +1181,9 @@ const sendLessonStartNotification = async (booking) => {
 
     // 0. Push to the student's phone — the app is almost certainly closed.
     if (studentId) {
-      supabase.functions.invoke('send-push', {
-        body: {
-          user_id: studentId,
-          title: `Your ${subject} lesson is starting`,
-          body: `${tutorName} is waiting for you in the room.`,
-          route: 'dashboard',
-        },
-      }).catch(() => { /* push is best-effort */ });
+      // The function words it and sends it only to this booking's student, and only for its tutor.
+      supabase.functions.invoke('send-push', { body: { booking_id: booking.id } })
+        .catch(() => { /* push is best-effort */ });
     }
 
     // 1. Send in-app message to student

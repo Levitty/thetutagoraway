@@ -90,6 +90,9 @@ export const rocketApi = ({ userId, isAdmin = false }) => ({
   async openLevel(teamId, level) { must(await supabase.rpc('rocket_open_level', { p_team: teamId, p_level: level })); },
   async requestDeletion(memberId, note) { must(await supabase.rpc('rocket_request_deletion', { p_member: memberId, p_note: note })); },
   async join(code, childId, grade, consent) {
+    // The code is checked first: wrong codes are counted (10 an hour), and the join needs a recent good check.
+    const chk = must(await supabase.rpc('rocket_join_check', { p_code: code }));
+    if (!chk?.success) throw new Error(chk?.error || 'That team code is not right');
     return must(await supabase.rpc('rocket_join_team', { p_code: code, p_child: childId, p_grade: grade, p_consent: consent }));
   },
   async saveSettings(patch, challengeId) { must(await supabase.from('rocket_challenges').update(patch).eq('id', challengeId)); },

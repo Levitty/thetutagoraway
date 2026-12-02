@@ -889,9 +889,13 @@ async function runTurn({ user, body, db, callModel = null, safeguard = null, mod
   const author = mine.some((m) => m.label === body?.author) ? body.author : mine[0].label;
 
   // 2. Safeguarding, before anything that can return early.
+  //    A flagged message is recorded and never goes to the model (2 Dec 2026): HOREB answers from the step's
+  //    authored hints, as it does offline. What the child is told is unchanged here (a decision for the owner).
+  let flagged = false;
   if (safeguard) {
     const hit = safeguard(message);
     if (hit && hit.tier !== 'none') {
+      flagged = true;
       await db.recordConcern({
         source: 'rocket_chat', source_id: team.id, user_id: user.id,
         learner_id: mine.find((m) => m.label === author)?.child_id || null,
@@ -950,6 +954,7 @@ async function runTurn({ user, body, db, callModel = null, safeguard = null, mod
   }
 
   if (!callModel) return answer(authored(['offline']));
+  if (flagged) return answer(authored(['safeguarding']));
 
   // 6. The model. Names out: first names become Learner A / B, the team and
   //    school names become "the team" / "the school".
@@ -966,7 +971,9 @@ async function runTurn({ user, body, db, callModel = null, safeguard = null, mod
   });
   const request = buildRequest({
     model,
-    history: history.map((h) => ({ role: h.role, author: h.author_label, body: h.body })),
+    // An earlier flagged message never reaches the model either.
+    history: history.filter((h) => !(safeguard && h.role === 'team' && (safeguard(String(h.body || ''))?.tier || 'none') !== 'none'))
+      .map((h) => ({ role: h.role, author: h.author_label, body: h.body })),
     message, author, context, names,
   });
 
