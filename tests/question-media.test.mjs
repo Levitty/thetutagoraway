@@ -30,8 +30,10 @@ import { ownChoicesOnly } from '../src/ai-tutor/choices.js';
 
 const DRAWS = 12;
 
-// Phrases that only make sense when something is drawn on the screen.
-const REFERS_TO_A_PICTURE = /look at the (picture|path|arrow)|tap the right picture|^is this |this (chapati|paper|cloth|bread|handkerchief|circle)|the arrow shows/i;
+// Phrases that only make sense when something is drawn on the screen. The same
+// list as the simulated classroom's pictures check (qa/classroom.mjs LOOKS), so
+// "Read the clock." with no clock (G1/G2 time, 2 Dec 2026) fails here too.
+const REFERS_TO_A_PICTURE = /look at the (picture|path|arrow)|tap the right picture|^is this |this (chapati|paper|cloth|bread|handkerchief|circle)|the arrow shows|\b(look at|shown|(the|this) (picture|diagram|figure|graph|chart|table|grid|number line|clock|drawing below|pictograph|bar graph|tally chart|tally)|in the (picture|diagram|figure)|this (shape|figure|triangle|rectangle|circle|paper|bread|chapati|cloth|net)|shaded|coloured|colored|folded|tap the)\b/i;
 
 test('a question that refers to a picture actually carries one', () => {
   const orphans = new Set();

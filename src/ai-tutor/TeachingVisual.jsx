@@ -17,6 +17,7 @@
 // ============================================================================
 
 import React, { useState } from 'react';
+import { FIGURE } from './figurePalette.js';
 
 // ---------------------------------------------------------------- balance
 // data: { left: { x: 2, units: 3 }, right: { x: 0, units: 11 }, caption }
@@ -187,8 +188,8 @@ const NumberLineJump = ({ data }) => {
         <line x1={x0 - 6} y1={lineY} x2={x1 + 6} y2={lineY} stroke="#64748b" strokeWidth="2" />
         {ticks.map(t => (
           <g key={t}>
-            <line x1={px(t)} y1={lineY - 5} x2={px(t)} y2={lineY + 5} stroke={t === 0 ? '#e2e8f0' : '#64748b'} strokeWidth={t === 0 ? 2 : 1} />
-            <text x={px(t)} y={lineY + 18} textAnchor="middle" fontSize="10" fill={t === 0 ? '#e2e8f0' : '#94a3b8'}>{t}</text>
+            <line x1={px(t)} y1={lineY - 5} x2={px(t)} y2={lineY + 5} stroke={t === 0 ? FIGURE.label : FIGURE.outline} strokeWidth={t === 0 ? 2 : 1} />
+            <text x={px(t)} y={lineY + 18} textAnchor="middle" fontSize="10" fill={FIGURE.label} fontWeight={t === 0 ? 700 : 400}>{t}</text>
           </g>
         ))}
         {/* jump arc */}
@@ -205,7 +206,7 @@ const NumberLineJump = ({ data }) => {
         {/* start / end markers */}
         <circle cx={px(from)} cy={lineY} r="5" fill="#7d7fd4" stroke="#6d6fcb" strokeWidth="2" />
         <circle cx={px(to)} cy={lineY} r="5" fill={hideResult ? '#e2e8f0' : (rising ? '#7ca355' : '#cf7a52')} stroke={hideResult ? '#94a3b8' : (rising ? '#5a7a3a' : '#c0663f')} strokeWidth="2" strokeDasharray={hideResult ? '3 2' : undefined} />
-        <text x={px(from)} y={lineY + 32} textAnchor="middle" fontSize="11" fontWeight="600" fill="#6d6fcb">start {from}{unit}</text>
+        <text x={px(from)} y={lineY + 32} textAnchor="middle" fontSize="11" fontWeight="600" fill={FIGURE.mark}>start {from}{unit}</text>
         <text x={px(to)} y={lineY - 16} textAnchor="middle" fontSize="11" fontWeight="700" fill={hideResult ? '#94a3b8' : (rising ? '#5a7a3a' : '#c0663f')}>{hideResult ? '?' : `${to}${unit}`}</text>
       </svg>
       {data?.caption && <p className="text-center text-xs text-slate-500 mt-1">{data.caption}</p>}
@@ -397,20 +398,20 @@ const ClockFace = ({ data }) => {
   return (
     <div className="w-full">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Clock showing ${h}:${String(m).padStart(2, '0')}`}>
-        <circle cx={cx} cy={cy} r={R} fill="#ffffff" stroke="#94a3b8" strokeWidth="3" />
+        <circle cx={cx} cy={cy} r={R} fill={FIGURE.empty} stroke={FIGURE.outline} strokeWidth="3" />
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i / 12) * 2 * Math.PI - Math.PI / 2;
           const num = i === 0 ? 12 : i;
           return (
             <g key={i}>
               <line x1={cx + Math.cos(a) * (R - 6)} y1={cy + Math.sin(a) * (R - 6)} x2={cx + Math.cos(a) * (R - 2)} y2={cy + Math.sin(a) * (R - 2)} stroke="#94a3b8" strokeWidth="2" />
-              <text x={cx + Math.cos(a) * (R - 16)} y={cy + Math.sin(a) * (R - 16) + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#e2e8f0">{num}</text>
+              <text x={cx + Math.cos(a) * (R - 16)} y={cy + Math.sin(a) * (R - 16) + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={FIGURE.label}>{num}</text>
             </g>
           );
         })}
         <line x1={cx} y1={cy} x2={cx + Math.cos(hourAngle) * R * 0.5} y2={cy + Math.sin(hourAngle) * R * 0.5} stroke="#5a7a3a" strokeWidth="4.5" strokeLinecap="round" />
         <line x1={cx} y1={cy} x2={cx + Math.cos(minAngle) * R * 0.78} y2={cy + Math.sin(minAngle) * R * 0.78} stroke="#6d6fcb" strokeWidth="3" strokeLinecap="round" />
-        <circle cx={cx} cy={cy} r="4" fill="#e2e8f0" />
+        <circle cx={cx} cy={cy} r="4" fill={FIGURE.label} />
       </svg>
       <p className="text-center text-xs text-slate-500 mt-1">{caption || 'short green hand = hours · long blue hand = minutes'}</p>
     </div>

@@ -548,6 +548,8 @@ function buildBandedTime({ withMonths = false }) {
       return {
         type: 'time-oclock', instruction: 'Read the clock.',
         question: `The long hand points to 12 and the short hand points to ${h}. What time is it?`,
+        // "Read the clock" needs a clock on the screen; the face shows the time the words say.
+        picture: { kind: 'time', h, m: 0 },
         answer: value, accepts: accepts(value, `${h}:00`, `${h}.00`), choices: [value, ...others],
         hints: hintLadder("When the long hand points to 12, it is something o'clock.", `The short hand shows the hour: ${h}.`),
         solution: { steps: [{ text: `Short hand on ${h}, long hand on 12.`, expr: `${h} o'clock` }], answer: value },
