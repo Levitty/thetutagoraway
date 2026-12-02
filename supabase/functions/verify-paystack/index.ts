@@ -1,75 +1,12 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+// verify-paystack: retired 2 Dec 2026.
+//
+// It looked up any Paystack reference for anyone, signed in or not, and
+// returned the amount and the payer's email. Nothing in the app calls it:
+// lessons and group classes use verify-payment, passes use verify-subscription,
+// and both look the payment up themselves. Deploying this version closes it;
+// `supabase functions delete verify-paystack` removes it altogether.
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
-const PAYSTACK_SECRET_KEY = Deno.env.get("PAYSTACK_SECRET_KEY");
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
-
-serve(async (req) => {
-  // Handle CORS preflight
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
-
-  try {
-    if (!PAYSTACK_SECRET_KEY) {
-      throw new Error("PAYSTACK_SECRET_KEY is not set");
-    }
-
-    const { reference } = await req.json();
-
-    if (!reference) {
-      return new Response(
-        JSON.stringify({ verified: false, error: "No reference provided" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
-    // Call Paystack Verify API
-    const response = await fetch(
-      `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
-          "Content-Type": "application/json",
-        },
-      }
-    );
-
-    const result = await response.json();
-
-    if (result.status && result.data?.status === "success") {
-      return new Response(
-        JSON.stringify({
-          verified: true,
-          reference: result.data.reference,
-          amount: result.data.amount / 100, // Convert from kobo/cents back to KES
-          currency: result.data.currency,
-          channel: result.data.channel,
-          paid_at: result.data.paid_at,
-          customer_email: result.data.customer?.email,
-        }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    } else {
-      return new Response(
-        JSON.stringify({
-          verified: false,
-          error: result.message || "Payment not verified",
-          gateway_status: result.data?.status,
-        }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-  } catch (err) {
-    return new Response(
-      JSON.stringify({ verified: false, error: err.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  }
-});
+serve(() => new Response(JSON.stringify({ error: "gone" }), {
+  status: 410, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+}));

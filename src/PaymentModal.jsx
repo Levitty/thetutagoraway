@@ -87,27 +87,7 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
   const currency = tutor.currency || 'KSh';
   const userEmail = user?.email || booking?.profiles?.email || '';
 
-  // Update payment status in Supabase
-  const updatePaymentStatus = async (status, reference) => {
-    try {
-      await supabase.from('payments').insert({
-        booking_id: booking.id,
-        student_id: booking.student_id,
-        tutor_id: booking.tutor_id,
-        amount: amount,
-        currency: currency,
-        method: 'card',
-        status: status,
-        mpesa_reference: reference,
-      });
-
-      if (status === 'completed') {
-        await supabase.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id);
-      }
-    } catch (err) {
-      console.error('Error updating payment:', err);
-    }
-  };
+  // The browser never writes a payment or confirms a booking itself: verify-payment does both, on the server.
 
   // Handle Paystack payment
   const handlePaystackPayment = async () => {

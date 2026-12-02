@@ -102,6 +102,29 @@ Deno.serve(async (req) => {
     if ((tx.amount ?? 0) < p.kes * 100) {
       return json({ verified: false, error: "amount too low" }, 402);
     }
+    if (String(tx.currency || "").toUpperCase() !== "KES") {
+      return json({ verified: false, error: "payment was not in shillings" }, 402);
+    }
+    // A reference pays for one thing: not a lesson or a group place as well (2 Dec 2026).
+    const { data: usedP } = await supabase.from("payments").select("id").eq("mpesa_reference", reference).limit(1);
+    const { data: usedG } = await supabase.from("group_class_enrollments").select("id").eq("payment_reference", reference).gt("amount_paid", 0).limit(1);
+    if ((usedP?.length ?? 0) > 0 || (usedG?.length ?? 0) > 0) {
+      return json({ verified: false, error: "reference already used" }, 409);
+    }
+
+    // Claim the reference FIRST (its primary key arbitrates): two calls at once
+    // with one reference used to pass the replay check together and grant two passes.
+    const { error: claimErr } = await supabase.from("subscription_payments").insert({
+      reference, user_id, plan: String(plan), amount_kes: Math.round((tx.amount ?? 0) / 100), days: p.days,
+    });
+    if (claimErr) {
+      const { data: owner } = await supabase.from("subscription_payments").select("user_id").eq("reference", reference).maybeSingle();
+      if (owner && owner.user_id === user_id) {
+        const { data: sub } = await supabase.from("subscriptions").select("pro_until").eq("user_id", user_id).maybeSingle();
+        return json({ verified: true, pro_until: sub?.pro_until ?? null, replayed: true });
+      }
+      return json({ verified: false, error: owner ? "reference already used" : claimErr.message }, owner ? 409 : 500);
+    }
 
     // 2. Extend from max(now, current pro_until), so paying again mid-pass
     //    adds to it rather than throwing the remainder away.
@@ -113,14 +136,11 @@ Deno.serve(async (req) => {
     const { error } = await supabase.from("subscriptions").upsert({
       user_id, pro_until: proUntil, plan: String(plan), updated_at: new Date().toISOString(),
     }, { onConflict: "user_id" });
-    if (error) return json({ verified: false, error: error.message }, 500);
-
-    // 3. Record the payment LAST: if this insert fails the family still has
-    //    their pass, and the worst case is a reference that could be replayed
-    //    — which only ever extends the same account.
-    await supabase.from("subscription_payments").insert({
-      reference, user_id, plan: String(plan), amount_kes: Math.round((tx.amount ?? 0) / 100), days: p.days,
-    });
+    if (error) {
+      // The pass was not given: release the claim so the family can try again.
+      await supabase.from("subscription_payments").delete().eq("reference", reference).eq("user_id", user_id);
+      return json({ verified: false, error: error.message }, 500);
+    }
 
     return json({ verified: true, pro_until: proUntil });
   } catch (e) {
