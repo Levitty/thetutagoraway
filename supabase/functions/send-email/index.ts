@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const RESEND_API_URL = "https://api.resend.com/emails";
@@ -282,6 +283,33 @@ serve(async (req: Request) => {
     // Parse request body
     const body: EmailRequest = await req.json();
     const { type, to, data } = body;
+
+    // Who may send (2 Dec 2026: anyone with the public key could send tutagora mail to any address).
+    // The server (service key) always; a welcome only to an account made in the last 10 minutes (sign-up may
+    // not have a session yet); tutor approval mail only from an admin; everything else from a signed-in user.
+    const bearer = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    const svcKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+    if (!(svcKey && bearer === svcKey)) {
+      const admin = createClient(Deno.env.get("SUPABASE_URL")!, svcKey);
+      const { data: who } = bearer ? await admin.auth.getUser(bearer) : { data: { user: null } };
+      const caller = who?.user || null;
+      const deny = (msg: string, status = 403) => new Response(JSON.stringify({ error: msg }), {
+        status, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
+      if (type === "welcome") {
+        const mine = caller?.email && String(caller.email).toLowerCase() === String(to).toLowerCase();
+        if (!mine) {
+          const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+          const { data: fresh } = await admin.from("profiles").select("id").ilike("email", String(to)).gte("created_at", since).limit(1);
+          if (!fresh?.length) return deny("Not allowed.");
+        }
+      } else {
+        if (!caller) return deny("Sign in first.", 401);
+        if (["tutor-approved", "tutor-rejected", "tutor-document-reminder"].includes(type)) {
+          const { data: prof } = await admin.from("profiles").select("role").eq("id", caller.id).maybeSingle();
+          if (!["admin", "superadmin"].includes(String(prof?.role || ""))) return deny("Not allowed.");
+        }
+      }
+    }
 
     // Validate required fields
     if (!type || !to || !data) {
