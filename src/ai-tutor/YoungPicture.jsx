@@ -190,6 +190,27 @@ function Clock({ from, quarters, dir }) {
   );
 }
 
+// A clock that shows a time ("Read the clock."): all twelve numerals, a short
+// thick hour hand and a long thin minute hand, as a classroom clock is drawn.
+function ClockTime({ h, m = 0 }) {
+  const minA = (m / 60) * 2 * Math.PI - Math.PI / 2;
+  const hourA = numAngle((h % 12) + m / 60);
+  const hand = (a, len) => ({ x2: 100 + len * Math.cos(a), y2: 100 + len * Math.sin(a) });
+  return (
+    <svg viewBox="0 0 200 200" width="200" role="img" aria-label={`a clock showing ${h}:${String(m).padStart(2, '0')}`}>
+      <circle cx="100" cy="100" r="88" fill="#fff" stroke={INK} strokeWidth="3" />
+      <g fontFamily="Georgia" fontSize="16" textAnchor="middle" fill={INK}>
+        {Array.from({ length: 12 }, (_, i) => i + 1).map(n => (
+          <text key={n} x={100 + 68 * Math.cos(numAngle(n))} y={106 + 68 * Math.sin(numAngle(n))}>{n}</text>
+        ))}
+      </g>
+      <line x1="100" y1="100" {...hand(hourA, 42)} stroke={INK} strokeWidth="7" strokeLinecap="round" />
+      <line x1="100" y1="100" {...hand(minA, 66)} stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="100" cy="100" r="5" fill={INK} />
+    </svg>
+  );
+}
+
 function Spin({ label, dir }) {
   const s = dir === 'clockwise' ? 1 : -1;
   return (
@@ -240,6 +261,7 @@ export function YoungPicture({ picture, withLetters = true }) {
     case 'junction': body = <Junction {...picture} />; break;
     case 'path': body = <Path {...picture} />; break;
     case 'clock': body = <Clock {...picture} />; break;
+    case 'time': body = <ClockTime {...picture} />; break;
     case 'spin': body = <Spin {...picture} />; break;
     case 'room': body = <Room {...picture} />; break;
     case 'pick':

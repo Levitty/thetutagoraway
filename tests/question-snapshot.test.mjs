@@ -23,7 +23,9 @@ export const CHANGED = new Set(['G8_SIMULTANEOUS_INTRO', 'G7_TEMPERATURE', 'G9_A
   // F12 (20 Nov 2026): one solution step each, the question and key unchanged.
   'G7_FRACTIONS_COMPARE', 'G7_ANGLE_CONSTRUCTION',
   // F14, 27 Nov 2026: more variants so a sitting does not repeat a question.
-  'G8_CONGRUENCE', 'G9_COMPOUND_INTEREST']);
+  'G8_CONGRUENCE', 'G9_COMPOUND_INTEREST',
+  // 2 Dec 2026: "Read the clock." now carries a clock face; the question and key unchanged.
+  'G1_TIME', 'G2_TIME', 'G3_TIME']);
 
 test('with only reviewed families on, no other skill serves anything different', () => {
   setFamilyMode('reviewed');
