@@ -20,8 +20,8 @@
 //   independent is true: an exam is done without help
 //
 // Pure: the store is passed in (deps.store), so the edge function and the tests run the same code.
-// store: examEvidence(doorId, itemRefs) -> rows { id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code }
-//        insertEvidence(rows) -> { inserted, updated }, updateEvidence(id, patch)
+// store: examEvidence(doorId, itemRefs) -> rows { id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code, client_ts }
+//        insertEvidence(rows) -> { inserted, updated, same }, updateEvidence(id, patch) -> false when the stored row is newer
 // ============================================================================
 import { DIFFICULTIES } from '../learner/evidence.js';
 
@@ -88,9 +88,11 @@ export async function doorEvidence(door, p, deps) {
     const h = byKey.get(key);
     if (!h) { fresh.push(row); continue; }
     if (Number(h.marks) === row.marks && Number(h.max_marks) === row.max_marks && (h.outcome_code || null) === row.outcome_code && (h.substrand_code || null) === row.substrand_code) { same++; continue; }
-    await store.updateEvidence(h.id, { marks: row.marks, max_marks: row.max_marks, correct: row.correct, outcome_code: row.outcome_code,
+    // The stored row was marked later than this one (3 Dec 2026, second pass): an older mark arriving late is not written over it.
+    if (h.client_ts && row.client_ts && Date.parse(h.client_ts) > Date.parse(row.client_ts)) { same++; continue; }
+    const done = await store.updateEvidence(h.id, { marks: row.marks, max_marks: row.max_marks, correct: row.correct, outcome_code: row.outcome_code,
       substrand_code: row.substrand_code, skill_id: row.skill_id, difficulty: row.difficulty, ...(row.client_ts ? { client_ts: row.client_ts } : {}) });
-    updated++;
+    if (done === false) same++; else updated++;   // false: a newer mark was written between the read and the update
   }
   // A row another call wrote meanwhile is corrected in place, and counted as updated, not saved (3 Dec 2026).
   let saved = 0;
@@ -98,6 +100,7 @@ export async function doorEvidence(door, p, deps) {
     const r = await store.insertEvidence(fresh);
     saved = r && Number.isFinite(r.inserted) ? r.inserted : fresh.length;
     updated += r && Number.isFinite(r.updated) ? r.updated : 0;
+    same += r && Number.isFinite(r.same) ? r.same : 0;
   }
   return ok({ received: items.length, saved, updated, same, skipped });
 }

@@ -67,14 +67,16 @@ const DAY = 86400000;
 
 // ---------------------------------------------------------------- rows
 /**
- * When a mark was made: the phone's own time when it sent one, but never later than the server saw it
- * (an answer saved offline is synced later; a phone clock set ahead must not push a mark into the future).
- * min(client_ts, created_at) when both are there, else whichever is (3 Dec 2026).
+ * When a mark was made. The phone's own time is used only when it is believable: no later than the server saw the
+ * row, and no more than CLIENT_TS_MAX_LAG_DAYS before it (an answer saved offline is synced later, but a phone clock
+ * set ahead must not push a mark into the future, and one set years behind must not push it into the past). Any
+ * other client time is ignored and the server's created_at is used (3 Dec 2026, second pass).
  */
+export const CLIENT_TS_MAX_LAG_DAYS = 7;
 export const timeOf = (r) => {
   const s = Date.parse(r?.created_at || '');
   const c = Date.parse(r?.client_ts || '');
-  if (Number.isFinite(s) && Number.isFinite(c)) return Math.min(s, c);
+  if (Number.isFinite(s) && Number.isFinite(c)) return s - c >= 0 && s - c <= CLIENT_TS_MAX_LAG_DAYS * 86400000 ? c : s;
   if (Number.isFinite(s)) return s;
   return Number.isFinite(c) ? c : null;
 };
@@ -113,19 +115,26 @@ const summarise = (win) => {
   const independent = win.filter((r) => !isHelped(r));
   const hardRight = win.filter((r) => isHard(r) && !isHelped(r) && scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
   const rightAny = win.filter((r) => scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
+  const noDifficultyRight = win.filter((r) => !r.difficulty && !isHelped(r) && scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
   return {
-    n, rate: n ? aided / n : 0, independentCount: independent.length, hardRight, rightAny,
+    n, rate: n ? aided / n : 0, independentCount: independent.length, hardRight, rightAny, noDifficultyRight,
     helped: win.filter(isHelped).length,
     hardItems: win.filter(isHard).length,
     onlyEasy: n > 0 && win.every((r) => r.difficulty === 'easy'),
   };
 };
 
-/** Has this window the evidence for the mastered level (before any re-check)? */
+/**
+ * Has this window the evidence for the mastered level (before any re-check)? Where the skill has items with a
+ * difficulty, rows with none still count under the old rule (3 Dec 2026, second pass): two medium or hard right
+ * unaided, OR MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN unaided right rows with no difficulty. One easy homework
+ * answer must not take away a mastery practice had already shown.
+ */
 const meetsMastered = (win, difficultyKnown) => {
   const s = summarise(win);
   if (s.n < RULES.MIN_MARKS || s.rate < RULES.MASTERED_FROM) return false;
-  return difficultyKnown ? s.hardRight >= RULES.MIN_HARD_RIGHT : s.independentCount >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
+  if (!difficultyKnown) return s.independentCount >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
+  return s.hardRight >= RULES.MIN_HARD_RIGHT || s.noDifficultyRight >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
 };
 
 // ---------------------------------------------------------------- the re-check timeline

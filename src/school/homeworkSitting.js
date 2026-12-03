@@ -4,7 +4,7 @@
 // only this and the answer checker, not the whole family bank.
 // Pure: no database, no clock of its own.
 // ============================================================================
-import { checkAnswerMatch } from '../ai-tutor/answerCheck.js';
+import { checkAnswerMatch, mathValue } from '../ai-tutor/answerCheck.js';
 import { checkTextAnswer } from '../ai-tutor/answerCheckText.js';
 
 // Why a sitting locked, in the words Tuta shows the teacher (the same four as Tuta's own online homework).
@@ -19,10 +19,20 @@ export const publicItem = (it) => it && ({ n: it.n, kind: it.kind, question: it.
 
 // ---------------------------------------------------------------- marking
 // The typed wrong answer a response matches (one the family wrote a misconception or a slip for).
+const FRACTION = /\d\s*\/\s*\d/;
+// The same number written another way (6/24 for a listed 3/12), in the same form: a fraction for a fraction, a decimal
+// for a decimal, so 0.25 is not read as the unsimplified fraction (3 Dec 2026, second pass). Maths only.
+const sameNumber = (raw, value) => {
+  if (FRACTION.test(String(raw)) !== FRACTION.test(String(value))) return false;
+  const a = mathValue(raw), b = mathValue(value);
+  return a != null && b != null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+};
 const wrongFor = (it, raw) => {
-  const check = it.marker === 'text' ? checkTextAnswer : checkAnswerMatch;
+  const text = it.marker === 'text';
+  const check = text ? checkTextAnswer : checkAnswerMatch;
   // The whole item goes to the checker (question, instruction), so its simplest-form, unit and exact-value rules hold here too.
-  return (it.wrong || []).find(x => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
+  return (it.wrong || []).find(x => (x.mis || x.slip) && (norm(x.value) === norm(raw) || (!text && sameNumber(raw, x.value))
+    || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
 };
 
 /** The option's own reason for a wrong answer that was marked, as the child is shown it. */

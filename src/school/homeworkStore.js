@@ -6,20 +6,36 @@ const pickCols = (s) => Object.fromEntries(SITTING_COLS.filter(k => s[k] !== und
 
 // PostgREST returns at most 1000 rows a request whatever .limit() asks (3 Dec 2026): a class's evidence read in one
 // call was cut short and a learner's state judged on part of it. Every read that can pass 1000 pages through with
-// .range() over a stable order until a short page comes back.
+// .range() over a stable order. It stops only on an empty page (3 Dec 2026, second pass): a server whose max-rows is
+// set lower than PAGE returns short pages that are not the end. A row seen twice (rows written between two pages
+// shift the offsets) is kept once, by id.
 export const PAGE = 1000;
 export async function allPages(makeQuery, page = PAGE) {
   const out = [];
-  for (let from = 0; ; from += page) {
+  const seen = new Set();
+  for (let from = 0; ; ) {
     const { data, error } = await makeQuery().range(from, from + page - 1);
     if (error) throw new Error('Not read');
-    out.push(...(data || []));
-    if (!data || data.length < page) return out;
+    if (!data || !data.length) return out;
+    for (const r of data) {
+      if (r && r.id != null) { if (seen.has(r.id)) continue; seen.add(r.id); }
+      out.push(r);
+    }
+    from += data.length;
   }
 }
 
 // The columns a corrected exam mark may change (evidenceDoor.js): the same ones updateEvidence writes.
 const CORRECTABLE = ['marks', 'max_marks', 'correct', 'outcome_code', 'substrand_code', 'skill_id', 'difficulty', 'client_ts'];
+/** The patch a correction writes: the correctable columns it carries, never a null client_ts over a known one. */
+export const correctionOf = (r) => Object.fromEntries(CORRECTABLE.filter(k => r[k] !== undefined && !(k === 'client_ts' && r[k] == null)).map(k => [k, r[k]]));
+/** True when a stored row may take this correction: it has no time, the correction has none, or it is no newer. */
+export const mayCorrect = (stored, incomingTs) => {
+  if (!incomingTs || !stored?.client_ts) return true;
+  return Date.parse(stored.client_ts) <= Date.parse(incomingTs);
+};
+// The same rule in the update itself, so a newer mark written between the read and the update is not overwritten.
+const notNewer = (q, incomingTs) => (incomingTs ? q.or(`client_ts.is.null,client_ts.lte.${new Date(incomingTs).toISOString()}`) : q);
 
 export function supabaseStore(admin) {
   return {
@@ -71,7 +87,7 @@ export function supabaseStore(admin) {
       const out = [];
       for (let i = 0; i < itemRefs.length; i += 100) {
         const part = itemRefs.slice(i, i + 100);
-        out.push(...await allPages(() => admin.from('response_events').select('id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code')
+        out.push(...await allPages(() => admin.from('response_events').select('id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code, client_ts')
           .eq('source', 'school_exam').eq('door_id', doorId).in('item_ref', part).order('id')));
       }
       return out;
@@ -111,9 +127,11 @@ export function supabaseStore(admin) {
     },
     // New exam rows. A parallel call may have written one of them first (the unique index on source, item_ref and
     // learner): the batch is then written row by row, and a row already there is CORRECTED to this mark, never
-    // dropped while being counted as saved (3 Dec 2026). Returns { inserted, updated }.
+    // dropped while being counted as saved (3 Dec 2026). A row marked later than this one is left alone and counted
+    // as the same (3 Dec 2026, second pass): an older mark arriving late must not overwrite a newer one.
+    // Returns { inserted, updated, same }.
     async insertEvidence(rows) {
-      let inserted = 0, updated = 0;
+      let inserted = 0, updated = 0, same = 0;
       for (let i = 0; i < rows.length; i += 200) {
         const batch = rows.slice(i, i + 200);
         const { error } = await admin.from('response_events').insert(batch);
@@ -123,18 +141,19 @@ export function supabaseStore(admin) {
           const e = (await admin.from('response_events').insert(r)).error;
           if (!e) { inserted++; continue; }
           if (e.code !== '23505') throw new Error('Not saved');
-          const patch = Object.fromEntries(CORRECTABLE.filter(k => r[k] !== undefined).map(k => [k, r[k]]));
-          const { data, error: ue } = await admin.from('response_events').update(patch)
-            .eq('source', r.source).eq('item_ref', r.item_ref).eq('door_id', r.door_id).eq('learner_ref', r.learner_ref).is('student_id', null).select('id');
-          if (ue || !(data || []).length) throw new Error('Not saved');
-          updated++;
+          const { data, error: ue } = await notNewer(admin.from('response_events').update(correctionOf(r))
+            .eq('source', r.source).eq('item_ref', r.item_ref).eq('door_id', r.door_id).eq('learner_ref', r.learner_ref).is('student_id', null), r.client_ts).select('id');
+          if (ue) throw new Error('Not saved');
+          if ((data || []).length) updated++; else same++;
         }
       }
-      return { inserted, updated };
+      return { inserted, updated, same };
     },
+    // A corrected mark in place, only over a row marked no later than it. Returns false when the row is newer.
     async updateEvidence(id, patch) {
-      const { error } = await admin.from('response_events').update(patch).eq('id', id).eq('source', 'school_exam');
+      const { data, error } = await notNewer(admin.from('response_events').update(correctionOf(patch)).eq('id', id).eq('source', 'school_exam'), patch.client_ts).select('id');
       if (error) throw new Error('Not saved');
+      return (data || []).length > 0;
     },
     // The learner home (learnerHome.js, migration 20261111_learner_home.sql).
     async homeDoor(code) {
@@ -207,15 +226,19 @@ export function memoryStore(doors = [], links = []) {
     },
     async examEvidence(doorId, itemRefs) { return evidence.filter(e => e.source === 'school_exam' && e.door_id === doorId && itemRefs.includes(e.item_ref)); },
     async insertEvidence(rows) {
-      let inserted = 0, updated = 0;
+      let inserted = 0, updated = 0, same = 0;
       for (const r of rows) {
         const e = evidence.find(x => x.source === r.source && x.item_ref === r.item_ref && !x.student_id && x.door_id === r.door_id && x.learner_ref === r.learner_ref);
-        if (e) { for (const k of CORRECTABLE) if (r[k] !== undefined) e[k] = r[k]; updated++; continue; }
+        if (e) { if (mayCorrect(e, r.client_ts)) { Object.assign(e, correctionOf(r)); updated++; } else same++; continue; }
         evidence.push({ id: `ev-${evidence.length + 1}`, ...r }); inserted++;
       }
-      return { inserted, updated };
+      return { inserted, updated, same };
     },
-    async updateEvidence(evId, patch) { const e = evidence.find(x => x.id === evId); if (e) Object.assign(e, patch); },
+    async updateEvidence(evId, patch) {
+      const e = evidence.find(x => x.id === evId);
+      if (!e || !mayCorrect(e, patch.client_ts)) return false;
+      Object.assign(e, correctionOf(patch)); return true;
+    },
     async learnerEvidence(doorId, refs) {
       const out = {};
       for (const e of evidence) if (e.door_id === doorId && refs.includes(e.learner_ref)) (out[e.learner_ref] ||= []).push({ ...e });
