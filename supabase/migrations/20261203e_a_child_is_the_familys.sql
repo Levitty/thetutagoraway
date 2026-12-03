@@ -6,7 +6,8 @@
 -- 2. Deleting a child deletes their answers: response_events.learner_id was ON DELETE SET NULL, so the child's history
 --    became the account holder's own evidence (null means the account holder answered).
 -- 3. A composition belongs to a child of the family: learner_id had no foreign key, so a child's essays outlived the
---    child. Orphaned ones (no such child) are set to the account holder first, so the key can be added.
+--    child. Answers and essays of a child who no longer exists are deleted first (as the cascade would have), so
+--    the keys can be added.
 -- Safe to run twice.
 -- ============================================================================
 
@@ -43,11 +44,16 @@ begin
    where conrelid = 'public.response_events'::regclass and contype = 'f'
      and conkey = array[(select attnum from pg_attribute where attrelid = 'public.response_events'::regclass and attname = 'learner_id')];
   if c is not null then execute format('alter table public.response_events drop constraint %I', c); end if;
+  -- Answers of a child who no longer exists go (second pass): null would make them the account holder's own,
+  -- and a stray id would stop the key being added.
+  delete from public.response_events re
+   where re.learner_id is not null and not exists (select 1 from public.children ch where ch.id = re.learner_id);
   alter table public.response_events add constraint response_events_learner_id_fkey
     foreign key (learner_id) references public.children(id) on delete cascade;
 end $$;
 
-update public.compositions co set learner_id = null
+-- Essays of a child who no longer exists go too, as the cascade would have done (null would make them the parent's own).
+delete from public.compositions co
  where learner_id is not null and not exists (select 1 from public.children ch where ch.id = co.learner_id);
 alter table public.compositions drop constraint if exists compositions_learner_id_fkey;
 alter table public.compositions add constraint compositions_learner_id_fkey
