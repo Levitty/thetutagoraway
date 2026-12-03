@@ -10,6 +10,7 @@ import { INTEREST_CATEGORIES, CATEGORY_BY_KEY, categoryLabel, categoryEmoji } fr
 import { PaymentModal } from './PaymentModal';
 import { initiatePaystackPayment } from './paystack';
 import { Messaging, startConversation } from './Messaging';
+import { tutorCards, profileCards } from './profileCards.js';
 import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
@@ -1050,19 +1051,20 @@ const useTutors = () => {
   }, []);
 
   const fetchTutors = async () => {
-    const { data, error } = await supabase
-      .from('tutors')
-      // No email. This is the one profiles read that runs SIGNED OUT, on the
-      // public tutor directory, and nothing on that page displays an address
-      // — it was simply asked for and carried to the browser. Asking for it
-      // is also what blocked the column grant that stops anonymous callers
-      // reading every address in the table (see 20261026_profiles_columns).
-      .select(`*, profiles(full_name, avatar_url), availability(*)`)
-      .eq('verification_status', 'approved')
-      .order('rating', { ascending: false });
+    // The public tutor directory, signed in or out. The name and photo come
+    // from tutor_cards (20261203l): id, name and photo of approved tutors and
+    // nothing else, never their profile rows.
+    const [{ data, error }, cards] = await Promise.all([
+      supabase
+        .from('tutors')
+        .select(`*, availability(*)`)
+        .eq('verification_status', 'approved')
+        .order('rating', { ascending: false }),
+      tutorCards(),
+    ]);
 
     if (error) console.error('Error fetching tutors:', error);
-    if (data) setTutors(data);
+    if (data) setTutors(data.map(t => ({ ...t, profiles: cards.byTutor[t.id] || cards.byUser[t.user_id] || null })));
     setLoading(false);
   };
 
@@ -2651,8 +2653,11 @@ const TutorDashboard = ({ profile, bookings, bookingsLoading, onStartLesson, onR
 
   useEffect(() => {
     if (tutor?.id && isApproved) {
-      supabase.from('group_classes').select('*, group_class_enrollments(id, student_id, profiles:student_id(full_name))').eq('tutor_id', tutor.id).order('lesson_date', { ascending: true }).then(({ data }) => {
-        if (data) setGroupClasses(data);
+      supabase.from('group_classes').select('*, group_class_enrollments(id, student_id)').eq('tutor_id', tutor.id).order('lesson_date', { ascending: true }).then(async ({ data }) => {
+        if (!data) return;
+        // Enrolled learners' names as cards (20261203l), not their profile rows.
+        const cards = await profileCards(data.flatMap(gc => (gc.group_class_enrollments || []).map(e => e.student_id)));
+        setGroupClasses(data.map(gc => ({ ...gc, group_class_enrollments: (gc.group_class_enrollments || []).map(e => ({ ...e, profiles: cards[e.student_id] || null })) })));
       });
     }
   }, [tutor?.id, isApproved]);
@@ -3118,11 +3123,18 @@ const TutorEarningsTab = ({ tutor, completed }) => {
   useEffect(() => {
     const fetchPayments = async () => {
       const { data } = await supabase.from('payments')
-        .select('*, bookings(lesson_date, subject, status, learner_name, learner_grade, profiles:student_id(full_name)), payer:student_id(full_name)')
+        .select('*, bookings(lesson_date, subject, status, learner_name, learner_grade, student_id)')
         .eq('tutor_id', tutor.id)
         .eq('status', 'completed')
         .order('created_at', { ascending: false });
-      setPayments(data || []);
+      // Who paid, as names only (20261203l): a booking's family or a group class learner.
+      const rows = data || [];
+      const cards = await profileCards(rows.flatMap(p => [p.student_id, p.bookings?.student_id]));
+      setPayments(rows.map(p => ({
+        ...p,
+        payer: cards[p.student_id] || null,
+        bookings: p.bookings ? { ...p.bookings, profiles: cards[p.bookings.student_id] || null } : p.bookings,
+      })));
       setLoading(false);
     };
     fetchPayments();
@@ -4565,13 +4577,16 @@ const GroupClassesBrowse = ({ user, setShowAuth }) => {
   const [payClass, setPayClass] = useState(null); // class being enrolled in
 
   const fetchClasses = useCallback(async () => {
-    const { data } = await supabase
-      .from('group_classes')
-      .select('*, profiles:tutor_id(full_name, avatar_url), group_class_enrollments(id)')
-      .eq('status', 'open')
-      .gte('lesson_date', new Date().toISOString().split('T')[0])
-      .order('lesson_date', { ascending: true });
-    if (data) setClasses(data);
+    const [{ data }, cards] = await Promise.all([
+      supabase
+        .from('group_classes')
+        .select('*, group_class_enrollments(id)')
+        .eq('status', 'open')
+        .gte('lesson_date', new Date().toISOString().split('T')[0])
+        .order('lesson_date', { ascending: true }),
+      tutorCards(), // the tutor's name and photo (20261203l)
+    ]);
+    if (data) setClasses(data.map(gc => ({ ...gc, profiles: cards.byTutor[gc.tutor_id] || null })));
     setLoading(false);
   }, []);
 
@@ -4898,12 +4913,16 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
     const fetchReviews = async () => {
       const { data, error } = await supabase
         .from('reviews')
-        .select('*, profiles:student_id(full_name, avatar_url)')
+        .select('*')
         .eq('tutor_id', tutor.id)
         .order('created_at', { ascending: false })
         .limit(10);
       
-      if (data) setReviews(data);
+      // The reviewer's name and photo as a card (20261203l).
+      if (data) {
+        const cards = await profileCards(data.map(r => r.student_id));
+        setReviews(data.map(r => ({ ...r, profiles: cards[r.student_id] || null })));
+      }
       setLoadingReviews(false);
     };
     fetchReviews();

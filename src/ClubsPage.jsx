@@ -11,6 +11,7 @@
 import { useInFrame } from './shell/AppShell.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
+import { tutorCards } from './profileCards.js';
 import { INTEREST_CATEGORIES, CATEGORY_BY_KEY } from './groupClassCategories.js';
 import { ClubGlyph } from './ClubArt.jsx';
 
@@ -79,14 +80,17 @@ export default function ClubsPage({ user, onNavigate, setShowAuth, onEnroll }) {
   const [cat, setCat] = useState('');
 
   const fetchClubs = useCallback(async () => {
-    const { data } = await supabase
-      .from('group_classes')
-      .select('*, profiles:tutor_id(full_name, avatar_url), group_class_enrollments(id)')
-      .eq('status', 'open')
-      .eq('class_type', 'interest')
-      .gte('lesson_date', new Date().toISOString().split('T')[0])
-      .order('lesson_date', { ascending: true });
-    setClubs(data || []);
+    const [{ data }, cards] = await Promise.all([
+      supabase
+        .from('group_classes')
+        .select('*, group_class_enrollments(id)')
+        .eq('status', 'open')
+        .eq('class_type', 'interest')
+        .gte('lesson_date', new Date().toISOString().split('T')[0])
+        .order('lesson_date', { ascending: true }),
+      tutorCards(), // the mentor's name and photo (20261203l)
+    ]);
+    setClubs((data || []).map((gc) => ({ ...gc, profiles: cards.byTutor[gc.tutor_id] || null })));
     setLoading(false);
   }, []);
   useEffect(() => { fetchClubs(); }, [fetchClubs]);

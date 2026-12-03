@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from './supabase';
+import { profileCards } from './profileCards.js';
 
 // Format timestamp
 const formatTime = (timestamp) => {
@@ -155,11 +156,7 @@ export const Messaging = ({ currentUser, onClose }) => {
       // Get all messages where user is sender or receiver
       const { data: messageData, error } = await supabase
         .from('messages')
-        .select(`
-          *,
-          sender:profiles!messages_sender_id_fkey(id, full_name, avatar_url),
-          receiver:profiles!messages_receiver_id_fkey(id, full_name, avatar_url)
-        `)
+        .select('*')
         .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
         .order('created_at', { ascending: false });
 
@@ -169,12 +166,15 @@ export const Messaging = ({ currentUser, onClose }) => {
         return;
       }
 
+      // The other person's name and photo, as a card (20261203l): a message never opens their profile row.
+      const cards = await profileCards((messageData || []).map(m => (m.sender_id === currentUser.id ? m.receiver_id : m.sender_id)));
+
       // Group by conversation partner
       const conversationMap = new Map();
       
       messageData?.forEach(msg => {
         const partnerId = msg.sender_id === currentUser.id ? msg.receiver_id : msg.sender_id;
-        const partner = msg.sender_id === currentUser.id ? msg.receiver : msg.sender;
+        const partner = cards[partnerId] || { id: partnerId };
         
         if (!conversationMap.has(partnerId)) {
           conversationMap.set(partnerId, {

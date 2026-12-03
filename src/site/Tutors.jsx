@@ -2,6 +2,7 @@ import { useInFrame } from '../shell/AppShell.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { HALF_HOUR_LESSONS } from './features.js';
 import { supabase } from '../supabase.js';
+import { profileCards } from '../profileCards.js';
 import { PaymentModal } from '../PaymentModal.jsx';
 import { startConversation } from '../Messaging.jsx';
 import { requestPush } from '../push.js';
@@ -170,8 +171,13 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
   const halfHourOk = HALF_HOUR_LESSONS && tutor.offers_30_min === true;
 
   useEffect(() => {
-    supabase.from('reviews').select('*, profiles:student_id(full_name)').eq('tutor_id', tutor.id)
-      .order('created_at', { ascending: false }).limit(10).then(({ data }) => setReviews(data || []));
+    // The reviewer's name comes as a card (20261203l), not from their profile row.
+    supabase.from('reviews').select('*').eq('tutor_id', tutor.id)
+      .order('created_at', { ascending: false }).limit(10).then(async ({ data }) => {
+        const rows = data || [];
+        const cards = await profileCards(rows.map((r) => r.student_id));
+        setReviews(rows.map((r) => ({ ...r, profiles: cards[r.student_id] || null })));
+      });
   }, [tutor.id]);
 
   useEffect(() => {
