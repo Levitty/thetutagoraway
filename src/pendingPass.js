@@ -37,13 +37,38 @@ export const CONFIRM_SCHEDULE = [0, 1500, 3000, 5000, 8000, 12000, 20000, 30000,
 
 const store = () => { try { return globalThis.localStorage || null; } catch { return null; } };
 
+/** At most this many payments are remembered at once; the oldest goes first. */
+export const MAX_PENDING = 5;
+
+// The list of payments still waiting, newest last. A parent who pays, closes the
+// window and pays again has two references; remembering only the last one
+// threw the first payment away (2 Dec 2026). The old single-object form is read
+// as a list of one.
+export const readPendingPasses = (uid, s = store()) => {
+  try {
+    const v = JSON.parse(s?.getItem(PENDING_PASS(uid)) || 'null');
+    const list = Array.isArray(v) ? v : (v && v.reference ? [v] : []);
+    return list.filter(p => p && p.reference);
+  } catch { return []; }
+};
+const writePendingPasses = (uid, list, s) => {
+  try {
+    if (list.length) s?.setItem(PENDING_PASS(uid), JSON.stringify(list.slice(-MAX_PENDING)));
+    else s?.removeItem(PENDING_PASS(uid));
+  } catch { /* no storage */ }
+};
 export const rememberPendingPass = (uid, reference, plan, now = Date.now(), s = store()) => {
-  try { s?.setItem(PENDING_PASS(uid), JSON.stringify({ reference, plan, at: now })); } catch { /* no storage */ }
+  const list = readPendingPasses(uid, s).filter(p => p.reference !== reference);
+  list.push({ reference, plan, at: now });
+  writePendingPasses(uid, list, s);
 };
-export const forgetPendingPass = (uid, s = store()) => { try { s?.removeItem(PENDING_PASS(uid)); } catch { /* no storage */ } };
-export const readPendingPass = (uid, s = store()) => {
-  try { return JSON.parse(s?.getItem(PENDING_PASS(uid)) || 'null'); } catch { return null; }
+/** Forget one reference, or every reference when none is named. */
+export const forgetPendingPass = (uid, s = store(), reference = null) => {
+  if (reference == null) { writePendingPasses(uid, [], s); return; }
+  writePendingPasses(uid, readPendingPasses(uid, s).filter(p => p.reference !== reference), s);
 };
+/** The newest payment still waiting, or null. */
+export const readPendingPass = (uid, s = store()) => readPendingPasses(uid, s).at(-1) || null;
 
 /**
  * What a reply from verify-subscription means for a remembered reference:
@@ -52,8 +77,11 @@ export const readPendingPass = (uid, s = store()) => {
  *   'retry'   — not yet (still settling, offline, signed out, server hiccup).
  * `ageMs` is how long ago the reference was written down.
  */
-export const classifyReply = ({ verified, said = '' }, ageMs) => {
+export const classifyReply = ({ verified, said = '', final = false }, ageMs) => {
   if (verified) return 'granted';
+  // The server says this reference will never buy a pass (made for something
+  // else, from another account, or recorded for a person to look at).
+  if (final) return 'final';
   if (/unknown plan|already used|missing reference/i.test(said)) return 'final';
   // Paystack answers "not successful" for a payment that is still pending,
   // so it is final only once the M-Pesa prompt has certainly expired.
@@ -71,8 +99,11 @@ export const askOnce = async (invoke, reference, plan) => {
     // A non-2xx reply arrives as `error`, with the body on error.context —
     // NOT as data.
     let said = String(data?.error || '');
-    if (!said && error?.context?.json) { try { said = String((await error.context.json())?.error || ''); } catch { /* not json */ } }
-    return { verified: false, said };
+    let final = data?.final === true;
+    if (!said && error?.context?.json) {
+      try { const b = await error.context.json(); said = String(b?.error || ''); final = b?.final === true; } catch { /* not json */ }
+    }
+    return { verified: false, said, final };
   } catch { return { verified: false, said: 'network' }; }
 };
 
@@ -81,21 +112,23 @@ export const askOnce = async (invoke, reference, plan) => {
 const inFlight = new Map();
 
 /**
- * Try a remembered payment once. Resolves to the pro_until it granted, or
- * null. Forgets the reference when the answer is final or it is too old.
+ * Try every remembered payment once. Resolves to the pro_until the last one
+ * granted, or null. Forgets each reference whose answer is final or which is
+ * too old; the others stay for the next try.
  */
 export const recoverPendingPass = (uid, { invoke, now = () => Date.now(), s = store() }) => {
   if (inFlight.has(uid)) return inFlight.get(uid);
   const run = (async () => {
-    const p = readPendingPass(uid, s);
-    if (!p?.reference) return null;
-    const age = now() - (p.at || 0);
-    if (age > GIVE_UP_MS) { forgetPendingPass(uid, s); return null; }
-    const reply = await askOnce(invoke, p.reference, p.plan);
-    const verdict = classifyReply(reply, age);
-    if (verdict === 'granted') { forgetPendingPass(uid, s); return reply.pro_until || 'granted'; }
-    if (verdict === 'final') forgetPendingPass(uid, s);
-    return null;
+    let granted = null;
+    for (const p of readPendingPasses(uid, s)) {
+      const age = now() - (p.at || 0);
+      if (age > GIVE_UP_MS) { forgetPendingPass(uid, s, p.reference); continue; }
+      const reply = await askOnce(invoke, p.reference, p.plan);
+      const verdict = classifyReply(reply, age);
+      if (verdict === 'granted') { forgetPendingPass(uid, s, p.reference); granted = reply.pro_until || granted || 'granted'; continue; }
+      if (verdict === 'final') forgetPendingPass(uid, s, p.reference);
+    }
+    return granted;
   })().finally(() => inFlight.delete(uid));
   inFlight.set(uid, run);
   return run;

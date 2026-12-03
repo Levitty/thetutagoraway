@@ -594,7 +594,7 @@ const confirmPendingPass = (uid, opts = {}) => confirmPending(uid, { invoke: (..
 // Shown when the free week (or a pass) has ended and a child tries to
 // practise. Pays by M-Pesa or card through Paystack; the pass is granted only
 // by the verify-subscription function, never by the browser.
-const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
+const PaywallModal = ({ user, subscription, passError = '', onClose, onUnlocked }) => {
   const offered = availablePlans();
   const [plan, setPlan] = useState(offered.some(p => p.id === 'month') ? 'month' : offered[0]?.id);
   const [busy, setBusy] = useState(false);
@@ -606,6 +606,8 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
   const [claimMsg, setClaimMsg] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [doneShown, setDoneShown] = useState(false);
+  // The Paystack reference of the payment that unlocked the pass, shown so the parent can quote it.
+  const [paidRef, setPaidRef] = useState('');
   const mounted = useRef(true);
   const endedFreeWeek = isFreeWeek(subscription);
 
@@ -617,44 +619,44 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
     mounted.current = true;
     if (user?.id && readPendingPass(user.id)) {
       setConfirming(true);
+      const waiting = readPendingPass(user.id)?.reference || '';
       recoverPendingPass(user.id).then(got => {
         if (!mounted.current) return;
         setConfirming(false);
-        if (got) { setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); }
+        if (got) { setPaidRef(waiting); setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); }
       });
     }
     return () => { mounted.current = false; };
   }, []);
 
-  // Claim a payment that was taken but never granted. The plan is inferred
-  // from the amount Paystack recorded, not from what the person says they
-  // bought: verify-subscription checks the charge, so the only way to get a
-  // month out of this is to have paid for one.
+  // Claim a payment that was taken but never granted. The server takes the
+  // plan from the payment itself (what the checkout recorded, or the amount),
+  // so one ask is enough: there is nothing to guess (3 Dec 2026).
   const claim = async () => {
     const reference = claimRef.trim();
     if (!reference) return;
     setClaiming(true); setClaimMsg('');
     let granted = null, lastError = '';
-    for (const p of Object.values(PLANS)) {
-      try {
-        const { data, error } = await supabase.functions.invoke('verify-subscription', { body: { reference, plan: p.id } });
-        if (data?.verified) { granted = data.pro_until; break; }
+    try {
+      const { data, error } = await supabase.functions.invoke('verify-subscription', { body: { reference } });
+      if (data?.verified) granted = data.pro_until || 'granted';
+      else {
         let said = String(data?.error || '');
         if (!said && error?.context?.json) { try { said = String((await error.context.json())?.error || ''); } catch { /* not json */ } }
-        if (said) lastError = said;
-        // "amount too low" for a week means it is not a week; try the next
-        // plan up. Anything else is final for every plan, so stop.
-        if (!/amount too low/i.test(said)) break;
-      } catch { lastError = 'network'; break; }
-    }
+        lastError = said;
+      }
+    } catch { lastError = 'network'; }
     setClaiming(false);
-    if (granted) { forgetPendingPass(user?.id); setDone(granted); setDoneShown(true); onUnlocked?.(); return; }
+    if (granted) { forgetPendingPass(user?.id, undefined, reference); setPaidRef(reference); setDone(granted === 'granted' ? null : granted); setDoneShown(true); onUnlocked?.(); return; }
     setClaimMsg(
-      /not successful/i.test(lastError) ? "Paystack has no successful payment with that reference. Check the reference in your M-Pesa message."
+      /not successful/i.test(lastError) ? "Paystack has no successful payment with that reference. It starts with PASS- and is in Paystack's email receipt; the M-Pesa code from your SMS cannot be looked up here."
       : /already used/i.test(lastError) ? 'That payment has already unlocked a pass on another account.'
+      : /another account/i.test(lastError) ? 'That payment was made while signed in to a different account. Sign in to that account to use it.'
+      : /not for a practice pass/i.test(lastError) ? 'That payment was for a lesson or a class, not a practice pass.'
+      : /amount too low|shillings/i.test(lastError) ? `That payment was less than a pass. We have recorded it; WhatsApp us on 0759 240 692 quoting ${reference} and we will refund or top it up.`
       : /signed out/i.test(lastError) ? 'Please sign in again, then try once more.'
       : /network/i.test(lastError) ? "We couldn't reach the server. Check your connection and try again."
-      : `We couldn't confirm that reference. WhatsApp us on 0759 240 692 with it and we'll sort it out.`
+      : `We couldn't confirm that reference. WhatsApp us on 0759 240 692 quoting it and we'll sort it out.`
     );
   };
 
@@ -683,7 +685,7 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
           const got = await confirmPendingPass(user.id, { cancelled: () => !mounted.current });
           if (!mounted.current) return;
           setConfirming(false); setBusy(false);
-          if (got) { setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); return; }
+          if (got) { setPaidRef(reference); setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); return; }
           setErr(`We couldn't confirm the payment yet — we'll keep trying each time you open the app. If M-Pesa took the money and practice is still locked tomorrow, WhatsApp us on 0759 240 692 with reference ${response.reference}.`);
         },
         // The window was closed, often because the parent went to the phone to
@@ -695,7 +697,7 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
           const got = await confirmPendingPass(user.id, { cancelled: () => !mounted.current });
           if (!mounted.current) return;
           setConfirming(false);
-          if (got) { setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); }
+          if (got) { setPaidRef(reference); setDone(typeof got === 'string' && got !== 'granted' ? got : null); setDoneShown(true); onUnlocked?.(); }
         },
       });
     } catch { setErr("The payment couldn't start. Please try again."); setBusy(false); }
@@ -710,6 +712,11 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
           <>
             <h2 className="text-[22px] font-extrabold tracking-tight text-slate-900">Practice is unlocked</h2>
             <p className="text-[15px] text-slate-600 mt-2">{until ? `Your pass runs until ${until}.` : 'Your pass is on.'} Every child on your account can practise.</p>
+            {paidRef && (
+              <p className="text-[13px] text-slate-500 mt-3 leading-snug">
+                Payment reference <span className="font-mono font-semibold text-slate-800 select-all">{paidRef}</span>. Keep it, and quote it if you ever contact us about this payment.
+              </p>
+            )}
             <button onClick={onClose} className="w-full mt-5 bg-slate-900 text-white rounded-2xl py-3.5 font-bold text-[15px]">Keep practising</button>
           </>
         ) : (
@@ -728,6 +735,7 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
               ))}
             </div>
             {confirming && <div className="mt-3 text-[13.5px] text-slate-600 leading-snug" role="status">Checking your M-Pesa payment… this can take a minute after you enter your PIN.</div>}
+            {passError && !err && <div className="mt-3 text-[13.5px] text-red-600 leading-snug">{passError}</div>}
             {err && <div className="mt-3 text-[13.5px] text-red-600 leading-snug">{err}</div>}
             <button onClick={pay} disabled={busy || confirming} className="w-full mt-5 bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-900 rounded-2xl py-3.5 font-bold text-[15px] transition-colors">
               {busy ? 'Opening M-Pesa…' : `Pay KSh ${PLANS[plan].kes} with M-Pesa or card`}
@@ -750,7 +758,7 @@ const PaywallModal = ({ user, subscription, onClose, onUnlocked }) => {
             ) : (
               <div className="mt-2 rounded-2xl border border-slate-200 p-3.5">
                 <p className="text-[13px] text-slate-600 leading-snug">
-                  Paste the reference from your M-Pesa message. We'll check it with Paystack and switch your pass on.
+                  Paste the Paystack reference: it starts with PASS- and is in the email receipt from Paystack. The M-Pesa code in your SMS cannot be looked up here; if you only have that, WhatsApp us on 0759 240 692 with it.
                 </p>
                 <input value={claimRef} onChange={e => setClaimRef(e.target.value.trim())}
                   placeholder="e.g. PASS-1a2b3c4d-m0zq9x" aria-label="Payment reference"
@@ -786,6 +794,9 @@ const useAuth = () => {
   const [loading, setLoading] = useState(true);
   // A sign-in link from the WhatsApp line that did not work (expired, used): said once, on the sign-in sheet.
   const [waSignInError, setWaSignInError] = useState('');
+  // The free week could not be started (a server error, not a dead network): said on the paywall instead of
+  // quietly handing out a free day (3 Dec 2026).
+  const [passError, setPassError] = useState('');
 
   // The last REAL pass row this device saw, per account. Offline, the pass is
   // judged on its pro_until — a safe lower bound, since a pass is only ever
@@ -841,14 +852,17 @@ const useAuth = () => {
       const { data: started, error: rpcError } = await supabase.rpc('start_free_week');
       if (rpcError) {
         if (isNetworkError(rpcError)) { setSubscription(subCache.read(userId)); return; }
-        // The free-week function itself is missing from the database (a
-        // deploy gap, not a dead network): never lock a family out for that.
-        console.warn('start_free_week unavailable:', rpcError.message);
-        setSubscription({ plan: 'setup_pending', pro_until: new Date(Date.now() + 86400000).toISOString() }); return;
+        // A server error, not a dead network. It used to hand out a free day
+        // (a 'setup_pending' stand-in) on any such error, again on every load.
+        // Now the error is said where the family meets the paywall.
+        console.warn('start_free_week failed:', rpcError.message);
+        setPassError(`We couldn't start your free week (${rpcError.message}). Please try again later, or WhatsApp us on 0759 240 692.`);
+        setSubscription(subCache.read(userId)); return;
       }
       // start_free_week returning nothing is not a reason to revoke a pass
       // this device has already seen — it means the free week could not be
       // started, not that the family has no entitlement.
+      setPassError('');
       const row = started?.user_id ? started : subCache.read(userId);
       if (started?.user_id) subCache.write(userId, started);
       setSubscription(row);
@@ -1030,7 +1044,7 @@ const useAuth = () => {
     setSubscription(null);
   };
 
-  return { user, profile, subscription, loading, waSignInError, clearWaSignInError: () => setWaSignInError(''), signUp, signIn, signInWithGoogle, resetPassword, signOut, refetchProfile: () => user && fetchProfile(user.id), refetchSubscription: () => user && fetchSubscription(user.id, profile?.role) };
+  return { user, profile, subscription, passError, loading, waSignInError, clearWaSignInError: () => setWaSignInError(''), signUp, signIn, signInWithGoogle, resetPassword, signOut, refetchProfile: () => user && fetchProfile(user.id), refetchSubscription: () => user && fetchSubscription(user.id, profile?.role) };
 };
 
 // ============ DATABASE HOOKS ============
@@ -3115,6 +3129,7 @@ const TutorClassesCard = ({ userId, onOpen }) => {
 // ============ TUTOR EARNINGS TAB ============
 const TutorEarningsTab = ({ tutor, completed }) => {
   const [payments, setPayments] = useState([]);
+  const [classPlaces, setClassPlaces] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const PLATFORM_FEE_PERCENT = 15; // Tutagora keeps 15%, tutor gets 85%
@@ -3128,7 +3143,11 @@ const TutorEarningsTab = ({ tutor, completed }) => {
         .eq('status', 'completed')
         .order('created_at', { ascending: false });
       // Who paid, as names only (20261203l): a booking's family or a group class learner.
-      const rows = data || [];
+      // A refunded payment, or one whose lesson was cancelled, is not owed (3 Dec 2026).
+      const rows = (data || []).filter(p => !p.refunded_at && p.bookings?.status !== 'cancelled');
+      // Paid group-class places in this tutor's classes (the amounts are read through group_class_earnings()).
+      const { data: places } = await supabase.rpc('group_class_earnings');
+      setClassPlaces((places || []).filter(e => e.tutor_id === tutor.id));
       const cards = await profileCards(rows.flatMap(p => [p.student_id, p.bookings?.student_id]));
       setPayments(rows.map(p => ({
         ...p,
@@ -3140,10 +3159,15 @@ const TutorEarningsTab = ({ tutor, completed }) => {
     fetchPayments();
   }, [tutor.id]);
 
-  const totalRevenue = payments.reduce((s, p) => s + (p.amount || 0), 0);
-  const tutorEarnings = Math.round(totalRevenue * tutorSharePercent / 100);
-  const paidOut = payments.filter(p => p.payout_status === 'paid').reduce((s, p) => s + Math.round((p.amount || 0) * tutorSharePercent / 100), 0);
+  const lessonRevenue = payments.reduce((s, p) => s + (p.amount || 0), 0);
+  const classRevenue = classPlaces.reduce((s, e) => s + Number(e.amount_paid || 0), 0);
+  const totalRevenue = lessonRevenue + classRevenue;
+  const share = (amount) => Math.round((Number(amount) || 0) * tutorSharePercent / 100);
+  const tutorEarnings = payments.reduce((s, p) => s + share(p.amount), 0) + classPlaces.reduce((s, e) => s + share(e.amount_paid), 0);
+  const paidOut = payments.filter(p => p.payout_status === 'paid').reduce((s, p) => s + share(p.amount), 0)
+    + classPlaces.filter(e => e.payout_status === 'paid').reduce((s, e) => s + share(e.amount_paid), 0);
   const pendingPayout = tutorEarnings - paidOut;
+  const classShare = classPlaces.reduce((s, e) => s + share(e.amount_paid), 0);
 
   if (loading) return <LoadingSpinner />;
 
@@ -3223,6 +3247,19 @@ const TutorEarningsTab = ({ tutor, completed }) => {
           </div>
         )}
       </div>
+
+      {classPlaces.length > 0 && (
+        <div className="bg-white rounded-2xl px-5 py-4 flex items-center justify-between">
+          <div>
+            <div className="font-semibold text-slate-900">Group classes</div>
+            <div className="text-sm text-slate-500">{classPlaces.length} paid place{classPlaces.length === 1 ? '' : 's'} · KSh {classRevenue.toLocaleString()} in fees</div>
+          </div>
+          <div className="text-right">
+            <div className="text-sm text-slate-500">Your share</div>
+            <div className="font-bold text-slate-900">KSh {classShare.toLocaleString()}</div>
+          </div>
+        </div>
+      )}
 
       {/* Payout info */}
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
@@ -4749,7 +4786,8 @@ const GroupClassEnrollModal = ({ gc, user, onClose, onSuccess }) => {
   const pay = async () => {
     setError('');
     setStep('processing');
-    const reference = `GRP-${gc.id?.slice(0, 8) || ''}-${user?.id?.slice(0, 6) || ''}`;
+    // A fresh reference for every attempt: Paystack refuses a reused one, so a second try after cancelling failed.
+    const reference = `GRP-${gc.id?.slice(0, 8) || ''}-${user?.id?.slice(0, 6) || ''}-${Date.now().toString(36)}`;
 
     // Free class — skip Paystack, enrol directly via the capacity-checked RPC.
     if (amount <= 0) {
@@ -4764,7 +4802,8 @@ const GroupClassEnrollModal = ({ gc, user, onClose, onSuccess }) => {
       email: userEmail,
       amount,
       reference,
-      metadata: { group_class_id: gc.id, title: gc.title },
+      // user_id lets Paystack's webhook give the place to this account if the browser never comes back.
+      metadata: { group_class_id: gc.id, title: gc.title, user_id: user?.id },
       onSuccess: async (response) => {
         // A paid enrolment is confirmed ONLY by the server (verify-payment
         // checks the Paystack reference + amount with the service role). If the
@@ -4773,7 +4812,7 @@ const GroupClassEnrollModal = ({ gc, user, onClose, onSuccess }) => {
         let confirmed = false;
         try {
           const { data, error: vErr } = await supabase.functions.invoke('verify-payment', {
-            body: { reference: response.reference, group_class_id: gc.id, student_id: user.id },
+            body: { reference: response.reference, group_class_id: gc.id },
           });
           confirmed = !vErr && data?.verified === true;
         } catch (e) {
@@ -4781,7 +4820,7 @@ const GroupClassEnrollModal = ({ gc, user, onClose, onSuccess }) => {
         }
 
         if (!confirmed) {
-          setError('Payment received — we’re confirming your place now. If it doesn’t appear in a minute, contact support with your M-Pesa message and we’ll sort it out.');
+          setError(`Payment received — we’re confirming your place now. If it doesn’t appear in a minute, WhatsApp us on 0759 240 692 quoting reference ${response.reference} and we’ll sort it out.`);
           setStep('error');
           return;
         }
@@ -5327,6 +5366,10 @@ const AdminDashboard = ({ onBack }) => {
   const [users, setUsers] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [allPayments, setAllPayments] = useState([]);
+  // Paid group-class places (group_class_earnings()) and money Paystack took that could not be applied.
+  const [classPlaces, setClassPlaces] = useState([]);
+  const [unappliedCount, setUnappliedCount] = useState(0);
+  const [payoutError, setPayoutError] = useState('');
   const [pendingTutors, setPendingTutors] = useState([]);
   const [allTutors, setAllTutors] = useState([]);
   const [verifyFilter, setVerifyFilter] = useState('all');
@@ -5385,7 +5428,17 @@ const AdminDashboard = ({ onBack }) => {
         .order('created_at', { ascending: false }),
     ]);
 
-    const totalRevenue = paymentsRes.data?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0;
+    // A refunded payment, or one whose lesson was cancelled, is not revenue and is never owed to a tutor (3 Dec 2026).
+    const keptPayments = (paymentsRes.data || []).filter(p => !p.refunded_at && p.bookings?.status !== 'cancelled');
+    const [placesRes, unappliedRes] = await Promise.all([
+      supabase.rpc('group_class_earnings'),
+      supabase.from('unapplied_payments').select('id', { count: 'exact', head: true }).is('resolved_at', null),
+    ]);
+    if (placesRes.error) console.warn('Group-class earnings load error:', placesRes.error.message);
+    setClassPlaces(placesRes.data || []);
+    setUnappliedCount(unappliedRes.count || 0);
+    const totalRevenue = keptPayments.reduce((sum, p) => sum + (p.amount || 0), 0)
+      + (placesRes.data || []).reduce((sum, e) => sum + Number(e.amount_paid || 0), 0);
 
     setStats({
       tutors: tutorsRes.count || 0,
@@ -5395,7 +5448,7 @@ const AdminDashboard = ({ onBack }) => {
     });
 
     setBookings(bookingsRes.data || []);
-    setAllPayments(paymentsRes.data || []);
+    setAllPayments(keptPayments);
     setPendingTutors(pendingRes.data || []);
 
     // Fetch profiles and tutors separately and merge in code. The embedded
@@ -5446,22 +5499,25 @@ const AdminDashboard = ({ onBack }) => {
     setLoading(false);
   };
 
-  const handleMarkPaid = async (paymentId) => {
-    setPayoutLoading(paymentId);
-    await supabase.from('payments').update({ payout_status: 'paid', payout_date: new Date().toISOString() }).eq('id', paymentId);
-    setAllPayments(prev => prev.map(p => p.id === paymentId ? { ...p, payout_status: 'paid', payout_date: new Date().toISOString() } : p));
+  // Payouts are marked by the server (mark_payout_paid, admin only, 20261203q), with the M-Pesa or bank reference of
+  // the transfer. The browser no longer writes payments itself.
+  const markPayouts = async (key, paymentIds, enrolmentIds = []) => {
+    const ref = window.prompt('Reference of the transfer to the tutor (M-Pesa code or bank reference):', '');
+    if (ref === null) return;
+    setPayoutLoading(key); setPayoutError('');
+    const { error } = await supabase.rpc('mark_payout_paid', { p_ids: paymentIds, p_ref: ref, p_enrolment_ids: enrolmentIds });
     setPayoutLoading(null);
+    if (error) { setPayoutError(`Could not mark the payout paid: ${error.message}`); return; }
+    const now = new Date().toISOString();
+    setAllPayments(prev => prev.map(p => paymentIds.includes(p.id) ? { ...p, payout_status: 'paid', payout_date: now, payout_reference: ref } : p));
+    setClassPlaces(prev => prev.map(e => enrolmentIds.includes(e.enrolment_id) ? { ...e, payout_status: 'paid', payout_date: now } : e));
   };
-
-  const handleMarkAllPaidForTutor = async (tutorId) => {
-    setPayoutLoading(tutorId);
-    const unpaid = allPayments.filter(p => p.tutor_id === tutorId && p.payout_status !== 'paid');
-    for (const p of unpaid) {
-      await supabase.from('payments').update({ payout_status: 'paid', payout_date: new Date().toISOString() }).eq('id', p.id);
-    }
-    setAllPayments(prev => prev.map(p => p.tutor_id === tutorId ? { ...p, payout_status: 'paid', payout_date: new Date().toISOString() } : p));
-    setPayoutLoading(null);
-  };
+  const handleMarkPaid = (paymentId) => markPayouts(paymentId, [paymentId]);
+  const handleMarkAllPaidForTutor = (tutorId) => markPayouts(
+    tutorId,
+    allPayments.filter(p => p.tutor_id === tutorId && p.payout_status !== 'paid').map(p => p.id),
+    classPlaces.filter(e => e.tutor_id === tutorId && e.payout_status !== 'paid').map(e => e.enrolment_id),
+  );
 
   const handleApproveTutor = async (tutorId) => {
     setActionLoading(tutorId);
@@ -5542,7 +5598,7 @@ const AdminDashboard = ({ onBack }) => {
     <AppShell active={`admin-${tab}`} title="Admin" onItem={(it) => { if (it.adminTab) { setTab(it.adminTab); return true; } return false; }}
       local={{ label: 'Admin', bar: ['admin-overview', 'admin-payouts', 'admin-verification', 'admin-users'], items: [
         { id: 'admin-overview', adminTab: 'overview', label: 'Overview', icon: 'home' },
-        { id: 'admin-payouts', adminTab: 'payouts', label: 'Payouts', icon: 'wallet', count: allPayments.filter(p => p.payout_status !== 'paid').length },
+        { id: 'admin-payouts', adminTab: 'payouts', label: 'Payouts', icon: 'wallet', count: allPayments.filter(p => p.payout_status !== 'paid').length + classPlaces.filter(e => e.payout_status !== 'paid').length },
         { id: 'admin-verification', adminTab: 'verification', label: 'Verification', short: 'Verify', icon: 'shield', count: pendingTutors.length },
         { id: 'admin-users', adminTab: 'users', label: 'Users', icon: 'users' },
         { id: 'admin-bookings', adminTab: 'bookings', label: 'Bookings', icon: 'book' },
@@ -5597,8 +5653,10 @@ const AdminDashboard = ({ onBack }) => {
 
                 {/* Pending Payouts Alert */}
                 {(() => {
-                  const unpaidTotal = allPayments.filter(p => p.payout_status !== 'paid').reduce((s, p) => s + Math.round((p.amount || 0) * TUTOR_SHARE_PERCENT / 100), 0);
-                  const unpaidCount = allPayments.filter(p => p.payout_status !== 'paid').length;
+                  const unpaidPlaces = classPlaces.filter(e => e.payout_status !== 'paid');
+                  const unpaidTotal = allPayments.filter(p => p.payout_status !== 'paid').reduce((s, p) => s + Math.round((p.amount || 0) * TUTOR_SHARE_PERCENT / 100), 0)
+                    + unpaidPlaces.reduce((s, e) => s + Math.round(Number(e.amount_paid || 0) * TUTOR_SHARE_PERCENT / 100), 0);
+                  const unpaidCount = allPayments.filter(p => p.payout_status !== 'paid').length + unpaidPlaces.length;
                   if (unpaidCount === 0) return null;
                   return (
                     <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between">
@@ -5606,7 +5664,7 @@ const AdminDashboard = ({ onBack }) => {
                         <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg>
                         <div>
                           <div className="font-semibold text-amber-800">KSh {unpaidTotal.toLocaleString()} in pending tutor payouts</div>
-                          <div className="text-sm text-amber-600">{unpaidCount} lesson{unpaidCount !== 1 ? 's' : ''} need payout</div>
+                          <div className="text-sm text-amber-600">{unpaidCount} lesson{unpaidCount !== 1 ? 's' : ''} or class place{unpaidCount !== 1 ? 's' : ''} need payout</div>
                         </div>
                       </div>
                       <button onClick={() => setTab('payouts')} className="px-4 py-2 bg-amber-500 text-white text-sm font-medium rounded-lg hover:bg-amber-600">
@@ -5767,6 +5825,7 @@ const AdminDashboard = ({ onBack }) => {
                   };
                 }
                 const share = Math.round((p.amount || 0) * TUTOR_SHARE_PERCENT / 100);
+                byTutor[tid].places = byTutor[tid].places || [];
                 byTutor[tid].payments.push(p);
                 byTutor[tid].totalRevenue += (p.amount || 0);
                 byTutor[tid].totalTutorShare += share;
@@ -5776,13 +5835,36 @@ const AdminDashboard = ({ onBack }) => {
                   byTutor[tid].unpaidShare += share;
                 }
               });
+              // Group-class money, as its own line under each tutor.
+              classPlaces.forEach(e => {
+                const tid = e.tutor_id;
+                if (!byTutor[tid]) {
+                  const t = allTutors.find(x => x.id === tid);
+                  byTutor[tid] = { tutorId: tid, tutorName: t?.profiles?.full_name || 'Unknown', tutorEmail: t?.profiles?.email || '', tutorPhone: t?.profiles?.phone || '',
+                    payments: [], places: [], totalRevenue: 0, totalTutorShare: 0, unpaidShare: 0, paidShare: 0 };
+                }
+                const row = byTutor[tid];
+                row.places = row.places || [];
+                const share = Math.round(Number(e.amount_paid || 0) * TUTOR_SHARE_PERCENT / 100);
+                row.places.push(e);
+                row.totalRevenue += Number(e.amount_paid || 0);
+                row.totalTutorShare += share;
+                if (e.payout_status === 'paid') row.paidShare += share; else row.unpaidShare += share;
+              });
               const tutorPayouts = Object.values(byTutor).sort((a, b) => b.unpaidShare - a.unpaidShare);
               const totalUnpaid = tutorPayouts.reduce((s, t) => s + t.unpaidShare, 0);
               const totalPaid = tutorPayouts.reduce((s, t) => s + t.paidShare, 0);
-              const platformFees = allPayments.reduce((s, p) => s + Math.round((p.amount || 0) * PLATFORM_FEE_PERCENT / 100), 0);
+              const platformFees = allPayments.reduce((s, p) => s + Math.round((p.amount || 0) * PLATFORM_FEE_PERCENT / 100), 0)
+                + classPlaces.reduce((s, e) => s + Math.round(Number(e.amount_paid || 0) * PLATFORM_FEE_PERCENT / 100), 0);
 
               return (
                 <div className="space-y-6">
+                  {payoutError && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3" role="alert">{payoutError}</div>}
+                  {unappliedCount > 0 && (
+                    <div className="bg-amber-50 border border-amber-200 text-amber-800 text-sm rounded-xl px-4 py-3">
+                      {unappliedCount} payment{unappliedCount === 1 ? '' : 's'} taken by Paystack could not be applied (class full or closed, paid twice, paid less, not the payer's booking). Each needs a refund or to be applied by hand; they are listed in the unapplied_payments table.
+                    </div>
+                  )}
                   {/* Payout summary cards */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-white rounded-xl p-5 shadow-sm">
@@ -5803,7 +5885,7 @@ const AdminDashboard = ({ onBack }) => {
                     <div className="bg-white rounded-xl p-5 shadow-sm">
                       <div className="text-sm text-slate-500 mb-1">Total Revenue</div>
                       <div className="text-2xl font-bold text-slate-900">KSh {stats.revenue.toLocaleString()}</div>
-                      <div className="text-xs text-slate-400 mt-1">{allPayments.length} payments</div>
+                      <div className="text-xs text-slate-400 mt-1">{allPayments.length} payments{classPlaces.length ? ` · ${classPlaces.length} class places` : ''}</div>
                     </div>
                   </div>
 
@@ -5877,6 +5959,24 @@ const AdminDashboard = ({ onBack }) => {
                                   </tr>
                                 );
                               })}
+                              {(tp.places || []).length > 0 && (() => {
+                                const fees = tp.places.reduce((s, e) => s + Number(e.amount_paid || 0), 0);
+                                const owed = tp.places.filter(e => e.payout_status !== 'paid');
+                                return (
+                                  <tr className="bg-slate-50/60">
+                                    <td className="px-4 py-3 text-sm text-slate-600">{tp.places.length} place{tp.places.length === 1 ? '' : 's'}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-900">Group classes</td>
+                                    <td className="px-4 py-3 text-sm text-right text-slate-600">KSh {fees.toLocaleString()}</td>
+                                    <td className="px-4 py-3 text-sm text-right font-medium text-slate-900">KSh {Math.round(fees * TUTOR_SHARE_PERCENT / 100).toLocaleString()}</td>
+                                    <td className="px-4 py-3 text-center">
+                                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${owed.length ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                                        {owed.length ? `${owed.length} pending` : 'Paid'}
+                                      </span>
+                                    </td>
+                                    <td className="px-4 py-3 text-center text-xs text-slate-400">With Mark All Paid</td>
+                                  </tr>
+                                );
+                              })()}
                             </tbody>
                           </table>
                         </div>
@@ -6444,7 +6544,7 @@ function AppInner() {
       return (<>
         <AIMastery onBack={backToSpace} userId={studentMode.parentId} studentName={studentMode.name} lockedLearner={learner} autoStartGrade={gradeNumber(studentMode.grade)}
           subscription={auth.subscription} onPaywall={() => { if (onTablet) window.alert('Practice is paused. Ask your parent to renew the practice pass on their phone.'); else setShowPaywall(true); }} />
-        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
+        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} passError={auth.passError} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
       </>);
     }
     // The live tutor is for the child, so their space opens it too (12 Nov 2026: tutagora.com/voice-tutor opened
@@ -6605,7 +6705,7 @@ function AppInner() {
           profileAvatar={auth.profile?.avatar} subscription={auth.subscription} onPaywall={() => setShowPaywall(true)}
           autoStartSkill={rocketPractise?.skillId || null} autoStartLearnerId={rocketPractise?.childId || null}
           onRocket={ROCKET_ON ? () => { setRocketPractise(null); handleNavigate('rocket'); } : null} />
-        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
+        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} passError={auth.passError} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
       </>
     );
   }
@@ -6673,7 +6773,7 @@ function AppInner() {
           onLockFamilyTablet={() => { setParentUnlocked(false); window.scrollTo(0, 0); }}
           onStopFamilyTablet={() => { clearFamilyDevice(); setFamilyDevice(null); }}
           onOpenPlan={(c) => { setPlanChild(c); handleNavigate('plan'); }} />
-        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
+        {showPaywall && <PaywallModal user={auth.user} subscription={auth.subscription} passError={auth.passError} onClose={() => setShowPaywall(false)} onUnlocked={auth.refetchSubscription} />}
       </>
     );
   }
