@@ -16,6 +16,11 @@
 create or replace function public.protect_booking_status() returns trigger language plpgsql set search_path = public as $$
 begin
   if current_user in ('authenticated', 'anon') and not public.is_admin() then
+    -- The people on a booking never change from the browser (second pass, 3 Dec: swapping the tutor or the student on
+    -- a confirmed booking opened another person's whole profile).
+    if tg_op = 'UPDATE' and (new.student_id is distinct from old.student_id or new.tutor_id is distinct from old.tutor_id) then
+      raise exception 'A booking keeps its tutor and family. Make a new booking instead.' using errcode = '42501';
+    end if;
     if tg_op = 'INSERT' then
       new.status := 'pending';
     elsif new.status is distinct from old.status
