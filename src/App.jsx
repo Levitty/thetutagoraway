@@ -1137,8 +1137,12 @@ const useBookings = (userId, role, tutorId = null) => {
     // so hour-long bookings keep working before the column is added.
     const minutes = Number(context.duration_minutes) || 60;
     if (minutes !== 60) row.duration_minutes = minutes;
-    const { data, error } = await supabase.from('bookings').insert(row)
-      .select(`*, tutors(*, profiles(full_name, email)), profiles!bookings_student_id_fkey(full_name, email)`).single();
+    // Insert, then read with the people embedded in a second request: within the insert itself the profile rule cannot
+    // see the new booking yet, so the tutor's name came back empty on a family's first booking (3 Dec 2026).
+    const ins = await supabase.from('bookings').insert(row).select('id').single();
+    if (ins.error) throw ins.error;
+    const { data, error } = await supabase.from('bookings')
+      .select(`*, tutors(*, profiles(full_name, email)), profiles!bookings_student_id_fkey(full_name, email)`).eq('id', ins.data.id).single();
 
     if (error) throw error;
 
@@ -1156,7 +1160,10 @@ const useBookings = (userId, role, tutorId = null) => {
 const sendBookingNotifications = async (booking, studentId) => {
   try {
     const tutorUserId = booking.tutors?.user_id;
-    const tutorName = booking.tutors?.profiles?.full_name || 'Tutor';
+    // The tutor's full row is closed until the booking is paid (20261203l), so the name comes from the public card.
+    let tutorName = booking.tutors?.profiles?.full_name;
+    if (!tutorName && tutorUserId) { try { tutorName = (await profileCards([tutorUserId]))[tutorUserId]?.full_name; } catch { /* name only */ } }
+    tutorName = tutorName || 'Tutor';
     const tutorEmail = booking.tutors?.profiles?.email;
     const studentName = booking.profiles?.full_name || 'Student';
     const studentEmail = booking.profiles?.email;

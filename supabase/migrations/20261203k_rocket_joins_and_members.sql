@@ -106,7 +106,8 @@ create or replace view public.rocket_team_members as
          (m.account_id = auth.uid()) as is_mine,
          case when m.account_id = auth.uid() then m.child_id end as child_id,
          case when m.account_id = auth.uid() or public.rocket_is_staff(m.team_id) or public.is_admin()
-              then m.deletion_requested_at end as deletion_requested_at
+              then m.deletion_requested_at end as deletion_requested_at,
+         case when m.account_id = auth.uid() then m.consent_at end as consent_at
     from public.rocket_members m
    where auth.uid() is not null and public.rocket_can_read(m.team_id);
 revoke all on public.rocket_team_members from public, anon;

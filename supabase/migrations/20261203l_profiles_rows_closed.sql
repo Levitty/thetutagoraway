@@ -29,9 +29,12 @@ returns boolean language sql stable security definer set search_path = public as
   select auth.uid() is not null and (
        p_id = auth.uid()
     or public.is_admin()
+    -- Only a booking that is paid and real (second pass, 3 Dec: any signed-in account could open a pending booking
+    -- with any tutor, read their email and phone, then delete it). A pending request shows names through profile_cards.
     or exists (select 1 from bookings b join tutors t on t.id = b.tutor_id
-                where (b.student_id = auth.uid() and t.user_id = p_id)
-                   or (t.user_id = auth.uid() and b.student_id = p_id))
+                where b.status in ('confirmed', 'completed')
+                  and ((b.student_id = auth.uid() and t.user_id = p_id)
+                    or (t.user_id = auth.uid() and b.student_id = p_id)))
   );
 $$;
 revoke all on function public.profile_row_visible(uuid) from public;
