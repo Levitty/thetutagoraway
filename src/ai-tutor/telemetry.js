@@ -62,7 +62,9 @@ const stripToBase = (row) => Object.fromEntries(Object.entries(row).filter(([k])
 const deliver = async (row) => {
   const { error } = await supabase.from('response_events').insert(row);
   if (!error || isDuplicate(error)) return true;
-  if (isUnknownColumn(error)) {
+  // A child's answer is never sent without its learner_id (3 Dec 2026): stripped, it would be logged as the parent's
+  // own and could show to a class teacher. It stays in the outbox until the column is there.
+  if (isUnknownColumn(error) && !row.learner_id) {
     const { error: e2 } = await supabase.from('response_events').insert(stripToBase(row));
     if (!e2 || isDuplicate(e2)) return true;
   }
