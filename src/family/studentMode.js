@@ -18,6 +18,7 @@
 // ============================================================================
 
 import { supabase } from '../supabase.js';
+import { leaveDevice } from '../deviceData.js';
 
 const MODE_KEY = 'tg_student_mode';
 const LOOK_KEY = (learnerId) => `tg_student_look_${learnerId}`;
@@ -135,7 +136,8 @@ export const switchOffTablet = async (deviceUid) => {
 // to link_used / link_expired / link_not_found / not_enabled.
 export const openChildLink = async (token) => {
   const { data: { session } } = await supabase.auth.getSession();
-  if (session && !session.user.is_anonymous) await supabase.auth.signOut();
+  // A parent's account signed in on the tablet is signed out here, and leaves nothing of itself behind.
+  if (session && !session.user.is_anonymous) { await leaveDevice(session.user.id); await supabase.auth.signOut(); }
   let uid = session?.user?.is_anonymous ? session.user.id : null;
   if (!uid) {
     const { data, error } = await supabase.auth.signInAnonymously();

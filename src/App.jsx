@@ -14,19 +14,9 @@ import { tutorCards, profileCards, tutorDirectory, attachTutors } from './profil
 import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
-import { initPush, requestPush, clearPush } from './push.js';
-import { flushAndForget } from './ai-tutor/telemetry.js';
+import { initPush, requestPush } from './push.js';
+import { leaveDevice } from './deviceData.js';
 
-const DEVICE_KEEP = new Set(['tutagora_privacy_accepted', 'horeb-tutor-voice', 'tg_pin_tries']);
-function clearDeviceData() {
-  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
-    try {
-      const keys = [];
-      for (let i = 0; i < store.length; i++) keys.push(store.key(i));
-      for (const k of keys) if (k && /^(tg[_-]|tutagora[_-]|horeb-)/.test(k) && !DEVICE_KEEP.has(k)) store.removeItem(k);
-    } catch { /* storage off */ }
-  }
-}
 import { PLANS, availablePlans, paywallActive, isPro, isFreeWeek, passDaysLeft, isNetworkError } from './subscription.js';
 import { rememberPendingPass, forgetPendingPass, readPendingPass, recoverPendingPass as recoverPending, confirmPendingPass as confirmPending } from './pendingPass.js';
 import { HorebBot } from './ai-tutor/HorebBot.jsx';
@@ -515,9 +505,9 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         email: null,
       }).eq('id', user.id);
 
-      // Sign out
-      await supabase.auth.signOut();
-      onLogout();
+      // Sign out: handleLogout sends queued answers, removes the push subscription and clears the device while
+      // the session is still there, then signs out (it used to run after the sign-out, when none of it could).
+      await onLogout();
       alert('Your account has been deleted. Some anonymized records may be retained for legal compliance.');
     } catch (err) {
       setMessage('Error deleting account. Please contact hello@tutagora.com for assistance.');
@@ -873,7 +863,7 @@ const useAuth = () => {
 
   useEffect(() => {
     // A sign-in link from WhatsApp (/dashboard#wa=...) is swapped for a session first.
-    const waLink = typeof window === 'undefined' ? Promise.resolve(null) : redeemWhatsAppLink(supabase, window.location, window.history);
+    const waLink = typeof window === 'undefined' ? Promise.resolve(null) : redeemWhatsAppLink(supabase, window.location, window.history, { leaving: leaveDevice });
     // Get initial session
     waLink.then((wa) => {
       if (wa && !wa.ok) setWaSignInError(wa.message);
@@ -1031,7 +1021,9 @@ const useAuth = () => {
     return data;
   };
 
+  // A real sign-out: the device is cleared first (deviceData.js), whoever calls this.
   const signOut = async () => {
+    await leaveDevice(user?.id);
     await supabase.auth.signOut();
     setUser(null);
     setProfile(null);
@@ -6301,14 +6293,10 @@ function AppInner() {
       reason={typeof showAuth === 'object' ? showAuth.reason : null}
       childName={typeof showAuth === 'object' ? showAuth.childName : ''} />
   );
-  // Signing out leaves nothing of the family on the phone (3 Dec 2026, a read of what HOREB keeps on a device): queued
-  // answers are sent first, then every tg_/tutagora_/horeb- key goes, except the privacy consent, the voice choice and
-  // the PIN try counter (so signing out cannot reset a PIN lock-out).
+  // Signing out leaves nothing of the family on the phone: auth.signOut sends queued answers and removes the push
+  // subscription while the session is still there, then the keys go and the session ends (deviceData.js).
   const handleLogout = async () => {
-    try { await flushAndForget(); } catch { /* ignore */ }
-    try { await clearPush(auth.user?.id); } catch { /* ignore */ }
     await auth.signOut();
-    clearDeviceData();
     setPage(IS_NATIVE ? 'native-welcome' : 'home');
   };
   const handleStartLesson = (booking) => {
