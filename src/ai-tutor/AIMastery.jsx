@@ -354,9 +354,12 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
       setTimeout(() => { setShowJoin(false); setJoinStatus(null); }, 1800);
       return;
     }
-    const { error } = await supabase.rpc('join_class', { p_code: code });
+    const { data: joined, error } = await supabase.rpc('join_class', { p_code: code });
     if (error) {
       setJoinStatus(error.message || 'Could not join');
+    } else if (!joined) {
+      // A wrong code comes back empty (the server counts wrong codes: 10 an hour), not as an error.
+      setJoinStatus('Invalid class code');
     } else {
       setJoinStatus('ok');
       setJoinCode('');
