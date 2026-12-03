@@ -33,7 +33,12 @@ export const rocketApi = ({ userId, isAdmin = false }) => ({
     const empty = Promise.resolve([]);
     const [schools, members, log, messages, flights] = await Promise.all([
       supabase.from('rocket_schools').select('*').order('name').then(must),
-      ids.length ? supabase.from('rocket_members').select('*').in('team_id', ids).order('label').then(must) : empty,
+      // A family and a teacher read the members view (no account ids, consent or deletion notes of the other
+      // family, 20261203k); the organiser reads the seats themselves, deletion notes included.
+      !ids.length ? empty
+        : isAdmin ? supabase.from('rocket_members').select('*').in('team_id', ids).order('label').then(must)
+          .then((rows) => rows.map((m) => ({ ...m, is_mine: m.account_id === userId })))
+        : supabase.from('rocket_team_members').select('*').in('team_id', ids).order('label').then(must),
       ids.length ? supabase.from('rocket_log').select('*').in('team_id', ids).order('created_at').then(must) : empty,
       ids.length ? supabase.from('rocket_messages').select('id, team_id, level, step, role, kind, author_label, body, created_at').in('team_id', ids).order('created_at').limit(5000).then(must) : empty,
       ids.length ? supabase.from('rocket_flights').select('*').in('team_id', ids).then(must) : empty,

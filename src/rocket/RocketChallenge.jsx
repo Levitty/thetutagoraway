@@ -38,6 +38,8 @@ const fmtWhen = (iso) => {
   const d = new Date(iso);
   return `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
 };
+// Whether a seat is this account's: the members view says so (is_mine); the example data carries account_id.
+const isMine = (m, me) => (m.is_mine ?? m.account_id === me) === true;
 const firstNames = (members) => members.map((m) => m.first_name).join(' and ') || 'No learners yet';
 const tbc = (v) => (v == null || String(v).trim() === '' ? 'To be confirmed' : v);
 const lastActive = (team) => {
@@ -105,7 +107,7 @@ export function RocketChallenge({ userId, isAdmin = false, onBack, onPractise, o
 
   const roles = useMemo(() => {
     if (!data) return null;
-    const family = data.teams.filter((t) => t.members.some((m) => m.account_id === me));
+    const family = data.teams.filter((t) => t.members.some((m) => isMine(m, me)));
     const staff = data.teams.filter((t) => t.teacher_id === me || (data.staffSchoolIds || []).includes(t.school_id));
     return { family, staff, admin: api.me.isAdmin };
   }, [data, me, api]);
@@ -292,7 +294,7 @@ function LevelScreen({ team, level, api, me, reload, go, onPractise }) {
   const done = new Set(team.log.filter((e) => Number(e.level) === n).map((e) => Number(e.step)));
   const current = n === p.level ? p.step : null;
   const [logging, setLogging] = useState(false);
-  const mine = team.members.filter((m) => m.account_id === me);
+  const mine = team.members.filter((m) => isMine(m, me));
   const needsLog = current && team.messages.some((m) => m.level === n && Number(m.step) === current && m.role === 'horeb');
 
   if (!ls?.open) {
@@ -631,7 +633,7 @@ function ConversationReader({ team }) {
 
 function ParentView({ team, api, me, reload }) {
   const p = teamProgress(team.log, { openedLevel: team.opened_level });
-  const mine = team.members.filter((m) => m.account_id === me);
+  const mine = team.members.filter((m) => isMine(m, me));
   const [asking, setAsking] = useState(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -1000,12 +1002,12 @@ function JoinTeam({ api, kids = [], reload }) {
         </div>
         <div className="mt-5 space-y-3">
           <label className="block"><span className="text-[13px] font-bold">Team code</span>
-            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="R4K2X7" className="mt-1 w-full h-12 rounded-2xl bg-slate-100 px-4 text-[17px] font-mono tracking-wider" /></label>
+            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="RK7QM2XPA" className="mt-1 w-full h-12 rounded-2xl bg-slate-100 px-4 text-[17px] font-mono tracking-wider" /></label>
           <label className="block"><span className="text-[13px] font-bold">Who is taking part?</span>
             <select value={child} onChange={(e) => setChild(e.target.value)} className="mt-1 w-full h-12 rounded-2xl bg-slate-100 px-3 text-[15px]">
               {kids.map((c) => <option key={c.id} value={c.id}>{(c.name || '').split(/\s+/)[0]}</option>)}
-              <option value="">The learner signed in here (their own login)</option>
             </select></label>
+          {!kids.length && <p className="text-[13px] text-slate-600 leading-snug">Add the learner as a child on your account first (Family), then come back with the code.</p>}
           <label className="block"><span className="text-[13px] font-bold">Grade</span>
             <select value={grade} onChange={(e) => setGrade(e.target.value)} className="mt-1 w-full h-12 rounded-2xl bg-slate-100 px-3 text-[15px]">
               {[6, 7, 8, 9].map((g) => <option key={g} value={g}>Grade {g}</option>)}
@@ -1016,7 +1018,7 @@ function JoinTeam({ api, kids = [], reload }) {
           </label>
         </div>
         {err && <p className="mt-3 text-[13px] text-[#C2255C] font-semibold">{err}</p>}
-        <button onClick={join} disabled={busy || !consent || code.trim().length < 4} className="mt-5 w-full h-14 rounded-full bg-amber-400 text-slate-900 font-extrabold text-[17px] disabled:opacity-40">{busy ? 'Joining' : 'Join the team'}</button>
+        <button onClick={join} disabled={busy || !consent || !child || code.trim().length < 4} className="mt-5 w-full h-14 rounded-full bg-amber-400 text-slate-900 font-extrabold text-[17px] disabled:opacity-40">{busy ? 'Joining' : 'Join the team'}</button>
       </Card>
       <SafetyCard compact />
     </div>
