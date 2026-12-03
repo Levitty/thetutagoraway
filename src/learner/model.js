@@ -10,16 +10,15 @@
 //   learnerLines(...)               the short plain lines the tutor's context carries
 //
 // "Secure" is a DRAFT rule of the tutor, not of mastery: mastered (which needs a
-// re-check weeks later) or developing with three of the newest four marks right.
+// re-check weeks later) or developing with three of the newest four marks right without help.
 // Without it a child could never leave the first skill within a lesson. It never
 // sets or clears `mastered`: the states come only from mastery.js.
 // ============================================================================
-import { skillState, skillKeyOf } from './mastery.js';
+import { skillState, skillKeyOf, timeOf, isHelped } from './mastery.js';
 
 export const SECURE = { OF_NEWEST: 4, RIGHT: 3 };
 export const OPEN_MIS = { RIGHT_AFTER_TO_CLOSE: 2, WITHIN_DAYS: 60, MAX: 4 };
 const DAY = 86400000;
-const timeOf = (r) => { const t = Date.parse(r?.created_at || r?.client_ts || ''); return Number.isFinite(t) ? t : null; };
 
 const SCORE = { mastered: 1, developing: 0.6, emerging: 0.3, not_enough: 0.4 };
 
@@ -31,15 +30,15 @@ const SCORE = { mastered: 1, developing: 0.6, emerging: 0.3, not_enough: 0.4 };
 export function readSkills(rows, codes, { now = Date.now() } = {}) {
   const by = new Map(codes.map((c) => [c, []]));
   for (const r of rows || []) { const k = skillKeyOf(r); if (by.has(k)) by.get(k).push(r); }
-  const difficultyKnown = (rows || []).some((r) => r.difficulty);
   const skills = {};
   let hasEvidence = false;
   for (const c of codes) {
     const list = by.get(c);
-    const st = skillState(list, { now, difficultyKnown });
+    const st = skillState(list, { now });   // difficulty known per skill (3 Dec 2026)
     if (st.state !== 'not_assessed') hasEvidence = true;
-    const newest = [...list].filter((r) => timeOf(r) != null).sort((a, b) => timeOf(b) - timeOf(a)).slice(0, SECURE.OF_NEWEST);
-    const rightNewest = newest.filter((r) => r.correct).length;
+    const newest = [...list].filter((r) => timeOf(r) != null && timeOf(r) <= now).sort((a, b) => timeOf(b) - timeOf(a)).slice(0, SECURE.OF_NEWEST);
+    // Only a right answer without help counts toward secure (3 Dec 2026): a hinted right answer is not yet the child's own.
+    const rightNewest = newest.filter((r) => r.correct && !isHelped(r)).length;
     const secure = st.state === 'mastered' || (st.state === 'developing' && newest.length >= SECURE.OF_NEWEST && rightNewest >= SECURE.RIGHT);
     skills[c] = { state: st.state, word: st.word, secure, score: st.state === 'not_assessed' ? null : secure ? (st.state === 'mastered' ? 1 : 0.9) : SCORE[st.state] ?? null, marks: st.marks, reason: st.reason };
   }

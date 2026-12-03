@@ -132,6 +132,8 @@ export function toItem(p, n) {
   if (p.passage?.text) base.passage = { title: p.passage.title || '', text: p.passage.text };
   if (p.model?.type === 'table') base.table = { head: p.model.data.head, rows: p.model.data.rows.map(r => r.cells) };
   if (p.shownSteps) base.steps_shown = p.shownSteps;
+  // The builder's own exact value, so a typed decimal is marked exactly (answerCheck.js exactValue). Never sent to the phone.
+  if (typeof p.verify?.value === 'number' && Number.isFinite(p.verify.value)) base.verify = { value: p.verify.value };
   const workMis = misCode(p.cskill, [].concat(p.mis || [])[0]);
   if (p.choices || p.mc) {
     const texts = (p.choices || p.mc).map(String);

@@ -6,7 +6,12 @@
 
 export const DAILY_GOAL_XP = 30;
 
-const todayStr = () => new Date().toISOString().split('T')[0];
+// Days and weeks are Kenyan ones (Africa/Nairobi, UTC+3 all year, no summer time): a child who practises at
+// 1 a.m. on Monday has practised on Monday, not on the Sunday UTC still shows (3 Dec 2026).
+export const NAIROBI_OFFSET_MS = 3 * 3600000;
+/** The Nairobi calendar date of a moment, 'YYYY-MM-DD'. */
+export const nairobiDay = (ms = Date.now()) => new Date(Number(ms) + NAIROBI_OFFSET_MS).toISOString().slice(0, 10);
+const todayStr = () => nairobiDay();
 
 // Days kept in the practice log: enough for weekly goals and a parent's view.
 const PRACTICE_DAYS_KEPT = 60;
@@ -27,9 +32,9 @@ export const gainXP = (progress, delta) => {
   };
 };
 
-// Days practised in the current week (Monday to Sunday), as 'YYYY-MM-DD'.
+// Days practised in the current Nairobi week (Monday to Sunday), as 'YYYY-MM-DD'.
 export const weekDates = (now = new Date()) => {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const d = new Date(`${nairobiDay(now.getTime())}T00:00:00Z`);   // the Nairobi date, as a UTC midnight to count from
   const monday = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000);
   return Array.from({ length: 7 }, (_, i) => new Date(monday.getTime() + i * 86400000).toISOString().slice(0, 10));
 };

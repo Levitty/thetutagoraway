@@ -66,9 +66,17 @@ export const RULES = {
 const DAY = 86400000;
 
 // ---------------------------------------------------------------- rows
-const timeOf = (r) => {
-  const t = Date.parse(r?.created_at || r?.client_ts || '');
-  return Number.isFinite(t) ? t : null;
+/**
+ * When a mark was made: the phone's own time when it sent one, but never later than the server saw it
+ * (an answer saved offline is synced later; a phone clock set ahead must not push a mark into the future).
+ * min(client_ts, created_at) when both are there, else whichever is (3 Dec 2026).
+ */
+export const timeOf = (r) => {
+  const s = Date.parse(r?.created_at || '');
+  const c = Date.parse(r?.client_ts || '');
+  if (Number.isFinite(s) && Number.isFinite(c)) return Math.min(s, c);
+  if (Number.isFinite(s)) return s;
+  return Number.isFinite(c) ? c : null;
 };
 export const skillKeyOf = (r) => r?.cskill || r?.skill_id || null;
 export const isHelped = (r) => r?.independent === false || Number(r?.hints_used) > 0;
@@ -174,7 +182,7 @@ function walk(asc, difficultyKnown) {
  * @param {object[]} rows  one learner's evidence rows for ONE skill (response_events shape)
  * @param {object}  [o]
  * @param {number|Date} [o.now]
- * @param {boolean} [o.difficultyKnown]  whether any item in the learner's whole evidence has a difficulty
+ * @param {boolean} [o.difficultyKnown]  whether any item of THIS skill has a difficulty (worked out from the rows when left out)
  */
 export function skillState(rows, { now = Date.now(), difficultyKnown } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : now;
@@ -328,20 +336,23 @@ export function rollUp(skills, { labelOf = labelFromCode } = {}) {
  */
 export function learnerMastery(rows, { now = Date.now(), labelOf = labelFromCode } = {}) {
   const evidence = (rows || []).filter((r) => skillKeyOf(r));
-  const difficultyKnown = evidence.some((r) => r.difficulty);
-  const assumptions = [];
-  if (evidence.length && !difficultyKnown) {
-    assumptions.push(`No item in this learner's evidence records a difficulty, so mastered asks for ${RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN} or more answers without help in the newest ${RULES.WINDOW} instead of medium or hard questions.`);
-  }
   const bySkill = new Map();
   for (const r of evidence) {
     const k = skillKeyOf(r);
     if (!bySkill.has(k)) bySkill.set(k, []);
     bySkill.get(k).push(r);
   }
+  // Difficulty is known skill by skill (3 Dec 2026): one exam question with a difficulty on one skill must not make
+  // every other skill, whose items carry none, need two medium or hard questions it can never show.
+  const unknownSkills = [...bySkill.entries()].filter(([, list]) => !list.some((r) => r.difficulty)).length;
+  const difficultyKnown = evidence.some((r) => r.difficulty);
+  const assumptions = [];
+  if (unknownSkills) {
+    assumptions.push(`${unknownSkills === bySkill.size ? 'No item in this learner\'s evidence records' : `On ${plural(unknownSkills, 'skill', 'skills')} no item records`} a difficulty, so mastered there asks for ${RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN} or more answers without help in the newest ${RULES.WINDOW} instead of medium or hard questions.`);
+  }
   const newestFirst = (a, b) => (timeOf(b) ?? 0) - (timeOf(a) ?? 0);
   const skills = [...bySkill.entries()].map(([key, list]) => {
-    const st = skillState(list, { now, difficultyKnown });
+    const st = skillState(list, { now });
     const sorted = [...list].sort(newestFirst);
     const outcome = sorted.find((r) => r.outcome_code)?.outcome_code || null;
     const substrand = sorted.find((r) => r.substrand_code)?.substrand_code || substrandFromCode(key);

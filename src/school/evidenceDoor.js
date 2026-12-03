@@ -21,7 +21,7 @@
 //
 // Pure: the store is passed in (deps.store), so the edge function and the tests run the same code.
 // store: examEvidence(doorId, itemRefs) -> rows { id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code }
-//        insertEvidence(rows), updateEvidence(id, patch)
+//        insertEvidence(rows) -> { inserted, updated }, updateEvidence(id, patch)
 // ============================================================================
 import { DIFFICULTIES } from '../learner/evidence.js';
 
@@ -92,6 +92,12 @@ export async function doorEvidence(door, p, deps) {
       substrand_code: row.substrand_code, skill_id: row.skill_id, difficulty: row.difficulty, ...(row.client_ts ? { client_ts: row.client_ts } : {}) });
     updated++;
   }
-  if (fresh.length) await store.insertEvidence(fresh);
-  return ok({ received: items.length, saved: fresh.length, updated, same, skipped });
+  // A row another call wrote meanwhile is corrected in place, and counted as updated, not saved (3 Dec 2026).
+  let saved = 0;
+  if (fresh.length) {
+    const r = await store.insertEvidence(fresh);
+    saved = r && Number.isFinite(r.inserted) ? r.inserted : fresh.length;
+    updated += r && Number.isFinite(r.updated) ? r.updated : 0;
+  }
+  return ok({ received: items.length, saved, updated, same, skipped });
 }

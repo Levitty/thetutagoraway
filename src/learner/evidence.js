@@ -13,11 +13,18 @@
 // ============================================================================
 
 import { subjectOfCskill, SUBJECT_PREFIXES } from './subject.js';
+import { SUPPORT } from '../ai-tutor/fadedExamples.js';
 // An outcome code of a subject beyond Maths (SCIE., ENGL., ...): from the subject registry.
 const OUTCOME_PREFIX = new RegExp(`^(${Object.keys(SUBJECT_PREFIXES).filter(k => k !== 'MATH').join('|')})\\.`);
 
 export const SOURCES = ['practice', 'school_homework', 'school_exam', 'tutor', 'visual'];
 export const DIFFICULTIES = ['easy', 'medium', 'hard'];
+/** A family's rung as a difficulty (rungs 1-3 climb, families/index.js eligible()): 1 easy, 2 medium, 3 or more hard. */
+export const difficultyOfRung = (rung) => {
+  const r = Number(rung);
+  if (!Number.isFinite(r) || r < 1) return null;
+  return r === 1 ? 'easy' : r === 2 ? 'medium' : 'hard';
+};
 
 /**
  * Re-check answers are ordinary evidence rows (mastery.js judges them by date alone), flagged in item_ref so they can
@@ -26,11 +33,13 @@ export const DIFFICULTIES = ['easy', 'medium', 'hard'];
 export const recheckRef = (eventId) => `recheck:${eventId}`;
 export const isRecheckRow = (r) => /^recheck:/.test(r?.item_ref || '') || /^hw:.+:recheck$/.test(r?.item_ref || '');
 
-/** What a HOREB practice row adds to the base row: its source, and the curriculum skill and difficulty when the item has them. */
+/** What a HOREB practice row adds to the base row: its source, the curriculum skill and difficulty when the item has them, and not independent under heavy support. */
 export function practiceEvidence(ev) {
   const out = { source: 'practice' };
   if (typeof ev?.cskill === 'string' && ev.cskill) out.cskill = ev.cskill.slice(0, 120);
   if (DIFFICULTIES.includes(ev?.difficulty)) out.difficulty = ev.difficulty;
+  // Answered with most of a worked example showing (support FULL or MOST, below ORIENT): help, not the child's own work (3 Dec 2026).
+  if (Number.isFinite(ev?.scaffold) && ev.scaffold < SUPPORT.ORIENT) out.independent = false;
   // Science and English items also name the official outcome they test, so the roll-up by outcome works as it does for exams.
   // A Maths practice row is written exactly as before.
   if (typeof ev?.outcome === 'string' && OUTCOME_PREFIX.test(ev.outcome) && subjectOfCskill(ev.cskill) === subjectOfCskill(ev.outcome)) out.outcome_code = ev.outcome.slice(0, 120);
@@ -51,6 +60,7 @@ export function homeworkEvidence({ homework, sitting, answer }) {
     source: 'school_homework', door_id: homework.door_id, learner_ref: sitting.learner_ref,
     subject: subjectOfCskill(item.cskill) || 'math', skill_id: item.cskill, cskill: item.cskill,
     correct: !!answer.correct, misconception: answer.mis || null, independent: true, marks: answer.correct ? 1 : 0, max_marks: 1,
+    ...(difficultyOfRung(item.rung) ? { difficulty: difficultyOfRung(item.rung) } : {}),
     item_ref: `hw:${sitting.homework_id || homework.id}:${answer.n}${item.recheck ? ':recheck' : ''}`,
     submitted_value: answer.chosen ? String(answer.chosen).slice(0, 500) : null,
     client_ts: answer.at || null, hints_used: 0, attempt_no: 1,

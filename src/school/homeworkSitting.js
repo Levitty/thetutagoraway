@@ -21,7 +21,8 @@ export const publicItem = (it) => it && ({ n: it.n, kind: it.kind, question: it.
 // The typed wrong answer a response matches (one the family wrote a misconception or a slip for).
 const wrongFor = (it, raw) => {
   const check = it.marker === 'text' ? checkTextAnswer : checkAnswerMatch;
-  return (it.wrong || []).find(x => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { answer: x.value, accepts: [x.value] })));
+  // The whole item goes to the checker (question, instruction), so its simplest-form, unit and exact-value rules hold here too.
+  return (it.wrong || []).find(x => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
 };
 
 /** The option's own reason for a wrong answer that was marked, as the child is shown it. */
@@ -47,7 +48,9 @@ export function markItem(it, response) {
   }
   // A word answer (marker 'text') is marked by answerCheckText.js; Maths by answerCheck.js.
   const check = it.marker === 'text' ? checkTextAnswer : checkAnswerMatch;
-  const correct = check(raw, { answer: it.answer, accepts: it.accepts });
+  // The whole item, not only its key: "Write 3/12 in its simplest form" refuses 3/12, "Write 4/5 as a decimal" refuses 0.75,
+  // and "length in cm" refuses "12 kg", as the practice screen does (3 Dec 2026).
+  const correct = check(raw, { ...it, accepts: it.accepts || [it.answer] });
   if (correct) return { correct: true, chosen: raw.slice(0, 60), mis: null };
   const w = wrongFor(it, raw);
   return { correct: false, chosen: raw.slice(0, 60), mis: w?.mis || null, ...(w?.slip ? { slip: true } : {}) };

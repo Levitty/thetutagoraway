@@ -95,14 +95,23 @@ export const childProfileKey = (parentId, childId) => `${parentId}_c${childId}`;
  *   practices  rows of school_practice
  *   links      rows of school_learner_links for this door
  *   progress   { [profile_key]: progress JSON } for the linked children
- * Returns { [practice_ref]: { [learner_ref]: { linked, mastered: [ids], mastered_at: {id: iso}, practised: [ids] } } }
+ * Returns { [practice_ref]: { [learner_ref]: { linked, mastered: [ids], mastered_at: {id: iso}, practised: [ids], ambiguous? } } }
+ * ambiguous: true when the reference is linked to two different children; nothing is reported for it then.
  */
 export const practiceStatus = (practices, links, progress) => {
-  const byRef = Object.fromEntries((links || []).map(l => [l.learner_ref, l]));
+  // One learner reference linked to two different HOREB children (3 Dec 2026): which child's progress belongs to the
+  // school's learner cannot be known, so neither is reported; the row says so (ambiguous) for the office to fix.
+  const byRef = {}, ambiguous = new Set();
+  for (const l of links || []) {
+    const had = byRef[l.learner_ref];
+    if (had && (had.parent_id !== l.parent_id || had.child_id !== l.child_id)) ambiguous.add(l.learner_ref);
+    else byRef[l.learner_ref] = l;
+  }
   const out = {};
   for (const p of practices || []) {
     const rows = {};
     for (const ref of p.learner_refs || []) {
+      if (ambiguous.has(ref)) { rows[ref] = { linked: true, ambiguous: true, mastered: [], mastered_at: {}, practised: [] }; continue; }
       const link = byRef[ref];
       if (!link) { rows[ref] = { linked: false, mastered: [], mastered_at: {}, practised: [] }; continue; }
       const skills = progress?.[childProfileKey(link.parent_id, link.child_id)]?.skills || {};

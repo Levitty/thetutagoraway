@@ -114,7 +114,11 @@ const send = async (settings, report) => {
 // ---- the weekly run --------------------------------------------------------
 
 const runForParent = async (admin, settings, now) => {
-  const reports = await buildForParent(admin, settings.parent_id, now);
+  // Never for an anonymous account (a tablet, or a throwaway one), and at most 6 children a week per number
+  // (3 Dec 2026: any account could save any number and add children, and each child was a paid message every week).
+  const { data: who } = await admin.auth.admin.getUserById(settings.parent_id);
+  if (!who?.user || (who.user as { is_anonymous?: boolean }).is_anonymous) return [];
+  const reports = (await buildForParent(admin, settings.parent_id, now)).slice(0, 6);
   const results = [];
   for (const r of reports) {
     const weekStart = r.stats.weekStart;
@@ -163,9 +167,15 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: "sign in first" }, 401);
 
     if (body.mode === "test") {
-      const { data: s } = await admin.from("report_settings").select("parent_id, phone, channel").eq("parent_id", user.id).maybeSingle();
+      // Once a day per account, and never from an anonymous session (3 Dec 2026): each test is a paid SMS to the saved number.
+      if ((user as { is_anonymous?: boolean }).is_anonymous) return json({ error: "sign in with your own account first" }, 403);
+      const { data: s } = await admin.from("report_settings").select("parent_id, phone, channel, last_test_at").eq("parent_id", user.id).maybeSingle();
       if (!s) return json({ error: "save your phone number first" }, 400);
       if (!hasTwilio() && !hasAT()) return json({ error: "sending isn't set up yet" }, 503);
+      if (s.last_test_at && Date.parse(s.last_test_at) > now.getTime() - 86400000) return json({ error: "one test a day: the next can be sent tomorrow" }, 429);
+      const { data: claimed } = await admin.from("report_settings").update({ last_test_at: now.toISOString() })
+        .eq("parent_id", user.id).or(`last_test_at.is.null,last_test_at.lt.${new Date(now.getTime() - 86400000).toISOString()}`).select("parent_id");
+      if (!claimed?.length) return json({ error: "one test a day: the next can be sent tomorrow" }, 429);
       const reports = await buildForParent(admin, user.id, now);
       const results = [];
       for (const r of reports) results.push({ learner_id: r.learner_id, ...(await send(s, r)) });

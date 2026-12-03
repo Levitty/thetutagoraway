@@ -710,9 +710,12 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
 
   // Step back to the previous diagnostic question, rolling the evidence back to
   // exactly what it was before that question was answered.
+  // Questions the child went back to: answering one again is a second try that has seen its first marking (3 Dec 2026).
+  const diagRedoRef = useRef(new WeakSet());
   const diagBack = () => {
     if (!diagHistory.length) return;
     const prev = diagHistory[diagHistory.length - 1];
+    if (prev.problem && typeof prev.problem === 'object') diagRedoRef.current.add(prev.problem);
     setDiagHistory(diagHistory.slice(0, -1));
     setDiagState(prev.state);
     setProblem(prev.problem);
@@ -788,9 +791,12 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
     }
     const newAsked = asked + 1;
 
+    // Re-answered after "Previous": logged as a second try with help (attempt 2, one hint), never as a clean first answer.
+    const redo = !!problem && typeof problem === 'object' && diagRedoRef.current.has(problem);
     logResponse({
       studentId: userId, learnerId, subject: subjectId, skillId: skill.id,
       correct, problemType: problem?.type, outcome: problem?.outcome, cskill: problem?.cskill, difficulty: problem?.difficulty, timeMs: timeTaken, isDiagnostic: true,
+      ...(redo ? { attemptNo: 2, hintsUsed: 1 } : {}),
       confidence: priorConfidence, skipped: skip || undefined,
       submittedValue: skip ? null : (hasVisualAnswer ? JSON.stringify(visualAnswer) : answer),
       expectedValue: problem?.answer,
@@ -1085,7 +1091,8 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
     scaffoldRef.current = faded;
     setScaffoldLevel(faded);
     // Telemetry: capture the response for the HOREB learning loop.
-    logResponse({
+    // A placeholder problem (no authored generator) is not evidence of anything: it is never logged (3 Dec 2026).
+    if (!problem?.placeholder) logResponse({
       studentId: userId, learnerId, subject: subjectId, skillId: activeSkill,
       correct, problemType: problem?.type, outcome: problem?.outcome, cskill: problem?.cskill, difficulty: problem?.difficulty,
       timeMs,
@@ -1135,7 +1142,9 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
     // ever made, so early mistakes while learning counted forever: simulated
     // slow learners needed ~40 questions and 29% were still stuck after 60.
     // The recent rule: ~14 questions, none stuck, no more lenient than before.
-    const recent = [...(sp.recent || []), !!correct].slice(-10);
+    // Only a first-try right answer with no hint is a "right" here (3 Dec 2026): a right answer on the third try,
+    // after the steps were shown, was counted the same as an unaided one and could tip a skill into mastered.
+    const recent = [...(sp.recent || []), !!correct && attemptNo === 1 && !hintsUsed].slice(-10);
     // Picking from four options is practice, not proof: a choice answer never
     // tips a skill into mastered (recognising is easier than producing).
     const shouldMaster = !isPlaceholder && correct && !(problem?.mc && !problem?.mcOwn)

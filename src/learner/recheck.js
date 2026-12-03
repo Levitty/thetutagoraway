@@ -45,7 +45,6 @@ const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 export function recheckSchedule(rows, { now = Date.now() } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : now;
   const evidence = (rows || []).filter((r) => skillKeyOf(r));
-  const difficultyKnown = evidence.some((r) => r.difficulty);
   const bySkill = new Map();
   for (const r of evidence) {
     const k = skillKeyOf(r);
@@ -55,7 +54,7 @@ export function recheckSchedule(rows, { now = Date.now() } = {}) {
   const schedule = [];
   const backToDeveloping = [];
   for (const [key, list] of bySkill) {
-    const info = recheckInfo(list, { now: nowMs, difficultyKnown });
+    const info = recheckInfo(list, { now: nowMs });   // difficulty known per skill, as mastery.js decides it
     if (info.failed) backToDeveloping.push(key);
     if (info.reached == null || info.pending == null) continue;
     const overdue = nowMs > info.pending + RULES.OVERDUE_DAYS * DAY;

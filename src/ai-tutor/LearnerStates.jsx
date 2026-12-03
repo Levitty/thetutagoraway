@@ -11,10 +11,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../supabase.js';
 import { SKILLS } from './knowledgeGraph.js';
 import { demoEvidence } from './demoClass.js';
-import { learnerMastery, labelFromCode, RULES } from '../learner/mastery.js';
+import { learnerMastery, labelFromCode, RULES, timeOf } from '../learner/mastery.js';
 
 const COLS_BASE = 'id, student_id, skill_id, correct, hints_used, created_at';
-const COLS_FULL = `${COLS_BASE}, source, cskill, difficulty, independent, marks, max_marks, outcome_code, substrand_code`;
+const COLS_FULL = `${COLS_BASE}, client_ts, source, cskill, difficulty, independent, marks, max_marks, outcome_code, substrand_code`;
 
 const SOURCE_WORDS = {
   practice: 'HOREB practice', school_homework: 'School homework', school_exam: 'School exam', tutor: 'Tutor', visual: 'Visual lesson',
@@ -27,7 +27,8 @@ const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numer
 /** Read one learner's evidence; the richer columns arrive with the learner-evidence migration, so fall back to the base ones. */
 async function readEvidence(userId) {
   const read = (cols) => supabase.from('response_events').select(cols)
-    .eq('student_id', userId).order('created_at', { ascending: false }).limit(1500);
+    // The account holder's own answers only: a child on the account (learner_id set) is a different learner (3 Dec 2026).
+    .eq('student_id', userId).is('learner_id', null).order('created_at', { ascending: false }).limit(1500);
   let res = await read(COLS_FULL);
   if (res.error) res = await read(COLS_BASE);
   if (res.error) throw new Error(res.error.message);
@@ -42,7 +43,7 @@ const Word = ({ state, children }) => (
 
 function Why({ skill, byId }) {
   const rows = skill.evidenceIds.map((id) => byId.get(id)).filter(Boolean)
-    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    .sort((a, b) => (timeOf(b) ?? 0) - (timeOf(a) ?? 0));   // the same time mastery.js judges by
   return (
     <div className="mt-2.5 rounded-2xl bg-slate-50 px-4 py-3">
       <p className="text-[13px] text-slate-700 leading-snug">{skill.reason}</p>
@@ -60,7 +61,7 @@ function Why({ skill, byId }) {
               const partial = Number(r.max_marks) > 1 ? `${r.marks ?? 0} of ${r.max_marks}` : null;
               return (
                 <tr key={r.id} className="border-t border-slate-200/70">
-                  <td className="py-1 pr-3 tabular-nums">{fmtDate(r.created_at)}</td>
+                  <td className="py-1 pr-3 tabular-nums">{fmtDate(timeOf(r) ?? r.created_at)}</td>
                   <td className="py-1 pr-3">{SOURCE_WORDS[r.source] || 'HOREB practice'}</td>
                   <td className="py-1 pr-3">{partial || (r.correct ? 'Right' : 'Wrong')}</td>
                   <td className="py-1 pr-3">{helped ? 'With help' : r.independent === true ? 'On their own' : 'Not recorded'}</td>

@@ -11,12 +11,17 @@
 
 const DAY = 86400000;
 
-// Monday to Sunday (UTC dates, like HOREB's practice log) of the week `now` is in.
+// Kenyan time (Africa/Nairobi): UTC+3 all year, no summer time. Kept here, not imported, so this file stays dependency-free.
+const NAIROBI = 3 * 3600000;
+
+// Monday to Sunday in Nairobi (the dates HOREB's practice log keeps, gamification.js) of the week `now` is in.
+// startMs/endMs are Nairobi midnights, so a skill mastered at 1 a.m. on Monday falls in the new week (3 Dec 2026).
 export const reportWeek = (now = new Date()) => {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const local = new Date(now.getTime() + NAIROBI);
+  const d = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()));
   const monday = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY);
   const days = Array.from({ length: 7 }, (_, i) => new Date(monday.getTime() + i * DAY).toISOString().slice(0, 10));
-  return { start: days[0], days, startMs: monday.getTime(), endMs: monday.getTime() + 7 * DAY };
+  return { start: days[0], days, startMs: monday.getTime() - NAIROBI, endMs: monday.getTime() - NAIROBI + 7 * DAY };
 };
 
 const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || 'Your child';

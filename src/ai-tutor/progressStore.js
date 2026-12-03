@@ -3,6 +3,7 @@
 // ============================================================================
 
 import { supabase } from '../supabase.js';
+import { nairobiDay } from './gamification.js';
 
 const LOCAL_KEY_BASE = 'tutagora_ai_v2';
 const DEBOUNCE_MS = 5000;
@@ -234,7 +235,7 @@ export const forceSave = async (key, progress, owner = key, learnerId = null) =>
 // ==================== STREAK TRACKING ====================
 
 export const updateStreak = (progress) => {
-  const today = new Date().toISOString().split('T')[0];
+  const today = nairobiDay();   // Nairobi days, as the practice log counts them (gamification.js)
   const lastDate = progress.lastPracticeDate;
 
   if (lastDate === today) {
@@ -242,7 +243,7 @@ export const updateStreak = (progress) => {
     return progress;
   }
 
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const yesterday = nairobiDay(Date.now() - 86400000);
 
   let newStreak = progress.currentStreak || 0;
   if (lastDate === yesterday) {

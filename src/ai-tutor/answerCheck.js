@@ -171,10 +171,24 @@ export function decimalsOf(raw) {
 }
 
 // Two numbers match if equal at the precision the KEY was written to. A rounded
-// key "12.3" accepts 12.33; an integer key "150" stays tight (rejects 150.4).
-export function numbersMatch(userVal, acceptRaw, acceptVal) {
+// key "12.3" accepts 12.33; a whole-number key "150" is exact (rejects 150.4 and,
+// since 3 Dec 2026, 150.009 too). A fraction key ("2/3") takes a typed decimal only
+// when it is the fraction correctly rounded to the places typed, and to at least
+// two places: 0.67 and 0.667 for 2/3, never 0.66, 0.68 or 0.7 (3 Dec 2026). A decimal
+// exactly equal to the fraction (0.5 for 1/2) is always right.
+const FRACTION_KEY = /\d\s*\/\s*\d/;
+const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+export function numbersMatch(userVal, acceptRaw, acceptVal, typedRaw = String(userVal)) {
+  if (FRACTION_KEY.test(String(acceptRaw))) {
+    if (same(userVal, acceptVal)) return true;
+    const d = decimalsOf(typedRaw);
+    if (d < 2) return false;
+    const f = Math.pow(10, d);
+    const rounded = Math.sign(acceptVal) * Math.round(Math.abs(acceptVal) * f) / f;
+    return same(userVal, rounded);
+  }
   const dec = decimalsOf(acceptRaw);
-  if (dec === 0) return Math.abs(userVal - acceptVal) < 0.01;
+  if (dec === 0) return same(userVal, acceptVal);
   const tol = 0.5 * Math.pow(10, -dec) + 1e-9; // half a unit in the last shown place
   return Math.abs(userVal - acceptVal) <= tol;
 }
@@ -541,7 +555,7 @@ export function checkAnswerMatch(userAnswer, problem) {
       // An exact key (4/5 = 0.8) must be matched exactly: 0.75 is wrong.
       // A rounded key (π, √) keeps the half-a-unit margin.
       if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
-      return numbersMatch(userVal, a, aVal);
+      return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }
 

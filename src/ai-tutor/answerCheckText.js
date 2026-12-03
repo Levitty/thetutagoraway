@@ -10,11 +10,13 @@
 // option (problem.choices) is matched exactly, capital letters and punctuation included.
 // A problem marked this way carries marker: 'text' (families/eng_lib.js sets it).
 // ============================================================================
-const fold = (s) => String(s ?? '').trim().toLowerCase()
+// NFC first (3 Dec 2026): "café" typed as e + combining accent is the same word as the key's single é.
+const nfc = (s) => String(s ?? '').normalize('NFC');
+const fold = (s) => nfc(s).trim().toLowerCase()
   .replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"')
   .replace(/[–—]/g, '-').replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1');
 
-const tidy = (s) => String(s ?? '').trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ');
+const tidy = (s) => nfc(s).trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ');
 
 export const checkTextAnswer = (userAnswer, problem) => {
   // A tapped option is the option itself: capital letters and punctuation are the point of many English questions.

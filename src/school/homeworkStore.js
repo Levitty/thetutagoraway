@@ -4,6 +4,23 @@ const SITTING_COLS = ['id', 'homework_id', 'learner_ref', 'code', 'seed', 'versi
   'locked_at', 'lock_reason', 'lock_question', 'reopen_count', 'pushed_at'];
 const pickCols = (s) => Object.fromEntries(SITTING_COLS.filter(k => s[k] !== undefined).map(k => [k, s[k]]));
 
+// PostgREST returns at most 1000 rows a request whatever .limit() asks (3 Dec 2026): a class's evidence read in one
+// call was cut short and a learner's state judged on part of it. Every read that can pass 1000 pages through with
+// .range() over a stable order until a short page comes back.
+export const PAGE = 1000;
+export async function allPages(makeQuery, page = PAGE) {
+  const out = [];
+  for (let from = 0; ; from += page) {
+    const { data, error } = await makeQuery().range(from, from + page - 1);
+    if (error) throw new Error('Not read');
+    out.push(...(data || []));
+    if (!data || data.length < page) return out;
+  }
+}
+
+// The columns a corrected exam mark may change (evidenceDoor.js): the same ones updateEvidence writes.
+const CORRECTABLE = ['marks', 'max_marks', 'correct', 'outcome_code', 'substrand_code', 'skill_id', 'difficulty', 'client_ts'];
+
 export function supabaseStore(admin) {
   return {
     async getHomework(doorId, ref) {
@@ -53,10 +70,9 @@ export function supabaseStore(admin) {
     async examEvidence(doorId, itemRefs) {
       const out = [];
       for (let i = 0; i < itemRefs.length; i += 100) {
-        const { data, error } = await admin.from('response_events').select('id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code')
-          .eq('source', 'school_exam').eq('door_id', doorId).in('item_ref', itemRefs.slice(i, i + 100)).limit(20000);
-        if (error) throw new Error('Not read');
-        out.push(...(data || []));
+        const part = itemRefs.slice(i, i + 100);
+        out.push(...await allPages(() => admin.from('response_events').select('id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code')
+          .eq('source', 'school_exam').eq('door_id', doorId).in('item_ref', part).order('id')));
       }
       return out;
     },
@@ -67,9 +83,8 @@ export function supabaseStore(admin) {
       const out = {};
       for (let i = 0; i < refs.length; i += 50) {
         const part = refs.slice(i, i + 50);
-        const { data, error } = await admin.from('response_events').select(`learner_ref, ${COLS}`).eq('door_id', doorId).in('learner_ref', part).limit(20000);
-        if (error) throw new Error('Not read');
-        for (const r of data || []) { const { learner_ref, ...row } = r; (out[learner_ref] ||= []).push(row); }
+        const data = await allPages(() => admin.from('response_events').select(`id, learner_ref, ${COLS}`).eq('door_id', doorId).in('learner_ref', part).order('id'));
+        for (const r of data) { const { learner_ref, ...row } = r; (out[learner_ref] ||= []).push(row); }
         let { data: links, error: le } = await admin.from('school_learner_links').select('learner_ref, parent_id, child_id').eq('door_id', doorId).in('learner_ref', part);
         if (le) throw new Error('Not read');
         // A learner who has left: their practice at home is no longer the old school's to read (3 Dec 2026).
@@ -77,13 +92,16 @@ export function supabaseStore(admin) {
         if (ge) throw new Error('Not read');
         const goneSet = new Set((gone || []).map(g => g.learner_ref));
         links = (links || []).filter(l => !goneSet.has(l.learner_ref));
+        // A reference linked to two different children: whose practice it is cannot be known, so neither is read (3 Dec 2026).
+        const pairsOf = new Map();
+        for (const l of links) (pairsOf.get(l.learner_ref) || pairsOf.set(l.learner_ref, new Set()).get(l.learner_ref)).add(`${l.parent_id}|${l.child_id}`);
+        links = links.filter(l => pairsOf.get(l.learner_ref).size === 1);
         const byPair = new Map((links || []).map(l => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map(l => l.parent_id))], kids = [...new Set((links || []).map(l => l.child_id))];
         if (parents.length) {
-          const { data: rows, error: pe } = await admin.from('response_events').select(`student_id, learner_id, ${COLS}`)
-            .in('student_id', parents).in('learner_id', kids).eq('source', 'practice').limit(20000);
-          if (pe) throw new Error('Not read');
-          for (const r of rows || []) {
+          const rows = await allPages(() => admin.from('response_events').select(`id, student_id, learner_id, ${COLS}`)
+            .in('student_id', parents).in('learner_id', kids).eq('source', 'practice').order('id'));
+          for (const r of rows) {
             const ref = byPair.get(`${r.student_id}|${r.learner_id}`); if (!ref) continue;
             const { student_id, learner_id, ...row } = r; (out[ref] ||= []).push(row);
           }
@@ -91,14 +109,28 @@ export function supabaseStore(admin) {
       }
       return out;
     },
+    // New exam rows. A parallel call may have written one of them first (the unique index on source, item_ref and
+    // learner): the batch is then written row by row, and a row already there is CORRECTED to this mark, never
+    // dropped while being counted as saved (3 Dec 2026). Returns { inserted, updated }.
     async insertEvidence(rows) {
+      let inserted = 0, updated = 0;
       for (let i = 0; i < rows.length; i += 200) {
-        const { error } = await admin.from('response_events').insert(rows.slice(i, i + 200));
-        // A parallel call may have written one of them first (the unique index): the batch is then written row by row.
-        if (error && error.code === '23505') {
-          for (const r of rows.slice(i, i + 200)) { const e = (await admin.from('response_events').insert(r)).error; if (e && e.code !== '23505') throw new Error('Not saved'); }
-        } else if (error) throw new Error('Not saved');
+        const batch = rows.slice(i, i + 200);
+        const { error } = await admin.from('response_events').insert(batch);
+        if (!error) { inserted += batch.length; continue; }
+        if (error.code !== '23505') throw new Error('Not saved');
+        for (const r of batch) {
+          const e = (await admin.from('response_events').insert(r)).error;
+          if (!e) { inserted++; continue; }
+          if (e.code !== '23505') throw new Error('Not saved');
+          const patch = Object.fromEntries(CORRECTABLE.filter(k => r[k] !== undefined).map(k => [k, r[k]]));
+          const { data, error: ue } = await admin.from('response_events').update(patch)
+            .eq('source', r.source).eq('item_ref', r.item_ref).eq('door_id', r.door_id).eq('learner_ref', r.learner_ref).is('student_id', null).select('id');
+          if (ue || !(data || []).length) throw new Error('Not saved');
+          updated++;
+        }
       }
+      return { inserted, updated };
     },
     async updateEvidence(id, patch) {
       const { error } = await admin.from('response_events').update(patch).eq('id', id).eq('source', 'school_exam');
@@ -174,7 +206,15 @@ export function memoryStore(doors = [], links = []) {
       evidence.push(row);
     },
     async examEvidence(doorId, itemRefs) { return evidence.filter(e => e.source === 'school_exam' && e.door_id === doorId && itemRefs.includes(e.item_ref)); },
-    async insertEvidence(rows) { let k = 0; for (const r of rows) evidence.push({ id: `ev-${evidence.length + (++k)}`, ...r }); },
+    async insertEvidence(rows) {
+      let inserted = 0, updated = 0;
+      for (const r of rows) {
+        const e = evidence.find(x => x.source === r.source && x.item_ref === r.item_ref && !x.student_id && x.door_id === r.door_id && x.learner_ref === r.learner_ref);
+        if (e) { for (const k of CORRECTABLE) if (r[k] !== undefined) e[k] = r[k]; updated++; continue; }
+        evidence.push({ id: `ev-${evidence.length + 1}`, ...r }); inserted++;
+      }
+      return { inserted, updated };
+    },
     async updateEvidence(evId, patch) { const e = evidence.find(x => x.id === evId); if (e) Object.assign(e, patch); },
     async learnerEvidence(doorId, refs) {
       const out = {};
