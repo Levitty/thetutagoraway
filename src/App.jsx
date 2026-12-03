@@ -14,6 +14,18 @@ import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
 import { initPush, requestPush, clearPush } from './push.js';
+import { flushAndForget } from './ai-tutor/telemetry.js';
+
+const DEVICE_KEEP = new Set(['tutagora_privacy_accepted', 'horeb-tutor-voice', 'tg_pin_tries']);
+function clearDeviceData() {
+  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
+    try {
+      const keys = [];
+      for (let i = 0; i < store.length; i++) keys.push(store.key(i));
+      for (const k of keys) if (k && /^(tg[_-]|tutagora[_-]|horeb-)/.test(k) && !DEVICE_KEEP.has(k)) store.removeItem(k);
+    } catch { /* storage off */ }
+  }
+}
 import { PLANS, availablePlans, paywallActive, isPro, isFreeWeek, passDaysLeft, isNetworkError } from './subscription.js';
 import { rememberPendingPass, forgetPendingPass, readPendingPass, recoverPendingPass as recoverPending, confirmPendingPass as confirmPending } from './pendingPass.js';
 import { HorebBot } from './ai-tutor/HorebBot.jsx';
@@ -6269,7 +6281,16 @@ function AppInner() {
       reason={typeof showAuth === 'object' ? showAuth.reason : null}
       childName={typeof showAuth === 'object' ? showAuth.childName : ''} />
   );
-  const handleLogout = async () => { try { await clearPush(auth.user?.id); } catch { /* ignore */ } await auth.signOut(); setPage(IS_NATIVE ? 'native-welcome' : 'home'); };
+  // Signing out leaves nothing of the family on the phone (3 Dec 2026, a read of what HOREB keeps on a device): queued
+  // answers are sent first, then every tg_/tutagora_/horeb- key goes, except the privacy consent, the voice choice and
+  // the PIN try counter (so signing out cannot reset a PIN lock-out).
+  const handleLogout = async () => {
+    try { await flushAndForget(); } catch { /* ignore */ }
+    try { await clearPush(auth.user?.id); } catch { /* ignore */ }
+    await auth.signOut();
+    clearDeviceData();
+    setPage(IS_NATIVE ? 'native-welcome' : 'home');
+  };
   const handleStartLesson = (booking) => {
     setActiveLesson(booking);
     // If tutor starts the lesson, notify the student

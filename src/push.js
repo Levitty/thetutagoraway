@@ -35,6 +35,7 @@ async function wireAndRegister(PushNotifications, userId) {
 
     PushNotifications.addListener('registration', async ({ value }) => {
       if (!value) return;
+      try { localStorage.setItem('tg_push_token', value); } catch { /* storage off */ }
       try {
         await supabase.from('device_tokens').upsert({
           user_id: userId,
@@ -103,7 +104,10 @@ export async function clearPush(userId) {
   try {
     const { PushNotifications } = await import('@capacitor/push-notifications');
     await PushNotifications.removeAllListeners();
-    await supabase.from('device_tokens').delete().eq('user_id', userId);
+    // Only this phone's token (3 Dec 2026: every token of the account went, so signing out on a shared phone switched
+    // off pushes on the parent's own phone too). Without a remembered token, nothing is removed rather than everything.
+    let mine = null; try { mine = localStorage.getItem('tg_push_token'); } catch { /* storage off */ }
+    if (mine) await supabase.from('device_tokens').delete().eq('user_id', userId).eq('token', mine);
     registered = false;
   } catch { /* ignore */ }
 }

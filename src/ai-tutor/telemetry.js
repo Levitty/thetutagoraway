@@ -161,3 +161,11 @@ export function logResponse(ev) {
 }
 
 export { PARAMS_VERSION };
+
+// On sign-out (3 Dec 2026): send what is waiting while the account is still signed in, then empty the queue, so a
+// child's answers never sit on a shared phone for the next family, nor get sent under the next family's sign-in.
+// Answers that could not be sent (offline at sign-out) are lost; that is the price of not leaving them on the phone.
+export const flushAndForget = async () => {
+  try { await flushOutbox(); } catch { /* offline */ }
+  try { writeOutbox([]); } catch { /* storage off */ }
+};
