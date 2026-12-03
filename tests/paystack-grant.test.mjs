@@ -321,6 +321,20 @@ test('a class payment with no account on it is granted only to the account its r
   assert.equal(own.t.group_class_enrollments[0].student_id, U1);
 });
 
+test('the live app before 3 Dec (GRP-<class 8>-<account 6>, nothing after) is granted to its own account only', async () => {
+  const gc = { id: G1, max_students: 5, price_per_student: 500, status: 'open' };
+  const ref = `GRP-${G1.slice(0, 8)}-${U1.slice(0, 6)}`;
+  const own = fakeDb({ group_classes: [gc] });
+  const ok = await grantGroupClass(own, { reference: ref, tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(ok.body.verified, true);
+  const other = fakeDb({ group_classes: [gc] });
+  const no = await grantGroupClass(other, { reference: ref, tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U2, groupClassId: G1 });
+  assert.equal(no.body.verified, false);
+  const wrongClass = fakeDb({ group_classes: [gc] });
+  const no2 = await grantGroupClass(wrongClass, { reference: `GRP-dddddddd-${U1.slice(0, 6)}`, tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(no2.body.verified, false);
+});
+
 test('a cancelled place that was refunded is not re-opened by a new payment; the money is kept for a person', async () => {
   const db = fakeDb({
     group_classes: [{ id: G1, max_students: 2, price_per_student: 500, status: 'open' }],

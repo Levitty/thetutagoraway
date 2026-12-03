@@ -182,10 +182,13 @@ export const grantGroupClass = async (db, { reference, tx, userId, groupClassId 
   if (String(meta.group_class_id ?? '') !== String(groupClassId)) return refused(409, 'payment is for a different class');
   if (meta.user_id != null && String(meta.user_id) !== String(userId)) return refused(403, 'this payment was made from another account');
   // Checkouts before 3 Dec carried no account on the payment, but their reference names the payer:
-  // GRP-<class 8>-<account 6>-<time>. Without it the money cannot be tied to this caller, so a person decides.
+  // GRP-<class 8>-<account 6> (the live app until 3 Dec) or GRP-<class 8>-<account 6>-<time>. Without it the
+  // money cannot be tied to this caller, so a person decides. The class part must be this class.
   if (meta.user_id == null) {
-    const tag = String(userId ?? '').slice(0, 6);
-    if (!tag || !String(reference).includes(`-${tag}-`)) {
+    const tag = String(userId ?? '').slice(0, 6).toLowerCase();
+    const m = /^GRP-([0-9a-f]{8})-([0-9a-f]{6})(?:-|$)/i.exec(String(reference ?? ''));
+    const ok = tag && m && m[2].toLowerCase() === tag && String(groupClassId).toLowerCase().startsWith(m[1].toLowerCase());
+    if (!ok) {
       return unapplied(db, 403, 'a class payment with no account on it', { reference, userId: null, tx });
     }
   }

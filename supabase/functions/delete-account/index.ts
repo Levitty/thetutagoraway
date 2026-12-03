@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
           console.error("delete-account: enrolments read", uid, enErr.code, enErr.message);
           return json({ error: NOT_YET }, 409);
         }
-        if ((count || 0) > 0) return json({ error: "Cancel and refund your paid classes first", paid_places: count }, 409);
+        if ((count || 0) > 0) return json({ error: "Cancel and refund your paid classes: WhatsApp us on 0759 240 692 or email hello@tutagora.com and we will cancel and refund them, then delete your account", paid_places: count }, 409);
       }
     }
 
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
         return json({ error: NOT_YET }, 409);
       }
       const paidLessons = new Set((paid || []).map((p: { booking_id: string }) => p.booking_id)).size;
-      if (paidLessons > 0) return json({ error: "Cancel and refund your paid lessons first", paid_lessons: paidLessons }, 409);
+      if (paidLessons > 0) return json({ error: "Cancel and refund your paid lessons: WhatsApp us on 0759 240 692 or email hello@tutagora.com and we will cancel and refund them, then delete your account", paid_lessons: paidLessons }, 409);
     }
 
     // 3. The lessons, read before the delete may take the bookings with it: the caller's own as a learner and,
