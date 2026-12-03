@@ -537,19 +537,21 @@ revoke all on function public.enrol_paid_group_class(uuid, uuid, numeric, text) 
 grant execute on function public.enrol_paid_group_class(uuid, uuid, numeric, text) to service_role;
 
 -- 8 --------------------------------------------------------------------------
--- The same rules as src/contactFilter.js, in the same order (JS \b is \y here).
+-- The same rules as src/contactFilter.js, in the same order (JS \b is \y here). Non-breaking and other Unicode
+-- spaces (U+00A0, U+2000-U+200B, U+202F) become a normal space before any rule runs.
 create or replace function public.mask_contact_info(p text) returns text
 language sql immutable set search_path = public as $$
-  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(p,
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(
+    regexp_replace(p, '[\u00a0\u2000-\u200b\u202f]', ' ', 'g'),
     '(^|[^a-z0-9.@])(https?://)?(www\.)?(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com|whatsapp\.com|t\.me|telegram\.me|telegram\.org|instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me|m\.me|tiktok\.com|twitter\.com|x\.com|snapchat\.com|linkedin\.com)(/[^\s]*)?',
       '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
     '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}',
       '[Contact info removed — please use Tutagora to communicate]', 'gi'),
     '(^|[^a-z0-9._])@(?=[a-z0-9_.]*(?:[_\d]|\.[a-z0-9]))[a-z][a-z0-9_.]{2,29}',
       '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
-    '(\y(?:insta(?:gram)?|ig|tiktok|snap(?:chat)?|telegram|twitter|facebook|fb)\y[^@\n]{0,20})@[a-z][a-z0-9_.]{2,29}',
+    '(\y(?:insta(?:gram)?|ig|tiktok|snapchat|telegram|twitter|facebook)\y[^@\n]{0,20})@[a-z][a-z0-9_.]{2,29}',
       '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
-    '(?<![\d.:])(?:(?:\+?254|0)[\s-]?)?(?:7\d|1[01])\d(?:[\s.-]?\d){6}(?![\d:])',
+    '(?<![\d.:])(?:(?:\+?254[\s.-]?|0[\s-]?)(?:7(?:\s?[.-]\s?|[\s_/])?\d|1(?:\s?[.-]\s?|[\s_/])?[01])(?:(?:\s?[.-]\s?|[\s_/])?\d){7}|\((?:\+?254[\s.-]?|0)(?:7\d|1[01])\d\)(?:\s?[.-]\s?|[\s_/])?\d(?:(?:\s?[.-]\s?|[\s_/])?\d){5}|(?:7\d|1[01])\d{7})(?![\d:])',
       '[Contact info removed — please use Tutagora to communicate]', 'g'),
     '\y(?:call|text|whatsapp|telegram|sms)\s+me\y\s*(?:on|at|@)?\s*[\d+(][\d\s()-]{6,}',
       '[Contact info removed — please use Tutagora to communicate]', 'gi');

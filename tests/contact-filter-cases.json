@@ -1,22 +1,105 @@
 {
-  "_about": "Shared by tests/contact-filter.test.mjs (src/contactFilter.js) and the database's mask_contact_info() (20261203v). Each phone is checked inside 'ring <n> please'.",
-  "phones": ["0712345678", "0712 345 678", "0712-345-678", "0712.345.678", "+254712345678", "+254 712 345 678",
-    "254712345678", "0112345678", "0101 234 567", "712345678", "712 345 678"],
-  "masked": [
-    ["mail jo.k@example.co.ke", "mail X"],
-    ["find me @jo_teacher", "find me X"],
-    ["I am @mwalimu254 there", "I am X there"],
-    ["my insta is @jokamau", "my insta is X"],
-    ["https://wa.me/254700000000", "X"],
-    ["see instagram.com/jo.k now", "see X now"],
-    ["t.me/jok", "X"],
-    ["www.facebook.com/jo", "X"],
-    ["call me on 765 4321", "X"],
-    ["Text me 0712345678", "Text me X"]
+  "_about": "Shared by tests/contact-filter.test.mjs (src/contactFilter.js) and the database's mask_contact_info() (20261203v). Each phone is checked inside 'ring <n> please'. Spread-out digits count as a phone only after a 0, 254 or +254 prefix; without one only nine digits written together do.",
+  "phones": [
+    "0712345678",
+    "0712 345 678",
+    "0712-345-678",
+    "0712.345.678",
+    "+254712345678",
+    "+254 712 345 678",
+    "254712345678",
+    "0112345678",
+    "0101 234 567",
+    "712345678",
+    "07 12 34 56 78",
+    "0712 - 345 - 678",
+    "(0712) 345678",
+    "0712_345_678",
+    "0712/345/678",
+    "+254.712.345.678",
+    "254-712345678",
+    "0712\u00a0345\u00a0678",
+    "+254\u202f712\u2009345\u2009678"
   ],
-  "left_alone": ["2026-12-03 10:00", "2026-12-03 2026-12-10", "1500 2000 2500", "1 2 3 4 5 6 7 8 9 10", "123456789",
-    "1000000000", "Pi is 3.14159265", "0.333333333", "@home", "@4pm", "Meet @home.", "In context 2020 2021 the rains",
-    "Recall 12 13 14 15", "KES 1,500 per lesson", "See you on 2026-12-03 at 10:00.", "The answer is 1500 shillings.",
-    "Page 12, questions 3 to 9.", "Open box.com later", "Fractions: 3/4 + 1/8", "KSh 1,500 for the hour",
-    "Grade 5 maths at 4:30 pm", "The context 0712 is a code", "Call me after 4:30 pm"]
+  "masked": [
+    [
+      "mail jo.k@example.co.ke",
+      "mail X"
+    ],
+    [
+      "find me @jo_teacher",
+      "find me X"
+    ],
+    [
+      "I am @mwalimu254 there",
+      "I am X there"
+    ],
+    [
+      "my insta is @jokamau",
+      "my insta is X"
+    ],
+    [
+      "https://wa.me/254700000000",
+      "X"
+    ],
+    [
+      "see instagram.com/jo.k now",
+      "see X now"
+    ],
+    [
+      "t.me/jok",
+      "X"
+    ],
+    [
+      "www.facebook.com/jo",
+      "X"
+    ],
+    [
+      "call me on 765 4321",
+      "X"
+    ],
+    [
+      "Text me 0712345678",
+      "Text me X"
+    ],
+    [
+      "Write 712345678 in words",
+      "Write X in words"
+    ]
+  ],
+  "left_alone": [
+    "2026-12-03 10:00",
+    "2026-12-03 2026-12-10",
+    "1500 2000 2500",
+    "1 2 3 4 5 6 7 8 9 10",
+    "123456789",
+    "1000000000",
+    "Pi is 3.14159265",
+    "0.333333333",
+    "@home",
+    "@4pm",
+    "Meet @home.",
+    "In context 2020 2021 the rains",
+    "Recall 12 13 14 15",
+    "KES 1,500 per lesson",
+    "See you on 2026-12-03 at 10:00.",
+    "The answer is 1500 shillings.",
+    "Page 12, questions 3 to 9.",
+    "Open box.com later",
+    "Fractions: 3/4 + 1/8",
+    "KSh 1,500 for the hour",
+    "Grade 5 maths at 4:30 pm",
+    "The context 0712 is a code",
+    "Call me after 4:30 pm",
+    "712 345 678",
+    "Prices 100 200 300 per item",
+    "Bei 100 200 300 kila moja",
+    "Notes: 700 800 900",
+    "Rooms 101 102 103",
+    "Scores 110 120 130 140",
+    "Sum 0.712 345 678",
+    "Oh snap, see you @home",
+    "My fb is down, meet @home"
+  ],
+  "_known": "'Write 712345678 in words' is masked: nine digits written together read as a phone without a prefix. Accepted (3 Dec 2026)."
 }
