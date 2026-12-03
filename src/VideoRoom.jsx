@@ -181,18 +181,17 @@ export const VideoRoom = ({ booking, user, onEnd }) => {
       let appId = AGORA_APP_ID, token = null, channel = channelName, uid = user.id;
       const { data, error } = await supabase.functions.invoke('lesson-token', { body: { booking_id: booking.id } });
       if (data?.token) ({ appId = appId, token, channel = channel, uid = uid } = data);
-      else if (error && [401, 403, 404].includes(error.context?.status)) {
+      else {
         let body = {};
-        try { body = await error.context.json(); } catch { /* no body */ }
-        // Only a refusal from the key service itself closes the room. A 404
-        // from Supabase because the function isn't deployed yet must not.
+        if (error) { try { body = await error.context.json(); } catch { /* no body */ } }
         const REFUSALS = ['signed_out', 'not_found', 'not_yours', 'not_confirmed', 'too_early', 'too_late'];
         if (REFUSALS.includes(body.error)) throw Object.assign(new Error(body.message || "You can't join this lesson."), { kind: 'denied' });
+        // No key, for any other reason (the key service not set up, not reachable): the room stays closed. Joining
+        // without a key would let anyone who knows a lesson's ID into it.
+        if (body.error === 'not_configured') throw Object.assign(new Error('The lesson room is not switched on yet. Please contact Tutagora.'), { kind: 'denied' });
+        throw Object.assign(new Error('We could not get the key to this lesson room. Please try again.'), { kind: 'network' });
       }
-      // No key (the key service isn't set up yet): the room still opens while
-      // the video service accepts joins without one.
-      try { await client.join(appId, channel, token, uid); }
-      catch (e) { if (!token) throw e; await client.join(appId, channel, null, uid); }
+      await client.join(appId, channel, token, uid);
 
       let audio = null, video = null;
       try { [audio, video] = await AgoraRTC.createMicrophoneAndCameraTracks(); }
@@ -254,7 +253,8 @@ export const VideoRoom = ({ booking, user, onEnd }) => {
     const t = tracksRef.current;
     t.audio?.close(); t.video?.close(); t.screen?.close();
     try { await client.leave(); } catch { /* already disconnected */ }
-    onEnd(opts && opts.failed ? { failed: true } : {});
+    // Whether the other person was ever in the room: a lesson where they never came is not a completed lesson.
+    onEnd(opts && opts.failed ? { failed: true } : { everJoined });
   };
 
   const sendMessage = () => {

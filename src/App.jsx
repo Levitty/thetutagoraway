@@ -6425,7 +6425,9 @@ function AppInner() {
     return Date.now() >= start.getTime() + minutes * 30000;
   };
   const handleEndLesson = async (opts = {}) => {
-    if (activeLesson?.id && !opts.failed && activeLesson.status === 'confirmed' && lessonHasHappened(activeLesson)) {
+    // ...and only when the other person was seen in the room: a tutor who never came does not complete a lesson.
+    // The database keeps the same half-way rule (protect_booking_status, 20261203r).
+    if (activeLesson?.id && !opts.failed && opts.everJoined === true && activeLesson.status === 'confirmed' && lessonHasHappened(activeLesson)) {
       try {
         await supabase.from('bookings').update({ status: 'completed' }).eq('id', activeLesson.id);
         refetchBookings();
