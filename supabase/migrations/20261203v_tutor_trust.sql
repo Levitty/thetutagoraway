@@ -20,18 +20,21 @@
 --  4. Documents. id_document_url and credential_url must be paths in the caller's own folder (<uid>/...), or null;
 --     a value already on the row may stay. Changing either on an approved tutor puts them back to pending
 --     (unverified) for an admin to look at again.
---  5. tutor-documents bucket. The open policy "Admins can read all tutor documents" (bucket only, no admin check)
---     is dropped, and any other SELECT policy on that bucket with neither is_admin() nor a folder check. A tutor may
---     delete files in their own folder (the app now removes the old files when a tutor applies again). Rejected
---     tutors' files are counted at the end, not deleted.
+--  5. tutor-documents bucket. The open read policy "Admins can read all tutor documents" (bucket only, no admin
+--     check) is dropped, and any other SELECT policy whose condition is only the bucket (or the bucket and
+--     auth.role() = 'authenticated'). Open policies for ALL commands, or on every bucket, are reported, not dropped.
+--     Reading stays for a tutor's own folder and for admins. A tutor may delete files in their own folder, but not
+--     the ID or certificate their tutor row still points to (the app removes the old files when a tutor applies
+--     again, after saving the new ones). Rejected tutors' files are counted at the end, not deleted.
 --  6. A booking can only be made with an approved tutor (prevent_double_booking), and a paid group place only in a
 --     class of an approved tutor (enrol_paid_group_class, which answers 'class_not_open' so the server records the
 --     money for a refund). Paid lessons already booked with a tutor who is no longer approved are NOT cancelled:
 --     they are counted at the end.
 --  7. A browser may cancel a paid (confirmed) lesson only before it starts (Kenya time).
---  8. Contact details are masked by the database on every new message and lesson chat line, with the same rules as
---     the app (src/contactFilter.js): chat and social links, emails, @handles, phone numbers of nine or more
---     digits, "call me on ...". A tutor no longer reads a family's whole profile row (email, phone) after a paid
+--  8. Contact details are masked by the database on every new message and lesson chat line a browser user sends
+--     (not the server or an admin), with the same rules as the app (src/contactFilter.js): chat and social links,
+--     emails, handle-shaped @names, Kenyan phone numbers (not dates, times, decimals or sums), "call me on ...".
+--     A tutor no longer reads a family's whole profile row (email, phone) after a paid
 --     lesson: profile_row_visible() keeps the family -> tutor side only, and profile_cards() gives the tutor the
 --     family's name and photo. The "lesson starting now" email the tutor's browser sent to the family stops (the
 --     push and the in-app message stay).
@@ -50,7 +53,10 @@ begin;
 -- 1 --------------------------------------------------------------------------
 -- One review per booking. Duplicates are kept in a side table, then removed (the earliest stays).
 do $$
-declare n integer := 0;
+declare
+  n integer := 0;
+  c record;
+  v_cols text;
 begin
   if to_regclass('public.reviews') is null then
     raise notice 'reviews: table not found, step 1 skipped';
@@ -61,14 +67,30 @@ begin
       execute 'create table public.reviews_duplicates_removed as select * from public.reviews where false';
       execute 'alter table public.reviews_duplicates_removed enable row level security';
     end if;
-    with ranked as (
-      select ctid as rid, row_number() over (partition by booking_id order by created_at nulls last, ctid) as rn
-        from public.reviews where booking_id is not null
-    ), gone as (
-      delete from public.reviews r using ranked where r.ctid = ranked.rid and ranked.rn > 1
-      returning r.*
-    )
-    insert into public.reviews_duplicates_removed select * from gone;
+    -- A column reviews has gained since the side table was made is added to it, and the copy names its columns, so a
+    -- later run still lines up.
+    for c in
+      select a.attname, format_type(a.atttypid, a.atttypmod) as typ
+        from pg_attribute a
+       where a.attrelid = 'public.reviews'::regclass and a.attnum > 0 and not a.attisdropped
+         and not exists (select 1 from pg_attribute d
+                          where d.attrelid = 'public.reviews_duplicates_removed'::regclass
+                            and d.attname = a.attname and not d.attisdropped)
+    loop
+      execute format('alter table public.reviews_duplicates_removed add column %I %s', c.attname, c.typ);
+    end loop;
+    select string_agg(quote_ident(a.attname), ', ' order by a.attnum) into v_cols
+      from pg_attribute a
+     where a.attrelid = 'public.reviews'::regclass and a.attnum > 0 and not a.attisdropped;
+    execute format($q$
+      with ranked as (
+        select ctid as rid, row_number() over (partition by booking_id order by created_at nulls last, ctid) as rn
+          from public.reviews where booking_id is not null
+      ), gone as (
+        delete from public.reviews r using ranked where r.ctid = ranked.rid and ranked.rn > 1
+        returning r.*
+      )
+      insert into public.reviews_duplicates_removed (%1$s) select %1$s from gone $q$, v_cols);
     get diagnostics n = row_count;
   end if;
   raise notice 'reviews: % duplicate review(s) removed (kept in reviews_duplicates_removed)', n;
@@ -176,6 +198,8 @@ declare
   avg_expr text := '(select round(avg(r.rating)::numeric, 1) from public.reviews r where r.tutor_id = t.id)';
   cnt_expr text := '(select count(*) from public.reviews r where r.tutor_id = t.id)';
   nn boolean;
+  diffs text[] := '{}';
+  n_change integer;
 begin
   if to_regclass('public.reviews') is null then
     raise notice 'reviews: table not found, step 2 skipped';
@@ -185,12 +209,15 @@ begin
    where a.attrelid = 'public.tutors'::regclass and a.attname = 'rating' and not a.attisdropped;
   if nn is not null then
     sets := sets || format('rating = %s', case when nn then 'coalesce(' || avg_expr || ', 0)' else avg_expr end);
+    diffs := diffs || format('t.rating is distinct from %s', case when nn then 'coalesce(' || avg_expr || ', 0)' else avg_expr end);
   end if;
   if exists (select 1 from pg_attribute where attrelid = 'public.tutors'::regclass and attname = 'review_count' and not attisdropped) then
     sets := sets || ('review_count = ' || cnt_expr);
+    diffs := diffs || ('t.review_count is distinct from ' || cnt_expr);
   end if;
   if exists (select 1 from pg_attribute where attrelid = 'public.tutors'::regclass and attname = 'total_reviews' and not attisdropped) then
     sets := sets || ('total_reviews = ' || cnt_expr);
+    diffs := diffs || ('t.total_reviews is distinct from ' || cnt_expr);
   end if;
   if cardinality(sets) = 0 then
     raise notice 'tutors: no rating or review count column, step 2 skipped';
@@ -220,7 +247,10 @@ begin
   execute 'drop trigger if exists reviews_recount on public.reviews';
   execute 'create trigger reviews_recount after insert or update or delete on public.reviews
              for each row execute function public.reviews_recount()';
-  -- Once now, for every tutor.
+  -- Once now, for every tutor. How many change is counted first (the check 'tutors_rating_not_from_reviews' at the
+  -- end, run before this file, gives the same number for the rating alone).
+  execute format('select count(*) from public.tutors t where %s', array_to_string(diffs, ' or ')) into n_change;
+  raise notice 'tutors: % tutor(s) get a new rating or review count from their reviews', n_change;
   perform public.recount_tutor_reviews(t.id) from public.tutors t;
 end $$;
 
@@ -289,6 +319,28 @@ create trigger protect_tutor_approval
   for each row execute function public.protect_tutor_approval();
 
 -- 5 --------------------------------------------------------------------------
+-- A rule is "open" when its condition, without spaces, brackets and ::text, is exactly one of:
+--   bucket_id='tutor-documents'                                  (on the bucket, anyone it applies to)
+--   bucket_id='tutor-documents' and auth.role()='authenticated'  (either order)
+--   true  /  auth.role()='authenticated'                         (every bucket)
+-- Open SELECT rules on tutor-documents are dropped, with "Admins can read all tutor documents" by name. Open rules
+-- for ALL commands, and open rules on every bucket (they may be what serves a public bucket such as avatars), are
+-- reported in a NOTICE and left for the owner. Rules with owner = auth.uid(), a folder check, is_admin() or a role
+-- check of their own are left alone. The check 'open_document_read_rules' at the end counts the same rules.
+create or replace function public.tutor_document_in_use(p_name text)
+returns boolean language sql stable security definer set search_path = public as $$
+  -- The caller's tutor row still points at this file (a path, or an older full link ending in it).
+  select exists (
+    select 1 from public.tutors t
+     where t.user_id = auth.uid()
+       and p_name is not null
+       and (t.id_document_url = p_name or t.credential_url = p_name
+            or right(coalesce(t.id_document_url, ''), length(p_name) + 17) = '/tutor-documents/' || p_name
+            or right(coalesce(t.credential_url, ''), length(p_name) + 17) = '/tutor-documents/' || p_name));
+$$;
+revoke all on function public.tutor_document_in_use(text) from public, anon;
+grant execute on function public.tutor_document_in_use(text) to authenticated;
+
 do $$
 declare p record;
 begin
@@ -298,18 +350,37 @@ begin
   end if;
   execute 'drop policy if exists "Admins can read all tutor documents" on storage.objects';
   for p in
-    select policyname from pg_policies
-     where schemaname = 'storage' and tablename = 'objects' and cmd = 'SELECT'
-       and coalesce(qual, '') like '%tutor-documents%'
-       and coalesce(qual, '') not like '%is_admin%'
-       and coalesce(qual, '') not like '%foldername%'
+    select policyname, cmd,
+           lower(regexp_replace(replace(coalesce(qual, ''), '::text', ''), '[[:space:]()]', '', 'g')) as q
+      from pg_policies
+     where schemaname = 'storage' and tablename = 'objects' and cmd in ('SELECT', 'ALL')
   loop
-    execute format('drop policy if exists %I on storage.objects', p.policyname);
-    raise notice 'storage.objects: dropped open read policy %', p.policyname;
+    if p.q in ('bucket_id=''tutor-documents''',
+               'bucket_id=''tutor-documents''andauth.role=''authenticated''',
+               'auth.role=''authenticated''andbucket_id=''tutor-documents''') then
+      if p.cmd = 'SELECT' then
+        execute format('drop policy if exists %I on storage.objects', p.policyname);
+        raise notice 'storage.objects: dropped open read rule %', p.policyname;
+      else
+        raise notice 'storage.objects: rule % (ALL) is open on tutor-documents, not dropped: the owner decides', p.policyname;
+      end if;
+    elsif p.q in ('true', 'auth.role=''authenticated''') then
+      raise notice 'storage.objects: rule % (%) is open on every bucket, tutor-documents too; not dropped: the owner decides',
+                   p.policyname, p.cmd;
+    end if;
   end loop;
+  -- What stays open to read: a tutor's own folder, and admins.
+  execute 'drop policy if exists "Tutors read their own documents" on storage.objects';
+  execute $p$create policy "Tutors read their own documents" on storage.objects for select to authenticated
+             using (bucket_id = 'tutor-documents' and (storage.foldername(name))[1] = auth.uid()::text)$p$;
+  execute 'drop policy if exists "Admins read all tutor documents" on storage.objects';
+  execute $p$create policy "Admins read all tutor documents" on storage.objects for select to authenticated
+             using (bucket_id = 'tutor-documents' and public.is_admin())$p$;
+  -- A tutor deletes files in their own folder, except the ID and certificate their tutor row still points to.
   execute 'drop policy if exists "Tutors delete their own documents" on storage.objects';
   execute $p$create policy "Tutors delete their own documents" on storage.objects for delete to authenticated
-             using (bucket_id = 'tutor-documents' and (storage.foldername(name))[1] = auth.uid()::text)$p$;
+             using (bucket_id = 'tutor-documents' and (storage.foldername(name))[1] = auth.uid()::text
+                    and not public.tutor_document_in_use(name))$p$;
 end $$;
 
 -- 6, 9 -----------------------------------------------------------------------
@@ -466,19 +537,21 @@ revoke all on function public.enrol_paid_group_class(uuid, uuid, numeric, text) 
 grant execute on function public.enrol_paid_group_class(uuid, uuid, numeric, text) to service_role;
 
 -- 8 --------------------------------------------------------------------------
--- The same rules as src/contactFilter.js, in the same order.
+-- The same rules as src/contactFilter.js, in the same order (JS \b is \y here).
 create or replace function public.mask_contact_info(p text) returns text
 language sql immutable set search_path = public as $$
-  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(p,
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(p,
     '(^|[^a-z0-9.@])(https?://)?(www\.)?(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com|whatsapp\.com|t\.me|telegram\.me|telegram\.org|instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me|m\.me|tiktok\.com|twitter\.com|x\.com|snapchat\.com|linkedin\.com)(/[^\s]*)?',
       '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
     '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}',
       '[Contact info removed — please use Tutagora to communicate]', 'gi'),
-    '(^|[^a-z0-9._])@[a-z0-9_][a-z0-9_.]{2,29}',
+    '(^|[^a-z0-9._])@(?=[a-z0-9_.]*(?:[_\d]|\.[a-z0-9]))[a-z][a-z0-9_.]{2,29}',
       '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
-    '[+(]{0,2}\d(?:[\s.()-]{0,2}\d){8,}',
+    '(\y(?:insta(?:gram)?|ig|tiktok|snap(?:chat)?|telegram|twitter|facebook|fb)\y[^@\n]{0,20})@[a-z][a-z0-9_.]{2,29}',
+      '\1[Contact info removed — please use Tutagora to communicate]', 'gi'),
+    '(?<![\d.:])(?:(?:\+?254|0)[\s-]?)?(?:7\d|1[01])\d(?:[\s.-]?\d){6}(?![\d:])',
       '[Contact info removed — please use Tutagora to communicate]', 'g'),
-    '(?:call|text|whatsapp|telegram|sms)\s*(?:me\s*)?(?:on|at|@)?\s*[\d+(][\d\s()-]{6,}',
+    '\y(?:call|text|whatsapp|telegram|sms)\s+me\y\s*(?:on|at|@)?\s*[\d+(][\d\s()-]{6,}',
       '[Contact info removed — please use Tutagora to communicate]', 'gi');
 $$;
 
@@ -490,7 +563,8 @@ declare
   v_text text := to_jsonb(new) ->> v_col;
   v_masked text;
 begin
-  if v_text is null then
+  -- Browser users only: the server and admins write as they are.
+  if v_text is null or current_user not in ('authenticated', 'anon') or public.is_admin() then
     return new;
   end if;
   v_masked := public.mask_contact_info(v_text);
@@ -629,8 +703,9 @@ select event_object_table as on_table, trigger_name
                         'zz_bookings_no_double_booking', 'protect_tutor_approval')
  group by 1, 2 order by 1, 2;
 
--- The first two should be 0. tutors_with_document_links_not_paths are older rows holding a full link instead of a
--- path: they may stay as they are (the admin's View buttons read the path out of the link), but a tutor who changes
+-- The first two should be 0 (open_document_read_rules counts the rules step 5 drops or reports: anything left is
+-- one it reported in a NOTICE for the owner). tutors_with_document_links_not_paths are older rows holding a full
+-- link instead of a path: they may stay as they are (the admin's View buttons read the path out of the link), but a tutor who changes
 -- one must upload the file again. The last two are for the owner to decide on (nothing was
 -- cancelled):
 --   paid_lessons_tutor_not_approved   paid lessons still ahead with a tutor who is not approved;
@@ -638,9 +713,11 @@ select event_object_table as on_table, trigger_name
 select
   (select count(*) from (select booking_id from public.reviews where booking_id is not null
                           group by booking_id having count(*) > 1) d) as bookings_with_two_reviews,
-  (select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects'
-     and cmd in ('SELECT', 'ALL') and coalesce(qual, '') like '%tutor-documents%'
-     and coalesce(qual, '') not like '%is_admin%' and coalesce(qual, '') not like '%foldername%') as open_document_read_rules,
+  (select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects' and cmd in ('SELECT', 'ALL')
+     and lower(regexp_replace(replace(coalesce(qual, ''), '::text', ''), '[[:space:]()]', '', 'g'))
+         in ('bucket_id=''tutor-documents''', 'bucket_id=''tutor-documents''andauth.role=''authenticated''',
+             'auth.role=''authenticated''andbucket_id=''tutor-documents''', 'true', 'auth.role=''authenticated''')
+  ) as open_document_read_rules,
   (select count(*) from public.tutors where coalesce(id_document_url, '') like 'http%'
       or coalesce(credential_url, '') like 'http%') as tutors_with_document_links_not_paths,
   (select count(*) from public.bookings b
@@ -649,6 +726,22 @@ select
   (select count(*) from public.group_class_enrollments e join public.group_classes c on c.id = e.group_class_id
      where coalesce(e.amount_paid, 0) > 0 and coalesce(e.status, 'enrolled') <> 'cancelled'
        and coalesce(c.status, 'open') = 'open' and not public.tutor_is_approved(c.tutor_id)) as paid_places_tutor_not_approved;
+
+-- Tutors whose rating is not the average of their reviews. Run this before the file to see how many ratings the
+-- recount in step 2 changes; after it, 0.
+select count(*) as tutors_rating_not_from_reviews
+  from public.tutors t
+ where coalesce(t.rating, 0) <> coalesce((select round(avg(r.rating)::numeric, 1) from public.reviews r
+                                          where r.tutor_id = t.id), 0);
+
+-- Every trigger on bookings, and whether its function writes lessons_completed or students_total. A browser can no
+-- longer change those tutor columns (step 3), so a trigger that counts them and is not SECURITY DEFINER keeps the
+-- old value when a browser user changes a booking; the owner looks at any row with touches_tutor_counts = true.
+select tg.tgname as trigger_name, p.proname as function_name, p.prosecdef as security_definer,
+       (p.prosrc ~ '(lessons_completed|students_total)') as touches_tutor_counts
+  from pg_trigger tg join pg_proc p on p.oid = tg.tgfoid
+ where tg.tgrelid = 'public.bookings'::regclass and not tg.tgisinternal
+ order by tg.tgname;
 
 -- Rejected tutors' files still in tutor-documents (tutor id and file count only). Nothing is deleted here.
 select t.id as tutor_id, count(o.id) as files
