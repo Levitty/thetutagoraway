@@ -91,6 +91,12 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
 
   // Handle Paystack payment
   const handlePaystackPayment = async () => {
+    // No price, no payment (3 Dec 2026): the server confirms only a lesson priced from the tutor's rate, so a payment
+    // for an unpriced tutor was taken and the booking never confirmed.
+    if (!(Number(tutor.hourly_rate) > 0)) {
+      setError('This tutor has not set a price yet, so the lesson cannot be paid for. Please choose another tutor or try later.');
+      return;
+    }
     setLoading(true);
     setError('');
     setStep('processing');
