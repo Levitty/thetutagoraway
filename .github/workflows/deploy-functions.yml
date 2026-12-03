@@ -40,6 +40,7 @@ on:
           - send-push
           - verify-payment
           - verify-paystack
+          - paystack-webhook
           - rocket-guide
           - wa-sign-in
           - school-practice
@@ -76,7 +77,7 @@ jobs:
       # carries the safeguarding screen, so the copy that protects a child must
       # be the copy the tests cover.
       - name: Regenerate and verify the generated function
-        if: inputs.function == 'mark-composition' || inputs.function == 'weekly-report' || inputs.function == 'wa-sign-in' || inputs.function == 'rocket-guide'
+        if: inputs.function == 'mark-composition' || inputs.function == 'weekly-report' || inputs.function == 'wa-sign-in' || inputs.function == 'rocket-guide' || inputs.function == 'verify-payment' || inputs.function == 'verify-subscription' || inputs.function == 'paystack-webhook'
         run: |
           if [ "${{ inputs.function }}" = "mark-composition" ]; then
             npm run build:marking-fn
@@ -84,6 +85,8 @@ jobs:
             npm run build:wa-sign-in-fn
           elif [ "${{ inputs.function }}" = "rocket-guide" ]; then
             npm run build:rocket-fn
+          elif [ "${{ inputs.function }}" = "verify-payment" ] || [ "${{ inputs.function }}" = "verify-subscription" ] || [ "${{ inputs.function }}" = "paystack-webhook" ]; then
+            npm run build:paystack-fns
           else
             npm run build:report-fn
           fi
@@ -116,9 +119,10 @@ jobs:
           fi
           # These check their own signature, not a Supabase login: wa-sign-in (Tutagora's server and a
           # signed-out browser opening a one-use link), school-practice and school-homework (the school
-          # door, signed with each school's door secret). Every other function keeps the login check.
+          # door, signed with each school's door secret), paystack-webhook (Paystack's HMAC signature). Every other
+          # function keeps the login check.
           case "${{ inputs.function }}" in
-            wa-sign-in|school-practice|school-homework)
+            wa-sign-in|school-practice|school-homework|paystack-webhook)
               supabase functions deploy "${{ inputs.function }}" --project-ref "$PROJECT_REF" --no-verify-jwt --yes ;;
             *)
               supabase functions deploy "${{ inputs.function }}" --project-ref "$PROJECT_REF" --yes ;;

@@ -1,0 +1,174 @@
+// ============================================================================
+// WHAT A PAYSTACK PAYMENT BUYS (src/payments/paystackGrant.js)
+//
+// verify-payment, verify-subscription and paystack-webhook are all built from
+// this one module, so these are the real rules, run against a pretend database
+// that keeps the same unique indexes as the real one.
+// ============================================================================
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHmac } from 'node:crypto';
+import {
+  grantPass, grantBooking, grantGroupClass, grantCharge, planFor, paystackSignatureOk, readMeta,
+} from '../src/payments/paystackGrant.js';
+import { buildPaystackFn, PAYSTACK_FNS } from '../scripts/build-paystack-fns.mjs';
+
+const U1 = '11111111-1111-4111-8111-111111111111';
+const U2 = '22222222-2222-4222-8222-222222222222';
+const B1 = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const G1 = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+
+// A tiny in-memory stand-in for supabase-js, with the unique keys that matter.
+const fakeDb = (seed = {}) => {
+  const t = { subscription_payments: [], subscriptions: [], payments: [], group_class_enrollments: [], group_classes: [], bookings: [], unapplied_payments: [], ...structuredClone(seed) };
+  const unique = {
+    subscription_payments: [r => r.reference],
+    payments: [r => r.mpesa_reference, r => (r.status === 'completed' ? `b:${r.booking_id}` : null)],
+    group_class_enrollments: [r => (Number(r.amount_paid) > 0 ? r.payment_reference : null), r => `${r.group_class_id}:${r.student_id}`],
+    unapplied_payments: [r => r.reference],
+  };
+  const clash = (name, row) => (unique[name] || []).some(k => k(row) != null && t[name].some(o => k(o) === k(row)));
+  const from = (name) => {
+    const f = [];
+    let op = 'select', patch = null, head = false;
+    const rows = () => t[name].filter(r => f.every(fn => fn(r)));
+    const q = {
+      select: (_c, o = {}) => { head = !!o.head; return q; },
+      eq: (c, v) => { f.push(r => String(r[c]) === String(v)); return q; },
+      gt: (c, v) => { f.push(r => Number(r[c]) > v); return q; },
+      limit: () => q,
+      maybeSingle: async () => ({ data: rows()[0] ?? null, error: null }),
+      single: async () => (rows()[0] ? { data: rows()[0], error: null } : { data: null, error: { message: 'none' } }),
+      insert: async (row) => (clash(name, row) ? { error: { message: 'duplicate key' } } : (t[name].push({ ...row }), { error: null })),
+      upsert: async (row) => { if (!clash(name, row)) t[name].push({ ...row }); return { error: null }; },
+      update: (p) => { op = 'update'; patch = p; return q; },
+      delete: () => { op = 'delete'; return q; },
+      then: (res, rej) => {
+        let out;
+        if (op === 'update') { rows().forEach(r => Object.assign(r, patch)); out = { error: null }; }
+        else if (op === 'delete') { const keep = t[name].filter(r => !f.every(fn => fn(r))); t[name] = keep; out = { error: null }; }
+        else out = head ? { count: rows().length, error: null } : { data: rows(), error: null };
+        return Promise.resolve(out).then(res, rej);
+      },
+    };
+    return q;
+  };
+  const rpc = async (fn, a) => {
+    assert.equal(fn, 'extend_pass');
+    let s = t.subscriptions.find(r => r.user_id === a.p_user);
+    if (!s) { s = { user_id: a.p_user, pro_until: null }; t.subscriptions.push(s); }
+    const base = Math.max(Date.parse(s.pro_until || 0) || 0, Date.now());
+    s.pro_until = new Date(base + a.p_days * 86400000).toISOString();
+    s.plan = a.p_plan;
+    return { data: s.pro_until, error: null };
+  };
+  return { t, from, rpc };
+};
+
+const tx = (o) => ({ status: 'success', currency: 'KES', reference: 'R1', ...o });
+
+test('the plan comes from the payment, not the body: metadata first, then the amount', () => {
+  assert.equal(planFor(tx({ amount: 35000, metadata: { plan: 'week' } })), 'week');
+  assert.equal(planFor(tx({ amount: 35000, metadata: {} })), 'month');
+  assert.equal(planFor(tx({ amount: 10000 })), 'week');
+  assert.equal(planFor(tx({ amount: 5000 })), null);
+  assert.deepEqual(readMeta({ metadata: '{"plan":"week"}' }), { plan: 'week' });
+});
+
+test('a pass needs a pass payment made by the signed-in account', async () => {
+  const db = fakeDb();
+  const lesson = await grantPass(db, { reference: 'R1', tx: tx({ amount: 35000, metadata: { booking_id: B1 } }), userId: U1 });
+  assert.equal(lesson.body.verified, false);
+  const other = await grantPass(db, { reference: 'R1', tx: tx({ amount: 35000, metadata: { type: 'subscription', plan: 'month', user_id: U2 } }), userId: U1 });
+  assert.equal(other.status, 403);
+  const ok = await grantPass(db, { reference: 'R1', tx: tx({ amount: 35000, metadata: { type: 'subscription', plan: 'month', user_id: U1 } }), userId: U1 });
+  assert.equal(ok.body.verified, true);
+  assert.equal(db.t.subscription_payments[0].plan, 'month');
+  const again = await grantPass(db, { reference: 'R1', tx: tx({ amount: 35000, metadata: { type: 'subscription', plan: 'month', user_id: U1 } }), userId: U1 });
+  assert.equal(again.body.replayed, true, 'a replay grants nothing more');
+  assert.equal(db.t.subscription_payments.length, 1);
+});
+
+test('a week paid as a month is a week; an underpaid pass is kept for a person', async () => {
+  const db = fakeDb();
+  await grantPass(db, { reference: 'R2', tx: tx({ amount: 10000, metadata: { type: 'subscription', plan: 'week', user_id: U1 } }), userId: U1 });
+  assert.equal(db.t.subscription_payments[0].days, 7);
+  const low = await grantPass(db, { reference: 'R3', tx: tx({ amount: 10000, metadata: { type: 'subscription', plan: 'month', user_id: U1 } }), userId: U1 });
+  assert.equal(low.body.verified, false);
+  assert.equal(db.t.unapplied_payments[0].reference, 'R3');
+});
+
+const booking = { id: B1, student_id: U1, tutor_id: 'T1', status: 'pending', price: 1000 };
+
+test('a lesson is checked against the price it was booked at, and confirmed once', async () => {
+  const db = fakeDb({ bookings: [booking] });
+  const low = await grantBooking(db, { reference: 'L0', tx: tx({ amount: 50000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(low.body.verified, false);
+  assert.equal(db.t.unapplied_payments.length, 1);
+  const ok = await grantBooking(db, { reference: 'L1', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(ok.body.verified, true);
+  assert.equal(db.t.bookings[0].status, 'confirmed');
+  const twice = await grantBooking(db, { reference: 'L2', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(twice.body.unapplied, true, 'a second payment for a paid lesson is recorded, not applied');
+  assert.equal(db.t.payments.length, 1);
+  assert.ok(db.t.unapplied_payments.some(u => u.reference === 'L2'));
+});
+
+test('a cancelled booking is never confirmed by a payment', async () => {
+  const db = fakeDb({ bookings: [{ ...booking, status: 'cancelled' }] });
+  const r = await grantBooking(db, { reference: 'L3', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(db.t.bookings[0].status, 'cancelled');
+  assert.equal(db.t.unapplied_payments.length, 1);
+});
+
+test('somebody else\'s booking is refused and the money recorded', async () => {
+  const db = fakeDb({ bookings: [booking] });
+  const r = await grantBooking(db, { reference: 'L4', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U2, bookingId: B1 });
+  assert.equal(r.status, 403);
+  assert.equal(db.t.unapplied_payments[0].reason, 'this booking is not yours');
+});
+
+test('a full class keeps the money on record; a second payment for a place too', async () => {
+  const full = fakeDb({ group_classes: [{ id: G1, max_students: 0, price_per_student: 500, status: 'open' }] });
+  const r = await grantGroupClass(full, { reference: 'G0', tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(full.t.unapplied_payments[0].reason, 'class is full');
+
+  const db = fakeDb({ group_classes: [{ id: G1, max_students: 5, price_per_student: 500, status: 'open' }] });
+  assert.equal((await grantGroupClass(db, { reference: 'G1', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 })).body.verified, true);
+  const again = await grantGroupClass(db, { reference: 'G2', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(again.body.unapplied, true);
+  assert.equal(db.t.group_class_enrollments.length, 1);
+});
+
+test('the webhook routes by metadata and a replay of the browser\'s own confirmation is a no-op', async () => {
+  const db = fakeDb({ bookings: [booking] });
+  const t1 = tx({ reference: 'W1', amount: 100000, metadata: { booking_id: B1 } });
+  assert.equal((await grantBooking(db, { reference: 'W1', tx: t1, userId: U1, bookingId: B1 })).body.verified, true);
+  const hook = await grantCharge(db, t1);
+  assert.equal(hook.body.verified, true);
+  assert.equal(db.t.payments.length, 1);
+  assert.equal(db.t.unapplied_payments.length, 0);
+
+  const pass = await grantCharge(db, tx({ reference: 'W2', amount: 10000, metadata: { type: 'subscription', plan: 'week', user_id: U2 } }));
+  assert.equal(pass.body.verified, true);
+  assert.equal(db.t.subscriptions[0].user_id, U2);
+});
+
+test('the webhook signature is HMAC-SHA512 of the raw body', async () => {
+  const body = '{"event":"charge.success","data":{"reference":"X"}}';
+  const sig = createHmac('sha512', 'sk_test_x').update(body).digest('hex');
+  assert.equal(await paystackSignatureOk(body, sig, 'sk_test_x'), true);
+  assert.equal(await paystackSignatureOk(body + ' ', sig, 'sk_test_x'), false);
+  assert.equal(await paystackSignatureOk(body, sig, 'sk_test_y'), false);
+  assert.equal(await paystackSignatureOk(body, null, 'sk_test_x'), false);
+});
+
+test('the three Paystack functions on disk are what the build produces', () => {
+  for (const name of PAYSTACK_FNS) {
+    const onDisk = readFileSync(new URL(`../supabase/functions/${name}/index.ts`, import.meta.url), 'utf8');
+    assert.equal(onDisk, buildPaystackFn(name), `supabase/functions/${name}/index.ts is stale: npm run build:paystack-fns`);
+  }
+});
