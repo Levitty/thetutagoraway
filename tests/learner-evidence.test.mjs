@@ -90,7 +90,7 @@ test('a homework answer is never failed by the evidence insert, and an item with
 
 // ---------------------------------------------------------------- live tutor
 const SECRET = 'test-secret-that-is-long-enough';
-const USER = { id: 'u-parent', email: 'tester@example.com' };
+const USER = { id: 'u-parent', email: 'tester@example.com', email_confirmed_at: '2026-11-01T00:00:00Z' };
 const SID = '0b7e4d3c-1111-4222-8333-944455556666';
 const settings = settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: 'tester@example.com' }[k]));
 const NOW = 1_800_000_000_000;

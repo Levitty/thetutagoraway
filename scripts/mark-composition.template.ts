@@ -211,11 +211,22 @@ Deno.serve(async (req) => {
     const prompt = String(body.prompt || "").trim().slice(0, 600);
     const title = String(body.title || "").trim().slice(0, 120);
     const text = String(body.body || "").trim();
-    const learnerId = body.learner_id ? String(body.learner_id) : null;
+    let learnerId = body.learner_id ? String(body.learner_id) : null;
     const revisionOf = body.revision_of ? String(body.revision_of) : null;
     const words = text.split(/\s+/).filter(Boolean).length;
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Who is asking (3 Dec 2026): an anonymous session is a linked child tablet or nobody (a script making new anonymous
+    // accounts got one paid marking each), and the learner named must be the caller's own child (or the tablet's).
+    if ((user as { is_anonymous?: boolean }).is_anonymous) {
+      const { data: dev } = await admin.from("child_devices").select("parent_id, child_id").eq("device_uid", user.id).maybeSingle();
+      if (!dev) return json({ error: "sign in to get your work marked" }, 401);
+      learnerId = dev.child_id ? String(dev.child_id) : null;
+    } else if (learnerId) {
+      const { data: kid } = await admin.from("children").select("id").eq("id", learnerId).eq("parent_id", user.id).maybeSingle();
+      if (!kid) learnerId = null;
+    }
 
     // 2. SAFEGUARDING, FIRST. Before the length checks, before the allowance,
     //    before the model — all three of which return early. "My father beats

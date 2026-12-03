@@ -99,7 +99,8 @@ const dbFor = (admin) => ({
   async spend({ sessionId, childKey, since }) {
     const [a, b] = await Promise.all([
       admin.from("voice_tutor_usage").select("cost_usd, snapshots, created_at").eq("session_id", sessionId),
-      admin.from("voice_tutor_usage").select("cost_usd").eq("child_key", childKey).gte("created_at", since),
+      // The day's spend of the whole account, every child on it (3 Dec 2026): each child added another day's cap.
+      admin.from("voice_tutor_usage").select("cost_usd").or(`child_key.eq.${String(childKey).split("_c")[0]},child_key.like.${String(childKey).split("_c")[0]}_c*`).gte("created_at", since),
     ]);
     if (a.error || b.error) throw new Error((a.error || b.error).message);
     const sum = (r) => (r.data || []).reduce((s, x) => s + Number(x.cost_usd || 0), 0);

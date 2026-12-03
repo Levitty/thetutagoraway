@@ -25,7 +25,7 @@ import { runTutorTurn, WIND_DOWN } from '../src/voice-tutor/tutorTurn.js';
 import { settingsFrom } from '../src/voice-tutor/session.js';
 import { buildVoiceTutorFns } from '../scripts/build-voice-tutor-fn.mjs';
 
-const USER = { id: 'u-parent', email: 'tester@example.com' };
+const USER = { id: 'u-parent', email: 'tester@example.com', email_confirmed_at: '2026-11-01T00:00:00Z' };
 const SID = '0b7e4d3c-1111-4222-8333-944455556666';
 const settings = settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: 'tester@example.com' }[k]));
 

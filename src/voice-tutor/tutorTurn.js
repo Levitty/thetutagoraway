@@ -277,7 +277,8 @@ export async function prepareTurn({ user, body, db, callModel = null, safeguard 
   if (!user?.id) return reply(401, { error: 'Sign in first.' });
   // 1. Switch, allowlist stub, child.
   if (!settings?.enabled) return reply(403, { error: OFF_REPLY });
-  const email = String(user.email || '').toLowerCase();
+  // A confirmed email only (3 Dec 2026): with confirmation ever off, signing up with an allowlisted address got in.
+  const email = user.email_confirmed_at || user.confirmed_at ? String(user.email || '').toLowerCase() : '';
   if (!email || !settings.allowlist.includes(email)) return reply(403, { error: ADULTS_ONLY });
   const sid = String(body?.session_id || '');
   if (!/^[A-Za-z0-9-]{8,64}$/.test(sid)) return reply(400, { error: 'No session.' });

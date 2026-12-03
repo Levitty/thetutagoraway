@@ -185,7 +185,7 @@ test('voices: a short list, default first, the token carries speed and emotion',
   assert.equal(isTutorVoice('x'), false);
   assert.equal(settingsFrom((k) => ({ VOICE_TUTOR_TTS_VOICE: 'abc' }[k])).ttsVoice, 'abc', 'VOICE_TUTOR_TTS_VOICE still wins');
   const out = await mintToken({
-    user: { id: 'u', email: 'a@x.com' }, body: { session_id: 'sess-12345678' },
+    user: { id: 'u', email: 'a@x.com', email_confirmed_at: '2026-11-01T00:00:00Z' }, body: { session_id: 'sess-12345678' },
     db: { spend: async () => ({ session: 0, day: 0 }), countTokens: async () => 0, recordUsage: async () => {} },
     settings: { ...settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: 'a@x.com' }[k])) },
     keys: { cartesia: 'k' }, fetch: async () => ({ ok: true, json: async () => ({ token: 'tok' }) }),
@@ -194,4 +194,14 @@ test('voices: a short list, default first, the token carries speed and emotion',
   assert.equal(out.body.speed, 0.9);
   assert.equal(out.body.emotion, 'content');
   assert.equal(out.body.voice, DEFAULT_TUTOR_VOICE);
+});
+
+test('an allowlisted address that was never confirmed gets no voice token (3 Dec 2026)', async () => {
+  const out = await mintToken({
+    user: { id: 'u', email: 'a@x.com' }, body: { session_id: 'sess-12345678' },
+    db: { spend: async () => ({ session: 0, day: 0 }), countTokens: async () => 0, recordUsage: async () => {} },
+    settings: { ...settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: 'a@x.com' }[k])) },
+    keys: { cartesia: 'k' }, fetch: async () => ({ ok: true, json: async () => ({ token: 'tok' }) }),
+  });
+  assert.equal(out.status, 403);
 });

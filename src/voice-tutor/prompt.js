@@ -244,7 +244,7 @@ const PROBE_LINES = {
 export function buildRequest({ model, effort = 'medium', lib, history = [], message = '', context = '', names = [], image = null, probe = null }) {
   const scrub = (s) => scrubNames(s, names);
   const transcript = history.slice(-HISTORY_LINES)
-    .map((h) => (h.who === 'child' ? `Child: ${fenceTeamText(scrub(h.text)).slice(0, 300)}` : `HOREB: ${scrub(String(h.text || '')).slice(0, 400)}`)).join('\n');
+    .map((h) => (h.who === 'child' ? `Child: ${fenceTeamText(scrub(h.text)).slice(0, 300)}` : `HOREB: ${fenceTeamText(scrub(String(h.text || ''))).slice(0, 400)}`)).join('\n');
   const now = [
     scrub(context),
     transcript ? `<transcript>\n${transcript}\n</transcript>` : '<transcript>(the lesson is starting)</transcript>',

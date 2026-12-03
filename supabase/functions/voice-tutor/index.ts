@@ -8192,7 +8192,7 @@ var PROBE_LINES = {
 };
 function buildRequest({ model, effort = "medium", lib, history = [], message = "", context = "", names = [], image = null, probe = null }) {
   const scrub = (s) => scrubNames(s, names);
-  const transcript = history.slice(-HISTORY_LINES).map((h) => h.who === "child" ? `Child: ${fenceTeamText(scrub(h.text)).slice(0, 300)}` : `HOREB: ${scrub(String(h.text || "")).slice(0, 400)}`).join("\n");
+  const transcript = history.slice(-HISTORY_LINES).map((h) => h.who === "child" ? `Child: ${fenceTeamText(scrub(h.text)).slice(0, 300)}` : `HOREB: ${fenceTeamText(scrub(String(h.text || ""))).slice(0, 400)}`).join("\n");
   const now = [
     scrub(context),
     transcript ? `<transcript>
@@ -201546,7 +201546,7 @@ var DISCLOSES = /\b(ai|a\.i\.|artificial intelligence|computer program|not a (re
 async function prepareTurn({ user, body, db, callModel = null, safeguard = null, settings, lib = {}, secret, now = Date.now() }) {
   if (!user?.id) return reply(401, { error: "Sign in first." });
   if (!settings?.enabled) return reply(403, { error: OFF_REPLY });
-  const email = String(user.email || "").toLowerCase();
+  const email = user.email_confirmed_at || user.confirmed_at ? String(user.email || "").toLowerCase() : "";
   if (!email || !settings.allowlist.includes(email)) return reply(403, { error: ADULTS_ONLY });
   const sid = String(body?.session_id || "");
   if (!/^[A-Za-z0-9-]{8,64}$/.test(sid)) return reply(400, { error: "No session." });
@@ -208285,7 +208285,8 @@ var dbFor = (admin) => ({
   async spend({ sessionId, childKey, since }) {
     const [a, b] = await Promise.all([
       admin.from("voice_tutor_usage").select("cost_usd, snapshots, created_at").eq("session_id", sessionId),
-      admin.from("voice_tutor_usage").select("cost_usd").eq("child_key", childKey).gte("created_at", since)
+      // The day's spend of the whole account, every child on it (3 Dec 2026): each child added another day's cap.
+      admin.from("voice_tutor_usage").select("cost_usd").or(`child_key.eq.${String(childKey).split("_c")[0]},child_key.like.${String(childKey).split("_c")[0]}_c*`).gte("created_at", since)
     ]);
     if (a.error || b.error) throw new Error((a.error || b.error).message);
     const sum3 = (r) => (r.data || []).reduce((s, x4) => s + Number(x4.cost_usd || 0), 0);

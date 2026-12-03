@@ -36,7 +36,7 @@ const world = () => {
   return { usage, getChild: async () => null, spend: async () => ({ session: 0, day: 0 }), countTokens: async () => 0, recordUsage: async (r) => usage.push(r) };
 };
 const settings = settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: 'tester@example.com' })[k]);
-const USER = { id: 'u1', email: 'tester@example.com' };
+const USER = { id: 'u1', email: 'tester@example.com', email_confirmed_at: '2026-11-01T00:00:00Z' };
 
 test('an ElevenLabs token: same rules, its own key, single-use token from the server only', async () => {
   const calls = [];

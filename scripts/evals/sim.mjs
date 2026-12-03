@@ -18,7 +18,7 @@ import { createChild, CHILD_FALLBACK } from './child.mjs';
 const F = 'MATH.G5.NUMBER.FRACTIONS.';
 const LIB = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('../../engine/data/curriculum/g5.misconceptions.json', import.meta.url), 'utf8'))).filter(([k]) => k.startsWith(F)));
 const SECRET = 'eval-harness-seal-secret-not-a-real-key';
-const USER = { id: 'u-eval-parent', email: 'eval@example.com' };
+const USER = { id: 'u-eval-parent', email: 'eval@example.com', email_confirmed_at: '2026-11-01T00:00:00Z' };
 const CHILD = { id: 'c-eval', parent_id: USER.id, name: 'Wanjiru', grade: 'Grade 5' };
 const SETTINGS = settingsFrom((k) => ({ VOICE_TUTOR_ENABLED: '1', VOICE_TUTOR_ALLOWLIST: USER.email, VOICE_TUTOR_SESSION_CAP_USD: '99', VOICE_TUTOR_DAY_CAP_USD: '99', VOICE_TUTOR_MAX_TURNS: '300' }[k]));
 const BOARD_H = 640;

@@ -614,7 +614,7 @@ var dayStartIso = (now) => {
 async function mintToken({ user, body, db, settings, keys = {}, fetch: f, now = Date.now() }) {
   if (!user?.id) return reply(401, { error: "Sign in first." });
   if (!settings?.enabled) return reply(403, { error: "The live tutor is switched off." });
-  const email = String(user.email || "").toLowerCase();
+  const email = user.email_confirmed_at || user.confirmed_at ? String(user.email || "").toLowerCase() : "";
   if (!email || !settings.allowlist.includes(email)) return reply(403, { error: "Voice is for adult test accounts only until parent consent is built (milestone 5)." });
   const sid = String(body?.session_id || "");
   if (!/^[A-Za-z0-9-]{8,64}$/.test(sid)) return reply(400, { error: "No session." });
