@@ -246,3 +246,21 @@ test('the forming question names three different misunderstandings, and a counti
     assert.ok(near && near.slip && near.mis === null, 'one off the answer is a slip');
   }
 });
+
+test('an answer saved over a sitting that changed meanwhile is not marked or shown (3 Dec 2026)', async () => {
+  const door = { id: 'd1', code: 'WSL', secret: SECRET, active: true, results_url: null };
+  const store = memoryStore([door]);
+  const deps = { store, now: () => Date.parse('2026-11-10T10:00:00Z'), makeCode: makeCodeFrom(randomBytes), linkFor: (c) => `https://tutagora.com/hw/?c=${c}` };
+  const ref = '6f1c2b8e-1d2a-4c1e-9a2b-3c4d5e6f7a8c';
+  const r = await doorHomework(door, { action: 'homework_set', title: 'Fractions', cskills: [EQ], count: 4, mode: 'online', due_on: '2026-11-14',
+    approved: allIds([EQ]).map(id => ({ family_id: id, by: 'T', at: '2026-11-10T09:00:00Z' })),
+    homework: [{ homework_ref: ref, learner_refs: ['AAAAAAAA'] }] }, deps);
+  const code = r.body.homework[ref].learners.AAAAAAAA.code;
+  const st = await learnerHomework({ action: 'start', code }, deps);
+  const realSave = store.saveSitting.bind(store);
+  store.saveSitting = async () => false;            // a leave landed first
+  const a = await learnerHomework({ action: 'answer', code, n: st.body.view.item.n, response: 'A' }, deps);
+  assert.equal(a.body.refused, 'This page was out of date. Open the link again.');
+  assert.equal(a.body.mark, undefined, 'no mark and no answer shown');
+  store.saveSitting = realSave;
+});

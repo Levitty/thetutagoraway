@@ -32,9 +32,16 @@ export function supabaseStore(admin) {
       const { school_doors: door, ...homework } = hw;
       return { sitting, homework, door };
     },
-    async saveSitting(s) {
+    // Saved only over the state it was read in (3 Dec 2026): an answer and a leave arriving together let the answer's
+    // save write 'started' over a fresh 'locked'. Returns false when the sitting changed meanwhile.
+    async saveSitting(s, prev) {
       const { id, ...rest } = pickCols(s);
-      await admin.from('school_homework_sittings').update({ ...rest, updated_at: new Date().toISOString() }).eq('id', id);
+      let q = admin.from('school_homework_sittings').update({ ...rest, updated_at: new Date().toISOString() }).eq('id', id);
+      if (prev && prev.updated_at) q = q.eq('updated_at', prev.updated_at);
+      else if (prev && prev.status) q = q.eq('status', prev.status);
+      const { data, error } = await q.select('id');
+      if (error) throw new Error('Not saved');
+      return (data || []).length > 0;
     },
     // One evidence row for the learner's log (response_events, migration 20261111_learner_evidence.sql). A duplicate
     // (the unique index on source, item_ref and learner) is the row already being there, which is what the log wants.
@@ -63,8 +70,13 @@ export function supabaseStore(admin) {
         const { data, error } = await admin.from('response_events').select(`learner_ref, ${COLS}`).eq('door_id', doorId).in('learner_ref', part).limit(20000);
         if (error) throw new Error('Not read');
         for (const r of data || []) { const { learner_ref, ...row } = r; (out[learner_ref] ||= []).push(row); }
-        const { data: links, error: le } = await admin.from('school_learner_links').select('learner_ref, parent_id, child_id').eq('door_id', doorId).in('learner_ref', part);
+        let { data: links, error: le } = await admin.from('school_learner_links').select('learner_ref, parent_id, child_id').eq('door_id', doorId).in('learner_ref', part);
         if (le) throw new Error('Not read');
+        // A learner who has left: their practice at home is no longer the old school's to read (3 Dec 2026).
+        const { data: gone, error: ge } = await admin.from('school_learner_exits').select('learner_ref').eq('door_id', doorId).in('learner_ref', part);
+        if (ge) throw new Error('Not read');
+        const goneSet = new Set((gone || []).map(g => g.learner_ref));
+        links = (links || []).filter(l => !goneSet.has(l.learner_ref));
         const byPair = new Map((links || []).map(l => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map(l => l.parent_id))], kids = [...new Set((links || []).map(l => l.child_id))];
         if (parents.length) {

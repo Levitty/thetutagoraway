@@ -29,25 +29,29 @@ export async function learnerHomework(p, deps) {
   const head = { title: homework.title, due_on: homework.due_on, count: (sitting.items || []).length, mode: homework.mode };
   if (homework.mode === 'paper') return ok({ ...head, view: { status: 'paper' } });
 
+  // Saved only over the sitting as it was read (sitting): false means it changed meanwhile (a leave, a second tap), and
+  // nothing is shown as if saved (3 Dec 2026). A store that answers nothing counts as saved.
   const done = async (s) => {
-    await store.saveSitting(s);
+    if ((await store.saveSitting(s, sitting)) === false) return false;
     if ((s.status === 'submitted' || s.status === 'locked') && deps.push && door?.results_url) {
       try { if (await deps.push(door, resultsBody(homework, [s]))) await store.saveSitting({ ...s, pushed_at: new Date(deps.now()).toISOString() }); }
       catch { /* Tuta's teacher can ask for the results with "Check for results" */ }
     }
+    return true;
   };
+  const stale = () => ok({ ...head, refused: 'This page was out of date. Open the link again.', view: sittingView(s0) });
 
   if (p.action === 'open') return ok({ ...head, view: sittingView(s0) });
   if (p.action === 'start') {
     const r = step(s0, { type: 'start' }, deps.now());
     if (!r.ok) return ok({ ...head, view: sittingView(s0) });
-    if (r.s !== s0) await store.saveSitting(r.s);
+    if (r.s !== s0 && (await store.saveSitting(r.s, sitting)) === false) return stale();
     return ok({ ...head, view: sittingView(r.s) });
   }
   if (p.action === 'answer') {
     const r = step(s0, { type: 'answer', n: p.n, response: p.response }, deps.now());
     if (!r.ok) return ok({ ...head, refused: r.error, view: sittingView(s0) });
-    await done(r.s);
+    if ((await done(r.s)) === false) return stale();   // not saved: the answer is not marked or shown
     // The answer joins the learner's evidence log. Never allowed to fail the child's answer.
     try {
       const row = homeworkEvidence({ homework, sitting, answer: r.s.answers[r.s.answers.length - 1] });
@@ -60,7 +64,7 @@ export async function learnerHomework(p, deps) {
   }
   if (p.action === 'leave') {
     const r = step(s0, { type: 'leave', reason: p.reason }, deps.now());
-    if (r.ok && r.s !== s0) await done(r.s);
+    if (r.ok && r.s !== s0 && (await done(r.s)) === false) return stale();
     return ok({ ...head, view: sittingView(r.ok ? r.s : s0) });
   }
   return no(400, 'Unknown action');

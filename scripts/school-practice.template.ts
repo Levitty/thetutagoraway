@@ -82,13 +82,19 @@ Deno.serve(async (req) => {
     const { data: links } = allRefs.length
       ? await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", door.id).in("learner_ref", allRefs)
       : { data: [] };
-    const keys = (links || []).map(l => childProfileKey(l.parent_id, l.child_id));
+    // A learner who has left this school: the link to their HOREB child no longer reports to it (3 Dec 2026).
+    const { data: gone } = allRefs.length
+      ? await admin.from("school_learner_exits").select("learner_ref").eq("door_id", door.id).in("learner_ref", allRefs)
+      : { data: [] };
+    const goneSet = new Set((gone || []).map((g: { learner_ref: string }) => g.learner_ref));
+    const liveLinks = (links || []).filter((l: { learner_ref: string }) => !goneSet.has(l.learner_ref));
+    const keys = liveLinks.map(l => childProfileKey(l.parent_id, l.child_id));
     const progress = {};
     if (keys.length) {
       const { data: rows } = await admin.from("ai_tutor_progress").select("profile_key, progress").in("profile_key", keys);
       for (const r of rows || []) progress[r.profile_key] = r.progress || {};
     }
-    return json(200, { success: true, status: practiceStatus(practices || [], links || [], progress) });
+    return json(200, { success: true, status: practiceStatus(practices || [], liveLinks, progress) });
   }
 
   if (p.action === "evidence") {

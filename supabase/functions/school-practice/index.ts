@@ -196502,9 +196502,16 @@ function supabaseStore(admin) {
       const { school_doors: door, ...homework } = hw;
       return { sitting, homework, door };
     },
-    async saveSitting(s) {
+    // Saved only over the state it was read in (3 Dec 2026): an answer and a leave arriving together let the answer's
+    // save write 'started' over a fresh 'locked'. Returns false when the sitting changed meanwhile.
+    async saveSitting(s, prev) {
       const { id: id5, ...rest } = pickCols(s);
-      await admin.from("school_homework_sittings").update({ ...rest, updated_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", id5);
+      let q = admin.from("school_homework_sittings").update({ ...rest, updated_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", id5);
+      if (prev && prev.updated_at) q = q.eq("updated_at", prev.updated_at);
+      else if (prev && prev.status) q = q.eq("status", prev.status);
+      const { data, error } = await q.select("id");
+      if (error) throw new Error("Not saved");
+      return (data || []).length > 0;
     },
     // One evidence row for the learner's log (response_events, migration 20261111_learner_evidence.sql). A duplicate
     // (the unique index on source, item_ref and learner) is the row already being there, which is what the log wants.
@@ -196535,8 +196542,12 @@ function supabaseStore(admin) {
           const { learner_ref, ...row } = r;
           (out[learner_ref] ||= []).push(row);
         }
-        const { data: links, error: le2 } = await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", doorId).in("learner_ref", part);
+        let { data: links, error: le2 } = await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", doorId).in("learner_ref", part);
         if (le2) throw new Error("Not read");
+        const { data: gone, error: ge } = await admin.from("school_learner_exits").select("learner_ref").eq("door_id", doorId).in("learner_ref", part);
+        if (ge) throw new Error("Not read");
+        const goneSet = new Set((gone || []).map((g) => g.learner_ref));
+        links = (links || []).filter((l) => !goneSet.has(l.learner_ref));
         const byPair = new Map((links || []).map((l) => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map((l) => l.parent_id))], kids = [...new Set((links || []).map((l) => l.child_id))];
         if (parents.length) {
@@ -196648,13 +196659,16 @@ Deno.serve(async (req) => {
     const { data: practices } = await admin.from("school_practice").select("practice_ref, skill_ids, learner_refs").eq("door_id", door.id).in("practice_ref", refs);
     const allRefs = [...new Set((practices || []).flatMap((x4) => x4.learner_refs || []))];
     const { data: links } = allRefs.length ? await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", door.id).in("learner_ref", allRefs) : { data: [] };
-    const keys = (links || []).map((l) => childProfileKey(l.parent_id, l.child_id));
+    const { data: gone } = allRefs.length ? await admin.from("school_learner_exits").select("learner_ref").eq("door_id", door.id).in("learner_ref", allRefs) : { data: [] };
+    const goneSet = new Set((gone || []).map((g) => g.learner_ref));
+    const liveLinks = (links || []).filter((l) => !goneSet.has(l.learner_ref));
+    const keys = liveLinks.map((l) => childProfileKey(l.parent_id, l.child_id));
     const progress = {};
     if (keys.length) {
       const { data: rows } = await admin.from("ai_tutor_progress").select("profile_key, progress").in("profile_key", keys);
       for (const r of rows || []) progress[r.profile_key] = r.progress || {};
     }
-    return json(200, { success: true, status: practiceStatus(practices || [], links || [], progress) });
+    return json(200, { success: true, status: practiceStatus(practices || [], liveLinks, progress) });
   }
   if (p.action === "evidence") {
     const r = await doorEvidence(door, p, { store: supabaseStore(admin) }).catch(() => ({ status: 500, body: { success: false, error: "Not saved" } }));

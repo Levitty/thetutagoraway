@@ -4589,25 +4589,27 @@ async function learnerHomework(p, deps) {
   const head = { title: homework.title, due_on: homework.due_on, count: (sitting.items || []).length, mode: homework.mode };
   if (homework.mode === "paper") return ok2({ ...head, view: { status: "paper" } });
   const done = async (s) => {
-    await store.saveSitting(s);
+    if (await store.saveSitting(s, sitting) === false) return false;
     if ((s.status === "submitted" || s.status === "locked") && deps.push && door?.results_url) {
       try {
         if (await deps.push(door, resultsBody(homework, [s]))) await store.saveSitting({ ...s, pushed_at: new Date(deps.now()).toISOString() });
       } catch {
       }
     }
+    return true;
   };
+  const stale = () => ok2({ ...head, refused: "This page was out of date. Open the link again.", view: sittingView(s0) });
   if (p.action === "open") return ok2({ ...head, view: sittingView(s0) });
   if (p.action === "start") {
     const r = step(s0, { type: "start" }, deps.now());
     if (!r.ok) return ok2({ ...head, view: sittingView(s0) });
-    if (r.s !== s0) await store.saveSitting(r.s);
+    if (r.s !== s0 && await store.saveSitting(r.s, sitting) === false) return stale();
     return ok2({ ...head, view: sittingView(r.s) });
   }
   if (p.action === "answer") {
     const r = step(s0, { type: "answer", n: p.n, response: p.response }, deps.now());
     if (!r.ok) return ok2({ ...head, refused: r.error, view: sittingView(s0) });
-    await done(r.s);
+    if (await done(r.s) === false) return stale();
     try {
       const row = homeworkEvidence({ homework, sitting, answer: r.s.answers[r.s.answers.length - 1] });
       if (row && store.saveEvidence) await store.saveEvidence(row);
@@ -4620,7 +4622,7 @@ async function learnerHomework(p, deps) {
   }
   if (p.action === "leave") {
     const r = step(s0, { type: "leave", reason: p.reason }, deps.now());
-    if (r.ok && r.s !== s0) await done(r.s);
+    if (r.ok && r.s !== s0 && await done(r.s) === false) return stale();
     return ok2({ ...head, view: sittingView(r.ok ? r.s : s0) });
   }
   return no2(400, "Unknown action");
@@ -4674,9 +4676,16 @@ function supabaseStore(admin) {
       const { school_doors: door, ...homework } = hw;
       return { sitting, homework, door };
     },
-    async saveSitting(s) {
+    // Saved only over the state it was read in (3 Dec 2026): an answer and a leave arriving together let the answer's
+    // save write 'started' over a fresh 'locked'. Returns false when the sitting changed meanwhile.
+    async saveSitting(s, prev) {
       const { id, ...rest } = pickCols(s);
-      await admin.from("school_homework_sittings").update({ ...rest, updated_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", id);
+      let q = admin.from("school_homework_sittings").update({ ...rest, updated_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", id);
+      if (prev && prev.updated_at) q = q.eq("updated_at", prev.updated_at);
+      else if (prev && prev.status) q = q.eq("status", prev.status);
+      const { data, error } = await q.select("id");
+      if (error) throw new Error("Not saved");
+      return (data || []).length > 0;
     },
     // One evidence row for the learner's log (response_events, migration 20261111_learner_evidence.sql). A duplicate
     // (the unique index on source, item_ref and learner) is the row already being there, which is what the log wants.
@@ -4707,8 +4716,12 @@ function supabaseStore(admin) {
           const { learner_ref, ...row } = r;
           (out[learner_ref] ||= []).push(row);
         }
-        const { data: links, error: le } = await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", doorId).in("learner_ref", part);
+        let { data: links, error: le } = await admin.from("school_learner_links").select("learner_ref, parent_id, child_id").eq("door_id", doorId).in("learner_ref", part);
         if (le) throw new Error("Not read");
+        const { data: gone, error: ge } = await admin.from("school_learner_exits").select("learner_ref").eq("door_id", doorId).in("learner_ref", part);
+        if (ge) throw new Error("Not read");
+        const goneSet = new Set((gone || []).map((g) => g.learner_ref));
+        links = (links || []).filter((l) => !goneSet.has(l.learner_ref));
         const byPair = new Map((links || []).map((l) => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map((l) => l.parent_id))], kids = [...new Set((links || []).map((l) => l.child_id))];
         if (parents.length) {
