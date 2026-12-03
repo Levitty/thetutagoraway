@@ -25,3 +25,7 @@ drop trigger if exists protect_profile_role on public.profiles;
 create trigger protect_profile_role
   before insert or update on public.profiles
   for each row execute function public.protect_profile_role();
+
+-- Check (read only): profiles marked admin or superadmin. Expect only the owner's; send the count, and any other is
+-- set back by hand after a look.
+select role, count(*) from public.profiles where role in ('admin', 'superadmin') group by role;
