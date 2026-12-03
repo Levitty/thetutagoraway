@@ -10,8 +10,9 @@
 //     ) $$);
 //
 // Delivery goes through send-push, so reminders only actually reach a phone
-// once APNs is configured (Apple Developer account). Until then this runs
-// harmlessly and marks bookings reminded.
+// once APNs is configured (Apple Developer account). When every push for a
+// booking fails, its claim is let go (reminded_at back to null) so the next run
+// tries again while the lesson is still ahead.
 //
 // Deploy: supabase functions deploy send-lesson-reminders
 
@@ -59,14 +60,20 @@ Deno.serve(async () => {
       const tutorUserId = (b as any).tutors?.user_id;
       const tutorName = (b as any).tutors?.profiles?.full_name || "your tutor";
 
-      const push = (user_id: string, title: string, body: string) =>
+      // true when send-push took it. invoke() reports a failure in {error} rather than throwing.
+      const push = (user_id: string, title: string, body: string): Promise<boolean> =>
         supabase.functions.invoke("send-push", { body: { user_id, title, body, route: "dashboard" } })
-          .catch(() => {});
+          .then(({ error }) => !error, () => false);
 
-      const jobs: Promise<unknown>[] = [];
+      const jobs: Promise<boolean>[] = [];
       if (b.student_id) jobs.push(push(b.student_id, `${subject} lesson in ${mins} min`, `Your lesson with ${tutorName} is about to start.`));
       if (tutorUserId) jobs.push(push(tutorUserId, `${subject} lesson in ${mins} min`, `Your student is waiting soon — get ready.`));
-      await Promise.all(jobs);
+      const delivered = await Promise.all(jobs);
+      if (delivered.length > 0 && !delivered.some(Boolean)) {
+        // Nothing reached anyone: let go of the claim so a later run tries again.
+        await supabase.from("bookings").update({ reminded_at: null }).eq("id", b.id);
+        continue;
+      }
       sent++;
     }
 
