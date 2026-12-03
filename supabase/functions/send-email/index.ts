@@ -305,8 +305,24 @@ serve(async (req: Request) => {
       } else {
         if (!caller) return deny("Sign in first.", 401);
         if (["tutor-approved", "tutor-rejected", "tutor-document-reminder"].includes(type)) {
-          const { data: prof } = await admin.from("profiles").select("role").eq("id", caller.id).maybeSingle();
-          if (!["admin", "superadmin"].includes(String(prof?.role || ""))) return deny("Not allowed.");
+          // The admin is public.is_admin() (the email allowlist in the caller's own token), never profiles.role,
+          // which every user can write on their own profile (3 Dec 2026, second read).
+          const asCaller = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: `Bearer ${bearer}` } } });
+          const { data: isAdmin } = await asCaller.rpc("is_admin");
+          if (isAdmin !== true) return deny("Not allowed.");
+        } else if (String(to).toLowerCase() !== String(caller.email || "").toLowerCase()) {
+          // Booking mail goes to the caller, or to the other person of a booking the caller is part of
+          // (any signed-in account could send platform mail with its own words to any address).
+          const target = String(to).toLowerCase();
+          const { data: myTutor } = await admin.from("tutors").select("id").eq("user_id", caller.id).maybeSingle();
+          const { data: bks } = await admin.from("bookings").select("student_id, tutor_id")
+            .or(`student_id.eq.${caller.id}${myTutor?.id ? `,tutor_id.eq.${myTutor.id}` : ""}`).limit(500);
+          const tutorIds = [...new Set((bks || []).filter((b: { student_id: string }) => b.student_id === caller.id).map((b: { tutor_id: string }) => b.tutor_id))];
+          const studentIds = [...new Set((bks || []).filter((b: { tutor_id: string }) => myTutor?.id && b.tutor_id === myTutor.id).map((b: { student_id: string }) => b.student_id))];
+          const { data: tutorUsers } = tutorIds.length ? await admin.from("tutors").select("user_id").in("id", tutorIds) : { data: [] };
+          const people = [...studentIds, ...((tutorUsers || []).map((t: { user_id: string }) => t.user_id))];
+          const { data: emails } = people.length ? await admin.from("profiles").select("email").in("id", people) : { data: [] };
+          if (!(emails || []).some((e: { email: string | null }) => String(e.email || "").toLowerCase() === target)) return deny("That address is not on one of your bookings.");
         }
       }
     }
