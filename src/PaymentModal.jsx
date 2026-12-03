@@ -84,7 +84,8 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
   const minutes = Number(booking?.duration_minutes) || 60;
   // The price the lesson was booked at (bookings.price, set by the database when the booking was made), which is
   // what verify-payment checks; the tutor's rate only for a booking made before that column existed.
-  const amount = Number(booking?.price) > 0 ? Math.round(Number(booking.price)) : Math.round((tutor.hourly_rate || 1000) * minutes / 60);
+  // Only the booked price is charged: the server confirms nothing else, so a guessed amount took money it could not apply.
+  const amount = Number(booking?.price) > 0 ? Math.round(Number(booking.price)) : 0;
   const lengthLabel = minutes === 60 ? '1 hour' : `${minutes} minutes`;
   const currency = tutor.currency || 'KSh';
   const userEmail = user?.email || booking?.profiles?.email || '';
@@ -95,7 +96,7 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
   const handlePaystackPayment = async () => {
     // No price, no payment (3 Dec 2026): the server confirms only a lesson priced from the tutor's rate, so a payment
     // for an unpriced tutor was taken and the booking never confirmed.
-    if (!(Number(booking?.price) > 0) && !(Number(tutor.hourly_rate) > 0)) {
+    if (!(Number(booking?.price) > 0)) {
       setError('This tutor has not set a price yet, so the lesson cannot be paid for. Please choose another tutor or try later.');
       return;
     }

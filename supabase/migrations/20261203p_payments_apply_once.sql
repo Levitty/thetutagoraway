@@ -51,6 +51,15 @@ update public.bookings b
   from public.tutors t
  where t.id = b.tutor_id and b.price is null and coalesce(t.hourly_rate, 0) > 0;
 
+-- A tutor's hourly rate, for the booking trigger: the trigger runs as the browser user, and since 20261203m that user
+-- cannot read another tutor's row, so the rate came back empty and every new lesson had no price (second pass, 3 Dec).
+create or replace function public.tutor_rate(p_tutor uuid) returns numeric
+language sql stable security definer set search_path = public as $$
+  select hourly_rate from public.tutors where id = p_tutor
+$$;
+revoke all on function public.tutor_rate(uuid) from public;
+grant execute on function public.tutor_rate(uuid) to authenticated, service_role;
+
 -- protect_booking_status() from 20261203o, with the price added.
 create or replace function public.protect_booking_status() returns trigger language plpgsql set search_path = public as $$
 declare v_rate numeric;
@@ -58,7 +67,7 @@ begin
   -- The price is the tutor's rate for the lesson's length when it is booked. Set for every new booking a browser
   -- makes (whatever it sent) and for any other insert that did not name one.
   if tg_op = 'INSERT' and (new.price is null or (current_user in ('authenticated', 'anon') and not public.is_admin())) then
-    select hourly_rate into v_rate from public.tutors where id = new.tutor_id;
+    v_rate := public.tutor_rate(new.tutor_id);
     new.price := case when coalesce(v_rate, 0) > 0 then round(v_rate * coalesce(new.duration_minutes, 60) / 60.0) end;
   end if;
   if current_user in ('authenticated', 'anon') and not public.is_admin() then

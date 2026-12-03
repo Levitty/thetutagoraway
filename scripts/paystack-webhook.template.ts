@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   try {
     // Ask Paystack again rather than trusting the event body: the same lookup the browser's path uses.
     const ps = await fetchPaystackTx(reference, PAYSTACK_SECRET);
-    if (!ps.ok) return reply({ ignored: "not successful on lookup" });
+    if (!ps.ok) return ps.transient ? reply({ retry: "Paystack lookup failed" }, 500) : reply({ ignored: "not successful on lookup" });
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const r = await grantCharge(supabase, ps.tx);
     // A refusal is an answer, not a failure: 200 so Paystack does not retry it. Only a server error asks for a retry.

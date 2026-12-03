@@ -54,7 +54,8 @@ export const fetchPaystackTx = async (reference, secret, fetchFn = fetch) => {
   let ps = null;
   try { ps = await res.json(); } catch { ps = null; }
   const tx = ps?.data || null;
-  return { ok: !!ps?.status && tx?.status === 'success', tx, said: tx?.gateway_response || 'payment not successful' };
+  // transient: Paystack could not be asked (network, 5xx, not JSON), so the webhook asks Paystack to send it again.
+  return { ok: !!ps?.status && tx?.status === 'success', tx, said: tx?.gateway_response || 'payment not successful', transient: res.status >= 500 || ps == null };
 };
 
 /**
@@ -255,7 +256,12 @@ export const grantBooking = async (db, { reference, tx, userId, bookingId }) => 
   if ((Number(tx.amount) || 0) < expected) return unapplied(db, 402, 'amount paid is less than the lesson price', ctx);
 
   // One completed payment per booking: a second reference for a paid lesson is money paid twice.
-  const { data: paid } = await db.from('payments').select('id').eq('booking_id', booking.id).eq('status', 'completed').limit(1);
+  const { data: paid } = await db.from('payments').select('id, mpesa_reference').eq('booking_id', booking.id).eq('status', 'completed').limit(1);
+  // The same reference recorded a moment ago by the other path (browser and webhook together): a replay, not a second payment.
+  if (paid?.[0]?.mpesa_reference === reference) {
+    await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
+    return granted({ replayed: true });
+  }
   if ((paid?.length ?? 0) > 0) {
     const recorded = await recordUnapplied(db, { ...ctx, reason: 'this lesson was already paid for' });
     return granted({ unapplied: true, recorded });
