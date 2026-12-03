@@ -272,10 +272,13 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
               {error && (
                 <div className="p-3 bg-red-50 text-red-600 text-sm rounded-xl">{error}</div>
               )}
+              {!(amount > 0) && !error && (
+                <div className="p-3 bg-amber-50 text-amber-800 text-sm rounded-xl">This lesson has no price yet, so it cannot be paid for. Please choose another tutor or try later.</div>
+              )}
 
               <button
                 onClick={handlePaystackPayment}
-                disabled={loading}
+                disabled={loading || !(amount > 0)}
                 className="w-full py-4 bg-amber-400 text-slate-900 font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:bg-amber-300 transition-colors"
               >
                 {loading ? 'Processing...' : `Pay ${currency} ${amount.toLocaleString()}`}

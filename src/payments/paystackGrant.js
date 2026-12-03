@@ -55,7 +55,7 @@ export const fetchPaystackTx = async (reference, secret, fetchFn = fetch) => {
   try { ps = await res.json(); } catch { ps = null; }
   const tx = ps?.data || null;
   // transient: Paystack could not be asked (network, 5xx, not JSON), so the webhook asks Paystack to send it again.
-  return { ok: !!ps?.status && tx?.status === 'success', tx, said: tx?.gateway_response || 'payment not successful', transient: res.status >= 500 || ps == null };
+  return { ok: !!ps?.status && tx?.status === 'success', tx, said: tx?.gateway_response || 'payment not successful', transient: res.status >= 500 || res.status === 429 || ps == null };
 };
 
 /**
