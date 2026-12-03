@@ -29,3 +29,41 @@ export async function profileCards(ids) {
   for (const c of data || []) out[c.id] = { id: c.id, ...card(c) };
   return out;
 }
+
+// ============================================================================
+// Other tutors' rows (20261203m). The tutors table gives a tutor their own row and the admin every row; everyone
+// else reads tutor_directory(): named safe columns (subjects, bio, rate, rating and the like, never phone,
+// documents or verification notes) of approved tutors, and of the tutors the caller has a booking with.
+// ============================================================================
+
+/** Public tutor rows. With no ids, every approved tutor (signed in or out); with ids, those the caller may see. */
+export async function tutorDirectory(ids = null) {
+  const args = ids ? { p_ids: [...new Set(ids.filter(Boolean))] } : {};
+  if (ids && !args.p_ids.length) return [];
+  const { data, error } = await supabase.rpc('tutor_directory', args);
+  if (error) { console.error('Error fetching tutors:', error); return []; }
+  return data || [];
+}
+
+/**
+ * Give each booking a `tutors` key of the shape the old embedded read gave: the tutor's public row, with
+ * `profiles` holding name, photo and (for the two sides of a booking, which profiles allows) email.
+ */
+export async function attachTutors(bookings) {
+  const list = bookings || [];
+  const rows = await tutorDirectory(list.map(b => b.tutor_id));
+  const byId = Object.fromEntries(rows.map(t => [t.id, t]));
+  const userIds = [...new Set(rows.map(t => t.user_id).filter(Boolean))];
+  const [cards, { data: full }] = await Promise.all([
+    profileCards(userIds),
+    userIds.length
+      ? supabase.from('profiles').select('id, full_name, avatar_url, email').in('id', userIds)
+      : Promise.resolve({ data: [] }),
+  ]);
+  const people = { ...cards };
+  for (const p of full || []) people[p.id] = { ...(people[p.id] || {}), ...p };
+  return list.map(b => {
+    const t = byId[b.tutor_id];
+    return { ...b, tutors: t ? { ...t, profiles: people[t.user_id] || null } : null };
+  });
+}

@@ -10,7 +10,7 @@ import { INTEREST_CATEGORIES, CATEGORY_BY_KEY, categoryLabel, categoryEmoji } fr
 import { PaymentModal } from './PaymentModal';
 import { initiatePaystackPayment } from './paystack';
 import { Messaging, startConversation } from './Messaging';
-import { tutorCards, profileCards } from './profileCards.js';
+import { tutorCards, profileCards, tutorDirectory, attachTutors } from './profileCards.js';
 import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
@@ -1051,20 +1051,19 @@ const useTutors = () => {
   }, []);
 
   const fetchTutors = async () => {
-    // The public tutor directory, signed in or out. The name and photo come
-    // from tutor_cards (20261203l): id, name and photo of approved tutors and
-    // nothing else, never their profile rows.
-    const [{ data, error }, cards] = await Promise.all([
-      supabase
-        .from('tutors')
-        .select(`*, availability(*)`)
-        .eq('verification_status', 'approved')
-        .order('rating', { ascending: false }),
-      tutorCards(),
-    ]);
-
-    if (error) console.error('Error fetching tutors:', error);
-    if (data) setTutors(data.map(t => ({ ...t, profiles: cards.byTutor[t.id] || cards.byUser[t.user_id] || null })));
+    // The public tutor directory, signed in or out. Tutor rows come from
+    // tutor_directory (20261203m): safe columns of approved tutors, never
+    // phone, documents or verification notes. The name and photo come from
+    // tutor_cards (20261203l), never their profile rows.
+    const [data, cards] = await Promise.all([tutorDirectory(), tutorCards()]);
+    const ids = data.map(t => t.id);
+    const { data: slots, error } = ids.length
+      ? await supabase.from('availability').select('*').in('tutor_id', ids)
+      : { data: [] };
+    if (error) console.error('Error fetching tutor hours:', error);
+    const hours = {};
+    for (const a of slots || []) (hours[a.tutor_id] ||= []).push(a);
+    setTutors(data.map(t => ({ ...t, availability: hours[t.id] || [], profiles: cards.byTutor[t.id] || cards.byUser[t.user_id] || null })));
     setLoading(false);
   };
 
@@ -1093,7 +1092,7 @@ const useBookings = (userId, role, tutorId = null) => {
   const fetchBookings = async () => {
     let query = supabase
       .from('bookings')
-      .select(`*, tutors(*, profiles(full_name, avatar_url, email)), profiles!bookings_student_id_fkey(full_name, avatar_url, email)`)
+      .select(`*, profiles!bookings_student_id_fkey(full_name, avatar_url, email)`)
       .order('lesson_date', { ascending: true });
     
     if (role === 'tutor' && tutorId) {
@@ -1115,7 +1114,8 @@ const useBookings = (userId, role, tutorId = null) => {
 
     const { data, error } = await query;
     if (error) console.error('Error fetching bookings:', error);
-    if (data) setBookings(data);
+    // The tutor of each lesson through tutor_directory (20261203m), not the tutors table.
+    if (data) setBookings(await attachTutors(data));
     setLoading(false);
   };
 
@@ -1138,15 +1138,16 @@ const useBookings = (userId, role, tutorId = null) => {
     const minutes = Number(context.duration_minutes) || 60;
     if (minutes !== 60) row.duration_minutes = minutes;
     const { data, error } = await supabase.from('bookings').insert(row)
-      .select(`*, tutors(*, profiles(full_name, email)), profiles!bookings_student_id_fkey(full_name, email)`).single();
+      .select(`*, profiles!bookings_student_id_fkey(full_name, email)`).single();
 
     if (error) throw error;
+    const [withTutor] = await attachTutors([data]);
 
     // The tutor is told only after payment is confirmed (see onPaid), so an
     // abandoned checkout never produces a "New booking" message.
 
     fetchBookings();
-    return data;
+    return withTutor;
   };
 
   return { bookings, loading, createBooking, refetch: fetchBookings };
