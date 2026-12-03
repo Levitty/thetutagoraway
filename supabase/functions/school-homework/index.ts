@@ -277,8 +277,9 @@ function algebraicallyEqual(userRaw, keyRaw, question) {
 }
 
 // src/ai-tutor/answerCheckText.js
-var fold = (s) => String(s ?? "").trim().toLowerCase().replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1");
-var tidy = (s) => String(s ?? "").trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
+var nfc = (s) => String(s ?? "").normalize("NFC");
+var fold = (s) => nfc(s).trim().toLowerCase().replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1");
+var tidy = (s) => nfc(s).trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
 var checkTextAnswer = (userAnswer, problem) => {
   if (problem.choices) return tidy(userAnswer) === tidy(problem.answer);
   const u = fold(userAnswer);
@@ -411,9 +412,19 @@ function decimalsOf(raw) {
   const m = raw.toString().match(/\.(\d+)/);
   return m ? m[1].length : 0;
 }
-function numbersMatch(userVal, acceptRaw, acceptVal) {
+var FRACTION_KEY = /\d\s*\/\s*\d/;
+var same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+function numbersMatch(userVal, acceptRaw, acceptVal, typedRaw = String(userVal)) {
+  if (FRACTION_KEY.test(String(acceptRaw))) {
+    if (same(userVal, acceptVal)) return true;
+    const d = decimalsOf(typedRaw);
+    if (d < 2) return false;
+    const f = Math.pow(10, d);
+    const rounded = Math.sign(acceptVal) * Math.round(Math.abs(acceptVal) * f) / f;
+    return same(userVal, rounded);
+  }
   const dec = decimalsOf(acceptRaw);
-  if (dec === 0) return Math.abs(userVal - acceptVal) < 0.01;
+  if (dec === 0) return same(userVal, acceptVal);
   const tol = 0.5 * Math.pow(10, -dec) + 1e-9;
   return Math.abs(userVal - acceptVal) <= tol;
 }
@@ -543,12 +554,12 @@ function unitsInText(text) {
 var isAlgebraText = (t) => /\d[a-z]\s*[-+=×]|[-+=]\s*\d*[a-z]\b|\b[a-z]\s*=/.test(t);
 var GEOMETRY = { length: 1, area: 2, volume: 3 };
 function unitsOfKind(family, units) {
-  const same = units.filter((u) => u.family === family);
+  const same2 = units.filter((u) => u.family === family);
   const power = GEOMETRY[family];
   if (power > 1) {
-    for (const u of units) if (u.family === "length") same.push({ family, unit: `${u.unit}${power}` });
+    for (const u of units) if (u.family === "length") same2.push({ family, unit: `${u.unit}${power}` });
   }
-  return same;
+  return same2;
 }
 function askedUnit(problem) {
   const instruction = String(problem?.instruction || "");
@@ -708,7 +719,7 @@ function checkAnswerMatch(userAnswer, problem) {
       if (aVal == null) return false;
       if (!typedDecimal) return Math.abs(userVal - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal));
       if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
-      return numbersMatch(userVal, a, aVal);
+      return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }
   const coordUser = normalizedUser.replace(/[()]/g, "");
@@ -731,7 +742,7 @@ var publicItem = (it) => it && {
 };
 var wrongFor = (it, raw) => {
   const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  return (it.wrong || []).find((x) => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { answer: x.value, accepts: [x.value] })));
+  return (it.wrong || []).find((x) => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
 };
 var whyOf = (it, mark) => {
   if (!it || mark?.correct) return "";
@@ -742,13 +753,13 @@ function markItem(it, response) {
   const raw = String(response ?? "").trim();
   if (raw === "") return { correct: false, chosen: "", mis: null, blank: true };
   if (it.kind === "choice") {
-    const same = it.marker === "text" ? (a, b) => String(a).trim() === String(b).trim() : (a, b) => norm(a) === norm(b);
-    const o = it.options.find((x) => x.key === raw.toUpperCase()) || it.options.find((x) => same(x.text, raw));
+    const same2 = it.marker === "text" ? (a, b) => String(a).trim() === String(b).trim() : (a, b) => norm(a) === norm(b);
+    const o = it.options.find((x) => x.key === raw.toUpperCase()) || it.options.find((x) => same2(x.text, raw));
     if (!o) return { correct: false, chosen: raw.slice(0, 40), mis: null };
     return { correct: !!o.right, chosen: o.key, mis: o.right ? null : o.mis || null, ...!o.right && o.slip ? { slip: true } : {} };
   }
   const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  const correct = check(raw, { answer: it.answer, accepts: it.accepts });
+  const correct = check(raw, { ...it, accepts: it.accepts || [it.answer] });
   if (correct) return { correct: true, chosen: raw.slice(0, 60), mis: null };
   const w = wrongFor(it, raw);
   return { correct: false, chosen: raw.slice(0, 60), mis: w?.mis || null, ...w?.slip ? { slip: true } : {} };
@@ -4547,6 +4558,11 @@ var subjectOfCskill = (code) => SUBJECT_PREFIXES[String(code || "").split(".")[0
 
 // src/learner/evidence.js
 var OUTCOME_PREFIX = new RegExp(`^(${Object.keys(SUBJECT_PREFIXES).filter((k) => k !== "MATH").join("|")})\\.`);
+var difficultyOfRung = (rung) => {
+  const r = Number(rung);
+  if (!Number.isFinite(r) || r < 1) return null;
+  return r === 1 ? "easy" : r === 2 ? "medium" : "hard";
+};
 function homeworkEvidence({ homework, sitting, answer }) {
   const item = (sitting?.items || [])[Number(answer?.n) - 1];
   if (!item?.cskill || !homework?.door_id || !sitting?.learner_ref) return null;
@@ -4562,6 +4578,7 @@ function homeworkEvidence({ homework, sitting, answer }) {
     independent: true,
     marks: answer.correct ? 1 : 0,
     max_marks: 1,
+    ...difficultyOfRung(item.rung) ? { difficulty: difficultyOfRung(item.rung) } : {},
     item_ref: `hw:${sitting.homework_id || homework.id}:${answer.n}${item.recheck ? ":recheck" : ""}`,
     submitted_value: answer.chosen ? String(answer.chosen).slice(0, 500) : null,
     client_ts: answer.at || null,
@@ -4648,6 +4665,17 @@ var SITTING_COLS = [
   "pushed_at"
 ];
 var pickCols = (s) => Object.fromEntries(SITTING_COLS.filter((k) => s[k] !== void 0).map((k) => [k, s[k]]));
+var PAGE = 1e3;
+async function allPages(makeQuery, page = PAGE) {
+  const out = [];
+  for (let from = 0; ; from += page) {
+    const { data, error } = await makeQuery().range(from, from + page - 1);
+    if (error) throw new Error("Not read");
+    out.push(...data || []);
+    if (!data || data.length < page) return out;
+  }
+}
+var CORRECTABLE = ["marks", "max_marks", "correct", "outcome_code", "substrand_code", "skill_id", "difficulty", "client_ts"];
 function supabaseStore(admin) {
   return {
     async getHomework(doorId, ref) {
@@ -4697,9 +4725,8 @@ function supabaseStore(admin) {
     async examEvidence(doorId, itemRefs) {
       const out = [];
       for (let i = 0; i < itemRefs.length; i += 100) {
-        const { data, error } = await admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", itemRefs.slice(i, i + 100)).limit(2e4);
-        if (error) throw new Error("Not read");
-        out.push(...data || []);
+        const part = itemRefs.slice(i, i + 100);
+        out.push(...await allPages(() => admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", part).order("id")));
       }
       return out;
     },
@@ -4710,9 +4737,8 @@ function supabaseStore(admin) {
       const out = {};
       for (let i = 0; i < refs.length; i += 50) {
         const part = refs.slice(i, i + 50);
-        const { data, error } = await admin.from("response_events").select(`learner_ref, ${COLS}`).eq("door_id", doorId).in("learner_ref", part).limit(2e4);
-        if (error) throw new Error("Not read");
-        for (const r of data || []) {
+        const data = await allPages(() => admin.from("response_events").select(`id, learner_ref, ${COLS}`).eq("door_id", doorId).in("learner_ref", part).order("id"));
+        for (const r of data) {
           const { learner_ref, ...row } = r;
           (out[learner_ref] ||= []).push(row);
         }
@@ -4722,12 +4748,14 @@ function supabaseStore(admin) {
         if (ge) throw new Error("Not read");
         const goneSet = new Set((gone || []).map((g) => g.learner_ref));
         links = (links || []).filter((l) => !goneSet.has(l.learner_ref));
+        const pairsOf = /* @__PURE__ */ new Map();
+        for (const l of links) (pairsOf.get(l.learner_ref) || pairsOf.set(l.learner_ref, /* @__PURE__ */ new Set()).get(l.learner_ref)).add(`${l.parent_id}|${l.child_id}`);
+        links = links.filter((l) => pairsOf.get(l.learner_ref).size === 1);
         const byPair = new Map((links || []).map((l) => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map((l) => l.parent_id))], kids = [...new Set((links || []).map((l) => l.child_id))];
         if (parents.length) {
-          const { data: rows, error: pe } = await admin.from("response_events").select(`student_id, learner_id, ${COLS}`).in("student_id", parents).in("learner_id", kids).eq("source", "practice").limit(2e4);
-          if (pe) throw new Error("Not read");
-          for (const r of rows || []) {
+          const rows = await allPages(() => admin.from("response_events").select(`id, student_id, learner_id, ${COLS}`).in("student_id", parents).in("learner_id", kids).eq("source", "practice").order("id"));
+          for (const r of rows) {
             const ref = byPair.get(`${r.student_id}|${r.learner_id}`);
             if (!ref) continue;
             const { student_id, learner_id, ...row } = r;
@@ -4737,16 +4765,33 @@ function supabaseStore(admin) {
       }
       return out;
     },
+    // New exam rows. A parallel call may have written one of them first (the unique index on source, item_ref and
+    // learner): the batch is then written row by row, and a row already there is CORRECTED to this mark, never
+    // dropped while being counted as saved (3 Dec 2026). Returns { inserted, updated }.
     async insertEvidence(rows) {
+      let inserted = 0, updated = 0;
       for (let i = 0; i < rows.length; i += 200) {
-        const { error } = await admin.from("response_events").insert(rows.slice(i, i + 200));
-        if (error && error.code === "23505") {
-          for (const r of rows.slice(i, i + 200)) {
-            const e = (await admin.from("response_events").insert(r)).error;
-            if (e && e.code !== "23505") throw new Error("Not saved");
+        const batch = rows.slice(i, i + 200);
+        const { error } = await admin.from("response_events").insert(batch);
+        if (!error) {
+          inserted += batch.length;
+          continue;
+        }
+        if (error.code !== "23505") throw new Error("Not saved");
+        for (const r of batch) {
+          const e = (await admin.from("response_events").insert(r)).error;
+          if (!e) {
+            inserted++;
+            continue;
           }
-        } else if (error) throw new Error("Not saved");
+          if (e.code !== "23505") throw new Error("Not saved");
+          const patch = Object.fromEntries(CORRECTABLE.filter((k) => r[k] !== void 0).map((k) => [k, r[k]]));
+          const { data, error: ue } = await admin.from("response_events").update(patch).eq("source", r.source).eq("item_ref", r.item_ref).eq("door_id", r.door_id).eq("learner_ref", r.learner_ref).is("student_id", null).select("id");
+          if (ue || !(data || []).length) throw new Error("Not saved");
+          updated++;
+        }
       }
+      return { inserted, updated };
     },
     async updateEvidence(id, patch) {
       const { error } = await admin.from("response_events").update(patch).eq("id", id).eq("source", "school_exam");

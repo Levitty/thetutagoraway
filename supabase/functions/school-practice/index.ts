@@ -49,11 +49,20 @@ var cleanAssign = (p) => {
 };
 var childProfileKey = (parentId, childId) => `${parentId}_c${childId}`;
 var practiceStatus = (practices, links, progress) => {
-  const byRef = Object.fromEntries((links || []).map((l) => [l.learner_ref, l]));
+  const byRef = {}, ambiguous = /* @__PURE__ */ new Set();
+  for (const l of links || []) {
+    const had = byRef[l.learner_ref];
+    if (had && (had.parent_id !== l.parent_id || had.child_id !== l.child_id)) ambiguous.add(l.learner_ref);
+    else byRef[l.learner_ref] = l;
+  }
   const out = {};
   for (const p of practices || []) {
     const rows = {};
     for (const ref of p.learner_refs || []) {
+      if (ambiguous.has(ref)) {
+        rows[ref] = { linked: true, ambiguous: true, mastered: [], mastered_at: {}, practised: [] };
+        continue;
+      }
       const link = byRef[ref];
       if (!link) {
         rows[ref] = { linked: false, mastered: [], mastered_at: {}, practised: [] };
@@ -160657,16 +160666,16 @@ var FAMILIES221 = [
     form: "direct",
     rung: 2,
     gen: () => {
-      const d = randInt(5, 12), a = randInt(1, d - 2), b = a + randInt(1, d - a - 1), same = Math.random() < 0.5;
-      const [x4, y] = same ? [[a, d], [b, d]] : [[1, a + 1], [1, b + 1]];
-      const right = same ? "<" : ">";
-      const options = mc14(right, [[right === "<" ? ">" : "<", same ? `${fr4(...y)} has more of the same size pieces, so it is the bigger fraction. The sign opens towards the bigger number.` : `The same number of pieces, but cut into fewer parts, are bigger pieces. The sign opens towards the bigger number.`, same ? "M_COMPARE_SYMBOL_REVERSED" : "M_COMPARE_BIGGER_DENOMINATOR"], ["=", same ? "The pieces are the same size but the numbers of pieces are different, so the fractions are different." : "Each fraction is one piece, but the pieces are different sizes, so the fractions are different.", "M_COMPARE_MATCHING_PART_EQUAL"]]);
+      const d = randInt(5, 12), a = randInt(1, d - 2), b = a + randInt(1, d - a - 1), same2 = Math.random() < 0.5;
+      const [x4, y] = same2 ? [[a, d], [b, d]] : [[1, a + 1], [1, b + 1]];
+      const right = same2 ? "<" : ">";
+      const options = mc14(right, [[right === "<" ? ">" : "<", same2 ? `${fr4(...y)} has more of the same size pieces, so it is the bigger fraction. The sign opens towards the bigger number.` : `The same number of pieces, but cut into fewer parts, are bigger pieces. The sign opens towards the bigger number.`, same2 ? "M_COMPARE_SYMBOL_REVERSED" : "M_COMPARE_BIGGER_DENOMINATOR"], ["=", same2 ? "The pieces are the same size but the numbers of pieces are different, so the fractions are different." : "Each fraction is one piece, but the pieces are different sizes, so the fractions are different.", "M_COMPARE_MATCHING_PART_EQUAL"]]);
       return {
         question: `Of the same whole, compare ${fr4(...x4)} and ${fr4(...y)}. Which symbol, <, > or =, makes ${fr4(...x4)} ___ ${fr4(...y)} true?`,
         options,
         instruction: "Choose the symbol.",
-        hints: [same ? "The pieces are the same size, so count the pieces." : "The same number of pieces, but of different sizes.", "A smaller bottom number gives bigger pieces."],
-        steps: [same ? `${a} pieces is less than ${b} pieces of the same size.` : `Cutting into ${a + 1} pieces gives bigger pieces than cutting into ${b + 1} pieces.`, `${fr4(...x4)} ${right} ${fr4(...y)}.`]
+        hints: [same2 ? "The pieces are the same size, so count the pieces." : "The same number of pieces, but of different sizes.", "A smaller bottom number gives bigger pieces."],
+        steps: [same2 ? `${a} pieces is less than ${b} pieces of the same size.` : `Cutting into ${a + 1} pieces gives bigger pieces than cutting into ${b + 1} pieces.`, `${fr4(...x4)} ${right} ${fr4(...y)}.`]
       };
     }
   }),
@@ -173638,18 +173647,18 @@ var MATRICES = [
     rung: 2,
     form: "why",
     draw: () => {
-      const r = randInt(1, 3), c8 = randInt(2, 4), same = Math.random() < 0.3, kind = pick(["swap", "col"]);
-      const r2 = same ? r : kind === "swap" ? c8 : r, c22 = same ? c8 : kind === "swap" ? r : c8 + 1;
-      return r2 === r && c22 === c8 && !same ? null : r * c8 === r2 * c22 || same ? { r, c: c8, r2, c2: c22, same } : null;
+      const r = randInt(1, 3), c8 = randInt(2, 4), same2 = Math.random() < 0.3, kind = pick(["swap", "col"]);
+      const r2 = same2 ? r : kind === "swap" ? c8 : r, c22 = same2 ? c8 : kind === "swap" ? r : c8 + 1;
+      return r2 === r && c22 === c8 && !same2 ? null : r * c8 === r2 * c22 || same2 ? { r, c: c8, r2, c2: c22, same: same2 } : null;
     },
-    make: ({ r, c: c8, r2, c2: c22, same }) => {
-      const right = same ? `Yes. Both matrices have order ${ord(r, c8)}, so they can be added` : `No. ${ord(r, c8)} is not the same order as ${ord(r2, c22)}`;
-      const wrong = same ? [{ text: `No. Only square matrices can ever be added together`, why: "Matrices of any order can be added, as long as they have the same order." }, { text: `No. The matrices must be multiplied, not added`, why: "The question is about adding. Matching elements are added when the orders are equal." }, { text: `Yes, but only if the elements are all positive`, why: "The signs of the elements do not matter for adding." }] : [{ text: `Yes. Both matrices have ${r * c8} elements`, why: "The same number of elements is not enough. The rows and columns must also match." }, { text: `Yes. The number of columns of A equals the number of rows of B`, why: "That condition is for multiplying matrices. For adding, the orders must be the same." }, { text: `No. Only square matrices can ever be added together`, why: "Matrices of any order can be added, as long as they have the same order." }];
+    make: ({ r, c: c8, r2, c2: c22, same: same2 }) => {
+      const right = same2 ? `Yes. Both matrices have order ${ord(r, c8)}, so they can be added` : `No. ${ord(r, c8)} is not the same order as ${ord(r2, c22)}`;
+      const wrong = same2 ? [{ text: `No. Only square matrices can ever be added together`, why: "Matrices of any order can be added, as long as they have the same order." }, { text: `No. The matrices must be multiplied, not added`, why: "The question is about adding. Matching elements are added when the orders are equal." }, { text: `Yes, but only if the elements are all positive`, why: "The signs of the elements do not matter for adding." }] : [{ text: `Yes. Both matrices have ${r * c8} elements`, why: "The same number of elements is not enough. The rows and columns must also match." }, { text: `Yes. The number of columns of A equals the number of rows of B`, why: "That condition is for multiplying matrices. For adding, the orders must be the same." }, { text: `No. Only square matrices can ever be added together`, why: "Matrices of any order can be added, as long as they have the same order." }];
       return {
         question: `Matrix A has order ${ord(r, c8)} and matrix B has order ${ord(r2, c22)}. Which statement about adding A and B is correct?`,
         options: [{ text: right, right: true }, ...wrong.map((w24) => ({ text: w24.text, right: false, why: w24.why }))],
         hints: ["What must be true about the rows and columns of two matrices before you add matching elements?", `Compare ${ord(r, c8)} with ${ord(r2, c22)}.`],
-        steps: [`Matrix A has ${r} rows and ${c8} columns. Matrix B has ${r2} rows and ${c22} columns.`, same ? "The orders are the same, so A and B can be added." : "The orders are different, so A and B cannot be added."]
+        steps: [`Matrix A has ${r} rows and ${c8} columns. Matrix B has ${r2} rows and ${c22} columns.`, same2 ? "The orders are the same, so A and B can be added." : "The orders are different, so A and B cannot be added."]
       };
     }
   }),
@@ -173667,8 +173676,8 @@ var MATRICES = [
       const shared = O[0], orders = [shared, shared, O[1], O[2]].sort(() => Math.random() - 0.5), names = ["A", "B", "C", "D"];
       const pairs2 = [];
       for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) pairs2.push([i, j]);
-      const same = (p) => orders[p[0]][0] === orders[p[1]][0] && orders[p[0]][1] === orders[p[1]][1];
-      const rightPair = pairs2.filter(same), others = pairs2.filter((p) => !same(p)).sort(() => Math.random() - 0.5).slice(0, 3);
+      const same2 = (p) => orders[p[0]][0] === orders[p[1]][0] && orders[p[0]][1] === orders[p[1]][1];
+      const rightPair = pairs2.filter(same2), others = pairs2.filter((p) => !same2(p)).sort(() => Math.random() - 0.5).slice(0, 3);
       return rightPair.length === 1 ? { orders, names, opts: [rightPair[0], ...others] } : null;
     },
     make: ({ orders, names, opts: opts2 }) => ({
@@ -175145,17 +175154,17 @@ var FAMILIES234 = [
       return { rho, v, m: round(rho * v, 1), who: person() };
     },
     make: ({ rho, v, m: m9, who }) => {
-      const floats = rho < 1, opp = floats ? "sinks" : "floats", same = floats ? "floats" : "sinks";
+      const floats = rho < 1, opp = floats ? "sinks" : "floats", same2 = floats ? "floats" : "sinks";
       return {
         question: `${who.name} lowers a block into a basin of water. The block has a mass of ${T34(m9)} g and a volume of ${v} cm\xB3. Water has a density of 1 g/cm\xB3. Choose the best explanation.`,
         options: [
-          { text: `It ${same}, because it is ${floats ? "less" : "more"} dense than water`, right: true },
+          { text: `It ${same2}, because it is ${floats ? "less" : "more"} dense than water`, right: true },
           { text: `It ${opp}, because an object ${floats ? "with a low density" : "with a high density"} ${opp}`, right: false, why: "An object floats when it is less dense than the liquid, and sinks when it is denser.", mis: "M_OPPOSITE_RULE" },
-          { text: `It ${same}, because its mass of ${T34(m9)} g is ${floats ? "small" : "large"}`, right: false, why: "Mass alone does not decide it. A big ship floats and a small pin sinks. Compare densities.", mis: "M_MASS_DECIDES" },
+          { text: `It ${same2}, because its mass of ${T34(m9)} g is ${floats ? "small" : "large"}`, right: false, why: "Mass alone does not decide it. A big ship floats and a small pin sinks. Compare densities.", mis: "M_MASS_DECIDES" },
           { text: `It ${opp}, because its volume of ${v} cm\xB3 is ${floats ? "large" : "small"}`, right: false, why: "Volume alone does not decide it. Find the density, which uses both mass and volume.", mis: "M_VOLUME_DECIDES" }
         ],
         hints: ["Work out the density of the block: mass \xF7 volume.", "Compare it with the density of water."],
-        steps: [`Density = ${T34(m9)} \xF7 ${v} = ${rho} g/cm\xB3.`, `Water is 1 g/cm\xB3. The block is ${floats ? "less" : "more"} dense, so it ${same}.`]
+        steps: [`Density = ${T34(m9)} \xF7 ${v} = ${rho} g/cm\xB3.`, `Water is 1 g/cm\xB3. The block is ${floats ? "less" : "more"} dense, so it ${same2}.`]
       };
     }
   }),
@@ -177339,16 +177348,16 @@ var FAMILIES235 = [
       return { r, b: 5 - r, c1: pick(["blue", "green"]), c2: pick(["black", "red"]), what: pick(["pens", "crayons"]) };
     },
     make: ({ r, b, c1, c2: c22, what }) => {
-      const one7 = round(r / 5, 4), two = round(b / 4, 4), mix1 = round(r * b / 20, 4), same = round((r * (r - 1) + b * (b - 1)) / 20, 4);
+      const one7 = round(r / 5, 4), two = round(b / 4, 4), mix1 = round(r * b / 20, 4), same2 = round((r * (r - 1) + b * (b - 1)) / 20, 4);
       return {
         question: `A box holds 5 ${what}: ${r} ${c1} and ${b} ${c22}. Two are taken one after the other, and the first is not put back. Think of a tree diagram for the two picks.`,
         parts: [
           { prompt: `Find the probability that the first one is ${c1}, as a decimal.`, answer: one7, hint: `${r} of the 5 are ${c1}.`, wrong: [[round(b / 5, 4), `That is the chance of ${c22}.`, "M_OTHER_OUTCOME_GIVEN"]] },
           { prompt: `The first one was ${c1} and is not put back. Find the probability that the second is ${c22}.`, answer: two, hint: "How many are left in the box, and how many of them are " + c22 + "?", wrong: [[round(b / 5, 4), "The first one was not put back, so there are only 4 left.", "M_TOTAL_NOT_REDUCED"]] },
           { prompt: `Find the probability of ${c1} first and then ${c22}.`, answer: mix1, hint: "Multiply along the branches of the tree.", wrong: [[round(one7 + two, 4), "Along a path you multiply, you do not add.", "M_BRANCHES_ADDED_TREE"]] },
-          { prompt: "Find the probability that both are the same colour.", answer: same, hint: `Add the path for two ${c1} and the path for two ${c22}.`, wrong: [[round(r * (r - 1) / 20, 4), `That is only the path for two ${c1}. Add the path for two ${c22} too.`, "M_ONE_PATH_ONLY"]] }
+          { prompt: "Find the probability that both are the same colour.", answer: same2, hint: `Add the path for two ${c1} and the path for two ${c22}.`, wrong: [[round(r * (r - 1) / 20, 4), `That is only the path for two ${c1}. Add the path for two ${c22} too.`, "M_ONE_PATH_ONLY"]] }
         ],
-        steps: [`First ${c1}: ${r}/5 = ${one7}. Then ${c22}: ${b}/4 = ${two}.`, `${c1} then ${c22}: ${one7} \xD7 ${two} = ${mix1}.`, `Same colour: ${r}/5 \xD7 ${r - 1}/4 + ${b}/5 \xD7 ${b - 1}/4 = ${same}.`]
+        steps: [`First ${c1}: ${r}/5 = ${one7}. Then ${c22}: ${b}/4 = ${two}.`, `${c1} then ${c22}: ${one7} \xD7 ${two} = ${mix1}.`, `Same colour: ${r}/5 \xD7 ${r - 1}/4 + ${b}/5 \xD7 ${b - 1}/4 = ${same2}.`]
       };
     },
     check: ({ r, b }, v) => Math.abs(v[0] * v[1] - v[2]) < 1e-3 && Math.abs(v[3] - (r * (r - 1) + b * (b - 1)) / 20) < 1e-3
@@ -194555,8 +194564,11 @@ var RULES = {
 };
 var DAY = 864e5;
 var timeOf = (r) => {
-  const t = Date.parse(r?.created_at || r?.client_ts || "");
-  return Number.isFinite(t) ? t : null;
+  const s = Date.parse(r?.created_at || "");
+  const c8 = Date.parse(r?.client_ts || "");
+  if (Number.isFinite(s) && Number.isFinite(c8)) return Math.min(s, c8);
+  if (Number.isFinite(s)) return s;
+  return Number.isFinite(c8) ? c8 : null;
 };
 var skillKeyOf = (r) => r?.cskill || r?.skill_id || null;
 var isHelped = (r) => r?.independent === false || Number(r?.hints_used) > 0;
@@ -194786,20 +194798,21 @@ function rollUp(skills, { labelOf = labelFromCode } = {}) {
 }
 function learnerMastery(rows, { now = Date.now(), labelOf = labelFromCode } = {}) {
   const evidence = (rows || []).filter((r) => skillKeyOf(r));
-  const difficultyKnown = evidence.some((r) => r.difficulty);
-  const assumptions = [];
-  if (evidence.length && !difficultyKnown) {
-    assumptions.push(`No item in this learner's evidence records a difficulty, so mastered asks for ${RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN} or more answers without help in the newest ${RULES.WINDOW} instead of medium or hard questions.`);
-  }
   const bySkill = /* @__PURE__ */ new Map();
   for (const r of evidence) {
     const k = skillKeyOf(r);
     if (!bySkill.has(k)) bySkill.set(k, []);
     bySkill.get(k).push(r);
   }
+  const unknownSkills = [...bySkill.entries()].filter(([, list]) => !list.some((r) => r.difficulty)).length;
+  const difficultyKnown = evidence.some((r) => r.difficulty);
+  const assumptions = [];
+  if (unknownSkills) {
+    assumptions.push(`${unknownSkills === bySkill.size ? "No item in this learner's evidence records" : `On ${plural2(unknownSkills, "skill", "skills")} no item records`} a difficulty, so mastered there asks for ${RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN} or more answers without help in the newest ${RULES.WINDOW} instead of medium or hard questions.`);
+  }
   const newestFirst = (a, b) => (timeOf(b) ?? 0) - (timeOf(a) ?? 0);
   const skills = [...bySkill.entries()].map(([key, list]) => {
-    const st4 = skillState(list, { now, difficultyKnown });
+    const st4 = skillState(list, { now });
     const sorted = [...list].sort(newestFirst);
     const outcome = sorted.find((r) => r.outcome_code)?.outcome_code || null;
     const substrand = sorted.find((r) => r.substrand_code)?.substrand_code || substrandFromCode(key);
@@ -194831,7 +194844,6 @@ var isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 function recheckSchedule(rows, { now = Date.now() } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : now;
   const evidence = (rows || []).filter((r) => skillKeyOf(r));
-  const difficultyKnown = evidence.some((r) => r.difficulty);
   const bySkill = /* @__PURE__ */ new Map();
   for (const r of evidence) {
     const k = skillKeyOf(r);
@@ -194841,7 +194853,7 @@ function recheckSchedule(rows, { now = Date.now() } = {}) {
   const schedule = [];
   const backToDeveloping = [];
   for (const [key, list] of bySkill) {
-    const info = recheckInfo(list, { now: nowMs, difficultyKnown });
+    const info = recheckInfo(list, { now: nowMs });
     if (info.failed) backToDeveloping.push(key);
     if (info.reached == null || info.pending == null) continue;
     const overdue = nowMs > info.pending + RULES.OVERDUE_DAYS * DAY2;
@@ -195132,8 +195144,9 @@ function algebraicallyEqual(userRaw, keyRaw, question) {
 }
 
 // src/ai-tutor/answerCheckText.js
-var fold = (s) => String(s ?? "").trim().toLowerCase().replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1");
-var tidy2 = (s) => String(s ?? "").trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
+var nfc = (s) => String(s ?? "").normalize("NFC");
+var fold = (s) => nfc(s).trim().toLowerCase().replace(/[‘’ʼ´`]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1");
+var tidy2 = (s) => nfc(s).trim().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
 var checkTextAnswer = (userAnswer, problem) => {
   if (problem.choices) return tidy2(userAnswer) === tidy2(problem.answer);
   const u2 = fold(userAnswer);
@@ -195266,9 +195279,19 @@ function decimalsOf(raw) {
   const m9 = raw.toString().match(/\.(\d+)/);
   return m9 ? m9[1].length : 0;
 }
-function numbersMatch(userVal, acceptRaw, acceptVal) {
+var FRACTION_KEY = /\d\s*\/\s*\d/;
+var same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+function numbersMatch(userVal, acceptRaw, acceptVal, typedRaw = String(userVal)) {
+  if (FRACTION_KEY.test(String(acceptRaw))) {
+    if (same(userVal, acceptVal)) return true;
+    const d = decimalsOf(typedRaw);
+    if (d < 2) return false;
+    const f = Math.pow(10, d);
+    const rounded = Math.sign(acceptVal) * Math.round(Math.abs(acceptVal) * f) / f;
+    return same(userVal, rounded);
+  }
   const dec = decimalsOf(acceptRaw);
-  if (dec === 0) return Math.abs(userVal - acceptVal) < 0.01;
+  if (dec === 0) return same(userVal, acceptVal);
   const tol = 0.5 * Math.pow(10, -dec) + 1e-9;
   return Math.abs(userVal - acceptVal) <= tol;
 }
@@ -195398,12 +195421,12 @@ function unitsInText(text) {
 var isAlgebraText = (t) => /\d[a-z]\s*[-+=×]|[-+=]\s*\d*[a-z]\b|\b[a-z]\s*=/.test(t);
 var GEOMETRY = { length: 1, area: 2, volume: 3 };
 function unitsOfKind(family2, units) {
-  const same = units.filter((u2) => u2.family === family2);
+  const same2 = units.filter((u2) => u2.family === family2);
   const power = GEOMETRY[family2];
   if (power > 1) {
-    for (const u2 of units) if (u2.family === "length") same.push({ family: family2, unit: `${u2.unit}${power}` });
+    for (const u2 of units) if (u2.family === "length") same2.push({ family: family2, unit: `${u2.unit}${power}` });
   }
-  return same;
+  return same2;
 }
 function askedUnit(problem) {
   const instruction = String(problem?.instruction || "");
@@ -195563,7 +195586,7 @@ function checkAnswerMatch(userAnswer, problem) {
       if (aVal == null) return false;
       if (!typedDecimal) return Math.abs(userVal - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal));
       if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
-      return numbersMatch(userVal, a, aVal);
+      return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }
   const coordUser = normalizedUser.replace(/[()]/g, "");
@@ -195576,19 +195599,19 @@ var LEAVE_REASONS = ["left the page", "switched away", "closed the page", "went 
 var norm10 = (t) => String(t ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 var wrongFor = (it, raw) => {
   const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  return (it.wrong || []).find((x4) => (x4.mis || x4.slip) && (norm10(x4.value) === norm10(raw) || check(raw, { answer: x4.value, accepts: [x4.value] })));
+  return (it.wrong || []).find((x4) => (x4.mis || x4.slip) && (norm10(x4.value) === norm10(raw) || check(raw, { ...it, answer: x4.value, accepts: [x4.value] })));
 };
 function markItem(it, response) {
   const raw = String(response ?? "").trim();
   if (raw === "") return { correct: false, chosen: "", mis: null, blank: true };
   if (it.kind === "choice") {
-    const same = it.marker === "text" ? (a, b) => String(a).trim() === String(b).trim() : (a, b) => norm10(a) === norm10(b);
-    const o = it.options.find((x4) => x4.key === raw.toUpperCase()) || it.options.find((x4) => same(x4.text, raw));
+    const same2 = it.marker === "text" ? (a, b) => String(a).trim() === String(b).trim() : (a, b) => norm10(a) === norm10(b);
+    const o = it.options.find((x4) => x4.key === raw.toUpperCase()) || it.options.find((x4) => same2(x4.text, raw));
     if (!o) return { correct: false, chosen: raw.slice(0, 40), mis: null };
     return { correct: !!o.right, chosen: o.key, mis: o.right ? null : o.mis || null, ...!o.right && o.slip ? { slip: true } : {} };
   }
   const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  const correct = check(raw, { answer: it.answer, accepts: it.accepts });
+  const correct = check(raw, { ...it, accepts: it.accepts || [it.answer] });
   if (correct) return { correct: true, chosen: raw.slice(0, 60), mis: null };
   const w24 = wrongFor(it, raw);
   return { correct: false, chosen: raw.slice(0, 60), mis: w24?.mis || null, ...w24?.slip ? { slip: true } : {} };
@@ -195725,6 +195748,7 @@ function toItem(p, n) {
   if (p.passage?.text) base.passage = { title: p.passage.title || "", text: p.passage.text };
   if (p.model?.type === "table") base.table = { head: p.model.data.head, rows: p.model.data.rows.map((r) => r.cells) };
   if (p.shownSteps) base.steps_shown = p.shownSteps;
+  if (typeof p.verify?.value === "number" && Number.isFinite(p.verify.value)) base.verify = { value: p.verify.value };
   const workMis = misCode(p.cskill, [].concat(p.mis || [])[0]);
   if (p.choices || p.mc) {
     const texts = (p.choices || p.mc).map(String);
@@ -196041,7 +196065,7 @@ async function doorEvidence(door, p, deps) {
   const have = rows.size ? await store.examEvidence(door.id, [...new Set([...rows.values()].map((r) => r.item_ref))]) : [];
   const byKey = new Map(have.map((h) => [`${h.learner_ref}|${h.item_ref}`, h]));
   const fresh = [];
-  let updated = 0, same = 0;
+  let updated = 0, same2 = 0;
   for (const [key, row] of rows) {
     const h = byKey.get(key);
     if (!h) {
@@ -196049,7 +196073,7 @@ async function doorEvidence(door, p, deps) {
       continue;
     }
     if (Number(h.marks) === row.marks && Number(h.max_marks) === row.max_marks && (h.outcome_code || null) === row.outcome_code && (h.substrand_code || null) === row.substrand_code) {
-      same++;
+      same2++;
       continue;
     }
     await store.updateEvidence(h.id, {
@@ -196064,8 +196088,13 @@ async function doorEvidence(door, p, deps) {
     });
     updated++;
   }
-  if (fresh.length) await store.insertEvidence(fresh);
-  return ok3({ received: items9.length, saved: fresh.length, updated, same, skipped });
+  let saved = 0;
+  if (fresh.length) {
+    const r = await store.insertEvidence(fresh);
+    saved = r && Number.isFinite(r.inserted) ? r.inserted : fresh.length;
+    updated += r && Number.isFinite(r.updated) ? r.updated : 0;
+  }
+  return ok3({ received: items9.length, saved, updated, same: same2, skipped });
 }
 
 // src/school/recheckDoor.js
@@ -196474,6 +196503,17 @@ var SITTING_COLS = [
   "pushed_at"
 ];
 var pickCols = (s) => Object.fromEntries(SITTING_COLS.filter((k) => s[k] !== void 0).map((k) => [k, s[k]]));
+var PAGE = 1e3;
+async function allPages(makeQuery, page = PAGE) {
+  const out = [];
+  for (let from = 0; ; from += page) {
+    const { data, error } = await makeQuery().range(from, from + page - 1);
+    if (error) throw new Error("Not read");
+    out.push(...data || []);
+    if (!data || data.length < page) return out;
+  }
+}
+var CORRECTABLE = ["marks", "max_marks", "correct", "outcome_code", "substrand_code", "skill_id", "difficulty", "client_ts"];
 function supabaseStore(admin) {
   return {
     async getHomework(doorId, ref) {
@@ -196523,9 +196563,8 @@ function supabaseStore(admin) {
     async examEvidence(doorId, itemRefs) {
       const out = [];
       for (let i = 0; i < itemRefs.length; i += 100) {
-        const { data, error } = await admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", itemRefs.slice(i, i + 100)).limit(2e4);
-        if (error) throw new Error("Not read");
-        out.push(...data || []);
+        const part = itemRefs.slice(i, i + 100);
+        out.push(...await allPages(() => admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", part).order("id")));
       }
       return out;
     },
@@ -196536,9 +196575,8 @@ function supabaseStore(admin) {
       const out = {};
       for (let i = 0; i < refs.length; i += 50) {
         const part = refs.slice(i, i + 50);
-        const { data, error } = await admin.from("response_events").select(`learner_ref, ${COLS}`).eq("door_id", doorId).in("learner_ref", part).limit(2e4);
-        if (error) throw new Error("Not read");
-        for (const r of data || []) {
+        const data = await allPages(() => admin.from("response_events").select(`id, learner_ref, ${COLS}`).eq("door_id", doorId).in("learner_ref", part).order("id"));
+        for (const r of data) {
           const { learner_ref, ...row } = r;
           (out[learner_ref] ||= []).push(row);
         }
@@ -196548,12 +196586,14 @@ function supabaseStore(admin) {
         if (ge) throw new Error("Not read");
         const goneSet = new Set((gone || []).map((g) => g.learner_ref));
         links = (links || []).filter((l) => !goneSet.has(l.learner_ref));
+        const pairsOf = /* @__PURE__ */ new Map();
+        for (const l of links) (pairsOf.get(l.learner_ref) || pairsOf.set(l.learner_ref, /* @__PURE__ */ new Set()).get(l.learner_ref)).add(`${l.parent_id}|${l.child_id}`);
+        links = links.filter((l) => pairsOf.get(l.learner_ref).size === 1);
         const byPair = new Map((links || []).map((l) => [`${l.parent_id}|${l.child_id}`, l.learner_ref]));
         const parents = [...new Set((links || []).map((l) => l.parent_id))], kids = [...new Set((links || []).map((l) => l.child_id))];
         if (parents.length) {
-          const { data: rows, error: pe2 } = await admin.from("response_events").select(`student_id, learner_id, ${COLS}`).in("student_id", parents).in("learner_id", kids).eq("source", "practice").limit(2e4);
-          if (pe2) throw new Error("Not read");
-          for (const r of rows || []) {
+          const rows = await allPages(() => admin.from("response_events").select(`id, student_id, learner_id, ${COLS}`).in("student_id", parents).in("learner_id", kids).eq("source", "practice").order("id"));
+          for (const r of rows) {
             const ref = byPair.get(`${r.student_id}|${r.learner_id}`);
             if (!ref) continue;
             const { student_id, learner_id, ...row } = r;
@@ -196563,16 +196603,33 @@ function supabaseStore(admin) {
       }
       return out;
     },
+    // New exam rows. A parallel call may have written one of them first (the unique index on source, item_ref and
+    // learner): the batch is then written row by row, and a row already there is CORRECTED to this mark, never
+    // dropped while being counted as saved (3 Dec 2026). Returns { inserted, updated }.
     async insertEvidence(rows) {
+      let inserted = 0, updated = 0;
       for (let i = 0; i < rows.length; i += 200) {
-        const { error } = await admin.from("response_events").insert(rows.slice(i, i + 200));
-        if (error && error.code === "23505") {
-          for (const r of rows.slice(i, i + 200)) {
-            const e = (await admin.from("response_events").insert(r)).error;
-            if (e && e.code !== "23505") throw new Error("Not saved");
+        const batch = rows.slice(i, i + 200);
+        const { error } = await admin.from("response_events").insert(batch);
+        if (!error) {
+          inserted += batch.length;
+          continue;
+        }
+        if (error.code !== "23505") throw new Error("Not saved");
+        for (const r of batch) {
+          const e = (await admin.from("response_events").insert(r)).error;
+          if (!e) {
+            inserted++;
+            continue;
           }
-        } else if (error) throw new Error("Not saved");
+          if (e.code !== "23505") throw new Error("Not saved");
+          const patch = Object.fromEntries(CORRECTABLE.filter((k) => r[k] !== void 0).map((k) => [k, r[k]]));
+          const { data, error: ue } = await admin.from("response_events").update(patch).eq("source", r.source).eq("item_ref", r.item_ref).eq("door_id", r.door_id).eq("learner_ref", r.learner_ref).is("student_id", null).select("id");
+          if (ue || !(data || []).length) throw new Error("Not saved");
+          updated++;
+        }
       }
+      return { inserted, updated };
     },
     async updateEvidence(id5, patch) {
       const { error } = await admin.from("response_events").update(patch).eq("id", id5).eq("source", "school_exam");
