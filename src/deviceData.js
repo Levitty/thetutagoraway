@@ -31,3 +31,22 @@ export async function leaveDevice(userId) {
   try { if (userId) await clearPush(userId); } catch { /* ignore */ }
   clearDeviceData();
 }
+
+// A child removed from the family: their saved progress on this device (every subject's
+// tutagora_ai_v2_<parent>_c<child>... key), their chosen look, and student mode when this device was handed to them.
+export function forgetChildOnDevice(parentId, childId) {
+  if (!parentId || !childId) return;
+  const prefix = `tutagora_ai_v2_${parentId}_c${childId}`;
+  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
+    try {
+      const keys = [];
+      for (let i = 0; i < store.length; i++) keys.push(store.key(i));
+      for (const k of keys) {
+        if (!k) continue;
+        if (k === prefix || k.startsWith(`${prefix}_`) || k === `tg_student_look_${childId}`) store.removeItem(k);
+      }
+      const mode = JSON.parse(store.getItem('tg_student_mode') || 'null');
+      if (mode && mode.learnerId === childId) store.removeItem('tg_student_mode');
+    } catch { /* storage off */ }
+  }
+}

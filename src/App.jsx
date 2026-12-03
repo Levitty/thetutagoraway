@@ -15,7 +15,8 @@ import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
 import { initPush, requestPush } from './push.js';
-import { leaveDevice } from './deviceData.js';
+import { leaveDevice, forgetChildOnDevice } from './deviceData.js';
+import { CHILD_CONSENT_TEXT, childConsentFields } from './family/consent.js';
 
 import { PLANS, availablePlans, paywallActive, isPro, isFreeWeek, passDaysLeft, isNetworkError } from './subscription.js';
 import { rememberPendingPass, forgetPendingPass, readPendingPass, recoverPendingPass as recoverPending, confirmPendingPass as confirmPending } from './pendingPass.js';
@@ -423,6 +424,29 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         supabase.from('ai_tutor_progress').select('*').eq('user_id', user.id),
       ]);
 
+      // The family side (children and everything kept about them). Paged, so a learner with thousands of answers
+      // is exported whole (one request returns at most 1,000 rows). A table that is missing is left out, not fatal.
+      const all = async (table, col) => {
+        const rows = [];
+        for (let from = 0; ; from += 1000) {
+          const { data, error } = await supabase.from(table).select('*').eq(col, user.id).range(from, from + 999);
+          if (error) return rows.length ? rows : null;
+          rows.push(...(data || []));
+          if (!data || data.length < 1000) return rows;
+        }
+      };
+      const [children, responseEvents, compositions, familyMessages, learnerGoals, weeklyReports, lessonReports, reportSettings, lessonReportSettings] = await Promise.all([
+        all('children', 'parent_id'),
+        all('response_events', 'student_id'),
+        all('compositions', 'user_id'),
+        all('family_messages', 'parent_id'),
+        all('learner_goals', 'parent_id'),
+        all('weekly_reports', 'parent_id'),
+        all('lesson_reports', 'parent_id'),
+        all('report_settings', 'parent_id'),
+        all('lesson_report_settings', 'parent_id'),
+      ]);
+
       let tutorData = null;
       if (profile?.role === 'tutor') {
         const tutorRes = await supabase.from('tutors').select('*').eq('user_id', user.id);
@@ -440,6 +464,15 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         messages: messagesRes.data,
         reviews: reviewsRes.data,
         ai_progress: progressRes.data,
+        children,
+        answers: responseEvents,
+        compositions,
+        family_messages: familyMessages,
+        learner_goals: learnerGoals,
+        weekly_reports: weeklyReports,
+        lesson_reports: lessonReports,
+        report_settings: reportSettings,
+        lesson_report_settings: lessonReportSettings,
       };
 
       const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
@@ -460,60 +493,21 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
     if (deleteConfirm !== 'DELETE') return;
     setDeleting(true);
     setMessage('');
-    try {
-      // Delete user data from tables
-      await Promise.all([
-        supabase.from('messages').delete().or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`),
-        supabase.from('reviews').delete().or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
-        supabase.from('ai_tutor_progress').delete().eq('user_id', user.id),
-      ]);
-
-      // Delete tutor-specific data
-      if (profile?.role === 'tutor') {
-        // Delete storage files
-        const { data: files } = await supabase.storage.from('tutor-documents').list(user.id);
-        if (files?.length) {
-          await supabase.storage.from('tutor-documents').remove(files.map(f => `${user.id}/${f.name}`));
-        }
-        // tutors.id is the row's own UUID (not the auth user id); availability
-        // references that. Look it up by user_id, then delete by the real id.
-        const { data: tutorRow } = await supabase.from('tutors').select('id').eq('user_id', user.id).maybeSingle();
-        if (tutorRow?.id) {
-          await supabase.from('availability').delete().eq('tutor_id', tutorRow.id);
-        }
-        await supabase.from('tutors').delete().eq('user_id', user.id);
-      }
-
-      // Delete the whiteboard notes from this family's lessons.
-      try {
-        const { data: myLessons } = await supabase.from('bookings').select('id').eq('student_id', user.id);
-        for (const { id } of myLessons || []) {
-          const { data: pages } = await supabase.storage.from('lesson-notes').list(id);
-          if (pages?.length) await supabase.storage.from('lesson-notes').remove(pages.map(f => `${id}/${f.name}`));
-        }
-      } catch { /* notes are optional; carry on deleting the rest */ }
-
-      // Delete avatar
-      const { data: avatarFiles } = await supabase.storage.from('avatars').list(user.id);
-      if (avatarFiles?.length) {
-        await supabase.storage.from('avatars').remove(avatarFiles.map(f => `${user.id}/${f.name}`));
-      }
-
-      // Mark profile as deleted (keep shell for referential integrity, but clear PII)
-      await supabase.from('profiles').update({
-        full_name: 'Deleted User',
-        avatar_url: null,
-        email: null,
-      }).eq('id', user.id);
-
-      // Sign out: handleLogout sends queued answers, removes the push subscription and clears the device while
-      // the session is still there, then signs out (it used to run after the sign-out, when none of it could).
-      await onLogout();
-      alert('Your account has been deleted. Some anonymized records may be retained for legal compliance.');
-    } catch (err) {
-      setMessage('Error deleting account. Please contact hello@tutagora.com for assistance.');
+    // The delete runs on the server (supabase/functions/delete-account): it removes the account's files, keeps
+    // payments without the person's link, then deletes the sign-in, and every family row cascades from it. The
+    // browser could only rename the profile, and the children, their answers and reports all stayed.
+    const { data, error } = await supabase.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
+    if (error || !data?.deleted) {
+      let msg = 'Your account could not be deleted. Please try again or email hello@tutagora.com.';
+      try { const j = await error?.context?.json(); if (j?.error) msg = j.error; } catch { /* no body */ }
+      setMessage(msg);
       setDeleting(false);
+      return;
     }
+    // The sign-in no longer exists. handleLogout clears this device and ends the session; what it cannot reach
+    // on the server (the push subscription) went with the account.
+    try { await onLogout(); } catch { /* the session is already gone */ }
+    alert('Your account has been deleted. Payment records are kept without your name.');
   };
 
   return (
@@ -1414,6 +1408,8 @@ const StudentDashboard = ({ profile, user, subscription, onGetPass, bookings, bo
   const [newChildGrade, setNewChildGrade] = useState('');
   const [newChildAvatar, setNewChildAvatar] = useState(DEFAULT_AVATAR);
   const [adding, setAdding] = useState(false);
+  const [childConsent, setChildConsent] = useState(false);
+  const [childErr, setChildErr] = useState('');
   const CHILD_GRADES = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Form 1', 'Form 2', 'Form 3', 'Form 4', 'University', 'Adult learner'];
   const accountType = user?.user_metadata?.account_type || null;
   const isStudentAccount = accountType === 'student';
@@ -1425,14 +1421,20 @@ const StudentDashboard = ({ profile, user, subscription, onGetPass, bookings, bo
   useEffect(() => { fetchChildren(); }, [fetchChildren]);
   const addChild = async () => {
     if (!newChildName.trim()) return;
-    const { data } = await supabase.from('children')
-      .insert({ parent_id: profile.id, name: newChildName.trim(), grade: newChildGrade || null, avatar: newChildAvatar })
+    if (!childConsent) { setChildErr('Tick the box to agree, so HOREB can keep their progress.'); return; }
+    setChildErr('');
+    const { data, error } = await supabase.from('children')
+      .insert({ parent_id: profile.id, name: newChildName.trim(), grade: newChildGrade || null, avatar: newChildAvatar, ...childConsentFields(profile.id) })
       .select('id, name, grade, avatar').single();
-    if (data) { setChildren(prev => [...prev, data]); setNewChildName(''); setNewChildGrade(''); setNewChildAvatar(DEFAULT_AVATAR); setAdding(false); }
+    if (error || !data) { setChildErr("Couldn't save. Check your connection and try again."); return; }
+    setChildren(prev => [...prev, data]); setNewChildName(''); setNewChildGrade(''); setNewChildAvatar(DEFAULT_AVATAR); setChildConsent(false); setAdding(false);
   };
   const removeChild = async (c) => {
     if (!window.confirm(`Remove ${c.name}? This also deletes their practice and progress. It can't be undone.`)) return;
-    await supabase.from('children').delete().eq('id', c.id);
+    // The delete is checked: a failed delete used to drop the child from the screen while every record stayed.
+    const { error } = await supabase.from('children').delete().eq('id', c.id).eq('parent_id', profile.id);
+    if (error) { window.alert(`${c.name} could not be removed. Check your connection and try again.`); return; }
+    forgetChildOnDevice(profile.id, c.id);
     setChildren(prev => prev.filter(x => x.id !== c.id));
   };
   // A lesson's end, in Kenya time. Lessons whose time has passed leave
@@ -1584,8 +1586,13 @@ const StudentDashboard = ({ profile, user, subscription, onGetPass, bookings, bo
                     <p className="muted" style={{ margin: '0 0 8px', fontWeight: 600 }}>Pick an avatar</p>
                     <AvatarPicker value={newChildAvatar} onChange={setNewChildAvatar} min={60} />
                   </div>
-                  <button type="button" className="btn" onClick={addChild} disabled={!newChildName.trim()}>Add</button>
-                  <button type="button" className="linkbtn" onClick={() => { setAdding(false); setNewChildName(''); setNewChildAvatar(DEFAULT_AVATAR); }}>Cancel</button>
+                  <label style={{ gridColumn: '1 / -1', display: 'flex', gap: 10, alignItems: 'flex-start', margin: '2px 0' }}>
+                    <input type="checkbox" checked={childConsent} onChange={e => setChildConsent(e.target.checked)} style={{ marginTop: 4 }} />
+                    <span className="muted">{CHILD_CONSENT_TEXT}</span>
+                  </label>
+                  {childErr && <p style={{ gridColumn: '1 / -1', margin: 0, color: '#b45309', fontWeight: 600 }}>{childErr}</p>}
+                  <button type="button" className="btn" onClick={addChild} disabled={!newChildName.trim() || !childConsent}>Add</button>
+                  <button type="button" className="linkbtn" onClick={() => { setAdding(false); setNewChildName(''); setNewChildAvatar(DEFAULT_AVATAR); setChildConsent(false); setChildErr(''); }}>Cancel</button>
                 </div>
               )}
               {children.length > 0 && (
@@ -4925,6 +4932,7 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
   const bookableSubjects = [...new Set((Array.isArray(tutor.subjects) && tutor.subjects.length ? tutor.subjects : [tutor.subject]).filter(Boolean))];
   const [selectedSubject, setSelectedSubject] = useState(bookableSubjects[0] || tutor.subject || '');
   const [learnerName, setLearnerName] = useState('');
+  const [saveLearner, setSaveLearner] = useState(false);
   const [learnerGrade, setLearnerGrade] = useState('');
   const [focusNote, setFocusNote] = useState('');
   const GRADES = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Form 1', 'Form 2', 'Form 3', 'Form 4', 'University', 'Adult learner'];
@@ -4999,9 +5007,10 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
     try {
       // Save a brand-new learner to the parent's roster so next time they just pick.
       let childId = selectedChildId;
-      if (!childId && learnerName.trim()) {
+      // Saved only with the parent's consent tick (20261203u refuses a child without it); the booking keeps the name either way.
+      if (!childId && learnerName.trim() && saveLearner) {
         const { data: newChild } = await supabase.from('children')
-          .insert({ parent_id: user.id, name: learnerName.trim(), grade: learnerGrade || null })
+          .insert({ parent_id: user.id, name: learnerName.trim(), grade: learnerGrade || null, ...childConsentFields(user.id) })
           .select('id, name, grade').single();
         if (newChild) { childId = newChild.id; setChildren(prev => [...prev, newChild]); setSelectedChildId(newChild.id); }
       }
@@ -5322,7 +5331,10 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
                           {GRADES.map(g => <option key={g} value={g}>{g}</option>)}
                         </select>
                       </div>
-                      {children.length > 0 && <p className="text-xs text-slate-400">We’ll save them so you can just tap their name next time.</p>}
+                      <label className="flex gap-2 items-start text-xs text-slate-500">
+                        <input type="checkbox" checked={saveLearner} onChange={e => setSaveLearner(e.target.checked)} className="mt-0.5 w-4 h-4 accent-violet-500" />
+                        <span>Save them to my family so I can tap their name next time. {CHILD_CONSENT_TEXT}</span>
+                      </label>
                     </>
                   )}
 

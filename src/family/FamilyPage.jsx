@@ -235,11 +235,15 @@ const ReportSettings = ({ parentId, kids, onMissingTables }) => {
   const save = async (active = true) => {
     const e164 = normalisePhone(phone);
     if (!e164) { setMsg({ ok: '', err: 'Enter a mobile number, for example 0712 345 678.' }); return; }
-    if (!settings && !agree) { setMsg({ ok: '', err: 'Tick the box to agree to the weekly message.' }); return; }
+    // Every new number needs the agree tick, not only the first one: the new number's owner is the one agreeing.
+    // The server resets opted_in_at when the phone changes (20261203t). TODO(owner): a full check that the parent
+    // holds the number (a code sent to it and typed back before the first report) is the owner's product decision.
+    const numberChanged = !settings || e164 !== settings.phone;
+    if (numberChanged && !agree) { setMsg({ ok: '', err: 'Tick the box to agree to the weekly message on this number.' }); return; }
     setBusy(true); setMsg({ ok: '', err: '' });
     try {
       const sv = await saveReportSettings(parentId, { phone: e164, channel, active });
-      setSettings(sv); setPhone(sv.phone); setEditing(false);
+      setSettings(sv); setPhone(sv.phone); setEditing(false); setAgree(false);
       setMsg({ ok: active ? 'Saved. Your first report arrives on Sunday evening.' : 'Weekly reports turned off.', err: '' });
     } catch (e) {
       if (isMissingTable(e)) onMissingTables(); else setMsg({ ok: '', err: "Couldn't save. Check your connection and try again." });
@@ -293,14 +297,14 @@ const ReportSettings = ({ parentId, kids, onMissingTables }) => {
             <Chip active={channel === 'whatsapp'} onClick={() => setChannel('whatsapp')}>WhatsApp</Chip>
             <Chip active={channel === 'sms'} onClick={() => setChannel('sms')}>SMS</Chip>
           </div>
-          {!settings && (
+          {(!settings || normalisePhone(phone) !== settings.phone) && (
             <label className="flex gap-2.5 items-start text-[13.5px] text-slate-600">
               <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} className="mt-1 w-4 h-4 accent-violet-500" />
               <span>I agree to get one message a week from Tutagora about my children's practice. I can turn it off here at any time.</span>
             </label>
           )}
           <PrimaryButton onClick={() => save(true)} disabled={busy}>{busy ? 'Saving…' : 'Save'}</PrimaryButton>
-          {settings && <button onClick={() => { setEditing(false); setPhone(settings.phone); setChannel(settings.channel); }} className="text-[13px] font-semibold text-slate-500">Cancel</button>}
+          {settings && <button onClick={() => { setEditing(false); setAgree(false); setPhone(settings.phone); setChannel(settings.channel); }} className="text-[13px] font-semibold text-slate-500">Cancel</button>}
         </div>
       )}
 

@@ -2,6 +2,7 @@ import { useInFrame } from '../shell/AppShell.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { HALF_HOUR_LESSONS } from './features.js';
 import { supabase } from '../supabase.js';
+import { CHILD_CONSENT_TEXT, childConsentFields } from '../family/consent.js';
 import { profileCards } from '../profileCards.js';
 import { PaymentModal } from '../PaymentModal.jsx';
 import { startConversation } from '../Messaging.jsx';
@@ -157,6 +158,7 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
   const [childId, setChildId] = useState(null);
   // The child from the free check fills in the form, so it isn't asked twice.
   const [learnerName, setLearnerName] = useState(draft?.name || focus?.learner || check?.name || '');
+  const [saveLearner, setSaveLearner] = useState(false);
   const [learnerGrade, setLearnerGrade] = useState(draft?.grade || (check?.grade ? `Grade ${check.grade}` : ''));
   const [focusNote, setFocusNote] = useState(draft?.note ?? (focus?.skill ? `${focus.skill} (from the Tutagora check)` : ''));
   const [reviews, setReviews] = useState([]);
@@ -224,8 +226,9 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
     setBusy(true);
     try {
       let cid = childId;
-      if (!cid && learnerName.trim()) {
-        const { data: kid } = await supabase.from('children').insert({ parent_id: user.id, name: learnerName.trim(), grade: learnerGrade || null }).select('id, name, grade').single();
+      // Saved to the family only with the parent's consent tick (20261203u refuses a child without it).
+      if (!cid && learnerName.trim() && saveLearner) {
+        const { data: kid } = await supabase.from('children').insert({ parent_id: user.id, name: learnerName.trim(), grade: learnerGrade || null, ...childConsentFields(user.id) }).select('id, name, grade').single();
         if (kid) { cid = kid.id; setChildren(c => [...c, kid]); setChildId(kid.id); }
       }
       const iso = isoDay(date);
@@ -336,6 +339,10 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
             {childId === null && <div style={{ display: 'grid', gap: 8 }}>
               <input className="inp" value={learnerName} onChange={e => setLearnerName(e.target.value)} placeholder="Learner's name" aria-label="Learner's name" />
               <select className="inp" value={learnerGrade} onChange={e => setLearnerGrade(e.target.value)} aria-label="Grade"><option value="">Grade</option>{GRADES.concat('Adult learner').map(g => <option key={g}>{g}</option>)}</select>
+              <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13 }}>
+                <input type="checkbox" checked={saveLearner} onChange={e => setSaveLearner(e.target.checked)} style={{ marginTop: 3 }} />
+                <span>Save them to my family for next time. {CHILD_CONSENT_TEXT}</span>
+              </label>
             </div>}
             {subjects.length > 1 && <select className="inp" style={{ marginTop: 8 }} value={subject} onChange={e => setSubject(e.target.value)} aria-label="Subject">{subjects.map(s => <option key={s}>{s}</option>)}</select>}
             <textarea className="inp" style={{ marginTop: 8 }} rows={2} value={focusNote} onChange={e => setFocusNote(e.target.value)} placeholder="What should the tutor focus on? (optional)" aria-label="Focus" />

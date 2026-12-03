@@ -103,7 +103,9 @@ const reconcileProgress = (a, b) => {
 // the cloud copy reconciles in the background (see AIMastery load effect).
 export const loadLocalProgress = (key) => loadLocal(key);
 
-export const loadProgress = async (key, owner = key) => {
+// `learnerId` (the child's id, or null for the account holder) goes with the push-back below, so a row first
+// written from this path still names its child (20261203u also fills it from the profile key).
+export const loadProgress = async (key, owner = key, learnerId = null) => {
   const userId = key;
   const local = loadLocal(userId);
   if (!userId) return local || defaultProgress();
@@ -143,7 +145,7 @@ export const loadProgress = async (key, owner = key) => {
   saveLocal(userId, chosen);
   // If we trusted local over cloud (cloud missing or behind), push it back up
   // so the next device sees the finished state too.
-  if (chosen !== cloud) saveProgress(key, chosen, owner);
+  if (chosen !== cloud) saveProgress(key, chosen, owner, learnerId);
   return chosen;
 };
 

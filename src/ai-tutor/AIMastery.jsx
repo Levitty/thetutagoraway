@@ -542,7 +542,7 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
     const local = loadLocalProgress(storageKey);
     if (local) {
       apply(local);
-      loadProgress(storageKey, userId).then(merged => {
+      loadProgress(storageKey, userId, learnerId).then(merged => {
         if (cancelled || !merged || merged === local) return;
         setProgress(merged);
         setView(prev => prev === 'welcome' && merged.diagnosed ? 'home'
@@ -566,7 +566,7 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
     (async () => {
       let p;
       try {
-        p = await loadProgress(storageKey, userId);
+        p = await loadProgress(storageKey, userId, learnerId);
       } catch (e) {
         console.warn('Could not load progress; starting offline.', e);
         p = defaultProgress();
@@ -575,7 +575,7 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
       apply(p || defaultProgress());
     })();
     return () => { cancelled = true; };
-  }, [userId, subjectId, learnerBase, keyFor]);
+  }, [userId, subjectId, learnerBase, keyFor, learnerId]);
 
   // Auto-save on progress change
   useEffect(() => {

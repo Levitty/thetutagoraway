@@ -11,6 +11,7 @@
 // ============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { CHILD_CONSENT_TEXT, childConsentFields } from './consent.js';
 import { supabase } from '../supabase';
 import { isUpcoming, pendingIsFresh } from '../booking/lessonTime.js';
 import { HorebBot } from '../ai-tutor/HorebBot.jsx';
@@ -138,6 +139,7 @@ export const HandOver = ({ user, onStart, onCancel }) => {
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const [newGrade, setNewGrade] = useState('Grade 6');
+  const [consent, setConsent] = useState(false);
   const [pinSet, setPinSet] = useState(null);
   const [firstPin, setFirstPin] = useState('');
   const [err, setErr] = useState('');
@@ -154,11 +156,12 @@ export const HandOver = ({ user, onStart, onCancel }) => {
   const addChild = async () => {
     const name = newName.trim();
     if (!name) { setErr("Add your child's first name."); return; }
+    if (!consent) { setErr('Tick the box to agree, so HOREB can keep their progress.'); return; }
     setBusy(true); setErr('');
-    const { data, error } = await supabase.from('children').insert({ parent_id: user.id, name, grade: newGrade }).select('id, name, grade').single();
+    const { data, error } = await supabase.from('children').insert({ parent_id: user.id, name, grade: newGrade, ...childConsentFields(user.id) }).select('id, name, grade').single();
     setBusy(false);
     if (error) { setErr("Couldn't save. Check your connection and try again."); return; }
-    setKids(k => [...(k || []), data]); setChosen(data); setAdding(false); setNewName('');
+    setKids(k => [...(k || []), data]); setChosen(data); setAdding(false); setNewName(''); setConsent(false);
   };
 
   // No PIN on the way in: handing over should be one tap.
@@ -249,6 +252,10 @@ export const HandOver = ({ user, onStart, onCancel }) => {
               className="mt-1.5 w-full bg-white border-[1.5px] border-slate-200 rounded-xl px-3 py-2.5 text-[15px] font-semibold focus:outline-none focus:border-violet-500">
               {GRADES.map(g => <option key={g}>{g}</option>)}
             </select>
+          </label>
+          <label className="flex gap-2.5 items-start text-[13.5px] text-slate-600">
+            <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 w-4 h-4 accent-violet-500" />
+            <span>{CHILD_CONSENT_TEXT}</span>
           </label>
           <PrimaryButton onClick={addChild} disabled={busy}>{busy ? 'Saving…' : 'Save'}</PrimaryButton>
         </Card>
