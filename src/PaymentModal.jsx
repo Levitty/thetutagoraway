@@ -131,14 +131,23 @@ export const PaymentModal = ({ booking, tutor, user, onClose, onSuccess }) => {
         // booking). The browser never self-confirms — if the function is
         // unreachable the money is still safe with Paystack to reconcile.
         let confirmed = false;
+        let refusal = '';
         try {
           const { data, error } = await supabase.functions.invoke('verify-payment', {
             body: { reference: response.reference, booking_id: booking.id },
           });
           confirmed = !error && data?.verified === true;
+          if (error) { try { refusal = (await error.context?.json?.())?.error || ''; } catch { /* no body */ } }
         } catch (e) {
           console.warn('verify-payment unreachable:', e);
           confirmed = false;
+        }
+
+        // Another family paid for this time with this tutor first: the lesson cannot happen, the money is kept.
+        if (!confirmed && refusal === 'slot was taken') {
+          setPaymentStatus({ status: 'error', message: `This time was just taken by another family, so the lesson was not booked. Your payment is safe and will be refunded. WhatsApp us on 0759 240 692 quoting reference ${response.reference}, or pick another time.` });
+          setError('This time was just taken.');
+          return;
         }
 
         if (!confirmed) {

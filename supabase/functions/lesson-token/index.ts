@@ -53,7 +53,8 @@ Deno.serve(async (req) => {
   const isFamily = b.student_id === user.id;
   const isTutor = t?.user_id === user.id;
   if (!isFamily && !isTutor) return json({ error: "not_yours", message: "This lesson belongs to another family." }, 403);
-  if (b.status !== "confirmed") return json({ error: "not_confirmed", message: "This lesson isn't paid for yet, so the room is closed." }, 403);
+  // A lesson marked completed half-way through (one person left) can still be rejoined until the window closes.
+  if (b.status !== "confirmed" && b.status !== "completed") return json({ error: "not_confirmed", message: "This lesson isn't paid for yet, so the room is closed." }, 403);
 
   // Lesson times are Kenya time.
   const start = new Date(`${b.lesson_date}T${String(b.start_time).slice(0, 5)}:00+03:00`).getTime();

@@ -27,12 +27,18 @@ Deno.serve(async () => {
     const now = new Date();
     // Reminder window: lessons starting in the next 0–15 minutes.
     const soon = new Date(now.getTime() + 15 * 60000);
+    // Only today's and tomorrow's lessons (Kenya dates) are read, not every confirmed lesson ever left unreminded.
+    const kenyaDate = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    const today = kenyaDate(now);
+    const tomorrow = kenyaDate(new Date(now.getTime() + 86400000));
 
     const { data: bookings } = await supabase
       .from("bookings")
       .select("id, subject, lesson_date, start_time, student_id, tutor_id, reminded_at, status, tutors(user_id, profiles(full_name))")
       .eq("status", "confirmed")
-      .is("reminded_at", null);
+      .is("reminded_at", null)
+      .gte("lesson_date", today)
+      .lte("lesson_date", tomorrow);
 
     let sent = 0;
     for (const b of bookings || []) {
@@ -42,6 +48,11 @@ Deno.serve(async () => {
       if (isNaN(start.getTime())) continue;
       // Only within the window (and not already long past).
       if (start < now || start > soon) continue;
+
+      // Claim the booking before sending: two runs at once (a slow run overlapping the next) cannot both remind.
+      const { data: claimed } = await supabase.from("bookings").update({ reminded_at: now.toISOString() })
+        .eq("id", b.id).is("reminded_at", null).select("id");
+      if (!claimed?.length) continue;
 
       const mins = Math.max(1, Math.round((start.getTime() - now.getTime()) / 60000));
       const subject = b.subject || "lesson";
@@ -56,8 +67,6 @@ Deno.serve(async () => {
       if (b.student_id) jobs.push(push(b.student_id, `${subject} lesson in ${mins} min`, `Your lesson with ${tutorName} is about to start.`));
       if (tutorUserId) jobs.push(push(tutorUserId, `${subject} lesson in ${mins} min`, `Your student is waiting soon — get ready.`));
       await Promise.all(jobs);
-
-      await supabase.from("bookings").update({ reminded_at: now.toISOString() }).eq("id", b.id);
       sent++;
     }
 

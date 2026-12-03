@@ -8,6 +8,7 @@ import { startConversation } from '../Messaging.jsx';
 import { requestPush } from '../push.js';
 import { SiteNav, SiteFooter, SiteIcon, TutorPhoto, shortName, tutorSubjects, gradeLevels, ksh, photoFirst, usePhotoCheck } from './ui.jsx';
 import { getFocus, setFocus, getCheck } from './Check.jsx';
+import { KENYA_LABEL, fmtTime, isoDay, kenyaDays, bookableStarts } from '../booking/lessonTime.js';
 
 const SUBJECTS = ['Mathematics', 'English', 'Kiswahili', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Computer Science', 'Business Studies'];
 const GRADES = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'Form 1', 'Form 2', 'Form 3', 'Form 4', 'University'];
@@ -27,18 +28,14 @@ const FocusBanner = ({ focus, onClear }) => focus ? (
 ) : null;
 
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const fmtTime = (hhmm) => { const [h] = hhmm.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; return `${((h + 11) % 12) + 1}:00 ${ap}`; };
-// The tutor's next open hour in the coming week, from their weekly hours.
+// The tutor's next open time in the coming week (Kenya time), from their weekly hours.
 // (Booked slots aren't known here; the profile page hides those.)
 export const nextFree = (t) => {
   if (!Array.isArray(t.availability) || !t.availability.length) return null;
-  const now = new Date();
-  for (let i = 0; i < 8; i++) {
-    const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
-    const hours = t.availability.filter(a => a.day_of_week === d.getDay())
-      .flatMap(a => { const out = []; for (let h = parseInt(a.start_time, 10); h < parseInt(a.end_time, 10); h++) out.push(h); return out; })
-      .filter(h => i > 0 || h > now.getHours()).sort((a, b) => a - b);
-    if (hours.length) return `${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAY[d.getDay()]} ${fmtTime(`${hours[0]}:00`)}`;
+  const days = kenyaDays(8);
+  for (let i = 0; i < days.length; i++) {
+    const starts = bookableStarts({ availability: t.availability, day: days[i] });
+    if (starts.length) return `${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAY[days[i].getDay()]} ${fmtTime(starts[0])}`;
   }
   return null;
 };
@@ -194,37 +191,26 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
     });
   }, [user?.id]);
 
-  const days = useMemo(() => Array.from({ length: 8 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; }), []);
-  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  // Times already booked (paid, or being paid for right now) are hidden. Needs
-  // the taken_slots database function; without it, nothing is hidden and the
-  // database rule still stops a clash at booking time.
-  const [taken, setTaken] = useState(() => new Set());
+  // The next eight days in Kenya (lesson times are Kenya time, wherever the family's device is).
+  const days = useMemo(() => kenyaDays(8), []);
+  // Times already booked (paid, or being paid for right now) are hidden, with
+  // every start that would overlap them. Needs the taken_slots database
+  // function; without it, nothing is hidden and the database rule still stops
+  // a clash at booking time.
+  const [taken, setTaken] = useState([]);
   const loadTaken = () => {
     supabase.rpc('taken_slots', { p_tutor: String(tutor.id), p_from: isoDay(days[0]), p_to: isoDay(days[days.length - 1]) })
-      .then(({ data, error }) => { if (!error && Array.isArray(data)) setTaken(new Set(data.map(r => `${r.lesson_date}|${String(r.start_time).slice(0, 5)}`))); });
+      .then(({ data, error }) => { if (!error && Array.isArray(data)) setTaken(data); });
   };
   useEffect(loadTaken, [tutor.id]);
-  const slotsFor = (d) => {
-    if (!d || !Array.isArray(tutor.availability)) return [];
-    const now = new Date();
-    const today = d.toDateString() === now.toDateString();
-    return tutor.availability.filter(a => a.day_of_week === d.getDay()).flatMap(a => {
-      const out = [];
-      let h = parseInt(a.start_time, 10);
-      const end = parseInt(a.end_time, 10);
-      for (; h < end; h++) {
-        const t = `${String(h).padStart(2, '0')}:00`;
-        if ((!today || h > now.getHours()) && !taken.has(`${isoDay(d)}|${t}`)) out.push(t);
-      }
-      return out;
-    }).sort();
-  };
+  const slotsFor = (d) => bookableStarts({ availability: tutor.availability, day: d, minutes, taken });
   const slots = slotsFor(date);
   const price = lessonPrice(tutor.hourly_rate, minutes);
   const langs = Array.isArray(tutor.languages) ? tutor.languages : tutor.languages ? [tutor.languages] : [];
   const grades = gradeLevels(tutor.grade_levels);
   const ready = date && time && slots.includes(time) && learnerName.trim() && learnerGrade;
+  // A start offered for 30 minutes may not fit an hour: changing the length clears a time that no longer fits.
+  useEffect(() => { if (time && date && !slotsFor(date).includes(time)) setTime(null); }, [minutes]);
 
   const signInKeepingDraft = () => {
     saveDraft(tutor.id, { subject, date: date ? isoDay(date) : null, time, minutes, name: learnerName, grade: learnerGrade, note: focusNote });
@@ -242,7 +228,7 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
         const { data: kid } = await supabase.from('children').insert({ parent_id: user.id, name: learnerName.trim(), grade: learnerGrade || null }).select('id, name, grade').single();
         if (kid) { cid = kid.id; setChildren(c => [...c, kid]); setChildId(kid.id); }
       }
-      const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const iso = isoDay(date);
       const b = await onBook(tutor.id, subject || tutor.subject, iso, time, {
         learner_name: learnerName.trim(), learner_grade: learnerGrade || null,
         focus_note: focusNote.trim() || null, child_id: cid || null, duration_minutes: minutes,
@@ -250,9 +236,16 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
       clearDraft();
       setPending({ ...b, id: b?.id, student_id: user.id, tutor_id: tutor.id, lesson_date: iso, lesson_time: time, duration_minutes: minutes });
     } catch (e) {
-      if (/slot_taken/.test(`${e?.message || ''} ${e?.hint || ''}`)) {
-        setErr('Someone has just booked that time. Please pick another time.');
+      const said = `${e?.message || ''} ${e?.hint || ''}`;
+      if (/slot_taken/.test(said)) {
+        setErr('This time was just taken. Please pick another time.');
         setTime(null); loadTaken();
+      } else if (/start_in_past/.test(said)) {
+        setErr('That time has already passed. Please pick a later time.');
+        setTime(null);
+      } else if (/no_half_hour/.test(said)) {
+        setErr('This tutor teaches one-hour lessons only.');
+        setMinutes(60); setTime(null);
       } else {
         setErr('We could not book that lesson just now. Please check your connection and try again.');
       }
@@ -331,7 +324,7 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
           </div>
           {!days.some(d => slotsFor(d).length) && <p className="fine" style={{ marginTop: 8 }}>No open times this week. Send a message to ask.</p>}
           {date && slots.length > 0 && <>
-            <span className="l">Pick a time</span>
+            <span className="l">Pick a time ({KENYA_LABEL})</span>
             <div className="slots">{slots.map(t => <button key={t} type="button" className="slot" aria-pressed={time === t} onClick={() => setTime(t)}>{fmtTime(t)}</button>)}</div>
           </>}
           {time && <>

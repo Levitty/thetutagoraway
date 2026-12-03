@@ -233,13 +233,13 @@ const grantGroupClass = async (db, { reference, tx, userId, groupClassId }) => {
   if (!(expected > 0)) return unapplied(db, 409, 'this class is free: join it without paying', ctx);
   if ((Number(tx.amount) || 0) < expected) return unapplied(db, 402, 'amount paid is less than the class price', ctx);
 
-  const { count } = await db.from('group_class_enrollments').select('id', { count: 'exact', head: true }).eq('group_class_id', groupClassId);
-  if ((count ?? 0) >= Number(gc.max_students || 0)) return unapplied(db, 409, 'class is full', ctx);
-
-  const { error: insErr } = await db.from('group_class_enrollments').insert({
-    group_class_id: groupClassId, student_id: userId, amount_paid: (Number(tx.amount) || 0) / 100,
-    payment_reference: reference, status: 'enrolled',
+  // The seat is taken on the server, under a lock on the class (enrol_paid_group_class, 20261203s): counting here and
+  // inserting after let two payments at once both take the last seat.
+  const { error: insErr } = await db.rpc('enrol_paid_group_class', {
+    p_class: groupClassId, p_student: userId, p_amount: (Number(tx.amount) || 0) / 100, p_reference: reference,
   });
+  if (insErr && /class_full/.test(insErr.message || '')) return unapplied(db, 409, 'class is full', ctx);
+  if (insErr && /class_not_open/.test(insErr.message || '')) return unapplied(db, 409, 'class is not open', ctx);
   if (insErr) {
     // Lost a race: to this same reference (fine) or to another payment for the same place.
     const { data: again } = await db.from('group_class_enrollments').select('id, payment_reference')
@@ -263,7 +263,7 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
   const meta = readMeta(tx);
   if (String(meta.booking_id ?? '') !== String(bookingId)) return refused(409, 'payment is for a different booking');
 
-  const { data: booking } = await db.from('bookings').select('id, student_id, tutor_id, status, price').eq('id', bookingId).maybeSingle();
+  const { data: booking } = await db.from('bookings').select('id, student_id, tutor_id, status, price, lesson_date, start_time, duration_minutes').eq('id', bookingId).maybeSingle();
   const ctx = { reference, userId: userId || booking?.student_id || null, tx };
   if (!booking) return unapplied(db, 404, 'booking not found', ctx);
   if (userId && String(booking.student_id) !== String(userId)) return unapplied(db, 403, 'this booking is not yours', ctx);
@@ -298,6 +298,10 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
     return granted({ unapplied: true, recorded });
   }
 
+  // Another family paid for an overlapping time with this tutor while this checkout was open (a pending booking holds
+  // its time for 20 minutes only). The lesson cannot happen, so the money is kept for a person to refund.
+  if (booking.status === 'pending' && await slotTaken(db, booking)) return unapplied(db, 409, 'slot was taken', ctx);
+
   const { error: pErr } = await db.from('payments').insert({
     booking_id: booking.id, student_id: booking.student_id, tutor_id: booking.tutor_id,
     amount: (Number(tx.amount) || 0) / 100, currency: 'KES', method: 'card', status: 'completed', mpesa_reference: reference,
@@ -316,9 +320,34 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
     if (String(again.booking_id) !== String(booking.id)) return refused(409, 'this payment has already been used');
   }
 
-  // Only a pending booking is confirmed: a cancelled or completed one keeps its status.
-  await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
+  // Only a pending booking is confirmed: a cancelled or completed one keeps its status. The database refuses the
+  // confirmation (slot_taken) when another payment confirmed an overlapping lesson a moment ago: then this payment
+  // is taken off the lesson and kept for a refund.
+  const { error: cErr } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
+  if (cErr && /slot_taken/.test(`${cErr.message || ''} ${cErr.hint || ''}`)) {
+    await db.from('payments').delete().eq('mpesa_reference', reference).eq('booking_id', booking.id);
+    return unapplied(db, 409, 'slot was taken', ctx);
+  }
   return granted();
+};
+
+const minutesOf = (t) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(t ?? ''));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : NaN;
+};
+
+/** Is another paid lesson with the same tutor on the same day at an overlapping time? */
+const slotTaken = async (db, booking) => {
+  const start = minutesOf(booking.start_time);
+  if (!booking.lesson_date || Number.isNaN(start)) return false;
+  const end = start + (Number(booking.duration_minutes) || 60);
+  const { data } = await db.from('bookings').select('id, start_time, duration_minutes')
+    .eq('tutor_id', booking.tutor_id).eq('lesson_date', booking.lesson_date).in('status', ['confirmed', 'completed']);
+  return (data || []).some((o) => {
+    if (String(o.id) === String(booking.id)) return false;
+    const s = minutesOf(o.start_time);
+    return !Number.isNaN(s) && s < end && start < s + (Number(o.duration_minutes) || 60);
+  });
 };
 
 // ---------------------------------------------------------------------------

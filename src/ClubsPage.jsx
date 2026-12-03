@@ -14,14 +14,16 @@ import { supabase } from './supabase.js';
 import { tutorCards } from './profileCards.js';
 import { INTEREST_CATEGORIES, CATEGORY_BY_KEY } from './groupClassCategories.js';
 import { ClubGlyph } from './ClubArt.jsx';
+import { kenyaNow, nextClassDate } from './booking/lessonTime.js';
 
 const WA = 'https://wa.me/254759240692?text=My%20child%20would%20love%20a%20club%20about...';
 
 const initialsAvatar = (name) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" rx="40" fill="#12345c"/><text x="40" y="53" font-family="Helvetica" font-weight="bold" font-size="32" fill="#fff" text-anchor="middle">${(name || 'T').trim()[0].toUpperCase()}</text></svg>`)}`;
 
-const dayName = (iso) => new Date(iso).toLocaleDateString('en-KE', { weekday: 'long' });
-const dateShort = (iso) => new Date(iso).toLocaleDateString('en-KE', { day: 'numeric', month: 'short' });
+// Midday, so the calendar day never shifts with the device's time zone.
+const dayName = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00`).toLocaleDateString('en-KE', { weekday: 'long' });
+const dateShort = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00`).toLocaleDateString('en-KE', { day: 'numeric', month: 'short' });
 
 /* ── one club card — type-led, editorial ───────────────────────────────── */
 function ClubCard({ gc, onJoin, user, setShowAuth }) {
@@ -51,7 +53,7 @@ function ClubCard({ gc, onJoin, user, setShowAuth }) {
         </span>
       </div>
       <div className="mt-2 text-[12.5px] text-slate-500">
-        {gc.recurring ? `${dayName(gc.lesson_date)}s` : dateShort(gc.lesson_date)} · {gc.start_time} · {gc.duration_minutes} min
+        {gc.recurring ? `${dayName(gc.lesson_date)}s, next ${dateShort(gc._next || gc.lesson_date)}` : dateShort(gc.lesson_date)} · {String(gc.start_time || '').slice(0, 5)} Kenya time · {gc.duration_minutes} min
         {gc.age_range ? ` · ages ${gc.age_range}` : ''}
       </div>
 
@@ -86,11 +88,15 @@ export default function ClubsPage({ user, onNavigate, setShowAuth, onEnroll }) {
         .select('*, group_class_enrollments(id)')
         .eq('status', 'open')
         .eq('class_type', 'interest')
-        .gte('lesson_date', new Date().toISOString().split('T')[0])
+        // Weekly clubs stay listed after their first meeting; one-off ones until their date (Kenya).
+        .or(`lesson_date.gte.${kenyaNow().date},recurring.eq.true`)
         .order('lesson_date', { ascending: true }),
       tutorCards(), // the mentor's name and photo (20261203l)
     ]);
-    setClubs((data || []).map((gc) => ({ ...gc, profiles: cards.byTutor[gc.tutor_id] || null })));
+    setClubs((data || [])
+      .map((gc) => ({ ...gc, _next: nextClassDate(gc), profiles: cards.byTutor[gc.tutor_id] || null }))
+      .filter((gc) => gc._next)
+      .sort((a, b) => a._next.localeCompare(b._next)));
     setLoading(false);
   }, []);
   useEffect(() => { fetchClubs(); }, [fetchClubs]);

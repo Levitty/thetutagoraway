@@ -12,6 +12,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabase';
+import { isUpcoming, pendingIsFresh } from '../booking/lessonTime.js';
 import { HorebBot } from '../ai-tutor/HorebBot.jsx';
 import { useHorebLook } from '../ai-tutor/horebLook.js';
 import { useInFrame } from '../shell/AppShell.jsx';
@@ -321,7 +322,8 @@ export const StudentHome = ({ mode, bookings, onPractice, onWriting, onJoin, onL
   const mine = (bookings || []).filter(b => b.child_id
     ? b.child_id === mode.learnerId
     : firstName(b.learner_name).toLowerCase() === n.toLowerCase());
-  const next = mine.filter(b => b.status === 'confirmed' || b.status === 'pending')
+  // The next lesson that has not ended (Kenya time); an unpaid one only while its checkout is open.
+  const next = mine.filter(b => (b.status === 'confirmed' || (b.status === 'pending' && pendingIsFresh(b))) && isUpcoming(b))
     .sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`))[0];
 
   return (
@@ -368,7 +370,7 @@ export const StudentHome = ({ mode, bookings, onPractice, onWriting, onJoin, onL
               </div>
               {next.status === 'confirmed'
                 ? <button onClick={() => onJoin(next)} className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl py-2.5 font-bold text-[14px] transition-colors">Join lesson</button>
-                : <div className="text-[13px] text-slate-400">Waiting for the tutor to confirm.</div>}
+                : <div className="text-[13px] text-slate-400">Waiting for payment.</div>}
             </>
           ) : (
             <p className="text-sm text-slate-500">No lessons booked. {older ? 'Ask your parent if you want a tutor for something.' : 'If something feels hard, ask your parent about a tutor.'}</p>

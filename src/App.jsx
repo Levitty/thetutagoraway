@@ -6,7 +6,7 @@ import { ROCKET_ON } from './features.js';
 import { VideoRoom, AIMastery, TeacherDashboard, Writing, Spreadsheet, ConsultingPage, SchoolsPage, ClubsPage, RocketChallenge, VoiceTutor, TeacherHome } from './lazyRoutes.jsx';
 import { SKILLS as AI_SKILLS } from './ai-tutor/knowledgeGraph.js';
 import { useLessonNotes, LessonNotesModal } from './lesson/LessonNotes.jsx';
-import { INTEREST_CATEGORIES, CATEGORY_BY_KEY, categoryLabel, categoryEmoji } from './groupClassCategories.js';
+import { INTEREST_CATEGORIES, CATEGORY_BY_KEY, categoryLabel } from './groupClassCategories.js';
 import { PaymentModal } from './PaymentModal';
 import { initiatePaystackPayment } from './paystack';
 import { Messaging, startConversation } from './Messaging';
@@ -28,7 +28,8 @@ import { FamilyPage, FamilyCards } from './family/FamilyPage.jsx';
 import { redeemWhatsAppLink } from './auth/waSignInClient.js';
 import './site/site.css';
 import SiteHome from './site/Home.jsx';
-import { TutorList, TutorProfile } from './site/Tutors.jsx';
+import { TutorList, TutorProfile, LENGTHS, lessonPrice } from './site/Tutors.jsx';
+import { KENYA_LABEL, fmtTime, isoDay, kenyaDays, kenyaNow, bookableStarts, lessonStartMs, isUpcoming, pendingIsFresh, lessonEarning, nextClassDate, dayWord } from './booking/lessonTime.js';
 import SiteTeach from './site/Teach.jsx';
 import SiteWhy from './site/Why.jsx';
 import { HALF_HOUR_LESSONS } from './site/features.js';
@@ -2630,7 +2631,9 @@ const TutorDashboard = ({ profile, bookings, bookingsLoading, onStartLesson, onR
   const setTab = onSection;
   const [resubmitting, setResubmitting] = useState(false);
   const tutor = profile?.tutors?.[0];
-  const upcoming = bookings.filter(b => b.status === 'confirmed' || b.status === 'pending');
+  // Paid lessons that have not ended (Kenya time). A family's unpaid checkout is not the tutor's business: the tutor
+  // is told about a lesson once it is paid for.
+  const upcoming = bookings.filter(b => b.status === 'confirmed' && isUpcoming(b));
   // Approved tutors with no weekly hours can't be booked; tell them so.
   const [hasHours, setHasHours] = useState(true);
   useEffect(() => {
@@ -2732,7 +2735,7 @@ const TutorDashboard = ({ profile, bookings, bookingsLoading, onStartLesson, onR
     setClassError('');
     // Guard: a class must be scheduled in the future.
     if (!classForm.lesson_date) { setClassError('Please choose a date for the class.'); return; }
-    const when = new Date(`${classForm.lesson_date}T${classForm.start_time || '00:00'}`);
+    const when = new Date(lessonStartMs({ lesson_date: classForm.lesson_date, start_time: classForm.start_time || '00:00' }));
     if (when.getTime() < Date.now()) { setClassError('That date and time is in the past — pick a future slot.'); return; }
 
     setClassLoading(true);
@@ -2836,11 +2839,6 @@ const TutorDashboard = ({ profile, bookings, bookingsLoading, onStartLesson, onR
                             >
                               Start Lesson
                             </button>
-                          )}
-                          {b.status === 'pending' && (
-                            <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-medium rounded-full">
-                              Pending
-                            </span>
                           )}
                         </div>
                       </div>
@@ -3085,7 +3083,8 @@ const TutorHello = ({ profile, tutor, upcoming, completed, onStartLesson }) => {
   const hour = new Date().getHours();
   const hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const next = [...upcoming].filter(b => b.status === 'confirmed').sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`))[0];
-  const earned = completed.reduce((sum, b) => sum + Math.round((tutor.hourly_rate || 0) * (Number(b.duration_minutes) || 60) / 60), 0);
+  // The price each lesson was paid at, not the tutor's rate today.
+  const earned = completed.reduce((sum, b) => sum + lessonEarning(b), 0);
   const whenText = (b) => {
     const d = new Date(`${b.lesson_date}T00:00:00`);
     const day = isNaN(d) ? b.lesson_date : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -3096,7 +3095,7 @@ const TutorHello = ({ profile, tutor, upcoming, completed, onStartLesson }) => {
       <h1>{hi}, {first}</h1>
       <p className="tt-lead">
         {next ? <>Your next lesson is with {next.learner_name || next.profiles?.full_name}, {whenText(next)}.</>
-          : upcoming.length ? `${upcoming.length} ${upcoming.length === 1 ? 'booking is' : 'bookings are'} waiting for payment.` : 'No lessons booked yet. New bookings appear here.'}
+          : 'No lessons booked yet. New bookings appear here once they are paid for.'}
       </p>
       {next && <button type="button" className="tt-btn tt-dark" style={{ marginTop: 16 }} onClick={() => onStartLesson(next)}>Start lesson</button>}
       <p className="tt-sub" style={{ marginTop: 16 }}>
@@ -3424,7 +3423,7 @@ const TutorScheduleManager = ({ tutor, bookings }) => {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
 
-  const upcoming = bookings.filter(b => b.status === 'confirmed' || b.status === 'pending');
+  const upcoming = bookings.filter(b => b.status === 'confirmed' && isUpcoming(b));
   
   const days = [
     { value: 0, label: 'Sunday', short: 'Sun' },
@@ -3839,7 +3838,8 @@ const NativeMySpace = ({ profile, bookings, onNavigate, onStartLesson, onOpenMes
       .then(({ data }) => setChildren(data || []));
   }, [profile?.id]);
 
-  const upcoming = (bookings || []).filter(b => b.status === 'confirmed' || b.status === 'pending');
+  // Not ended yet (Kenya time); an unpaid booking only while its checkout is still open.
+  const upcoming = (bookings || []).filter(b => (b.status === 'confirmed' || (b.status === 'pending' && pendingIsFresh(b))) && isUpcoming(b));
   const next = [...upcoming].sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`))[0];
   const first = (profile?.full_name || '').trim().split(/\s+/)[0];
   // Some tutor names are stored ALL CAPS; shouting reads badly on a phone.
@@ -3849,9 +3849,9 @@ const NativeMySpace = ({ profile, bookings, onNavigate, onStartLesson, onOpenMes
   // A confirmed lesson can always be entered: a tutor may start early, and an
   // empty room is harmless — being locked out of a paid lesson is not.
   const joinState = (b) => {
-    if (b?.status !== 'confirmed') return { open: false, note: 'Waiting for the tutor to confirm this booking.' };
+    if (b?.status !== 'confirmed') return { open: false, note: 'Waiting for payment.' };
     if (!b?.lesson_date || !b?.start_time) return { open: true, label: 'Join lesson' };
-    const start = new Date(`${b.lesson_date}T${b.start_time}`);
+    const start = new Date(lessonStartMs(b)); // Kenya time (+03:00), wherever the phone is
     if (isNaN(start)) return { open: true, label: 'Join lesson' };
     const mins = (start - Date.now()) / 60000;
     if (mins > 45) return { open: true, label: 'Enter the room early', soon: false };
@@ -3986,7 +3986,7 @@ const NativeLessonBanner = ({ bookings, onStartLesson }) => {
   useEffect(() => { const t = setInterval(() => tick(n => n + 1), 30000); return () => clearInterval(t); }, []);
   const live = (bookings || []).find(b => {
     if (b.status !== 'confirmed' || !b.lesson_date || !b.start_time) return false;
-    const start = new Date(`${b.lesson_date}T${b.start_time}`);
+    const start = new Date(lessonStartMs(b)); // Kenya time (+03:00), wherever the phone is
     if (isNaN(start)) return false;
     const mins = (start - Date.now()) / 60000;
     return mins <= 15 && mins > -90;
@@ -4024,7 +4024,7 @@ const NativeHome = ({ profile, bookings, onNavigate, onStartLesson, setShowAuth,
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
-  const upcoming = (bookings || []).filter(b => b.status === 'confirmed' || b.status === 'pending')
+  const upcoming = (bookings || []).filter(b => (b.status === 'confirmed' || (b.status === 'pending' && pendingIsFresh(b))) && isUpcoming(b))
     .sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`));
   const next = upcoming[0];
   const prettyDate = (d) => {
@@ -4036,7 +4036,7 @@ const NativeHome = ({ profile, bookings, onNavigate, onStartLesson, setShowAuth,
   };
   const startsSoon = (b) => {
     if (!b?.lesson_date || !b?.start_time) return false;
-    const start = new Date(`${b.lesson_date}T${b.start_time}`);
+    const start = new Date(lessonStartMs(b)); // Kenya time (+03:00), wherever the phone is
     return !isNaN(start) && (start - Date.now()) / 60000 < 45;
   };
 
@@ -4098,7 +4098,7 @@ const NativeHome = ({ profile, bookings, onNavigate, onStartLesson, setShowAuth,
               </div>
               {next.status === 'confirmed'
                 ? <button onClick={() => onStartLesson(next)} className={`w-full mt-3 rounded-xl py-3 font-bold text-[15px] text-white transition-colors ${startsSoon(next) ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-900 hover:bg-slate-800'}`}>{startsSoon(next) ? 'Join now' : 'Enter the room early'}</button>
-                : <div className="mt-3 text-[13px] text-slate-400">Waiting for the tutor to confirm this booking.</div>}
+                : <div className="mt-3 text-[13px] text-slate-400">Waiting for payment.</div>}
             </div>
           ) : (
             <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
@@ -4329,9 +4329,9 @@ const NativeMyLessons = ({ bookings, onBack, onStartLesson, onNavigate }) => {
   };
   const joinOpen = (b) => b?.status === 'confirmed';
   const all = bookings || [];
-  const upcoming = all.filter(b => b.status === 'confirmed' || b.status === 'pending')
+  const upcoming = all.filter(b => (b.status === 'confirmed' || (b.status === 'pending' && pendingIsFresh(b))) && isUpcoming(b))
     .sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`));
-  const past = all.filter(b => b.status === 'completed')
+  const past = all.filter(b => b.status === 'completed' || (b.status === 'confirmed' && !isUpcoming(b)))
     .sort((a, b) => `${b.lesson_date}${b.start_time}`.localeCompare(`${a.lesson_date}${a.start_time}`));
 
   const Card = ({ b, isPast }) => (
@@ -4347,13 +4347,13 @@ const NativeMyLessons = ({ bookings, onBack, onStartLesson, onNavigate }) => {
         </div>
         {!isPast && (
           <span className={`shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${b.status === 'confirmed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
-            {b.status === 'confirmed' ? 'Confirmed' : 'Awaiting tutor'}
+            {b.status === 'confirmed' ? 'Confirmed' : 'Waiting for payment'}
           </span>
         )}
       </div>
       {!isPast && (joinOpen(b)
         ? <button onClick={() => onStartLesson(b)} className="w-full mt-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl py-3 font-bold text-[15px] transition-colors">Join lesson</button>
-        : <div className="mt-3 text-[13px] text-slate-400">Waiting for the tutor to confirm this booking.</div>)}
+        : <div className="mt-3 text-[13px] text-slate-400">Waiting for payment.</div>)}
     </div>
   );
 
@@ -4619,11 +4619,15 @@ const GroupClassesBrowse = ({ user, setShowAuth }) => {
         .from('group_classes')
         .select('*, group_class_enrollments(id)')
         .eq('status', 'open')
-        .gte('lesson_date', new Date().toISOString().split('T')[0])
+        // Weekly clubs stay listed after their first meeting; one-off classes until their date (Kenya).
+        .or(`lesson_date.gte.${kenyaNow().date},recurring.eq.true`)
         .order('lesson_date', { ascending: true }),
       tutorCards(), // the tutor's name and photo (20261203l)
     ]);
-    if (data) setClasses(data.map(gc => ({ ...gc, profiles: cards.byTutor[gc.tutor_id] || null })));
+    if (data) setClasses(data
+      .map(gc => ({ ...gc, _next: nextClassDate(gc), profiles: cards.byTutor[gc.tutor_id] || null }))
+      .filter(gc => gc._next)
+      .sort((a, b) => a._next.localeCompare(b._next)));
     setLoading(false);
   }, []);
 
@@ -4721,15 +4725,15 @@ const GroupClassesBrowse = ({ user, setShowAuth }) => {
                 <div>
                   <p className="font-medium text-slate-900 text-sm">{gc.profiles?.full_name}</p>
                   {gc.class_type === 'interest'
-                    ? <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">{categoryEmoji(gc.category)} {categoryLabel(gc.category)}</span>
+                    ? <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">{categoryLabel(gc.category)}</span>
                     : <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">{gc.subject}</span>}
                 </div>
               </div>
-              <h3 className="font-bold text-slate-900 mb-1">{gc.class_type === 'interest' && gc.recurring ? '🔁 ' : ''}{gc.title}</h3>
+              <h3 className="font-bold text-slate-900 mb-1">{gc.title}</h3>
               {gc.description && <p className="text-sm text-slate-500 line-clamp-2 mb-3">{gc.description}</p>}
               <div className="flex flex-wrap gap-3 text-sm text-slate-600 mb-3">
-                <span>{new Date(gc.lesson_date).toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-                <span>{gc.start_time} ({gc.duration_minutes} min)</span>
+                <span>{gc.recurring ? `Every week, next ${dayWord(gc._next)}` : dayWord(gc._next || gc.lesson_date)}</span>
+                <span>{fmtTime(gc.start_time)} {KENYA_LABEL} ({gc.duration_minutes} min)</span>
               </div>
               <div className="flex justify-between items-center pt-3 border-t border-slate-100 mb-3">
                 <div>
@@ -4944,8 +4948,21 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
   const pickChild = (c) => { setSelectedChildId(c.id); setLearnerName(c.name); setLearnerGrade(c.grade || ''); };
   const pickNewLearner = () => { setSelectedChildId(null); setLearnerName(''); setLearnerGrade(''); };
   
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
+  // The next seven days in Kenya: lesson times are Kenya time wherever the phone is (src/booking/lessonTime.js).
+  const days = useMemo(() => kenyaDays(7), []);
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // Lessons are an hour; a tutor may also offer 30 minutes (the same switch as the website).
+  const halfHourOk = HALF_HOUR_LESSONS && tutor.offers_30_min === true;
+  const [minutes, setMinutes] = useState(60);
+  const [bookErr, setBookErr] = useState('');
+  // Times already paid for, or being paid for now, with each lesson's length (taken_slots). Without the function
+  // nothing is hidden and the database rule still refuses a clash.
+  const [taken, setTaken] = useState([]);
+  const loadTaken = () => {
+    supabase.rpc('taken_slots', { p_tutor: String(tutor.id), p_from: isoDay(days[0]), p_to: isoDay(days[days.length - 1]) })
+      .then(({ data, error }) => { if (!error && Array.isArray(data)) setTaken(data); });
+  };
+  useEffect(loadTaken, [tutor.id]);
 
   // Fetch reviews for this tutor
   useEffect(() => {
@@ -4967,29 +4984,17 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
     fetchReviews();
   }, [tutor.id]);
   
-  const getSlots = (date) => {
-    if (!date || !tutor.availability) return [];
-    const dayAvail = tutor.availability.filter(a => a.day_of_week === date.getDay());
-    const now = new Date();
-    const isToday = date.toDateString() === now.toDateString();
-    return dayAvail.flatMap(a => {
-      const slots = [];
-      let h = parseInt(a.start_time.split(':')[0]);
-      const end = parseInt(a.end_time.split(':')[0]);
-      while (h < end) {
-        // Don't offer slots that have already passed today.
-        if (!isToday || h > now.getHours()) slots.push(`${h.toString().padStart(2, '0')}:00`);
-        h++;
-      }
-      return slots;
-    });
-  };
-  
+  const getSlots = (date) => bookableStarts({ availability: tutor.availability, day: date, minutes, taken });
+
   const slots = getSlots(selectedDate);
+  const price = lessonPrice(tutor.hourly_rate, minutes);
+  // A start that fitted 30 minutes may not fit an hour.
+  useEffect(() => { if (selectedTime && selectedDate && !getSlots(selectedDate).includes(selectedTime)) setSelectedTime(null); }, [minutes]);
 
   const handleBook = async () => {
     if (!user) { setShowAuth('register'); return; }
     setBooking(true);
+    setBookErr('');
     try {
       // Save a brand-new learner to the parent's roster so next time they just pick.
       let childId = selectedChildId;
@@ -5000,23 +5005,31 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
         if (newChild) { childId = newChild.id; setChildren(prev => [...prev, newChild]); setSelectedChildId(newChild.id); }
       }
       // Create booking first (as pending), carrying the learner context.
-      const bookingData = await onBook(tutor.id, selectedSubject || tutor.subject, selectedDate.toISOString().split('T')[0], selectedTime, {
+      // The day as a calendar date (toISOString went through UTC and could give the day before).
+      const iso = isoDay(selectedDate);
+      const bookingData = await onBook(tutor.id, selectedSubject || tutor.subject, iso, selectedTime, {
         learner_name: learnerName.trim(),
         learner_grade: learnerGrade || null,
         focus_note: focusNote.trim() || null,
         child_id: childId || null,
+        duration_minutes: minutes,
       });
       setPendingBooking({
         ...bookingData,
         id: bookingData?.id || Date.now().toString(),
         student_id: user.id,
         tutor_id: tutor.id,
-        lesson_date: selectedDate.toISOString().split('T')[0],
+        lesson_date: iso,
         lesson_time: selectedTime,
+        duration_minutes: minutes,
       });
       setShowPayment(true);
     } catch (err) {
-      alert('Error: ' + err.message);
+      const said = `${err?.message || ''} ${err?.hint || ''}`;
+      if (/slot_taken/.test(said)) { setBookErr('This time was just taken. Please pick another time.'); setSelectedTime(null); loadTaken(); }
+      else if (/start_in_past/.test(said)) { setBookErr('That time has already passed. Please pick a later time.'); setSelectedTime(null); }
+      else if (/no_half_hour/.test(said)) { setBookErr('This tutor teaches one-hour lessons only.'); setMinutes(60); setSelectedTime(null); }
+      else setBookErr('We could not book that lesson just now. Please check your connection and try again.');
     }
     setBooking(false);
   };
@@ -5192,6 +5205,20 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
                 </div>
               </div>
 
+              {halfHourOk && (
+                <>
+                  <p className="text-sm font-medium text-slate-700 mb-2">Length</p>
+                  <div className="grid grid-cols-2 gap-2 mb-4">
+                    {LENGTHS.map(L => (
+                      <button key={L.min} type="button" onClick={() => setMinutes(L.min)} aria-pressed={minutes === L.min}
+                        className={`py-2 rounded-xl text-sm transition-colors ${minutes === L.min ? 'bg-slate-900 text-white' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'}`}>
+                        {L.label} · KSh {lessonPrice(tutor.hourly_rate, L.min).toLocaleString()}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {/* Date picker */}
               <p className="text-sm font-medium text-slate-700 mb-2">Pick a day</p>
               <div className="flex gap-1 mb-4 overflow-x-auto pb-1 min-w-0 -mx-1 px-1">
@@ -5221,7 +5248,7 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
               {/* Time slots */}
               {selectedDate && slots.length > 0 && (
                 <>
-                  <p className="text-sm font-medium text-slate-700 mb-2">Pick a time</p>
+                  <p className="text-sm font-medium text-slate-700 mb-2">Pick a time <span className="text-slate-400 font-normal">({KENYA_LABEL})</span></p>
                   <div className="grid grid-cols-3 gap-2 mb-5">
                     {slots.map(t => (
                       <button 
@@ -5233,12 +5260,13 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
                             : 'bg-slate-50 hover:bg-slate-100 text-slate-700'
                         }`}
                       >
-                        {t}
+                        {fmtTime(t)}
                       </button>
                     ))}
                   </div>
                 </>
               )}
+              {selectedDate && slots.length === 0 && <p className="text-sm text-slate-500 mb-4">No open times left on this day. Pick another day.</p>}
 
               {/* Who is this lesson for? — appears once a time is chosen */}
               {selectedTime && (
@@ -5319,8 +5347,9 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
                 {booking ? 'Booking...'
                   : !selectedTime ? 'Select a time to book'
                   : (!learnerName.trim() || !learnerGrade) ? 'Add student name & grade'
-                  : `Book for KSh ${tutor.hourly_rate?.toLocaleString()}`}
+                  : `Book for KSh ${price.toLocaleString()}`}
               </button>
+              {bookErr && <div className="mt-3 p-3 bg-red-50 text-red-600 text-sm rounded-xl">{bookErr}</div>}
 
               {/* Message button */}
               <button 
@@ -5335,7 +5364,7 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
               </button>
 
               <p className="text-xs text-slate-400 text-center mt-4">
-                You won't be charged until the lesson is confirmed
+                Pay with M-Pesa or card. The lesson is booked once the payment is confirmed.
               </p>
             </div>
           </div>
@@ -6425,7 +6454,9 @@ function AppInner() {
     return Date.now() >= start.getTime() + minutes * 30000;
   };
   const handleEndLesson = async (opts = {}) => {
-    if (activeLesson?.id && !opts.failed && activeLesson.status === 'confirmed' && lessonHasHappened(activeLesson)) {
+    // ...and only when the other person was seen in the room: a tutor who never came does not complete a lesson.
+    // The database keeps the same half-way rule (protect_booking_status, 20261203r).
+    if (activeLesson?.id && !opts.failed && opts.everJoined === true && activeLesson.status === 'confirmed' && lessonHasHappened(activeLesson)) {
       try {
         await supabase.from('bookings').update({ status: 'completed' }).eq('id', activeLesson.id);
         refetchBookings();
