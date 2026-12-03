@@ -718,7 +718,7 @@ function checkAnswerMatch(userAnswer, problem) {
       const aVal = mathValue(a) ?? (keyUnits[i] ? mathValue(a, true) : null);
       if (aVal == null) return false;
       if (!typedDecimal) return Math.abs(userVal - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal));
-      if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
+      if (exact != null && !FRACTION_KEY.test(String(a)) && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
       return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }
@@ -740,9 +740,16 @@ var publicItem = (it) => it && {
   ...it.steps_shown ? { steps_shown: it.steps_shown } : {},
   ...it.kind === "choice" ? { options: it.options.map((o) => ({ key: o.key, text: o.text })) } : {}
 };
+var FRACTION = /\d\s*\/\s*\d/;
+var sameNumber = (raw, value) => {
+  if (FRACTION.test(String(raw)) !== FRACTION.test(String(value))) return false;
+  const a = mathValue(raw), b = mathValue(value);
+  return a != null && b != null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+};
 var wrongFor = (it, raw) => {
-  const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  return (it.wrong || []).find((x) => (x.mis || x.slip) && (norm(x.value) === norm(raw) || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
+  const text = it.marker === "text";
+  const check = text ? checkTextAnswer : checkAnswerMatch;
+  return (it.wrong || []).find((x) => (x.mis || x.slip) && (norm(x.value) === norm(raw) || !text && sameNumber(raw, x.value) || check(raw, { ...it, answer: x.value, accepts: [x.value] })));
 };
 var whyOf = (it, mark) => {
   if (!it || mark?.correct) return "";
@@ -4668,14 +4675,24 @@ var pickCols = (s) => Object.fromEntries(SITTING_COLS.filter((k) => s[k] !== voi
 var PAGE = 1e3;
 async function allPages(makeQuery, page = PAGE) {
   const out = [];
-  for (let from = 0; ; from += page) {
+  const seen = /* @__PURE__ */ new Set();
+  for (let from = 0; ; ) {
     const { data, error } = await makeQuery().range(from, from + page - 1);
     if (error) throw new Error("Not read");
-    out.push(...data || []);
-    if (!data || data.length < page) return out;
+    if (!data || !data.length) return out;
+    for (const r of data) {
+      if (r && r.id != null) {
+        if (seen.has(r.id)) continue;
+        seen.add(r.id);
+      }
+      out.push(r);
+    }
+    from += data.length;
   }
 }
 var CORRECTABLE = ["marks", "max_marks", "correct", "outcome_code", "substrand_code", "skill_id", "difficulty", "client_ts"];
+var correctionOf = (r) => Object.fromEntries(CORRECTABLE.filter((k) => r[k] !== void 0 && !(k === "client_ts" && r[k] == null)).map((k) => [k, r[k]]));
+var notNewer = (q, incomingTs) => incomingTs ? q.or(`client_ts.is.null,client_ts.lte.${new Date(incomingTs).toISOString()}`) : q;
 function supabaseStore(admin) {
   return {
     async getHomework(doorId, ref) {
@@ -4726,7 +4743,7 @@ function supabaseStore(admin) {
       const out = [];
       for (let i = 0; i < itemRefs.length; i += 100) {
         const part = itemRefs.slice(i, i + 100);
-        out.push(...await allPages(() => admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", part).order("id")));
+        out.push(...await allPages(() => admin.from("response_events").select("id, item_ref, learner_ref, marks, max_marks, outcome_code, substrand_code, client_ts").eq("source", "school_exam").eq("door_id", doorId).in("item_ref", part).order("id")));
       }
       return out;
     },
@@ -4767,9 +4784,11 @@ function supabaseStore(admin) {
     },
     // New exam rows. A parallel call may have written one of them first (the unique index on source, item_ref and
     // learner): the batch is then written row by row, and a row already there is CORRECTED to this mark, never
-    // dropped while being counted as saved (3 Dec 2026). Returns { inserted, updated }.
+    // dropped while being counted as saved (3 Dec 2026). A row marked later than this one is left alone and counted
+    // as the same (3 Dec 2026, second pass): an older mark arriving late must not overwrite a newer one.
+    // Returns { inserted, updated, same }.
     async insertEvidence(rows) {
-      let inserted = 0, updated = 0;
+      let inserted = 0, updated = 0, same2 = 0;
       for (let i = 0; i < rows.length; i += 200) {
         const batch = rows.slice(i, i + 200);
         const { error } = await admin.from("response_events").insert(batch);
@@ -4785,17 +4804,19 @@ function supabaseStore(admin) {
             continue;
           }
           if (e.code !== "23505") throw new Error("Not saved");
-          const patch = Object.fromEntries(CORRECTABLE.filter((k) => r[k] !== void 0).map((k) => [k, r[k]]));
-          const { data, error: ue } = await admin.from("response_events").update(patch).eq("source", r.source).eq("item_ref", r.item_ref).eq("door_id", r.door_id).eq("learner_ref", r.learner_ref).is("student_id", null).select("id");
-          if (ue || !(data || []).length) throw new Error("Not saved");
-          updated++;
+          const { data, error: ue } = await notNewer(admin.from("response_events").update(correctionOf(r)).eq("source", r.source).eq("item_ref", r.item_ref).eq("door_id", r.door_id).eq("learner_ref", r.learner_ref).is("student_id", null), r.client_ts).select("id");
+          if (ue) throw new Error("Not saved");
+          if ((data || []).length) updated++;
+          else same2++;
         }
       }
-      return { inserted, updated };
+      return { inserted, updated, same: same2 };
     },
+    // A corrected mark in place, only over a row marked no later than it. Returns false when the row is newer.
     async updateEvidence(id, patch) {
-      const { error } = await admin.from("response_events").update(patch).eq("id", id).eq("source", "school_exam");
+      const { data, error } = await notNewer(admin.from("response_events").update(correctionOf(patch)).eq("id", id).eq("source", "school_exam"), patch.client_ts).select("id");
       if (error) throw new Error("Not saved");
+      return (data || []).length > 0;
     },
     // The learner home (learnerHome.js, migration 20261111_learner_home.sql).
     async homeDoor(code) {

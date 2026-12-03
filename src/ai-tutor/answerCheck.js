@@ -553,8 +553,9 @@ export function checkAnswerMatch(userAnswer, problem) {
       if (aVal == null) return false;
       if (!typedDecimal) return Math.abs(userVal - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal));
       // An exact key (4/5 = 0.8) must be matched exactly: 0.75 is wrong.
-      // A rounded key (π, √) keeps the half-a-unit margin.
-      if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
+      // A rounded key (π, √) keeps the half-a-unit margin. A fraction key (2/3) has no exact decimal, so
+      // numbersMatch decides how a typed decimal must be rounded (3 Dec 2026, second pass).
+      if (exact != null && !FRACTION_KEY.test(String(a)) && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
       return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }

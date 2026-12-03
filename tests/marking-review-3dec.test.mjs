@@ -80,7 +80,7 @@ test('4. evidence reads page past 1000 rows, and a duplicate exam row is correct
   const store = memoryStore();
   store.evidence.push({ id: 'ev-1', source: 'school_exam', door_id: 'd1', learner_ref: 'ABCDEFGH', item_ref: 'exam:q1', marks: 1, max_marks: 4 });
   const res = await store.insertEvidence([{ source: 'school_exam', door_id: 'd1', learner_ref: 'ABCDEFGH', item_ref: 'exam:q1', marks: 3, max_marks: 4, correct: false }]);
-  assert.deepEqual(res, { inserted: 0, updated: 1 });
+  assert.deepEqual(res, { inserted: 0, updated: 1, same: 0 });
   assert.equal(store.evidence.length, 1);
   assert.equal(store.evidence[0].marks, 3);
   // The door reports it as updated (a store whose read missed the row, as a parallel call's would).

@@ -96,7 +96,8 @@ export const childProfileKey = (parentId, childId) => `${parentId}_c${childId}`;
  *   links      rows of school_learner_links for this door
  *   progress   { [profile_key]: progress JSON } for the linked children
  * Returns { [practice_ref]: { [learner_ref]: { linked, mastered: [ids], mastered_at: {id: iso}, practised: [ids], ambiguous? } } }
- * ambiguous: true when the reference is linked to two different children; nothing is reported for it then.
+ * ambiguous: true when the reference is linked to two different children; nothing is reported for it then, and it
+ * reads linked: false, so Tuta does not show it as a linked child with no practice (3 Dec 2026, second pass).
  */
 export const practiceStatus = (practices, links, progress) => {
   // One learner reference linked to two different HOREB children (3 Dec 2026): which child's progress belongs to the
@@ -111,7 +112,7 @@ export const practiceStatus = (practices, links, progress) => {
   for (const p of practices || []) {
     const rows = {};
     for (const ref of p.learner_refs || []) {
-      if (ambiguous.has(ref)) { rows[ref] = { linked: true, ambiguous: true, mastered: [], mastered_at: {}, practised: [] }; continue; }
+      if (ambiguous.has(ref)) { rows[ref] = { linked: false, ambiguous: true, mastered: [], mastered_at: {}, practised: [] }; continue; }
       const link = byRef[ref];
       if (!link) { rows[ref] = { linked: false, mastered: [], mastered_at: {}, practised: [] }; continue; }
       const skills = progress?.[childProfileKey(link.parent_id, link.child_id)]?.skills || {};

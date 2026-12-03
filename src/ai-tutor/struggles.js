@@ -22,6 +22,7 @@
 import { assignedLearners } from './assignments.js';
 import { fiveMinuteMove } from './teacherMoves.js';
 import { TAXONOMY } from './misconceptions.js';
+import { timeOf } from '../learner/mastery.js';
 
 // Stuck = tried properly, mostly wrong, still not mastered. Four tries is
 // enough to rule out a bad first go; under half right rules out a child who
@@ -91,7 +92,8 @@ export const patternInfo = (id) => (PATTERNS[id] ? { id, ...PATTERNS[id] } : nul
 
 // ---- one learner, one skill -------------------------------------------------
 
-const when = (r) => Date.parse(r.client_ts || r.created_at || '') || 0;
+// The same time mastery.js judges by: the phone's time only when it is believable (3 Dec 2026, second pass).
+const when = (r) => timeOf(r) ?? 0;
 
 /**
  * Everything one learner did on one skill. `rows` are that learner's events
