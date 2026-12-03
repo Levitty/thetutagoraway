@@ -10,23 +10,13 @@ import { INTEREST_CATEGORIES, CATEGORY_BY_KEY, categoryLabel, categoryEmoji } fr
 import { PaymentModal } from './PaymentModal';
 import { initiatePaystackPayment } from './paystack';
 import { Messaging, startConversation } from './Messaging';
-import { tutorCards, profileCards } from './profileCards.js';
+import { tutorCards, profileCards, tutorDirectory, attachTutors } from './profileCards.js';
 import { getLevel } from './ai-tutor/adaptiveEngine.js';
 import { todaysXP, dailyGoalPercent, dailyGoalMet, DAILY_GOAL_XP } from './ai-tutor/gamification.js';
 import { sendEmail } from './email.js';
-import { initPush, requestPush, clearPush } from './push.js';
-import { flushAndForget } from './ai-tutor/telemetry.js';
+import { initPush, requestPush } from './push.js';
+import { leaveDevice } from './deviceData.js';
 
-const DEVICE_KEEP = new Set(['tutagora_privacy_accepted', 'horeb-tutor-voice', 'tg_pin_tries']);
-function clearDeviceData() {
-  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
-    try {
-      const keys = [];
-      for (let i = 0; i < store.length; i++) keys.push(store.key(i));
-      for (const k of keys) if (k && /^(tg[_-]|tutagora[_-]|horeb-)/.test(k) && !DEVICE_KEEP.has(k)) store.removeItem(k);
-    } catch { /* storage off */ }
-  }
-}
 import { PLANS, availablePlans, paywallActive, isPro, isFreeWeek, passDaysLeft, isNetworkError } from './subscription.js';
 import { rememberPendingPass, forgetPendingPass, readPendingPass, recoverPendingPass as recoverPending, confirmPendingPass as confirmPending } from './pendingPass.js';
 import { HorebBot } from './ai-tutor/HorebBot.jsx';
@@ -515,9 +505,9 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         email: null,
       }).eq('id', user.id);
 
-      // Sign out
-      await supabase.auth.signOut();
-      onLogout();
+      // Sign out: handleLogout sends queued answers, removes the push subscription and clears the device while
+      // the session is still there, then signs out (it used to run after the sign-out, when none of it could).
+      await onLogout();
       alert('Your account has been deleted. Some anonymized records may be retained for legal compliance.');
     } catch (err) {
       setMessage('Error deleting account. Please contact hello@tutagora.com for assistance.');
@@ -873,7 +863,7 @@ const useAuth = () => {
 
   useEffect(() => {
     // A sign-in link from WhatsApp (/dashboard#wa=...) is swapped for a session first.
-    const waLink = typeof window === 'undefined' ? Promise.resolve(null) : redeemWhatsAppLink(supabase, window.location, window.history);
+    const waLink = typeof window === 'undefined' ? Promise.resolve(null) : redeemWhatsAppLink(supabase, window.location, window.history, { leaving: leaveDevice });
     // Get initial session
     waLink.then((wa) => {
       if (wa && !wa.ok) setWaSignInError(wa.message);
@@ -1031,7 +1021,9 @@ const useAuth = () => {
     return data;
   };
 
+  // A real sign-out: the device is cleared first (deviceData.js), whoever calls this.
   const signOut = async () => {
+    await leaveDevice(user?.id);
     await supabase.auth.signOut();
     setUser(null);
     setProfile(null);
@@ -1051,20 +1043,19 @@ const useTutors = () => {
   }, []);
 
   const fetchTutors = async () => {
-    // The public tutor directory, signed in or out. The name and photo come
-    // from tutor_cards (20261203l): id, name and photo of approved tutors and
-    // nothing else, never their profile rows.
-    const [{ data, error }, cards] = await Promise.all([
-      supabase
-        .from('tutors')
-        .select(`*, availability(*)`)
-        .eq('verification_status', 'approved')
-        .order('rating', { ascending: false }),
-      tutorCards(),
-    ]);
-
-    if (error) console.error('Error fetching tutors:', error);
-    if (data) setTutors(data.map(t => ({ ...t, profiles: cards.byTutor[t.id] || cards.byUser[t.user_id] || null })));
+    // The public tutor directory, signed in or out. Tutor rows come from
+    // tutor_directory (20261203m): safe columns of approved tutors, never
+    // phone, documents or verification notes. The name and photo come from
+    // tutor_cards (20261203l), never their profile rows.
+    const [data, cards] = await Promise.all([tutorDirectory(), tutorCards()]);
+    const ids = data.map(t => t.id);
+    const { data: slots, error } = ids.length
+      ? await supabase.from('availability').select('*').in('tutor_id', ids)
+      : { data: [] };
+    if (error) console.error('Error fetching tutor hours:', error);
+    const hours = {};
+    for (const a of slots || []) (hours[a.tutor_id] ||= []).push(a);
+    setTutors(data.map(t => ({ ...t, availability: hours[t.id] || [], profiles: cards.byTutor[t.id] || cards.byUser[t.user_id] || null })));
     setLoading(false);
   };
 
@@ -1093,7 +1084,7 @@ const useBookings = (userId, role, tutorId = null) => {
   const fetchBookings = async () => {
     let query = supabase
       .from('bookings')
-      .select(`*, tutors(*, profiles(full_name, avatar_url, email)), profiles!bookings_student_id_fkey(full_name, avatar_url, email)`)
+      .select(`*, profiles!bookings_student_id_fkey(full_name, avatar_url, email)`)
       .order('lesson_date', { ascending: true });
     
     if (role === 'tutor' && tutorId) {
@@ -1115,7 +1106,8 @@ const useBookings = (userId, role, tutorId = null) => {
 
     const { data, error } = await query;
     if (error) console.error('Error fetching bookings:', error);
-    if (data) setBookings(data);
+    // The tutor of each lesson through tutor_directory (20261203m), not the tutors table.
+    if (data) setBookings(await attachTutors(data));
     setLoading(false);
   };
 
@@ -1137,20 +1129,21 @@ const useBookings = (userId, role, tutorId = null) => {
     // so hour-long bookings keep working before the column is added.
     const minutes = Number(context.duration_minutes) || 60;
     if (minutes !== 60) row.duration_minutes = minutes;
-    // Insert, then read with the people embedded in a second request: within the insert itself the profile rule cannot
-    // see the new booking yet, so the tutor's name came back empty on a family's first booking (3 Dec 2026).
+    // Insert, then read in a second request: within the insert itself the row rules cannot see the new booking yet
+    // (3 Dec 2026). The tutor comes from the safe directory (attachTutors), never the tutors table.
     const ins = await supabase.from('bookings').insert(row).select('id').single();
     if (ins.error) throw ins.error;
     const { data, error } = await supabase.from('bookings')
-      .select(`*, tutors(*, profiles(full_name, email)), profiles!bookings_student_id_fkey(full_name, email)`).eq('id', ins.data.id).single();
+      .select(`*, profiles!bookings_student_id_fkey(full_name, email)`).eq('id', ins.data.id).single();
 
     if (error) throw error;
+    const [withTutor] = await attachTutors([data]);
 
     // The tutor is told only after payment is confirmed (see onPaid), so an
     // abandoned checkout never produces a "New booking" message.
 
     fetchBookings();
-    return data;
+    return withTutor;
   };
 
   return { bookings, loading, createBooking, refetch: fetchBookings };
@@ -6307,14 +6300,10 @@ function AppInner() {
       reason={typeof showAuth === 'object' ? showAuth.reason : null}
       childName={typeof showAuth === 'object' ? showAuth.childName : ''} />
   );
-  // Signing out leaves nothing of the family on the phone (3 Dec 2026, a read of what HOREB keeps on a device): queued
-  // answers are sent first, then every tg_/tutagora_/horeb- key goes, except the privacy consent, the voice choice and
-  // the PIN try counter (so signing out cannot reset a PIN lock-out).
+  // Signing out leaves nothing of the family on the phone: auth.signOut sends queued answers and removes the push
+  // subscription while the session is still there, then the keys go and the session ends (deviceData.js).
   const handleLogout = async () => {
-    try { await flushAndForget(); } catch { /* ignore */ }
-    try { await clearPush(auth.user?.id); } catch { /* ignore */ }
     await auth.signOut();
-    clearDeviceData();
     setPage(IS_NATIVE ? 'native-welcome' : 'home');
   };
   const handleStartLesson = (booking) => {

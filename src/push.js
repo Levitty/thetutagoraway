@@ -13,7 +13,7 @@
 // a learner must never be blocked from using the app because push is unhappy.
 // ============================================================================
 
-import { supabase } from './supabase';
+import { supabase } from './supabase.js';
 
 const isNative = () =>
   typeof window !== 'undefined' && !!window.Capacitor?.isNativePlatform?.();

@@ -400,7 +400,7 @@ export const PinGate = ({ userId, learnerName, onUnlock, onCancel, onSignOut }) 
       if (await checkPin(userId, pin)) { onUnlock(); return; }
       const wait = pinLockedFor();
       setLockMs(wait);
-      setErr(wait > 0 ? 'Too many tries. Wait a minute.' : "That's not the PIN.");
+      setErr(wait > 0 ? 'Too many tries. Wait a few minutes.' : "That's not the PIN.");
     } catch {
       setErr("Couldn't check the PIN. Check the internet connection.");
     }
@@ -417,7 +417,7 @@ export const PinGate = ({ userId, learnerName, onUnlock, onCancel, onSignOut }) 
         <div className="max-w-sm mx-auto px-4 pt-8 pb-16 space-y-5">
           <p className="text-center text-slate-500">{learnerName ? `Enter the parent PIN to leave ${firstName(learnerName)}'s space.` : 'Enter the parent PIN to open the parent side.'}</p>
           {lockMs > 0
-            ? <div className="text-center font-semibold text-amber-600">Too many tries. Try again in {Math.ceil(lockMs / 1000)} seconds.</div>
+            ? <div className="text-center font-semibold text-amber-600">Too many tries. Try again in {lockMs > 90000 ? `${Math.ceil(lockMs / 60000)} minutes` : `${Math.ceil(lockMs / 1000)} seconds`}.</div>
             : <PinPad onComplete={submit} error={err} busy={busy} />}
           {!forgot ? (
             <button onClick={() => setForgot(true)} className="block mx-auto text-[13px] font-semibold text-slate-500 underline underline-offset-4">Forgot the PIN?</button>
