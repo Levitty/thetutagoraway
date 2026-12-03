@@ -195,6 +195,8 @@ export const saveProgress = async (key, progress, owner = key, learnerId = null)
 };
 
 // Force immediate save (on unmount, lesson complete, etc.)
+// Returns null when the cloud copy was saved, or the error (callers that care, such as
+// the guest-check claim, show it; the others carry on with the local copy).
 export const forceSave = async (key, progress, owner = key, learnerId = null) => {
   const userId = key;
   saveLocal(userId, progress);
@@ -203,7 +205,7 @@ export const forceSave = async (key, progress, owner = key, learnerId = null) =>
   if (saveTimeout) clearTimeout(saveTimeout);
 
   try {
-    await supabase
+    const { error } = await supabase
       .from('ai_tutor_progress')
       .upsert({
         user_id: owner,
@@ -229,8 +231,11 @@ export const forceSave = async (key, progress, owner = key, learnerId = null) =>
         last_practice_date: progress.lastPracticeDate,
         updated_at: new Date().toISOString(),
       }, { onConflict: 'profile_key' });
+    if (error) { console.warn('Force save failed:', error); return error; }
+    return null;
   } catch (e) {
     console.warn('Force save failed:', e);
+    return e;
   }
 };
 

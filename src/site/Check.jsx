@@ -2,10 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { loadLocalProgress } from '../ai-tutor/progressStore.js';
 import { findMissingStep, skillLabel } from './missingStep.js';
 import { SiteIcon, Logo } from './ui.jsx';
+import { CHILD_CONSENT_TEXT } from '../family/consent.js';
 
 // The free check runs HOREB as a guest: progress lives on this device only,
 // under the base local key, until the parent saves it to an account.
-const CHECK_KEY = 'tg_check';           // { name, grade, startedAt }
+const CHECK_KEY = 'tg_check';           // { name, grade, startedAt, consent }
 export const SAVE_FLAG = 'tg_check_save'; // set when the parent taps "Save the plan"
 export const FOCUS_KEY = 'tg_focus';      // { skill, learner } carried into tutor search
 
@@ -13,6 +14,10 @@ const read = (k, store = localStorage) => { try { return JSON.parse(store.getIte
 const write = (k, v, store = localStorage) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 
 export const getCheck = () => read(CHECK_KEY);
+// The parent's consent tick from "Save the plan", kept with the guest check so it
+// survives the sign-up round trip. Without it the check is saved as the
+// parent's own progress, never as a new child (src/site/claim.js).
+export const setCheckConsent = (consent) => { const c = read(CHECK_KEY); if (c) write(CHECK_KEY, { ...c, consent: !!consent }); };
 export const getGuestProgress = () => loadLocalProgress(undefined);
 export const clearGuestCheck = () => {
   try { localStorage.removeItem('tutagora_ai_v2'); localStorage.removeItem(CHECK_KEY); localStorage.removeItem(SAVE_FLAG); } catch { /* ignore */ }
@@ -107,6 +112,7 @@ export function CheckResult({ onSave, onRetake, onFindTutor, onLeave, user, save
   const progress = useMemo(() => (saved ? saved.progress : getGuestProgress()), [saved]);
   const r = useMemo(() => findMissingStep(progress), [progress]);
   const [showAnyway, setShowAnyway] = useState(false);
+  const [consent, setConsent] = useState(!!check?.consent);
 
   if (!progress?.diagnosed || !r.missing) {
     return (
@@ -238,8 +244,15 @@ export function CheckResult({ onSave, onRetake, onFindTutor, onLeave, user, save
         </div></div>
       ) : (
         <div className="stickybar"><div className="in">
-          <div><b>{user ? `Save ${check?.name ? `${check.name}'s` : 'the'} plan to your account.` : `Save ${check?.name ? `${check.name}'s` : 'the'} plan.`}</b> <span className="muted">Free. Google or email.</span></div>
-          <button type="button" className="btn" onClick={onSave}>Save the plan <SiteIcon name="arrow" /></button>
+          <div><b>{user ? `Save ${check?.name ? `${check.name}'s` : 'the'} plan to your account.` : `Save ${check?.name ? `${check.name}'s` : 'the'} plan.`}</b> <span className="muted">Free. Google or email.</span>
+            {check?.name && (
+              <label className="fine" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 8 }}>
+                <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
+                <span>{CHILD_CONSENT_TEXT} Without this tick the plan is saved to your own account, not as {check.name}'s.</span>
+              </label>
+            )}
+          </div>
+          <button type="button" className="btn" onClick={() => onSave(!!check?.name && consent)}>Save the plan <SiteIcon name="arrow" /></button>
         </div></div>
       )}
     </div>

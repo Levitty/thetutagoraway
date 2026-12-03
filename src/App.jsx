@@ -6383,7 +6383,7 @@ function AppInner() {
     if (!auth.user || !wantsSave()) return;
     claimGuestCheck(auth.user.id)
       .then(r => { if (r) { setShowAuth(null); setDashKey(k => k + 1); handleNavigate('dashboard'); } })
-      .catch(err => console.error('Could not save the check to the account:', err));
+      .catch(err => { console.error('Could not save the check to the account:', err); alert(`${err?.message || 'We could not save the plan just now.'} Please check your connection and tap Save the plan again.`); });
   }, [auth.user?.id]);
 
   // Signed in from a tutor's "Book" button: go back to that tutor, even after
@@ -6703,10 +6703,10 @@ function AppInner() {
         onLeave={() => handleNavigate('home')}
         onRetake={() => startCheck(getCheck()?.grade)}
         onFindTutor={(skill, learner) => { setFocus({ skill, learner }); handleNavigate('tutors'); }}
-        onSave={() => {
-          markWantsSave();
+        onSave={(consent) => {
+          markWantsSave(consent);
           if (auth.user) {
-            claimGuestCheck(auth.user.id).then(() => { setDashKey(k => k + 1); handleNavigate('dashboard'); }).catch(() => alert('We could not save the plan just now. Please check your connection and try again.'));
+            claimGuestCheck(auth.user.id).then(() => { setDashKey(k => k + 1); handleNavigate('dashboard'); }).catch((err) => alert(`${err?.message || 'We could not save the plan just now.'} Please check your connection and try again.`));
           } else {
             setShowAuth({ mode: 'register', role: 'parent', reason: 'plan', childName: getCheck()?.name || '' });
           }
