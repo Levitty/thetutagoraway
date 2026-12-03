@@ -54,6 +54,8 @@ async function removeFolder(admin: any, bucket: string, prefix: string, depth = 
     const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: 1000, offset });
     if (error) return 1;
     for (const f of (data || []) as { id?: string | null; name: string }[]) {
+      // A listed name that could climb out of this folder (".", "..", a slash, a backslash) is never followed.
+      if (!f.name || f.name === "." || f.name === ".." || /[\/\\]/.test(f.name)) continue;
       (f.id ? files : folders).push(`${prefix}/${f.name}`);   // folders have no id
     }
     if ((data || []).length < 1000) break;
