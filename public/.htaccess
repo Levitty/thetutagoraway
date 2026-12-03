@@ -7,6 +7,19 @@
   RewriteRule . /index.html [L]
 </IfModule>
 
+# Security headers (3 Dec 2026: the live site sent none of these). "always" puts them on every reply, errors
+# and redirects too. Camera and microphone are for lessons and the voice tutor, screen sharing for lessons.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), geolocation=(), payment=(), usb=()"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
 # Caching strategy so new deploys appear immediately.
 <IfModule mod_headers.c>
   # The SPA entry HTML must never be cached — it points at the hashed bundles.
