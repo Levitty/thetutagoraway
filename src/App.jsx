@@ -30,7 +30,7 @@ import { redeemWhatsAppLink } from './auth/waSignInClient.js';
 import './site/site.css';
 import SiteHome from './site/Home.jsx';
 import { TutorList, TutorProfile, LENGTHS, lessonPrice } from './site/Tutors.jsx';
-import { KENYA_LABEL, fmtTime, isoDay, kenyaDays, kenyaNow, bookableStarts, lessonStartMs, isUpcoming, isPastLesson, pendingIsFresh, lessonEarning, nextClassDate, dayWord } from './booking/lessonTime.js';
+import { KENYA_LABEL, fmtTime, toMinutes, isoDay, kenyaDays, kenyaNow, bookableStarts, lessonStartMs, isUpcoming, isPastLesson, pendingIsFresh, lessonEarning, nextClassDate, dayWord } from './booking/lessonTime.js';
 import SiteTeach from './site/Teach.jsx';
 import SiteWhy from './site/Why.jsx';
 import { HALF_HOUR_LESSONS } from './site/features.js';
@@ -429,14 +429,18 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
       };
       const eq = (col) => (q) => q.eq(col, user.id);
       const either = (a, b) => (q) => q.or(`${a}.eq.${user.id},${b}.eq.${user.id}`);
+      // A tutor's lessons, payments and reviews carry the tutor row's id, not the account's.
+      const tutorRes = await supabase.from('tutors').select('*').eq('user_id', user.id);
+      const tutorIds = (tutorRes.data || []).map(t => t.id);
+      const asLearnerOrTutor = (q) => q.or(`student_id.eq.${user.id}${tutorIds.length ? `,tutor_id.in.(${tutorIds.join(',')})` : ''}`);
       const [profileRes, reviewsRes, progressRes] = await Promise.all([
         supabase.from('profiles').select('*').eq('id', user.id),
-        supabase.from('reviews').select('*').or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
+        asLearnerOrTutor(supabase.from('reviews').select('*')),
         supabase.from('ai_tutor_progress').select('*').eq('user_id', user.id),
       ]);
       const [bookings, payments, messages, children, responseEvents, compositions, familyMessages, learnerGoals, weeklyReports, lessonReports, reportSettings, lessonReportSettings] = await Promise.all([
-        all('bookings', either('student_id', 'tutor_id')),
-        all('payments', either('student_id', 'tutor_id')),
+        all('bookings', asLearnerOrTutor),
+        all('payments', asLearnerOrTutor),
         all('messages', either('sender_id', 'receiver_id')),
         all('children', eq('parent_id')),
         all('response_events', eq('student_id')),
@@ -449,11 +453,7 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         all('lesson_report_settings', eq('parent_id'), 'parent_id'),
       ]);
 
-      let tutorData = null;
-      if (profile?.role === 'tutor') {
-        const tutorRes = await supabase.from('tutors').select('*').eq('user_id', user.id);
-        tutorData = tutorRes.data;
-      }
+      const tutorData = tutorIds.length ? tutorRes.data : null;
 
       const exportData = {
         exported_at: new Date().toISOString(),
@@ -1117,6 +1117,11 @@ const useBookings = (userId, role, tutorId = null) => {
 
     const { data, error } = await query;
     if (error) console.error('Error fetching bookings:', error);
+    // A tutor reads the family as a card, name and photo only (20261203v): the embedded profile is empty for them.
+    if (data && role === 'tutor') {
+      const cards = await profileCards(data.map(b => b.student_id));
+      for (const b of data) if (!b.profiles && cards[b.student_id]) b.profiles = cards[b.student_id];
+    }
     // The tutor of each lesson through tutor_directory (20261203m), not the tutors table.
     if (data) setBookings(await attachTutors(data));
     setLoading(false);
@@ -1220,7 +1225,8 @@ const sendLessonStartNotification = async (booking) => {
       });
     }
 
-    // 2. Send email notification to student
+    // 2. Send email notification to student. The tutor's browser no longer has the family's email (20261203v reads
+    // the family as a name card), so from the tutor's side this is skipped; the push and the message above remain.
     if (studentEmail) {
       await sendEmail('lesson-reminder', studentEmail, {
         participantName: studentName,
@@ -2232,7 +2238,7 @@ const TutorOnboarding = ({ profile, onComplete }) => {
       const credUrl = await uploadFile(credentialFile, 'credential');
 
       const { data: existingTutor } = await supabase
-        .from('tutors').select('id').eq('user_id', profile.id).single();
+        .from('tutors').select('id, id_document_url, credential_url').eq('user_id', profile.id).single();
 
       const tutorPayload = {
         subject: form.subjects[0] || '',
@@ -2258,6 +2264,14 @@ const TutorOnboarding = ({ profile, onComplete }) => {
           .eq('user_id', profile.id).select().single();
         if (e) throw e;
         tutorData = data;
+        // Applying again: the old ID and certificate files go, so only the documents on the row are kept.
+        // Only paths in the tutor's own folder (older rows may hold a full link).
+        const old = [existingTutor.id_document_url, existingTutor.credential_url]
+          .filter(p => p && p !== idUrl && p !== credUrl && String(p).startsWith(`${profile.id}/`));
+        if (old.length) {
+          const { error: rmErr } = await supabase.storage.from('tutor-documents').remove(old);
+          if (rmErr) console.warn('Old documents not removed:', rmErr.message);
+        }
       } else {
         const { data, error: e } = await supabase.from('tutors')
           .insert({ user_id: profile.id, ...tutorPayload }).select().single();
@@ -2620,6 +2634,20 @@ const saveTutorHours = async (tutorId, availability) => {
   if (bad) {
     const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][bad.day_of_week];
     throw new Error(`${day}: the end time must be after the start time.`);
+  }
+  // Paid lessons still ahead that the new hours leave out: the tutor is asked first. They stay booked either way.
+  const { data: ahead } = await supabase.from('bookings').select('lesson_date, start_time, duration_minutes')
+    .eq('tutor_id', tutorId).eq('status', 'confirmed').gte('lesson_date', kenyaNow().date);
+  const outside = (ahead || []).filter(b => isUpcoming(b) && !rows.some(r => {
+    const weekday = new Date(`${String(b.lesson_date).slice(0, 10)}T00:00:00Z`).getUTCDay();
+    const start = toMinutes(b.start_time);
+    return Number(r.day_of_week) === weekday && toMinutes(r.start_time) <= start
+      && start + (Number(b.duration_minutes) || 60) <= toMinutes(r.end_time);
+  }));
+  if (outside.length && typeof window !== 'undefined'
+      && !window.confirm(`${outside.length === 1 ? 'One paid lesson is' : `${outside.length} paid lessons are`} outside these hours. `
+        + `${outside.length === 1 ? 'It stays' : 'They stay'} booked and you are still expected to teach. Save the new hours anyway?`)) {
+    throw new Error('Your hours were not changed.');
   }
   const { data: before } = await supabase.from('availability').select('tutor_id, day_of_week, start_time, end_time').eq('tutor_id', tutorId);
   const { error: delErr } = await supabase.from('availability').delete().eq('tutor_id', tutorId);
@@ -3093,8 +3121,8 @@ const TutorHello = ({ profile, tutor, upcoming, completed, onStartLesson }) => {
   const hour = new Date().getHours();
   const hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const next = [...upcoming].filter(b => b.status === 'confirmed').sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`))[0];
-  // The price each lesson was paid at, not the tutor's rate today.
-  const earned = completed.reduce((sum, b) => sum + lessonEarning(b), 0);
+  // The tutor's 85% of the price each lesson was paid at (as the Earnings tab), not the tutor's rate today.
+  const earned = completed.reduce((sum, b) => sum + Math.round(lessonEarning(b) * 85 / 100), 0);
   const whenText = (b) => {
     const d = new Date(`${b.lesson_date}T00:00:00`);
     const day = isNaN(d) ? b.lesson_date : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -5041,6 +5069,8 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
       if (/slot_taken/.test(said)) { setBookErr('This time was just taken. Please pick another time.'); setSelectedTime(null); loadTaken(); }
       else if (/start_in_past/.test(said)) { setBookErr('That time has already passed. Please pick a later time.'); setSelectedTime(null); }
       else if (/no_half_hour/.test(said)) { setBookErr('This tutor teaches one-hour lessons only.'); setMinutes(60); setSelectedTime(null); }
+      else if (/outside_hours/.test(said)) { setBookErr("That time is outside this tutor's hours. Please pick another time."); setSelectedTime(null); }
+      else if (/tutor_not_approved/.test(said)) setBookErr('This tutor is not taking bookings at the moment.');
       else setBookErr('We could not book that lesson just now. Please check your connection and try again.');
     }
     setBooking(false);

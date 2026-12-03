@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 import { Spreadsheet } from './Spreadsheet';
 import { Whiteboard } from './lesson/Whiteboard.jsx';
 import { C, Icon, Face, Tile, DockButton, RoomHeader, StepStrip, Transcript, ChatPanel, ChatSheet } from './lesson/room/index.js';
+import { filterContactInfo } from './contactFilter.js';
 
 const AGORA_APP_ID = '35a8f51c866e44bfbb7bd5e3970e75e4';
 
@@ -258,7 +259,8 @@ export const VideoRoom = ({ booking, user, onEnd }) => {
   };
 
   const sendMessage = () => {
-    const text = newMessage.trim();
+    // Contact details are masked before the other side sees them (the database masks the saved copy too).
+    const text = filterContactInfo(newMessage.trim());
     if (!text) return;
     const msg = { text, sender: user.name || 'You', senderId: user.id, time: new Date().toISOString() };
     setMessages(prev => [...prev, { ...msg, isRemote: false }]);

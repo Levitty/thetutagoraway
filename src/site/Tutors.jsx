@@ -249,6 +249,11 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
       } else if (/no_half_hour/.test(said)) {
         setErr('This tutor teaches one-hour lessons only.');
         setMinutes(60); setTime(null);
+      } else if (/outside_hours/.test(said)) {
+        setErr("That time is outside this tutor's hours. Please pick another time.");
+        setTime(null);
+      } else if (/tutor_not_approved/.test(said)) {
+        setErr('This tutor is not taking bookings at the moment.');
       } else {
         setErr('We could not book that lesson just now. Please check your connection and try again.');
       }
