@@ -37,6 +37,7 @@ const fakeDb = (seed = {}) => {
       select: (_c, o = {}) => { head = !!o.head; return q; },
       eq: (c, v) => { f.push(r => String(r[c]) === String(v)); return q; },
       gt: (c, v) => { f.push(r => Number(r[c]) > v); return q; },
+      in: (c, vs) => { f.push(r => vs.map(String).includes(String(r[c]))); return q; },
       limit: () => q,
       maybeSingle: async () => ({ data: rows()[0] ?? null, error: null }),
       single: async () => (rows()[0] ? { data: rows()[0], error: null } : { data: null, error: { message: 'none' } }),
@@ -46,7 +47,14 @@ const fakeDb = (seed = {}) => {
       delete: () => { op = 'delete'; return q; },
       then: (res, rej) => {
         let out;
-        if (op === 'update') { rows().forEach(r => Object.assign(r, patch)); out = { error: null }; }
+        if (op === 'update') {
+          // The no-double-booking trigger (20261203r): a booking becomes confirmed only if no other paid lesson overlaps.
+          const clashing = name === 'bookings' && patch.status === 'confirmed' && rows().some(r => t.bookings.some(o => o.id !== r.id
+            && o.tutor_id === r.tutor_id && o.lesson_date === r.lesson_date && ['confirmed', 'completed'].includes(o.status)
+            && overlaps(o, r)));
+          if (clashing) out = { error: { message: 'slot_taken' } };
+          else { rows().forEach(r => Object.assign(r, patch)); out = { error: null }; }
+        }
         else if (op === 'delete') { const keep = t[name].filter(r => !f.every(fn => fn(r))); t[name] = keep; out = { error: null }; }
         else out = head ? { count: rows().length, error: null } : { data: rows(), error: null };
         return Promise.resolve(out).then(res, rej);
@@ -55,6 +63,17 @@ const fakeDb = (seed = {}) => {
     return q;
   };
   const rpc = async (fn, a) => {
+    if (fn === 'enrol_paid_group_class') {
+      // As the SQL function: the class row locked, seats counted (not cancelled), then the insert.
+      const gc = t.group_classes.find(g => g.id === a.p_class);
+      if (!gc || gc.status !== 'open') return { data: null, error: { message: 'class_not_open' } };
+      const taken = t.group_class_enrollments.filter(e => e.group_class_id === a.p_class && e.status !== 'cancelled').length;
+      if (taken >= Number(gc.max_students || 0)) return { data: null, error: { message: 'class_full' } };
+      const row = { group_class_id: a.p_class, student_id: a.p_student, amount_paid: a.p_amount, payment_reference: a.p_reference, status: 'enrolled' };
+      if (clash('group_class_enrollments', row)) return { data: null, error: { message: 'duplicate key' } };
+      t.group_class_enrollments.push(row);
+      return { data: 'id', error: null };
+    }
     assert.equal(fn, 'extend_pass');
     let s = t.subscriptions.find(r => r.user_id === a.p_user);
     if (!s) { s = { user_id: a.p_user, pro_until: null }; t.subscriptions.push(s); }
@@ -65,6 +84,10 @@ const fakeDb = (seed = {}) => {
   };
   return { t, from, rpc };
 };
+
+const mins = (x) => { const [h, m] = String(x).split(':').map(Number); return h * 60 + m; };
+const overlaps = (a, b) => mins(a.start_time) < mins(b.start_time) + (Number(b.duration_minutes) || 60)
+  && mins(b.start_time) < mins(a.start_time) + (Number(a.duration_minutes) || 60);
 
 const tx = (o) => ({ status: 'success', currency: 'KES', reference: 'R1', ...o });
 
@@ -171,4 +194,58 @@ test('the three Paystack functions on disk are what the build produces', () => {
     const onDisk = readFileSync(new URL(`../supabase/functions/${name}/index.ts`, import.meta.url), 'utf8');
     assert.equal(onDisk, buildPaystackFn(name), `supabase/functions/${name}/index.ts is stale: npm run build:paystack-fns`);
   }
+});
+
+test('a lesson whose time another family has paid for is not confirmed; the money is kept for a refund', async () => {
+  const mine = { ...booking, lesson_date: '2026-12-10', start_time: '10:30:00', duration_minutes: 60 };
+  const theirs = { id: 'other', student_id: U2, tutor_id: 'T1', status: 'confirmed', price: 500, lesson_date: '2026-12-10', start_time: '11:00:00', duration_minutes: 30 };
+  const db = fakeDb({ bookings: [mine, theirs] });
+  const r = await grantBooking(db, { reference: 'S1', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(r.body.error, 'slot was taken');
+  assert.equal(db.t.bookings[0].status, 'pending');
+  assert.equal(db.t.payments.length, 0);
+  assert.equal(db.t.unapplied_payments[0].reason, 'slot was taken');
+
+  // A different tutor, or a lesson that ends as this one starts, is no clash.
+  const ok = fakeDb({ bookings: [mine, { ...theirs, start_time: '09:30:00', duration_minutes: 60 }] });
+  assert.equal((await grantBooking(ok, { reference: 'S2', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 })).body.verified, true);
+});
+
+test('when the database refuses the confirmation (a payment a moment earlier), the payment comes off the lesson', async () => {
+  const mine = { ...booking, lesson_date: '2026-12-10', start_time: '10:00:00', duration_minutes: 60 };
+  const db = fakeDb({ bookings: [mine] });
+  // The other lesson is confirmed between this payment's check and its confirmation.
+  const realFrom = db.from;
+  let armed = true;
+  db.from = (name) => {
+    const q = realFrom(name);
+    if (name !== 'payments') return q;
+    const insert = q.insert;
+    q.insert = async (row) => {
+      if (armed) {
+        armed = false;
+        db.t.bookings.push({ id: 'race', student_id: U2, tutor_id: 'T1', status: 'confirmed', lesson_date: '2026-12-10', start_time: '10:30:00', duration_minutes: 30 });
+      }
+      return insert(row);
+    };
+    return q;
+  };
+  const r = await grantBooking(db, { reference: 'S3', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(r.body.error, 'slot was taken');
+  assert.equal(db.t.payments.length, 0, 'the payment row is removed');
+  assert.equal(db.t.unapplied_payments[0].reference, 'S3');
+});
+
+test('a paid class place is taken by the locked server function; a cancelled place frees a seat', async () => {
+  const db = fakeDb({
+    group_classes: [{ id: G1, max_students: 1, price_per_student: 500, status: 'open' }],
+    group_class_enrollments: [{ group_class_id: G1, student_id: U2, status: 'cancelled', amount_paid: 0 }],
+  });
+  const r = await grantGroupClass(db, { reference: 'GC1', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(r.body.verified, true);
+  const U3 = '33333333-3333-4333-8333-333333333333';
+  const full = await grantGroupClass(db, { reference: 'GC2', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U3 } }), userId: U3, groupClassId: G1 });
+  assert.equal(full.body.error, 'class is full');
+  assert.ok(db.t.unapplied_payments.some(u => u.reference === 'GC2'));
 });
