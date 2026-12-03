@@ -79,6 +79,9 @@ begin
     if tg_op = 'UPDATE' then
       new.price := old.price;
       new.duration_minutes := old.duration_minutes;
+      -- Nor its date or start time: there is no reschedule (20261203r keeps this).
+      new.lesson_date := old.lesson_date;
+      new.start_time := old.start_time;
     end if;
     if tg_op = 'INSERT' then
       new.status := 'pending';

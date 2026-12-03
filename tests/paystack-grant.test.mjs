@@ -36,6 +36,7 @@ const fakeDb = (seed = {}) => {
     const q = {
       select: (_c, o = {}) => { head = !!o.head; return q; },
       eq: (c, v) => { f.push(r => String(r[c]) === String(v)); return q; },
+      neq: (c, v) => { f.push(r => String(r[c]) !== String(v)); return q; },
       gt: (c, v) => { f.push(r => Number(r[c]) > v); return q; },
       in: (c, vs) => { f.push(r => vs.map(String).includes(String(r[c]))); return q; },
       limit: () => q,
@@ -53,6 +54,7 @@ const fakeDb = (seed = {}) => {
             && o.tutor_id === r.tutor_id && o.lesson_date === r.lesson_date && ['confirmed', 'completed'].includes(o.status)
             && overlaps(o, r)));
           if (clashing) out = { error: { message: 'slot_taken' } };
+          else if (name === 'bookings' && db.failConfirm) out = { error: { message: db.failConfirm } };
           else { rows().forEach(r => Object.assign(r, patch)); out = { error: null }; }
         }
         else if (op === 'delete') { const keep = t[name].filter(r => !f.every(fn => fn(r))); t[name] = keep; out = { error: null }; }
@@ -69,6 +71,12 @@ const fakeDb = (seed = {}) => {
       if (!gc || gc.status !== 'open') return { data: null, error: { message: 'class_not_open' } };
       const taken = t.group_class_enrollments.filter(e => e.group_class_id === a.p_class && e.status !== 'cancelled').length;
       if (taken >= Number(gc.max_students || 0)) return { data: null, error: { message: 'class_full' } };
+      // A cancelled place for the same learner is taken back, not inserted again.
+      const old = t.group_class_enrollments.find(e => e.group_class_id === a.p_class && e.student_id === a.p_student && e.status === 'cancelled');
+      if (old) {
+        Object.assign(old, { amount_paid: a.p_amount, payment_reference: a.p_reference, status: 'enrolled' });
+        return { data: 'id', error: null };
+      }
       const row = { group_class_id: a.p_class, student_id: a.p_student, amount_paid: a.p_amount, payment_reference: a.p_reference, status: 'enrolled' };
       if (clash('group_class_enrollments', row)) return { data: null, error: { message: 'duplicate key' } };
       t.group_class_enrollments.push(row);
@@ -82,7 +90,8 @@ const fakeDb = (seed = {}) => {
     s.plan = a.p_plan;
     return { data: s.pro_until, error: null };
   };
-  return { t, from, rpc };
+  const db = { t, from, rpc, failConfirm: null };
+  return db;
 };
 
 const mins = (x) => { const [h, m] = String(x).split(':').map(Number); return h * 60 + m; };
@@ -248,4 +257,38 @@ test('a paid class place is taken by the locked server function; a cancelled pla
   const full = await grantGroupClass(db, { reference: 'GC2', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U3 } }), userId: U3, groupClassId: G1 });
   assert.equal(full.body.error, 'class is full');
   assert.ok(db.t.unapplied_payments.some(u => u.reference === 'GC2'));
+});
+
+test('any other error confirming a lesson takes the payment off it; it is never granted', async () => {
+  const db = fakeDb({ bookings: [booking] });
+  db.failConfirm = 'permission denied';
+  const r = await grantBooking(db, { reference: 'F1', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(r.body.error, 'could not confirm the lesson');
+  assert.equal(db.t.payments.length, 0, 'the payment row is removed');
+  assert.equal(db.t.bookings[0].status, 'pending');
+  assert.equal(db.t.unapplied_payments[0].reason, 'could not confirm the lesson');
+});
+
+test('a replay whose confirmation fails is not granted either', async () => {
+  const db = fakeDb({ bookings: [booking], payments: [{ booking_id: B1, mpesa_reference: 'F2', status: 'completed', amount: 1000 }] });
+  db.failConfirm = 'statement timeout';
+  const r = await grantBooking(db, { reference: 'F2', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U1, bookingId: B1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(db.t.payments.length, 0);
+  assert.equal(db.t.unapplied_payments[0].reference, 'F2');
+});
+
+test('a learner who cancelled a class place can pay for it again; the old row is taken back', async () => {
+  const db = fakeDb({
+    group_classes: [{ id: G1, max_students: 2, price_per_student: 500, status: 'open' }],
+    group_class_enrollments: [{ group_class_id: G1, student_id: U1, status: 'cancelled', amount_paid: 500, payment_reference: 'OLD' }],
+  });
+  const r = await grantGroupClass(db, { reference: 'GC9', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(r.body.verified, true);
+  assert.equal(r.body.unapplied, undefined, 'a cancelled place is not "already enrolled"');
+  assert.equal(db.t.group_class_enrollments.length, 1);
+  assert.equal(db.t.group_class_enrollments[0].status, 'enrolled');
+  assert.equal(db.t.group_class_enrollments[0].payment_reference, 'GC9');
+  assert.equal(db.t.unapplied_payments.length, 0);
 });

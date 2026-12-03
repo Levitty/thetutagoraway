@@ -221,9 +221,10 @@ const grantGroupClass = async (db, { reference, tx, userId, groupClassId }) => {
   const used = await usedFor(db, reference, 'class');
   if (used) return refused(409, 'this payment has already been used');
 
-  // Already has a place: the same reference is a replay; a new one is money paid twice.
+  // Already has a place: the same reference is a replay; a new one is money paid twice. A cancelled place is not a
+  // place: enrol_paid_group_class (20261203s) takes that row back for the new payment.
   const { data: mine } = await db.from('group_class_enrollments').select('id, payment_reference')
-    .eq('group_class_id', groupClassId).eq('student_id', userId).maybeSingle();
+    .eq('group_class_id', groupClassId).eq('student_id', userId).neq('status', 'cancelled').maybeSingle();
   if (mine) {
     if (String(mine.payment_reference ?? '') === String(reference)) return granted({ replayed: true });
     const recorded = await recordUnapplied(db, { reference, userId, tx, reason: 'already enrolled in this class' });
@@ -248,7 +249,7 @@ const grantGroupClass = async (db, { reference, tx, userId, groupClassId }) => {
   if (insErr) {
     // Lost a race: to this same reference (fine) or to another payment for the same place.
     const { data: again } = await db.from('group_class_enrollments').select('id, payment_reference')
-      .eq('group_class_id', groupClassId).eq('student_id', userId).maybeSingle();
+      .eq('group_class_id', groupClassId).eq('student_id', userId).neq('status', 'cancelled').maybeSingle();
     if (again && String(again.payment_reference ?? '') === String(reference)) return granted({ replayed: true });
     if (again) {
       const recorded = await recordUnapplied(db, { reference, userId, tx, reason: 'already enrolled in this class' });
@@ -280,8 +281,7 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
   const { data: existing } = await db.from('payments').select('id, booking_id').eq('mpesa_reference', reference).maybeSingle();
   if (existing) {
     if (String(existing.booking_id) !== String(booking.id)) return refused(409, 'this payment has already been used');
-    await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
-    return granted({ replayed: true });
+    return confirmLesson(db, booking, reference, ctx, { replayed: true });
   }
 
   if (!inShillings(tx)) return unapplied(db, 402, 'payment was not in shillings', ctx);
@@ -294,10 +294,7 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
   // One completed payment per booking: a second reference for a paid lesson is money paid twice.
   const { data: paid } = await db.from('payments').select('id, mpesa_reference').eq('booking_id', booking.id).eq('status', 'completed').limit(1);
   // The same reference recorded a moment ago by the other path (browser and webhook together): a replay, not a second payment.
-  if (paid?.[0]?.mpesa_reference === reference) {
-    await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
-    return granted({ replayed: true });
-  }
+  if (paid?.[0]?.mpesa_reference === reference) return confirmLesson(db, booking, reference, ctx, { replayed: true });
   if ((paid?.length ?? 0) > 0) {
     const recorded = await recordUnapplied(db, { ...ctx, reason: 'this lesson was already paid for' });
     return granted({ unapplied: true, recorded });
@@ -325,15 +322,21 @@ const grantBooking = async (db, { reference, tx, userId, bookingId }) => {
     if (String(again.booking_id) !== String(booking.id)) return refused(409, 'this payment has already been used');
   }
 
-  // Only a pending booking is confirmed: a cancelled or completed one keeps its status. The database refuses the
-  // confirmation (slot_taken) when another payment confirmed an overlapping lesson a moment ago: then this payment
-  // is taken off the lesson and kept for a refund.
+  return confirmLesson(db, booking, reference, ctx);
+};
+
+/**
+ * Only a pending booking is confirmed: a cancelled or completed one keeps its status. When the database refuses the
+ * confirmation (slot_taken: another payment confirmed an overlapping lesson a moment ago; or any other error), the
+ * payment is taken off the lesson and kept for a person to refund. A lesson that could not be confirmed is never
+ * reported as granted.
+ */
+const confirmLesson = async (db, booking, reference, ctx, body = {}) => {
   const { error: cErr } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', booking.id).eq('status', 'pending');
-  if (cErr && /slot_taken/.test(`${cErr.message || ''} ${cErr.hint || ''}`)) {
-    await db.from('payments').delete().eq('mpesa_reference', reference).eq('booking_id', booking.id);
-    return unapplied(db, 409, 'slot was taken', ctx);
-  }
-  return granted();
+  if (!cErr) return granted(body);
+  await db.from('payments').delete().eq('mpesa_reference', reference).eq('booking_id', booking.id);
+  const taken = /slot_taken/.test(`${cErr.message || ''} ${cErr.hint || ''}`);
+  return unapplied(db, 409, taken ? 'slot was taken' : 'could not confirm the lesson', ctx);
 };
 
 const minutesOf = (t) => {

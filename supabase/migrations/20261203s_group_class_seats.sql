@@ -8,6 +8,14 @@
 -- 2. Deleting a class deleted its enrolments with it (on delete cascade), payment references and all, so the families
 --    who paid lost the record of it. A class with paid places that are not cancelled can no longer be deleted; the
 --    tutor closes or cancels it instead. Free classes and classes with no places delete as before.
+--    Deleting a tutor deletes their classes (group_classes.tutor_id on delete cascade), so this also refuses to delete
+--    a tutor who has a class with paid places: cancel those classes (and refund) first, then delete the tutor.
+--    Deleting a learner is unchanged: their enrolments go with them (group_class_enrollments.student_id on delete
+--    cascade), paid or not, so the class keeps no record of that learner's payment. unapplied_payments and
+--    Paystack's own records still hold the money.
+-- 3. A learner who cancelled a place and pays again gets that same row back (the table allows one row per class and
+--    learner), with the new payment on it. Before, the cancelled row made the insert fail and the payment was
+--    recorded as "already enrolled".
 -- Safe to run twice.
 -- ============================================================================
 
@@ -32,6 +40,14 @@ begin
    where group_class_id = p_class and coalesce(status, 'enrolled') <> 'cancelled';
   if v_count >= coalesce(v_max, 0) then
     raise exception 'class_full' using errcode = 'P0001';
+  end if;
+  -- A cancelled place for this learner is taken back with the new payment (3).
+  update public.group_class_enrollments
+     set status = 'enrolled', amount_paid = p_amount, payment_reference = p_reference
+   where group_class_id = p_class and student_id = p_student and status = 'cancelled'
+  returning id into v_id;
+  if v_id is not null then
+    return v_id;
   end if;
   insert into public.group_class_enrollments (group_class_id, student_id, amount_paid, payment_reference, status)
   values (p_class, p_student, p_amount, p_reference, 'enrolled')
