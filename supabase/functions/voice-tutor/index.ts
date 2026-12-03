@@ -6652,7 +6652,7 @@ function checkAnswerMatch(userAnswer, problem) {
       const aVal = mathValue(a) ?? (keyUnits[i] ? mathValue(a, true) : null);
       if (aVal == null) return false;
       if (!typedDecimal) return Math.abs(userVal - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal));
-      if (exact != null && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
+      if (exact != null && !FRACTION_KEY.test(String(a)) && Math.abs(exact - aVal) <= 1e-9 * Math.max(1, Math.abs(aVal))) return Math.abs(userVal - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
       return numbersMatch(userVal, a, aVal, userAnswer.toString());
     })) return true;
   }
@@ -6663,9 +6663,16 @@ function checkAnswerMatch(userAnswer, problem) {
 
 // src/school/homeworkSitting.js
 var norm2 = (t) => String(t ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+var FRACTION = /\d\s*\/\s*\d/;
+var sameNumber = (raw, value2) => {
+  if (FRACTION.test(String(raw)) !== FRACTION.test(String(value2))) return false;
+  const a = mathValue(raw), b = mathValue(value2);
+  return a != null && b != null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+};
 var wrongFor = (it, raw) => {
-  const check = it.marker === "text" ? checkTextAnswer : checkAnswerMatch;
-  return (it.wrong || []).find((x4) => (x4.mis || x4.slip) && (norm2(x4.value) === norm2(raw) || check(raw, { ...it, answer: x4.value, accepts: [x4.value] })));
+  const text = it.marker === "text";
+  const check = text ? checkTextAnswer : checkAnswerMatch;
+  return (it.wrong || []).find((x4) => (x4.mis || x4.slip) && (norm2(x4.value) === norm2(raw) || !text && sameNumber(raw, x4.value) || check(raw, { ...it, answer: x4.value, accepts: [x4.value] })));
 };
 function markItem(it, response) {
   const raw = String(response ?? "").trim();
@@ -199394,10 +199401,11 @@ var RULES = {
   OVERDUE_DAYS: 28
 };
 var DAY = 864e5;
+var CLIENT_TS_MAX_LAG_DAYS = 7;
 var timeOf = (r) => {
   const s = Date.parse(r?.created_at || "");
   const c8 = Date.parse(r?.client_ts || "");
-  if (Number.isFinite(s) && Number.isFinite(c8)) return Math.min(s, c8);
+  if (Number.isFinite(s) && Number.isFinite(c8)) return s - c8 >= 0 && s - c8 <= CLIENT_TS_MAX_LAG_DAYS * 864e5 ? c8 : s;
   if (Number.isFinite(s)) return s;
   return Number.isFinite(c8) ? c8 : null;
 };
@@ -199419,12 +199427,14 @@ var summarise = (win) => {
   const independent = win.filter((r) => !isHelped(r));
   const hardRight = win.filter((r) => isHard(r) && !isHelped(r) && scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
   const rightAny = win.filter((r) => scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
+  const noDifficultyRight = win.filter((r) => !r.difficulty && !isHelped(r) && scoreOf(r) >= RULES.ITEM_RIGHT_FROM).length;
   return {
     n,
     rate: n ? aided / n : 0,
     independentCount: independent.length,
     hardRight,
     rightAny,
+    noDifficultyRight,
     helped: win.filter(isHelped).length,
     hardItems: win.filter(isHard).length,
     onlyEasy: n > 0 && win.every((r) => r.difficulty === "easy")
@@ -199433,7 +199443,8 @@ var summarise = (win) => {
 var meetsMastered = (win, difficultyKnown) => {
   const s = summarise(win);
   if (s.n < RULES.MIN_MARKS || s.rate < RULES.MASTERED_FROM) return false;
-  return difficultyKnown ? s.hardRight >= RULES.MIN_HARD_RIGHT : s.independentCount >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
+  if (!difficultyKnown) return s.independentCount >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
+  return s.hardRight >= RULES.MIN_HARD_RIGHT || s.noDifficultyRight >= RULES.MIN_INDEPENDENT_WHEN_DIFFICULTY_UNKNOWN;
 };
 function walk(asc, difficultyKnown) {
   const times = asc.map(timeOf);
