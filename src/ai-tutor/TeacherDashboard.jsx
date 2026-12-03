@@ -281,6 +281,19 @@ export function TeacherDashboard({ onBack, onNavigate, teacherProfile, section =
     }
   };
 
+  // A new join code for one class (the old one stops working), made by the server: a teacher cannot type one.
+  const [rotating, setRotating] = useState(null);
+  const newCode = async (cls) => {
+    if (isDemo || rotating) return;
+    if (!window.confirm(`Make a new join code for ${cls.name}? The old code stops working; learners already in the class stay.`)) return;
+    setRotating(cls.id);
+    setCreateError(null);
+    const { data, error: err } = await supabase.rpc('rotate_class_code', { p_class: cls.id });
+    setRotating(null);
+    if (err) { setCreateError(err.message); return; }
+    if (data) setClasses(cs => cs.map(c => (c.id === cls.id ? { ...c, join_code: data } : c)));
+  };
+
   const copyCode = async (code) => {
     try { await navigator.clipboard.writeText(code); } catch { /* ignore */ }
     setCopiedCode(code);
@@ -314,14 +327,12 @@ export function TeacherDashboard({ onBack, onNavigate, teacherProfile, section =
         const mathRows = (rows || []).filter(r => isOwnMathRow(r, teacherId));
         const ids = mathRows.map(r => r.user_id);
 
-        // 2. Names for those students.
+        // 2. Names for those students: the id and display name of the learners in this teacher's own classes,
+        // nothing else of their profile (20261203j).
         let nameById = {};
         if (ids.length) {
-          const { data: profiles } = await supabase
-            .from('profiles')
-            .select('id, full_name, email')
-            .in('id', ids);
-          for (const p of profiles || []) nameById[p.id] = p.full_name || p.email || 'Student';
+          const { data: names } = await supabase.rpc('class_learner_names');
+          for (const p of names || []) nameById[p.id] = p.name || 'Learner';
         }
 
         // 3. Compute a JS snapshot per student immediately.
@@ -533,9 +544,16 @@ export function TeacherDashboard({ onBack, onNavigate, teacherProfile, section =
           {classes.map(c => (
             <div className="tt-answer" key={c.id}>
               <span>{c.name}</span>
-              <button className="tt-whyb" onClick={() => copyCode(c.join_code)} title="Copy join code">
-                {c.join_code} {copiedCode === c.join_code ? 'copied' : 'copy'}
-              </button>
+              <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                <button className="tt-whyb" onClick={() => copyCode(c.join_code)} title="Copy join code">
+                  {c.join_code} {copiedCode === c.join_code ? 'copied' : 'copy'}
+                </button>
+                {!isDemo && (
+                  <button className="tt-whyb" onClick={() => newCode(c)} disabled={rotating === c.id} title="Make a new join code; the old one stops working">
+                    {rotating === c.id ? 'Making' : 'New code'}
+                  </button>
+                )}
+              </span>
             </div>
           ))}
           <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>

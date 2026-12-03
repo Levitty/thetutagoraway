@@ -2877,7 +2877,7 @@ export function AIMastery({ onBack, userId, studentName, onFindTutor, profileAva
                           value={joinCode}
                           onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                           onKeyDown={(e) => e.key === 'Enter' && joinClass()}
-                          placeholder="ABC123"
+                          placeholder="K7QM2XPA"
                           className="flex-1 min-w-0 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl px-3 py-2 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-amber-400"
                         />
                         <button onClick={joinClass} disabled={joinStatus === 'joining' || !joinCode.trim()} className="px-4 py-2 bg-amber-400 text-slate-900 hover:bg-amber-300 disabled:opacity-40 rounded-xl text-sm font-bold transition-colors">
