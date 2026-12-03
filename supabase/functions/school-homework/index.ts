@@ -4809,7 +4809,8 @@ var cors = (req) => {
   };
 };
 var ipKey = async (req) => {
-  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "unknown";
+  const fwd = (req.headers.get("x-forwarded-for") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ip = (req.headers.get("cf-connecting-ip") || "").trim() || fwd[fwd.length - 1] || (req.headers.get("x-real-ip") || "").trim() || "unknown";
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("learner-home:" + ip));
   return Array.from(new Uint8Array(d)).slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
 };
