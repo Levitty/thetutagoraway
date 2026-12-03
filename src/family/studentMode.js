@@ -9,12 +9,12 @@
 // The mode is stored on the DEVICE (localStorage): handing a tablet to one
 // child must not change the parent's phone.
 //
-// The PIN is stored on the ACCOUNT (Supabase user metadata, hashed), so the
-// same PIN works on every device the parent signs in on, and no table or
-// migration is needed. It is a gate for children, not a security boundary: the
-// device is still signed in as the parent. It keeps a child away from payments,
-// tutor booking and messages; it does not protect against an adult with the
-// device's developer tools.
+// The PIN is kept on the SERVER (parent_pins, 20261203n), so the same PIN
+// works on every device the parent signs in on. The app never sees its hash:
+// set_parent_pin stores it, verify_parent_pin checks it, five wrong PINs in
+// 15 minutes lock it, counted on the server. It keeps a child away from
+// payments, tutor booking and messages; the device is still signed in as the
+// parent, so it does not stop an adult with the device's developer tools.
 // ============================================================================
 
 import { supabase } from '../supabase.js';
@@ -23,8 +23,6 @@ import { leaveDevice } from '../deviceData.js';
 const MODE_KEY = 'tg_student_mode';
 const LOOK_KEY = (learnerId) => `tg_student_look_${learnerId}`;
 const TRIES_KEY = 'tg_pin_tries';
-const MAX_TRIES = 5;
-const LOCKOUT_MS = 60 * 1000;
 
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -68,26 +66,22 @@ export const setLook = (learnerId, look) => lsSet(LOOK_KEY(learnerId), JSON.stri
 
 // ---- Parent PIN ------------------------------------------------------------
 
-const toHex = (buf) => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-const hashPin = async (userId, pin) => {
-  const data = new TextEncoder().encode(`tutagora-parent-pin:${userId}:${pin}`);
-  return toHex(await crypto.subtle.digest('SHA-256', data));
-};
-
 // Fresh from the server, so a PIN set on the parent's phone works on the tablet.
 export const hasPin = async () => {
-  const { data } = await supabase.auth.getUser();
-  return !!data?.user?.user_metadata?.parent_pin_hash;
-};
-
-export const setPin = async (userId, pin) => {
-  if (!/^\d{4}$/.test(pin)) throw new Error('The PIN must be 4 digits.');
-  const parent_pin_hash = await hashPin(userId, pin);
-  const { error } = await supabase.auth.updateUser({ data: { parent_pin_hash } });
+  const { data, error } = await supabase.rpc('parent_pin_status');
   if (error) throw error;
+  return !!data;
 };
 
-// After 5 wrong PINs the pad locks for a minute, so a child can't try all 10,000.
+export const setPin = async (_userId, pin) => {
+  if (!/^\d{4}$/.test(pin)) throw new Error('The PIN must be 4 digits.');
+  const { error } = await supabase.rpc('set_parent_pin', { p_pin: pin });
+  if (error) throw error;
+  lsDel(TRIES_KEY);
+};
+
+// The server locks the PIN for up to 15 minutes after 5 wrong tries; this
+// device remembers until when, only to show the wait.
 export const pinLockedFor = () => {
   try {
     const t = JSON.parse(lsGet(TRIES_KEY) || '{}');
@@ -95,17 +89,13 @@ export const pinLockedFor = () => {
   } catch { return 0; }
 };
 
-// Resolves true / false. Throws only if the account can't be reached.
-export const checkPin = async (userId, pin) => {
-  if (pinLockedFor() > 0) return false;
-  const { data, error } = await supabase.auth.getUser();
+// Resolves true / false. Throws only if the server can't be reached.
+export const checkPin = async (_userId, pin) => {
+  const { data, error } = await supabase.rpc('verify_parent_pin', { p_pin: String(pin) });
   if (error) throw error;
-  const stored = data?.user?.user_metadata?.parent_pin_hash;
-  const ok = !!stored && stored === await hashPin(userId, pin);
-  let t; try { t = JSON.parse(lsGet(TRIES_KEY) || '{}'); } catch { t = {}; }
-  if (ok) { lsDel(TRIES_KEY); return true; }
-  const n = (t.n || 0) + 1;
-  lsSet(TRIES_KEY, JSON.stringify(n >= MAX_TRIES ? { n: 0, until: Date.now() + LOCKOUT_MS } : { n }));
+  if (data?.ok) { lsDel(TRIES_KEY); return true; }
+  const wait = Number(data?.locked_seconds) || 0;
+  if (wait > 0) lsSet(TRIES_KEY, JSON.stringify({ until: Date.now() + wait * 1000 }));
   return false;
 };
 
