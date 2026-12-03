@@ -111,6 +111,13 @@ export const bookableStarts = ({ availability, day, minutes = 60, taken = [], no
 /** Upcoming means it has not ended yet. */
 export const isUpcoming = (b, nowMs = Date.now()) => lessonEndMs(b) > nowMs;
 
+/**
+ * Past means taught: marked completed, or paid for and ended. A lesson is often never marked completed (nobody pressed
+ * the button in the room), so a confirmed lesson that has ended counts too. Unpaid and cancelled ones never do.
+ */
+export const isPastLesson = (b, nowMs = Date.now()) =>
+  b?.status === 'completed' || (b?.status === 'confirmed' && !isUpcoming(b, nowMs));
+
 // A pending booking is a checkout in progress. After this long it is an abandoned one: it no longer holds the time
 // (the database rule uses the same 20 minutes) and a tutor is not shown it.
 export const PENDING_HOLD_MIN = 20;

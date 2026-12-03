@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   toMinutes, fmtTime, lessonStartMs, lessonEndMs, kenyaNow, kenyaDays, isoDay, bookableStarts,
-  isUpcoming, pendingIsFresh, lessonEarning, nextClassDate, dayWord,
+  isUpcoming, isPastLesson, pendingIsFresh, lessonEarning, nextClassDate, dayWord,
 } from '../src/booking/lessonTime.js';
 
 // 3 Dec 2026 (a Thursday) 10:15 in Nairobi = 07:15 UTC.
@@ -70,4 +70,13 @@ test('a weekly club stays listed with its next meeting; a past one-off does not'
   assert.equal(nextClassDate(club, new Date('2026-12-03T14:00:00Z')), '2026-12-10', 'after today\'s meeting');
   assert.equal(nextClassDate({ ...club, recurring: false }, NOW), null);
   assert.equal(nextClassDate({ ...club, lesson_date: '2026-12-20', recurring: false }, NOW), '2026-12-20');
+});
+
+test('a past lesson is completed, or paid for and ended; unpaid and cancelled never count', () => {
+  const at = (status, start_time) => ({ status, lesson_date: '2026-12-03', start_time, duration_minutes: 60 });
+  assert.equal(isPastLesson(at('confirmed', '08:00'), NOW.getTime()), true, 'paid and ended at 09:00');
+  assert.equal(isPastLesson(at('confirmed', '09:30'), NOW.getTime()), false, 'still running at 10:15');
+  assert.equal(isPastLesson(at('completed', '11:00'), NOW.getTime()), true);
+  assert.equal(isPastLesson(at('pending', '08:00'), NOW.getTime()), false);
+  assert.equal(isPastLesson(at('cancelled', '08:00'), NOW.getTime()), false);
 });

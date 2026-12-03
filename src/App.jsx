@@ -29,7 +29,7 @@ import { redeemWhatsAppLink } from './auth/waSignInClient.js';
 import './site/site.css';
 import SiteHome from './site/Home.jsx';
 import { TutorList, TutorProfile, LENGTHS, lessonPrice } from './site/Tutors.jsx';
-import { KENYA_LABEL, fmtTime, isoDay, kenyaDays, kenyaNow, bookableStarts, lessonStartMs, isUpcoming, pendingIsFresh, lessonEarning, nextClassDate, dayWord } from './booking/lessonTime.js';
+import { KENYA_LABEL, fmtTime, isoDay, kenyaDays, kenyaNow, bookableStarts, lessonStartMs, isUpcoming, isPastLesson, pendingIsFresh, lessonEarning, nextClassDate, dayWord } from './booking/lessonTime.js';
 import SiteTeach from './site/Teach.jsx';
 import SiteWhy from './site/Why.jsx';
 import { HALF_HOUR_LESSONS } from './site/features.js';
@@ -2641,7 +2641,8 @@ const TutorDashboard = ({ profile, bookings, bookingsLoading, onStartLesson, onR
     supabase.from('availability').select('id').eq('tutor_id', tutor.id).limit(1)
       .then(({ data, error }) => { if (!error) setHasHours(!!data?.length); });
   }, [tutor?.id, tab]);
-  const completed = bookings.filter(b => b.status === 'completed');
+  // Taught lessons: marked completed, or paid for and ended (often nobody marks a lesson completed). Lists and earnings.
+  const completed = bookings.filter(b => isPastLesson(b));
 
   // Auto-refresh profile every 30s while waiting for verification
   useEffect(() => {
@@ -4331,7 +4332,7 @@ const NativeMyLessons = ({ bookings, onBack, onStartLesson, onNavigate }) => {
   const all = bookings || [];
   const upcoming = all.filter(b => (b.status === 'confirmed' || (b.status === 'pending' && pendingIsFresh(b))) && isUpcoming(b))
     .sort((a, b) => `${a.lesson_date}${a.start_time}`.localeCompare(`${b.lesson_date}${b.start_time}`));
-  const past = all.filter(b => b.status === 'completed' || (b.status === 'confirmed' && !isUpcoming(b)))
+  const past = all.filter(b => isPastLesson(b))
     .sort((a, b) => `${b.lesson_date}${b.start_time}`.localeCompare(`${a.lesson_date}${a.start_time}`));
 
   const Card = ({ b, isPast }) => (
