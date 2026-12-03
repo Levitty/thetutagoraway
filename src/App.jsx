@@ -414,37 +414,39 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
     setExporting(true);
     setMessage('');
     try {
-      // Gather all user data from Supabase
-      const [profileRes, bookingsRes, paymentsRes, messagesRes, reviewsRes, progressRes] = await Promise.all([
-        supabase.from('profiles').select('*').eq('id', user.id),
-        supabase.from('bookings').select('*').or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
-        supabase.from('payments').select('*').or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
-        supabase.from('messages').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`),
-        supabase.from('reviews').select('*').or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
-        supabase.from('ai_tutor_progress').select('*').eq('user_id', user.id),
-      ]);
-
-      // The family side (children and everything kept about them). Paged, so a learner with thousands of answers
-      // is exported whole (one request returns at most 1,000 rows). A table that is missing is left out, not fatal.
-      const all = async (table, col) => {
+      // Everything kept about the account and the family. Paged and ordered (one request returns at most 1,000
+      // rows, and pages without a fixed order can repeat or skip rows), so a learner with thousands of answers is
+      // exported whole. A missing table is left out (null), not fatal; a table that fails part way is exported as
+      // { partial: true, rows } so the file says it is incomplete.
+      const all = async (table, filter, order = 'id') => {
         const rows = [];
         for (let from = 0; ; from += 1000) {
-          const { data, error } = await supabase.from(table).select('*').eq(col, user.id).range(from, from + 999);
-          if (error) return rows.length ? rows : null;
+          const { data, error } = await filter(supabase.from(table).select('*')).order(order).range(from, from + 999);
+          if (error) return rows.length ? { partial: true, rows } : null;
           rows.push(...(data || []));
           if (!data || data.length < 1000) return rows;
         }
       };
-      const [children, responseEvents, compositions, familyMessages, learnerGoals, weeklyReports, lessonReports, reportSettings, lessonReportSettings] = await Promise.all([
-        all('children', 'parent_id'),
-        all('response_events', 'student_id'),
-        all('compositions', 'user_id'),
-        all('family_messages', 'parent_id'),
-        all('learner_goals', 'parent_id'),
-        all('weekly_reports', 'parent_id'),
-        all('lesson_reports', 'parent_id'),
-        all('report_settings', 'parent_id'),
-        all('lesson_report_settings', 'parent_id'),
+      const eq = (col) => (q) => q.eq(col, user.id);
+      const either = (a, b) => (q) => q.or(`${a}.eq.${user.id},${b}.eq.${user.id}`);
+      const [profileRes, reviewsRes, progressRes] = await Promise.all([
+        supabase.from('profiles').select('*').eq('id', user.id),
+        supabase.from('reviews').select('*').or(`student_id.eq.${user.id},tutor_id.eq.${user.id}`),
+        supabase.from('ai_tutor_progress').select('*').eq('user_id', user.id),
+      ]);
+      const [bookings, payments, messages, children, responseEvents, compositions, familyMessages, learnerGoals, weeklyReports, lessonReports, reportSettings, lessonReportSettings] = await Promise.all([
+        all('bookings', either('student_id', 'tutor_id')),
+        all('payments', either('student_id', 'tutor_id')),
+        all('messages', either('sender_id', 'receiver_id')),
+        all('children', eq('parent_id')),
+        all('response_events', eq('student_id')),
+        all('compositions', eq('user_id')),
+        all('family_messages', eq('parent_id')),
+        all('learner_goals', eq('parent_id'), 'learner_id'),
+        all('weekly_reports', eq('parent_id')),
+        all('lesson_reports', eq('parent_id')),
+        all('report_settings', eq('parent_id'), 'parent_id'),
+        all('lesson_report_settings', eq('parent_id'), 'parent_id'),
       ]);
 
       let tutorData = null;
@@ -459,9 +461,9 @@ const AccountSettings = ({ profile, user, onClose, onLogout }) => {
         data_subject: profile?.full_name || user.email,
         profile: profileRes.data,
         tutor_profile: tutorData,
-        bookings: bookingsRes.data,
-        payments: paymentsRes.data,
-        messages: messagesRes.data,
+        bookings,
+        payments,
+        messages,
         reviews: reviewsRes.data,
         ai_progress: progressRes.data,
         children,
