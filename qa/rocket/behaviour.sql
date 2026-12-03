@@ -6,9 +6,10 @@ insert into auth.users (id, email) values
  ('33333333-3333-4333-8333-333333333333','t@example.test'),
  ('44444444-4444-4444-8444-444444444444','x@example.test'),
  ('55555555-5555-4555-8555-555555555555','mutualevy@gmail.com') on conflict do nothing;
-insert into children (id, parent_id, name, grade) values
- ('aaaaaaaa-0000-4000-8000-000000000001','11111111-1111-4111-8111-111111111111','Example Kid One','Grade 7'),
- ('aaaaaaaa-0000-4000-8000-000000000002','22222222-2222-4222-8222-222222222222','Example Kid Two','Grade 8') on conflict do nothing;
+-- consent fields: children refuse a row without them from 20261203u on
+insert into children (id, parent_id, name, grade, consent_by, consent_at, consent_text_version) values
+ ('aaaaaaaa-0000-4000-8000-000000000001','11111111-1111-4111-8111-111111111111','Example Kid One','Grade 7','11111111-1111-4111-8111-111111111111',now(),'2026-12'),
+ ('aaaaaaaa-0000-4000-8000-000000000002','22222222-2222-4222-8222-222222222222','Example Kid Two','Grade 8','22222222-2222-4222-8222-222222222222',now(),'2026-12') on conflict do nothing;
 insert into ai_tutor_progress (user_id, profile_key, progress) values
  ('11111111-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111_caaaaaaaa-0000-4000-8000-000000000001',
   '{"skills":{"G6_MEAN":{"mastered":true,"masteredAt":"2030-01-01T00:00:00Z"},"G5_CAPACITY":{"mastered":true,"masteredAt":"2020-01-01T00:00:00Z"},"G4_ADD":{"mastered":true,"masteredAt":"2030-01-01T00:00:00Z"}}}') on conflict do nothing;

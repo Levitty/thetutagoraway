@@ -16,8 +16,18 @@
 --    untouched for 12 months and lesson_reports older than 12 months. pg_cron is already used here (20261004), so
 --    it runs nightly at 03:37 UTC when pg_cron is installed.
 -- 4. A removed child leaves nothing keyed to them: voice_tutor_usage.child_key (the profile key, which holds the
---    child's id) is nulled, and their answers in response_events, which only set learner_id to null and stayed
---    under the parent, are deleted. The app already told parents removing a child deletes their practice.
+--    child's id) is cut back to the parent's part (split_part(child_key, '_c', 1)), so the cost rows stay with the
+--    account for the caps and the bill but no longer name the child, and their answers in response_events, which
+--    only set learner_id to null and stayed under the parent, are deleted. The app already told parents removing a
+--    child deletes their practice (owner decision: that it deletes their answers is listed for him).
+-- 5. A deleted composition keeps its safeguarding record: compositions are deleted by the parent, by removing the
+--    child, or by deleting the account (cascade from auth.users). A safeguarding event that pointed at the
+--    composition instead of keeping a copy (text_snapshot is null when source_id is set) would lose the child's
+--    words, so a BEFORE DELETE trigger copies old.body into text_snapshot first.
+--
+-- UPLOAD ORDER: the new app (src/family/consent.js, which sends consent_by, consent_at and consent_text_version on
+-- every children insert) must be uploaded with or before this migration. The old app sends none of them, and from
+-- this migration on the database refuses a child without them.
 -- Safe to run twice. The last statement is a read-only check (counts only).
 -- ============================================================================
 
@@ -85,6 +95,8 @@ begin
     end if;
     if current_user in ('authenticated', 'anon') then
       new.consent_at := now();
+    else
+      new.consent_at := coalesce(new.consent_at, now());
     end if;
   elsif current_user in ('authenticated', 'anon') then
     new.consent_by := old.consent_by;
@@ -137,7 +149,7 @@ create or replace function public.forget_removed_child() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   if to_regclass('public.voice_tutor_usage') is not null then
-    update voice_tutor_usage set child_key = null where strpos(child_key, '_c' || old.id::text) > 0;
+    update voice_tutor_usage set child_key = split_part(child_key, '_c', 1) where strpos(child_key, '_c' || old.id::text) > 0;
   end if;
   if to_regclass('public.response_events') is not null then
     delete from response_events where learner_id = old.id;
@@ -145,16 +157,33 @@ begin
   return old;
 end $$;
 
-do $$
-begin
-  if to_regclass('public.voice_tutor_usage') is not null then
-    alter table public.voice_tutor_usage alter column child_key drop not null;
-  end if;
-end $$;
-
 drop trigger if exists forget_removed_child on public.children;
 create trigger forget_removed_child before delete on public.children
   for each row execute function public.forget_removed_child();
+
+-- 5. A deleted composition keeps its safeguarding record -------------------------------------
+create or replace function public.compositions_keep_safeguarding_text() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if to_regclass('public.safeguarding_events') is not null then
+    update safeguarding_events set text_snapshot = old.body
+     where source_id = old.id and text_snapshot is null;
+  end if;
+  return old;
+end $$;
+
+do $$
+begin
+  if to_regclass('public.compositions') is not null then
+    drop trigger if exists compositions_keep_safeguarding_text on public.compositions;
+    create trigger compositions_keep_safeguarding_text before delete on public.compositions
+      for each row execute function public.compositions_keep_safeguarding_text();
+  end if;
+  if to_regclass('public.safeguarding_events') is not null then
+    comment on column public.safeguarding_events.text_snapshot is
+      'The child''s text, kept when no composition row exists (allowance spent or marker failed), or copied from the composition when it is deleted (20261203u), so it is never lost.';
+  end if;
+end $$;
 
 -- Check (read only, counts only).
 select (select count(*) from public.children where consent_text_version = 'pre-2026-12') as children_consent_pre_2026_12,

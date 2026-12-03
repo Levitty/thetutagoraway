@@ -28,7 +28,8 @@ begin
     return;
   end if;
   for r in
-    select c.conname, c.confrelid::regclass::text as target, c.confdeltype, c.conkey, c.convalidated
+    select c.conname, c.confrelid::regclass::text as target, c.confdeltype, c.conkey, c.convalidated,
+           c.condeferrable, c.condeferred
       from pg_constraint c
      where c.conrelid = 'public.payments'::regclass and c.contype = 'f'
        and c.confrelid in (select x from (values (to_regclass('auth.users')), (to_regclass('public.profiles')),
@@ -45,9 +46,14 @@ begin
       v_def := pg_get_constraintdef((select oid from pg_constraint where conname = r.conname and conrelid = 'public.payments'::regclass));
       v_def := regexp_replace(v_def, '\s+NOT VALID', '', 'i');
       v_def := regexp_replace(v_def, '\s+ON DELETE\s+(CASCADE|RESTRICT|NO ACTION|SET NULL|SET DEFAULT)(\s*\([^)]*\))?', '', 'i');
+      -- DEFERRABLE / INITIALLY must come after the ON DELETE clause: take them off and put them back from the catalogue.
+      v_def := regexp_replace(v_def, '\s+(NOT\s+)?DEFERRABLE', '', 'gi');
+      v_def := regexp_replace(v_def, '\s+INITIALLY\s+(DEFERRED|IMMEDIATE)', '', 'gi');
       execute format('alter table public.payments drop constraint %I', r.conname);
       -- A key that was NOT VALID stays so (old rows are not re-checked).
-      execute format('alter table public.payments add constraint %I %s ON DELETE SET NULL%s', r.conname, v_def,
+      execute format('alter table public.payments add constraint %I %s ON DELETE SET NULL%s%s', r.conname, v_def,
+                     case when r.condeferrable then ' DEFERRABLE' || case when r.condeferred then ' INITIALLY DEFERRED' else ' INITIALLY IMMEDIATE' end
+                          else '' end,
                      case when r.convalidated then '' else ' NOT VALID' end);
       raise notice 'payments: % (to %) is now ON DELETE SET NULL', r.conname, r.target;
     end if;
