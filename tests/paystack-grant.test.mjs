@@ -73,6 +73,8 @@ const fakeDb = (seed = {}) => {
       if (taken >= Number(gc.max_students || 0)) return { data: null, error: { message: 'class_full' } };
       // A cancelled place for the same learner is taken back, not inserted again.
       const old = t.group_class_enrollments.find(e => e.group_class_id === a.p_class && e.student_id === a.p_student && e.status === 'cancelled');
+      // Only by a new payment, and never a refunded place (20261203w).
+      if (old && (old.payment_reference === a.p_reference || old.refunded_at)) return { data: null, error: { message: 'already_used' } };
       if (old) {
         Object.assign(old, { amount_paid: a.p_amount, payment_reference: a.p_reference, status: 'enrolled' });
         return { data: 'id', error: null };
@@ -155,16 +157,17 @@ test('a cancelled booking is never confirmed by a payment', async () => {
   assert.equal(db.t.unapplied_payments.length, 1);
 });
 
-test('somebody else\'s booking is refused and the money recorded', async () => {
+test('somebody else\'s booking is refused from the browser and nothing is written', async () => {
   const db = fakeDb({ bookings: [booking] });
   const r = await grantBooking(db, { reference: 'L4', tx: tx({ amount: 100000, metadata: { booking_id: B1 } }), userId: U2, bookingId: B1 });
   assert.equal(r.status, 403);
-  assert.equal(db.t.unapplied_payments[0].reason, 'this booking is not yours');
+  assert.equal(db.t.unapplied_payments.length, 0, 'a stranger cannot park the family\'s money for refund');
+  assert.equal(db.t.bookings[0].status, 'pending');
 });
 
 test('a full class keeps the money on record; a second payment for a place too', async () => {
   const full = fakeDb({ group_classes: [{ id: G1, max_students: 0, price_per_student: 500, status: 'open' }] });
-  const r = await grantGroupClass(full, { reference: 'G0', tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U1, groupClassId: G1 });
+  const r = await grantGroupClass(full, { reference: 'G0', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
   assert.equal(r.body.verified, false);
   assert.equal(full.t.unapplied_payments[0].reason, 'class is full');
 
@@ -291,4 +294,40 @@ test('a learner who cancelled a class place can pay for it again; the old row is
   assert.equal(db.t.group_class_enrollments[0].status, 'enrolled');
   assert.equal(db.t.group_class_enrollments[0].payment_reference, 'GC9');
   assert.equal(db.t.unapplied_payments.length, 0);
+});
+
+test('a cancelled class place is never taken back by its own old reference', async () => {
+  const db = fakeDb({
+    group_classes: [{ id: G1, max_students: 2, price_per_student: 500, status: 'open' }],
+    group_class_enrollments: [{ group_class_id: G1, student_id: U1, status: 'cancelled', amount_paid: 500, payment_reference: 'OLD', refunded_at: '2026-12-01' }],
+  });
+  const r = await grantGroupClass(db, { reference: 'OLD', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(r.status, 409);
+  assert.equal(db.t.group_class_enrollments[0].status, 'cancelled');
+});
+
+test('a class payment with no account on it is granted only to the account its reference names', async () => {
+  const gc = { id: G1, max_students: 5, price_per_student: 500, status: 'open' };
+  const ref = `GRP-${G1.slice(0, 8)}-${U1.slice(0, 6)}-abc`;
+  const other = fakeDb({ group_classes: [gc] });
+  const r = await grantGroupClass(other, { reference: ref, tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U2, groupClassId: G1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(other.t.group_class_enrollments.length, 0);
+  assert.equal(other.t.unapplied_payments[0].reason, 'a class payment with no account on it');
+  assert.equal(other.t.unapplied_payments[0].user_id, null);
+  const own = fakeDb({ group_classes: [gc] });
+  const ok = await grantGroupClass(own, { reference: ref, tx: tx({ amount: 50000, metadata: { group_class_id: G1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(ok.body.verified, true);
+  assert.equal(own.t.group_class_enrollments[0].student_id, U1);
+});
+
+test('a cancelled place that was refunded is not re-opened by a new payment; the money is kept for a person', async () => {
+  const db = fakeDb({
+    group_classes: [{ id: G1, max_students: 2, price_per_student: 500, status: 'open' }],
+    group_class_enrollments: [{ group_class_id: G1, student_id: U1, status: 'cancelled', amount_paid: 500, payment_reference: 'OLD', refunded_at: '2026-12-01' }],
+  });
+  const r = await grantGroupClass(db, { reference: 'NEW', tx: tx({ amount: 50000, metadata: { group_class_id: G1, user_id: U1 } }), userId: U1, groupClassId: G1 });
+  assert.equal(r.body.verified, false);
+  assert.equal(db.t.group_class_enrollments[0].status, 'cancelled');
+  assert.equal(db.t.unapplied_payments[0].reference, 'NEW');
 });

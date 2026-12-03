@@ -7,7 +7,9 @@
 //   1. The caller is taken from their own token (passed explicitly: an edge function has no stored session).
 //   2. Before anything is touched: a tutor whose group classes still hold paid places that are not cancelled is
 //      answered 409 "Cancel and refund your paid classes first" (20261203s refuses to delete such a class, so the
-//      delete below would fail half way otherwise).
+//      delete below would fail half way otherwise). Likewise anyone who is the learner or the tutor on a confirmed
+//      one-to-one lesson still ahead (Kenya time) with a completed, unrefunded payment: 409 "Cancel and refund your
+//      paid lessons first".
 //   3. The lessons are read (as the learner and as the tutor), since the delete may take the bookings with it.
 //   4. auth.admin.deleteUser(uid). Every family table references auth.users ON DELETE CASCADE (children, then
 //      everything keyed to a child), so the family goes with the sign-in; 20261203t makes every payments foreign
@@ -107,6 +109,38 @@ Deno.serve(async (req) => {
         }
         if ((count || 0) > 0) return json({ error: "Cancel and refund your paid classes first", paid_places: count }, 409);
       }
+    }
+
+    // 2b. A paid one-to-one lesson still ahead, as the learner or as the tutor: deleting would take the booking (and
+    //     the tutor's side of it) away while the family's money sits on it. Kenya time decides what "ahead" means.
+    const kenyaNow = new Date(Date.now() + 3 * 3600 * 1000);             // East Africa Time, UTC+3, no daylight saving
+    const today = kenyaNow.toISOString().slice(0, 10);
+    const nowMinutes = kenyaNow.getUTCHours() * 60 + kenyaNow.getUTCMinutes();
+    const ahead: string[] = [];
+    const lessonSides: [string, string[]][] = [["student_id", [uid]]];
+    if (tutorIds.length) lessonSides.push(["tutor_id", tutorIds]);
+    for (const [col, ids] of lessonSides) {
+      const { data: rows, error: upErr } = await admin.from("bookings").select("id, lesson_date, start_time")
+        .in(col, ids).eq("status", "confirmed").gte("lesson_date", today);
+      if (upErr && !noTable(upErr)) {
+        console.error("delete-account: lessons ahead read", uid, upErr.code, upErr.message);
+        return json({ error: NOT_YET }, 409);
+      }
+      for (const b of (rows || []) as { id: string; lesson_date: string; start_time: string | null }[]) {
+        if (String(b.lesson_date) > today) { ahead.push(b.id); continue; }
+        const m = /^(\d{1,2}):(\d{2})/.exec(String(b.start_time ?? ""));
+        if (!m || Number(m[1]) * 60 + Number(m[2]) > nowMinutes) ahead.push(b.id);   // no time given: treated as ahead
+      }
+    }
+    if (ahead.length) {
+      const { data: paid, error: ppErr } = await admin.from("payments").select("booking_id")
+        .in("booking_id", ahead).eq("status", "completed").is("refunded_at", null);
+      if (ppErr && !noTable(ppErr)) {
+        console.error("delete-account: lesson payments read", uid, ppErr.code, ppErr.message);
+        return json({ error: NOT_YET }, 409);
+      }
+      const paidLessons = new Set((paid || []).map((p: { booking_id: string }) => p.booking_id)).size;
+      if (paidLessons > 0) return json({ error: "Cancel and refund your paid lessons first", paid_lessons: paidLessons }, 409);
     }
 
     // 3. The lessons, read before the delete may take the bookings with it: the caller's own as a learner and,

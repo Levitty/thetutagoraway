@@ -181,12 +181,29 @@ export const grantGroupClass = async (db, { reference, tx, userId, groupClassId 
   const ctx = { reference, userId, tx };
   if (String(meta.group_class_id ?? '') !== String(groupClassId)) return refused(409, 'payment is for a different class');
   if (meta.user_id != null && String(meta.user_id) !== String(userId)) return refused(403, 'this payment was made from another account');
+  // Checkouts before 3 Dec carried no account on the payment, but their reference names the payer:
+  // GRP-<class 8>-<account 6>-<time>. Without it the money cannot be tied to this caller, so a person decides.
+  if (meta.user_id == null) {
+    const tag = String(userId ?? '').slice(0, 6);
+    if (!tag || !String(reference).includes(`-${tag}-`)) {
+      return unapplied(db, 403, 'a class payment with no account on it', { reference, userId: null, tx });
+    }
+  }
 
   const used = await usedFor(db, reference, 'class');
   if (used) return refused(409, 'this payment has already been used');
 
-  // Already has a place: the same reference is a replay; a new one is money paid twice. A cancelled place is not a
-  // place: enrol_paid_group_class (20261203s) takes that row back for the new payment.
+  // A reference pays for one place in a class, once. A row of this class already carrying it is a replay only when
+  // it is this learner's live place; a cancelled (or refunded) place, or anyone else's, is a reference already spent.
+  const { data: carrying } = await db.from('group_class_enrollments').select('id, student_id, status')
+    .eq('group_class_id', groupClassId).eq('payment_reference', reference);
+  if ((carrying?.length ?? 0) > 0) {
+    const live = carrying.find((r) => String(r.student_id) === String(userId) && r.status !== 'cancelled');
+    return live ? granted({ replayed: true }) : refused(409, 'this payment has already been used');
+  }
+
+  // Already has a place: a new reference is money paid twice. A cancelled place is not a place:
+  // enrol_paid_group_class (20261203s, 20261203w) takes that row back for a new payment, never for its old one.
   const { data: mine } = await db.from('group_class_enrollments').select('id, payment_reference')
     .eq('group_class_id', groupClassId).eq('student_id', userId).neq('status', 'cancelled').maybeSingle();
   if (mine) {
@@ -210,6 +227,8 @@ export const grantGroupClass = async (db, { reference, tx, userId, groupClassId 
   });
   if (insErr && /class_full/.test(insErr.message || '')) return unapplied(db, 409, 'class is full', ctx);
   if (insErr && /class_not_open/.test(insErr.message || '')) return unapplied(db, 409, 'class is not open', ctx);
+  // A cancelled place that was refunded is not taken back by a payment (20261203w): a person looks at it.
+  if (insErr && /already_used/.test(insErr.message || '')) return unapplied(db, 409, 'this place was cancelled and refunded', ctx);
   if (insErr) {
     // Lost a race: to this same reference (fine) or to another payment for the same place.
     const { data: again } = await db.from('group_class_enrollments').select('id, payment_reference')
@@ -236,7 +255,9 @@ export const grantBooking = async (db, { reference, tx, userId, bookingId }) => 
   const { data: booking } = await db.from('bookings').select('id, student_id, tutor_id, status, price, lesson_date, start_time, duration_minutes').eq('id', bookingId).maybeSingle();
   const ctx = { reference, userId: userId || booking?.student_id || null, tx };
   if (!booking) return unapplied(db, 404, 'booking not found', ctx);
-  if (userId && String(booking.student_id) !== String(userId)) return unapplied(db, 403, 'this booking is not yours', ctx);
+  // A signed-in caller with someone else's booking is refused and nothing is written: the money is the booking
+  // family's, and their own confirmation or the webhook applies it (a stranger's call must not park it for refund).
+  if (userId && String(booking.student_id) !== String(userId)) return refused(403, 'this booking is not yours');
 
   const used = await usedFor(db, reference, 'lesson');
   if (used) return refused(409, 'this payment has already been used');
