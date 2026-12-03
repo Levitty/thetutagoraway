@@ -254,6 +254,8 @@ export function TutorProfile({ tutor, user, onBack, onBook, onNavigate, onSignIn
         setTime(null);
       } else if (/tutor_not_approved/.test(said)) {
         setErr('This tutor is not taking bookings at the moment.');
+      } else if (/too_many_pending/.test(said)) {
+        setErr('You have two bookings waiting for payment. Pay for one, or wait 20 minutes, then try again.');
       } else {
         setErr('We could not book that lesson just now. Please check your connection and try again.');
       }

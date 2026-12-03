@@ -142,6 +142,7 @@ export const HandOver = ({ user, onStart, onCancel }) => {
   const [consent, setConsent] = useState(false);
   const [pinSet, setPinSet] = useState(null);
   const [firstPin, setFirstPin] = useState('');
+  const [oldPin, setOldPin] = useState(null);   // the current PIN, asked before it is changed (20261203w)
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const device = deviceWord();
@@ -168,11 +169,17 @@ export const HandOver = ({ user, onStart, onCancel }) => {
   const next = () => { setErr(''); setStep('ready'); };
 
   const onPin = async (pin) => {
+    if (step === 'old') { setOldPin(pin); setErr(''); setStep('pin'); return; }
     if (step === 'pin') { setFirstPin(pin); setStep('confirm'); return; }
     if (pin !== firstPin) { setErr("The PINs didn't match. Start again."); setFirstPin(''); setStep('pin'); return; }
     setBusy(true);
-    try { await setPin(user.id, pin); setPinSet(true); setErr(''); setStep('ready'); }
-    catch { setErr("Couldn't save the PIN. Check your connection."); setStep('pin'); }
+    try { await setPin(user.id, pin, oldPin); setPinSet(true); setOldPin(null); setErr(''); setStep('ready'); }
+    catch (e) {
+      // A refusal from the server (wrong current PIN, locked, sign in again) is said as it is.
+      setErr(e?.reason ? e.message : "Couldn't save the PIN. Check your connection.");
+      setFirstPin('');
+      if (e?.reason) { setOldPin(null); setStep(pinSet ? 'old' : 'pin'); } else setStep('pin');
+    }
     setBusy(false);
   };
 
@@ -183,6 +190,20 @@ export const HandOver = ({ user, onStart, onCancel }) => {
       <h1 className="text-[17px] font-extrabold tracking-tight">Hand over to your child</h1>
     </Header>
   );
+
+  if (step === 'old') {
+    return (
+      <Shell header={header}>
+        <Card className="text-center">
+          <Eyebrow>Parent PIN</Eyebrow>
+          <div className="text-[19px] font-extrabold tracking-tight mt-1">Enter your current PIN</div>
+          <p className="text-sm text-slate-500 mt-1">Then you can choose a new one.</p>
+        </Card>
+        <PinPad key={step} onComplete={onPin} error={err} busy={busy} />
+        <button onClick={() => { setOldPin(null); setErr(''); setStep('pin'); }} className="block mx-auto text-[13px] font-semibold text-slate-500 underline underline-offset-4">Forgot it? If you signed in just now, choose a new one</button>
+      </Shell>
+    );
+  }
 
   if (step === 'pin' || step === 'confirm') {
     return (
@@ -264,7 +285,7 @@ export const HandOver = ({ user, onStart, onCancel }) => {
       )}
       {err && <div className="text-sm font-semibold text-amber-600 px-1">{err}</div>}
       {chosen && !adding && <PrimaryButton onClick={next} disabled={pinSet === null}>Continue</PrimaryButton>}
-      {pinSet && <button onClick={() => { setErr(''); setStep('pin'); }} className="block text-[13px] font-semibold text-slate-500 underline underline-offset-4 px-1">Change parent PIN</button>}
+      {pinSet && <button onClick={() => { setErr(''); setOldPin(null); setStep('old'); }} className="block text-[13px] font-semibold text-slate-500 underline underline-offset-4 px-1">Change parent PIN</button>}
     </Shell>
   );
 };
@@ -462,7 +483,7 @@ export const FamilyTabletSetup = ({ user, onDone, onCancel }) => {
     if (pin !== firstPin) { setErr("The PINs didn't match. Start again."); setFirstPin(''); setStep('pin'); return; }
     setBusy(true);
     try { await setPin(user.id, pin); finish(); }
-    catch { setErr("Couldn't save the PIN. Check your connection."); setStep('pin'); }
+    catch (e) { setErr(e?.reason ? e.message : "Couldn't save the PIN. Check your connection."); setFirstPin(''); setStep('pin'); }
     setBusy(false);
   };
   const header = (

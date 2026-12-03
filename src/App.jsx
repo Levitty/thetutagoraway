@@ -5071,6 +5071,7 @@ const TutorProfileView = ({ tutor, onBack, onBook, user, setShowAuth, onNavigate
       else if (/no_half_hour/.test(said)) { setBookErr('This tutor teaches one-hour lessons only.'); setMinutes(60); setSelectedTime(null); }
       else if (/outside_hours/.test(said)) { setBookErr("That time is outside this tutor's hours. Please pick another time."); setSelectedTime(null); }
       else if (/tutor_not_approved/.test(said)) setBookErr('This tutor is not taking bookings at the moment.');
+      else if (/too_many_pending/.test(said)) setBookErr('You have two bookings waiting for payment. Pay for one, or wait 20 minutes, then try again.');
       else setBookErr('We could not book that lesson just now. Please check your connection and try again.');
     }
     setBooking(false);

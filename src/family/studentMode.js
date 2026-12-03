@@ -73,10 +73,29 @@ export const hasPin = async () => {
   return !!data;
 };
 
-export const setPin = async (_userId, pin) => {
+// Changing a PIN that is already set needs the current one (oldPin), or a sign-in in the last 5 minutes
+// (20261203w). A refusal throws an Error whose message can be shown to the parent as it is, with .reason set to
+// 'wrong_old_pin', 'pin_locked' or 'sign_in_again'.
+const PIN_REFUSED = {
+  wrong_old_pin: "That's not the current PIN.",
+  pin_locked: 'Too many tries. Wait a few minutes, or sign out and sign in again to choose a new PIN.',
+  sign_in_again: 'To choose a new PIN without the current one, sign out and sign in again, then choose it straight away.',
+};
+const pinRefusal = (reason) => Object.assign(new Error(PIN_REFUSED[reason]), { reason });
+
+export const setPin = async (_userId, pin, oldPin = null) => {
   if (!/^\d{4}$/.test(pin)) throw new Error('The PIN must be 4 digits.');
-  const { error } = await supabase.rpc('set_parent_pin', { p_pin: pin });
-  if (error) throw error;
+  const { data, error } = await supabase.rpc('set_parent_pin', oldPin ? { p_pin: pin, p_old_pin: String(oldPin) } : { p_pin: pin });
+  if (error) {
+    const said = `${error.message || ''} ${error.hint || ''}`;
+    const reason = Object.keys(PIN_REFUSED).find((k) => said.includes(k));
+    throw reason ? pinRefusal(reason) : error;
+  }
+  if (data && data.ok === false) {
+    const wait = Number(data.locked_seconds) || 0;
+    if (wait > 0) lsSet(TRIES_KEY, JSON.stringify({ until: Date.now() + wait * 1000 }));
+    throw pinRefusal(PIN_REFUSED[data.reason] ? data.reason : 'wrong_old_pin');
+  }
   lsDel(TRIES_KEY);
 };
 
