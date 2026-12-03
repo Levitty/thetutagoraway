@@ -223,7 +223,11 @@ const send = async (settings, report) => {
 // ---- the weekly run --------------------------------------------------------
 
 const runForParent = async (admin, settings, now) => {
-  const reports = await buildForParent(admin, settings.parent_id, now);
+  // Never for an anonymous account (a tablet, or a throwaway one), and at most 6 children a week per number
+  // (3 Dec 2026: any account could save any number and add children, and each child was a paid message every week).
+  const { data: who } = await admin.auth.admin.getUserById(settings.parent_id);
+  if (!who?.user || (who.user as { is_anonymous?: boolean }).is_anonymous) return [];
+  const reports = (await buildForParent(admin, settings.parent_id, now)).slice(0, 6);
   const results = [];
   for (const r of reports) {
     const weekStart = r.stats.weekStart;

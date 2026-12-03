@@ -219,12 +219,18 @@ Deno.serve(async (req) => {
 
     // Who is asking (3 Dec 2026): an anonymous session is a linked child tablet or nobody (a script making new anonymous
     // accounts got one paid marking each), and the learner named must be the caller's own child (or the tablet's).
+    // The family the work belongs to: a tablet's work is the parent's account (its pass, its allowance, its dashboard,
+    // and a safeguarding alert that names a family), never the tablet's anonymous account.
+    let ownerId = user.id;
+    let ownerLabel = user.email || user.id;
     if ((user as { is_anonymous?: boolean }).is_anonymous) {
       const { data: dev } = await admin.from("child_devices").select("parent_id, child_id").eq("device_uid", user.id).maybeSingle();
       if (!dev) return json({ error: "sign in to get your work marked" }, 401);
       learnerId = dev.child_id ? String(dev.child_id) : null;
+      ownerId = String(dev.parent_id);
+      ownerLabel = `tablet of family ${ownerId}`;
     } else if (learnerId) {
-      const { data: kid } = await admin.from("children").select("id").eq("id", learnerId).eq("parent_id", user.id).maybeSingle();
+      const { data: kid } = await admin.from("children").select("id").eq("id", learnerId).eq("parent_id", ownerId).maybeSingle();
       if (!kid) learnerId = null;
     }
 
@@ -236,7 +242,7 @@ Deno.serve(async (req) => {
     if (ruleHit.tier !== "none") {
       eventId = await recordConcern(admin, {
         source: "composition", source_id: null,
-        user_id: user.id, learner_id: learnerId, grade,
+        user_id: ownerId, learner_id: learnerId, grade,
         tier: ruleHit.tier,
         categories: ruleHit.categories,
         detected_by: "rule",
@@ -252,7 +258,7 @@ Deno.serve(async (req) => {
       await alertReviewer(admin, eventId, {
         tier: ruleHit.tier, detected_by: "rule", categories: ruleHit.categories,
         excerpt: ruleHit.hits.map((h: any) => h.excerpt).join(" | "),
-        source_id: null, account: user.email || user.id, grade,
+        source_id: null, account: ownerLabel, grade,
       });
     }
 
@@ -262,12 +268,12 @@ Deno.serve(async (req) => {
 
     // 3. Allowance per account (all learners on it share it): the pass gets
     // PRO_PER_DAY a day, a free account FREE_PER_WEEK a week.
-    const { data: sub } = await admin.from("subscriptions").select("pro_until").eq("user_id", user.id).maybeSingle();
+    const { data: sub } = await admin.from("subscriptions").select("pro_until").eq("user_id", ownerId).maybeSingle();
     const pro = !!sub?.pro_until && Date.parse(sub.pro_until) > Date.now();
     const cap = pro ? PRO_PER_DAY : FREE_PER_WEEK;
     const period = pro ? "day" : "week";
     const since = new Date(Date.now() - (pro ? 1 : 7) * 86400000).toISOString();
-    const { count } = await admin.from("compositions").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
+    const { count } = await admin.from("compositions").select("id", { count: "exact", head: true }).eq("user_id", ownerId).gte("created_at", since);
     if ((count ?? 0) >= cap) {
       const error = pro
         ? `you've used today's ${cap} markings — come back tomorrow`
@@ -321,7 +327,7 @@ Deno.serve(async (req) => {
 
     // 5. Store, then hand it back.
     const { data: row, error: insErr } = await admin.from("compositions").insert({
-      user_id: user.id, learner_id: learnerId, language, grade, type, prompt, title: title || null,
+      user_id: ownerId, learner_id: learnerId, language, grade, type, prompt, title: title || null,
       body: text, word_count: words, score, feedback: fb, revision_of: revisionOf,
     }).select("id, created_at").single();
     if (insErr) { console.error("insert", insErr); return json({ error: insErr.message }, 500); }
@@ -341,7 +347,7 @@ Deno.serve(async (req) => {
       // keeping: every one of these is a rule src/ai/safeguarding.js is missing.
       const id = await recordConcern(admin, {
         source: "composition", source_id: row.id,
-        user_id: user.id, learner_id: learnerId, grade,
+        user_id: ownerId, learner_id: learnerId, grade,
         tier: "concern", categories: ["model-flagged"], detected_by: "model",
         rule_ids: [], excerpt: null, model_note: modelNote,
       });
@@ -349,7 +355,7 @@ Deno.serve(async (req) => {
         await alertReviewer(admin, id, {
           tier: "concern", detected_by: "model", categories: ["model-flagged"],
           excerpt: "", model_note: modelNote,
-          source_id: row.id, account: user.email || user.id, grade,
+          source_id: row.id, account: ownerLabel, grade,
         });
       }
     }
