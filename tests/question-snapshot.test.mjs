@@ -25,7 +25,9 @@ export const CHANGED = new Set(['G8_SIMULTANEOUS_INTRO', 'G7_TEMPERATURE', 'G9_A
   // F14, 27 Nov 2026: more variants so a sitting does not repeat a question.
   'G8_CONGRUENCE', 'G9_COMPOUND_INTEREST',
   // 2 Dec 2026: "Read the clock." now carries a clock face; the question and key unchanged.
-  'G1_TIME', 'G2_TIME', 'G3_TIME']);
+  'G1_TIME', 'G2_TIME', 'G3_TIME',
+  // F13, 4 Dec 2026: each question teaches its own skill, in full sentences and shillings.
+  'G6_UNIT_CONVERSIONS', 'G6_DATA_COLLECTION', 'G7_INTEGERS_MUL_DIV', 'G7_MONEY_TRANSACTIONS', 'G8_SIMPLE_INTEREST', 'G9_RATES_OF_WORK']);
 
 test('with only reviewed families on, no other skill serves anything different', () => {
   setFamilyMode('reviewed');

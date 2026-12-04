@@ -554,14 +554,23 @@ const generators = {
     return { question: `Volume of a cuboid: ${l} × ${w} × ${h} cm?`, answer: (l * w * h).toString(), hint: 'V = length × width × height' };
   },
 
+  // F13: full sentences, Kenyan spelling (metres), an instruction and the steps.
   G6_UNIT_CONVERSIONS: () => {
-    const convs = [
-      () => { const v = roundTo(rand(1, 10) + rand(1, 9) / 10, 1); return { q: `Convert ${v} km to meters`, a: (v * 1000).toString(), h: '1 km = 1000 m, so multiply by 1000.' }; },
-      () => { const v = rand(100, 9000); return { q: `Convert ${v} g to kg`, a: (v / 1000).toString(), h: '1000 g = 1 kg, so divide by 1000.' }; },
-      () => { const v = rand(100, 5000); return { q: `Convert ${v} ml to litres`, a: (v / 1000).toString(), h: '1000 ml = 1 litre, so divide by 1000.' }; },
-    ];
-    const c = pick(convs)();
-    return { question: c.q, answer: c.a, hint: c.h };
+    const who = pick(['Wanjiru', 'Otieno', 'Amina', 'Kiprop', 'Achieng']);
+    const c = pick([
+      () => { const v = roundTo(rand(1, 9) + rand(1, 9) / 10, 1); const a = Math.round(v * 1000);
+        return { q: `${who} walks ${v} km to school. How many metres is that?`, a, u: ['m', 'metres'], h: ['1 km = 1000 m.', 'Going to a smaller unit gives a bigger number, so multiply by 1000.'], step: `${v} × 1000 = ${a} m` }; },
+      () => { let v = rand(2, 9) * 500 + rand(1, 4) * 50; const a = v / 1000;
+        return { q: `A bag of rice has a mass of ${v.toLocaleString('en-US')} g. What is its mass in kilograms?`, a, u: ['kg', 'kilograms'], h: ['1000 g = 1 kg.', 'Going to a bigger unit gives a smaller number, so divide by 1000.'], step: `${v} ÷ 1000 = ${a} kg` }; },
+      () => { const v = pick([1, 2, 3, 5, 6, 7, 9, 10, 11]) * 250; const a = v / 1000; // never a whole litre, which the hint states
+        return { q: `${who} pours ${v.toLocaleString('en-US')} ml of milk into a jug. How many litres is that?`, a, u: ['l', 'litres'], h: ['1000 ml = 1 litre.', 'Going to a bigger unit gives a smaller number, so divide by 1000.'], step: `${v} ÷ 1000 = ${a} litres` }; },
+      () => { const m = rand(2, 9), cm = rand(5, 95); const a = m * 100 + cm;
+        return { q: `A piece of cloth is ${m} m ${cm} cm long. How long is it in centimetres?`, a, u: ['cm', 'centimetres'], h: ['1 m = 100 cm.', `Change the ${m} m to centimetres, then add the ${cm} cm.`], step: `${m} × 100 + ${cm} = ${a} cm` }; },
+    ])();
+    const ans = String(c.a);
+    return { instruction: 'Change the measurement to the unit asked for.', question: c.q, answer: ans,
+      accepts: [ans, ...c.u.map(u => `${ans} ${u}`)], hints: c.h, hint: c.h[0],
+      solution: { steps: [{ text: c.h[0], expr: c.step }], answer: ans } };
   },
 
   G6_MEAN: () => {
@@ -579,11 +588,20 @@ const generators = {
       hint: 'Amount = (degrees / 360) × total' };
   },
 
+  // F13: a survey told in sentences, with the steps, not "football=7, volleyball=?".
   G6_DATA_COLLECTION: () => {
-    const total = rand(30, 50), cat1 = rand(5, 15), cat2 = rand(5, 15);
+    const sets = [['football', 'netball', 'volleyball'], ['mango', 'orange', 'banana'], ['tea', 'milk', 'juice'], ['blue', 'green', 'red']];
+    const [x, y, z] = pick(sets);
+    const total = rand(30, 50), cat1 = rand(6, 14), cat2 = rand(6, 14);
     const cat3 = total - cat1 - cat2;
-    return { question: `Survey of ${total} students: football=${cat1}, basketball=${cat2}, volleyball=? Find volleyball.`, answer: cat3.toString(),
-      hint: `All three groups add up to ${total}. Add the two you know (${cat1} + ${cat2}), then subtract from ${total}.` };
+    const ask = { football: 'which game they like best', mango: 'which fruit they like best', tea: 'which drink they like best', blue: 'their favourite colour' }[x];
+    const ans = String(cat3);
+    return { instruction: 'Use the total to find the missing group.',
+      question: `A class of ${total} learners was asked ${ask}. Each learner gave one answer. ${cat1} chose ${x} and ${cat2} chose ${y}. The rest chose ${z}. How many chose ${z}?`,
+      answer: ans, accepts: [ans],
+      hints: [`Every learner is in exactly one group, so the three groups add up to ${total}.`, `Add the two groups you know, then take that from ${total}.`],
+      hint: `All three groups add up to ${total}. Add the two you know (${cat1} + ${cat2}), then subtract from ${total}.`,
+      solution: { steps: [{ text: 'Add the groups you know.', expr: `${cat1} + ${cat2} = ${cat1 + cat2}` }, { text: 'Take them from the total.', expr: `${total} − ${cat1 + cat2} = ${ans}` }], answer: ans } };
   },
 
   // ======================== GRADE 7 ========================

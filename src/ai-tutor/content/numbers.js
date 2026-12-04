@@ -156,8 +156,12 @@ export function buildIntegerAddSub() {
 export function buildIntegerMulDiv() {
   const mul = coin();
   let a, b, res;
-  if (mul) { a = randInt(-9, 9) || 2; b = randInt(-9, 9) || 3; res = a * b; }
-  else { b = randInt(2, 9) * (coin() ? 1 : -1); const q = randInt(-9, 9) || 2; a = b * q; res = q; }
+  // F13: the skill is the sign rule, so at least one number is always negative
+  // (never "3 × 6" or "16 ÷ 8"), and no factor is 0 or ±1.
+  const size = () => randInt(2, 9);
+  const [sa, sb] = pick([[-1, 1], [1, -1], [-1, -1]]);
+  if (mul) { a = sa * size(); b = sb * size(); res = a * b; }
+  else { b = sb * size(); const q = size() * sa * sb; a = b * q; res = q; }
   return {
     type: 'integer-mul-div',
     instruction: 'Work out the answer.',
@@ -364,8 +368,8 @@ export function buildSimpleInterest() {
   const value = (P * R * T) / 100;
   return {
     type: 'simple-interest',
-    instruction: 'Find the simple interest.',
-    question: `Find the simple interest on ${P} at ${R}% per year for ${T} years.`,
+    instruction: 'Find the simple interest in shillings.',
+    question: `${pick(['Wanjiku', 'Otieno', 'Amina', 'Kiprop'])} saves KSh ${P.toLocaleString('en-KE')} in a SACCO at ${R}% simple interest per year. How much interest, in shillings, does the money earn in ${T} years?`,
     answer: `${value}`, accepts: accepts(`${value}`),
     hints: hintLadder('Simple Interest = (P × R × T) ÷ 100.', `P = ${P}, R = ${R}, T = ${T}.`),
     solution: {
@@ -1857,44 +1861,52 @@ export function buildRatesOfWork() {
   }
 
   if (kind === 'one-rate') {
-    const total = pick([12, 18, 24, 30, 36, 48]);
-    const hrs = pick([2, 3, 4, 6]);
-    const value = total / hrs;
-    if (!Number.isInteger(value)) return buildRatesOfWork();
-    const job = pick(['bricks', 'chairs', 'loaves']);
+    // F13: a Grade 9 rate-of-work question, not "24 chairs in 2 hours, how
+    // many in one hour?". More workers finish sooner: inverse proportion.
+    const cases = [];
+    for (const m1 of [2, 3, 4, 5, 6, 8]) for (const d1 of [3, 4, 6, 8, 9, 10, 12])
+      for (const m2 of [2, 3, 4, 5, 6, 8, 10, 12]) if (m2 !== m1 && (m1 * d1) % m2 === 0 && (m1 * d1) / m2 !== d1) cases.push([m1, d1, m2]);
+    const [m1, d1, m2] = pick(cases);
+    const value = (m1 * d1) / m2;
+    const job = pick(['build a classroom wall', 'dig a trench for a water pipe', 'plant a school shamba', 'paint the school hall']);
     return {
-      type: 'work-rate', instruction: 'Find the rate per hour.',
-      question: `A machine makes ${total} ${job} in ${hrs} hours. Working at the same rate, how many ${job} does it make in ONE hour?`,
-      answer: `${value}`, accepts: accepts(`${value}`),
+      type: 'work-rate', instruction: 'More workers finish sooner. Work out the total work first.',
+      question: `${m1} workers take ${d1} days to ${job}. Working at the same rate, how many days would ${m2} workers take?`,
+      answer: `${value}`, accepts: accepts(`${value}`, `${value} days`),
       hints: hintLadder(
-        'A rate per hour means "how many in a single hour".',
-        `You know the amount for ${hrs} hours — share it out evenly.`,
-        'This is a division, not a multiplication.'),
+        'This is an inverse proportion: more workers take FEWER days.',
+        `The whole job is ${m1} × ${d1} worker-days.`,
+        `Share those worker-days among ${m2} workers.`),
       solution: { steps: [
-        { text: 'Share the total over the hours.', expr: `${total} ÷ ${hrs} = ${value}` }], answer: `${value}` },
+        { text: 'Find the total work.', expr: `${m1} × ${d1} = ${m1 * d1} worker-days` },
+        { text: 'Share it among the new workers.', expr: `${m1 * d1} ÷ ${m2} = ${value} days` }], answer: `${value}` },
       misconceptions: [
-        { when: `${total * hrs}`, feedback: 'Multiplying makes the rate bigger than the total — to find a rate per hour you divide.' },
+        { when: `${+(d1 * m2 / m1).toFixed(2)}`, feedback: 'That scales the wrong way. Check whether more workers should mean more days or fewer.' },
       ],
       verify: { kind: 'fraction', value },
     };
   }
 
-  const a = pick([6, 8, 10, 12]);
-  const worked = randInt(2, a - 2);
-  const value = a - worked;
+  // F13: one tap works alone, then a second joins: the remaining part of the
+  // job is shared at the combined rate (not "6 hours − 4 hours").
+  const cases = [];
+  for (const [a, b] of [[6, 3], [12, 4], [10, 15], [6, 12], [20, 5], [8, 8], [12, 6], [9, 18], [4, 12]])
+    for (let w = 1; w < a; w++) { const v = ((a - w) * b) / (a + b); if (Number.isInteger(v) && v > 0) cases.push([a, b, w, v]); }
+  const [a, b, worked, value] = pick(cases);
   return {
-    type: 'work-remaining', instruction: 'How much of the job is left?',
-    question: `A tap fills a tank in ${a} hours. It has already run for ${worked} hours. How many more hours are needed to fill the tank?`,
+    type: 'work-remaining', instruction: 'Find what is left of the job, then the combined rate.',
+    question: `Tap A fills a tank in ${a} hours and tap B fills it in ${b} hours. Tap A runs alone for ${worked} hours, then tap B is opened as well. How many more hours does it take to fill the tank?`,
     answer: `${value}`, accepts: accepts(`${value}`, `${value} hours`),
     hints: hintLadder(
-      'The tap works at a steady rate the whole way through.',
-      `In ${worked} hours it has done ${worked} hours’ worth of the ${a} hours needed.`,
-      'The rest is what remains of the total time.'),
+      `In ${worked} hours tap A fills ${worked}/${a} of the tank.`,
+      `Together the taps fill 1/${a} + 1/${b} of the tank each hour.`,
+      'Divide the part still empty by the combined rate.'),
     solution: { steps: [
-      { text: 'Fraction filled so far.', expr: `${worked}/${a}` },
-      { text: 'Time still needed.', expr: `${a} − ${worked} = ${value} hours` }], answer: `${value}` },
+      { text: 'Part filled by tap A alone.', expr: `${worked}/${a}, so ${a - worked}/${a} is left` },
+      { text: 'Combined rate per hour.', expr: `1/${a} + 1/${b} = ${a + b}/${a * b}` },
+      { text: 'Time for the rest.', expr: `${a - worked}/${a} ÷ ${a + b}/${a * b} = ${value} hours` }], answer: `${value}` },
     misconceptions: [
-      { when: `${worked}`, feedback: 'That is how long it has already run. The question asks how much longer it still needs.' },
+      { when: `${a - worked}`, feedback: 'That is how long tap A alone would still take. Tap B is helping now, so it is faster.' },
     ],
     verify: { kind: 'fraction', value },
   };
@@ -2262,26 +2274,28 @@ export function buildMoneyTransactions() {
 
   const amount = pick([500, 1000, 2500, 5000, 10000]);
   const charge = pick([10, 25, 55, 100]);
-  const askTotal = coin();
-  const value = askTotal ? amount + charge : amount - charge;
+  // F13: the old withdrawal case ("if she had exactly KSh 5,000 plus the
+  // charge…") is gone; what is left after a withdrawal is the family
+  // g7.money.mobile-withdraw-left. Here: sending, or a withdrawal's total cost.
+  const withdraw = coin();
+  const value = amount + charge;
+  const fmt = (n) => n.toLocaleString('en-KE');
   return {
     type: 'money-mobile', instruction: 'Work in shillings.',
-    question: askTotal
-      ? `Achieng sends KSh ${amount.toLocaleString('en-KE')} by mobile money. The sending charge is KSh ${charge}, paid by her. How much is deducted from her account altogether?`
-      : `Achieng withdraws KSh ${amount.toLocaleString('en-KE')} from her mobile money account. A withdrawal charge of KSh ${charge} is deducted from the account as well. If she had exactly KSh ${amount.toLocaleString('en-KE')} plus the charge, how much cash does she receive?`,
-    answer: `${askTotal ? value : amount}`,
-    accepts: accepts(`${askTotal ? value : amount}`, (askTotal ? value : amount).toLocaleString('en-KE')),
+    question: withdraw
+      ? `Achieng withdraws KSh ${fmt(amount)} in cash from a mobile money agent. The withdrawal charge of KSh ${charge} is also taken from her account. How much leaves her account altogether?`
+      : `Achieng sends KSh ${fmt(amount)} by mobile money. The sending charge is KSh ${charge}, paid by her. How much is deducted from her account altogether?`,
+    answer: `${value}`,
+    accepts: accepts(`${value}`, fmt(value)),
     hints: hintLadder(
       'The amount moved and the charge for moving it are two separate sums.',
-      askTotal ? 'The charge is paid on TOP of what is sent.' : 'The cash handed over is the amount withdrawn; the charge comes out of the account separately.',
-      'Decide which of the two the question is actually asking about.'),
+      'The charge is paid on TOP of the amount.',
+      'Add the two.'),
     solution: { steps: [
-      { text: 'Separate the amount from the charge.', expr: `KSh ${amount.toLocaleString('en-KE')} and KSh ${charge}` },
-      { text: askTotal ? 'The account loses both.' : 'The cash received is the amount itself.', expr: `${askTotal ? value : amount}` }], answer: `${askTotal ? value : amount}` },
-    misconceptions: askTotal
-      ? [{ when: `${amount}`, feedback: 'That is what she sent. The charge leaves her account as well, so more than that is deducted.' }]
-      : [{ when: `${amount - charge}`, feedback: 'The charge is taken from the account, not out of the cash she is handed.' }],
-    verify: { kind: 'fraction', value: askTotal ? value : amount },
+      { text: 'Separate the amount from the charge.', expr: `KSh ${fmt(amount)} and KSh ${charge}` },
+      { text: 'The account loses both.', expr: `${fmt(amount)} + ${charge} = ${fmt(value)}` }], answer: `${value}` },
+    misconceptions: [{ when: `${amount}`, feedback: withdraw ? 'That is the cash she is handed. The charge leaves her account as well.' : 'That is what she sent. The charge leaves her account as well, so more than that is deducted.' }],
+    verify: { kind: 'fraction', value },
   };
 }
 
