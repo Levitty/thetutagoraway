@@ -19,6 +19,7 @@ import {
   accepts, hintLadder, randInt, pick, coin,
   withWorkedExample, withKPs, columnSteps, columnOpModel,
 } from './schema.js';
+import { itemAt, plural } from './prices.js';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -115,7 +116,9 @@ function buildWideColumnAddSub({ digitsA, digitsB, sub = false, regroup = null, 
 // ---------------------------------------------------------------------------
 
 const MUL_STORIES = [
-  (a, b) => `A school buys ${b} desks costing Ksh ${a} each. What is the total cost in shillings?`,
+  // A school buys things that really cost a shillings each (feedback F24:
+  // "desks costing Ksh 131"). No such thing: this story is not told.
+  (a, b) => { const it = itemAt(a, ['story book', 'box of chalk', 'geometry set', 'T-shirt', 'desk', 'pair of shoes', 'hen', 'radio']); return it && `A school buys ${b} ${plural(it)} costing Ksh ${a} each. What is the total cost in shillings?`; },
   (a, b) => `A matatu carries ${a} passengers in a day. How many passengers does it carry in ${b} days?`,
   (a, b) => `One sack of maize weighs ${a} kg. What is the mass of ${b} sacks in kilogrammes?`,
   (a, b) => `A water vendor sells ${a} litres a day. How many litres does he sell in ${b} days?`,
@@ -141,7 +144,7 @@ function buildLongMul({ minA, maxA, twoDigitB, minB = null, maxB = null, story =
     }
     const value = a * b;
     const asStory = Math.random() < story;
-    const question = asStory ? pick(MUL_STORIES)(a, b) : `${a} × ${b} = ?`;
+    const question = (asStory && pick(MUL_STORIES.map(f => f(a, b)).filter(Boolean))) || `${a} × ${b} = ?`;
 
     if (twoDigitB) {
       const bT = Math.floor(b / 10) * 10, bO = b % 10;

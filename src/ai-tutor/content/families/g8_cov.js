@@ -144,10 +144,11 @@ export const FAMILIES = [
 
   cov({ id: 'g8c.pct.change-amount', skill: 'G8_PERCENTAGE_CHANGE', outcome: 'MATH.G8.NUMBER.RATES_RATIO_PROPORTIONS_.h', cskill: 'MATH.G8.NUMBER.RATES_RATIO_PROPORTIONS_.PERCENT_CHANGE', misMapped: false, reveals: ['M_CHANGE_NOT_PERCENT', 'M_PCT_OF_NEW', 'M_NEW_AS_PERCENT', 'M_DECIMAL_NOT_PERCENT'], form: 'word', rung: 2,
     gen: () => {
-      const up = Math.random() < 0.55, pct = pick([10, 20, 25, 30, 40, 50]), base = pick([2000, 2500, 3000, 3500, 4000, 5000, 8000, 12000]);
+      const up = Math.random() < 0.55, pct = pick([10, 20, 25, 30, 40, 50]);
+      // Each thing keeps a price it really has (feedback F24: a bag of maize at sh 12,000).
+      const [thing, bases] = pick([['a bag of maize', [3500, 4000, 5000]], ['a bicycle tyre set', [2000, 2500, 3000, 3500, 4000]], ['a school uniform', [2000, 2500, 3000, 3500, 4000, 5000]], ['a bag of fertiliser', [2500, 3000, 3500, 4000, 5000]]]), base = pick(bases);
       const ch = (base * pct) / 100, nw = up ? base + ch : base - ch;
       if (Number.isNaN(ch) || ch % 1 !== 0) return null;
-      const thing = pick(['a bag of maize', 'a bicycle tyre set', 'a school uniform', 'a bag of fertiliser']);
       const w = [[ch, 'This is the amount of the change in shillings. The question asks for the percentage.'], [round((ch / nw) * 100, 1), 'You divided by the new price. A percentage change is worked out from the original price.'], [round((nw / base) * 100, 1), 'This compares the new price to the old one. Use the change, not the new price.'], [round(ch / base, 3), 'This is the change as a decimal. Multiply by 100 to make it a percentage.']];
       return { question: `${person().name} compares prices. Last year ${thing} cost ${sh(base)}. This year it costs ${sh(nw)}. Work out the percentage ${up ? 'increase' : 'decrease'} in the price.`, answer: pct, wrong: w,
         hints: ['First find the change in price.', 'Divide the change by the original price, then multiply by 100.'],

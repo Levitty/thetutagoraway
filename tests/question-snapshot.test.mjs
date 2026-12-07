@@ -27,7 +27,9 @@ export const CHANGED = new Set(['G8_SIMULTANEOUS_INTRO', 'G7_TEMPERATURE', 'G9_A
   // 2 Dec 2026: "Read the clock." now carries a clock face; the question and key unchanged.
   'G1_TIME', 'G2_TIME', 'G3_TIME',
   // F13, 4 Dec 2026: each question teaches its own skill, in full sentences and shillings.
-  'G6_UNIT_CONVERSIONS', 'G6_DATA_COLLECTION', 'G7_INTEGERS_MUL_DIV', 'G7_MONEY_TRANSACTIONS', 'G8_SIMPLE_INTEREST', 'G9_RATES_OF_WORK']);
+  'G6_UNIT_CONVERSIONS', 'G6_DATA_COLLECTION', 'G7_INTEGERS_MUL_DIV', 'G7_MONEY_TRANSACTIONS', 'G8_SIMPLE_INTEREST', 'G9_RATES_OF_WORK',
+  // F24, 7 Dec 2026: the thing bought fits its price (no 500-shilling mango); the sums are the same kind.
+  'G2_MONEY', 'G3_MONEY', 'G4_MONEY', 'G5_MULTIPLICATION', 'G6_MULTIPLICATION', 'G8_RATIO_PROPORTION', 'G8_PROFIT_LOSS']);
 
 test('with only reviewed families on, no other skill serves anything different', () => {
   setFamilyMode('reviewed');

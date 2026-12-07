@@ -891,10 +891,10 @@ export const FAMILIES = [
   fam({ id: 'g7.ineq.most-books', skill: 'G7_INEQUALITIES_INTRO', outcome: 'MATH.G7.ALGEBR.LINEAR_INEQUALITIES.b', cskill: 'MATH.G7.ALGEBR.LINEAR_INEQUALITIES.SOLVE_SIMPLE_IN_CONTEXT', rung: 3, form: 'word',
     draw: () => { const B = pick([500, 600, 700, 800, 1000]), g = pick([100, 120, 150, 200]), e = pick([30, 40, 60, 70, 80]), n = Math.floor((B - g) / e); return (B - g) % e !== 0 && n >= 3 && distinct(n, n + 1, Math.floor(B / e), round((B - g) / e, 2)) ? { B, g, e, n, p: person() } : null; },
     make: ({ B, g, e, n, p }) => ({
-      question: `${p.name} has ${sh(B)}. ${p.She} buys a school bag for ${sh(g)} and then some exercise books at ${sh(e)} each. Form an inequality for n, the number of books, and solve it. What is the greatest number of books ${p.she} can buy?`,
+      question: `${p.name} has ${sh(B)}. ${p.She} buys a geometry set for ${sh(g)} and then some exercise books at ${sh(e)} each. Form an inequality for n, the number of books, and solve it. What is the greatest number of books ${p.she} can buy?`,
       answer: n,
-      wrong: [[round((B - g) / e, 2), 'A number of books must be a whole number. Think about how many whole books fit.', 'M_DECIMAL_ANSWER_KEPT'], [n + 1, `That many books would cost more than the money left.`, 'M_ROUNDED_UP_PAST_LIMIT'], [Math.floor(B / e), 'The bag has to be paid for first.', 'M_FIXED_COST_LEFT_OUT']],
-      hints: ['The money spent must be at most the money she has.', 'Write bag + books ≤ money, solve for n, then think about whole books.'],
+      wrong: [[round((B - g) / e, 2), 'A number of books must be a whole number. Think about how many whole books fit.', 'M_DECIMAL_ANSWER_KEPT'], [n + 1, `That many books would cost more than the money left.`, 'M_ROUNDED_UP_PAST_LIMIT'], [Math.floor(B / e), 'The geometry set has to be paid for first.', 'M_FIXED_COST_LEFT_OUT']],
+      hints: ['The money spent must be at most the money she has.', 'Write set + books ≤ money, solve for n, then think about whole books.'],
       steps: [`${g} + ${e}n ≤ ${B}.`, `${e}n ≤ ${B - g}, so n ≤ ${round((B - g) / e, 2)}.`, `Whole books only: the greatest is ${n}.`] }),
     check: ({ B, g, e }, a) => g + e * a <= B && g + e * (a + 1) > B }),
 

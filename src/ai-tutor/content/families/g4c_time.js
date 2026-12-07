@@ -147,7 +147,7 @@ export const FAMILIES = [
   // ------------------------------------------------------------ MONEY
   fam({ id: 'g4c.money.list.line', cs: `${Y}SHOPPING_LIST`, form: 'word', rung: 1,
     gen: () => {
-      const q = randInt(2, 9), p = pick([20, 25, 30, 40, 55, 60, 75, 90, 120]), th = pick(['loaves of bread', 'packets of milk', 'bars of soap', 'exercise books', 'tins of beans']), pe = person();
+      const q = randInt(2, 9), [th, p] = pick([['loaves of bread', pick([55, 60, 65, 70, 75])], ['packets of milk', pick([55, 60, 65])], ['bars of soap', pick([60, 75, 90, 120])], ['exercise books', pick([40, 55, 60, 75, 90, 120])], ['tins of beans', pick([90, 120, 140])]]), pe = person();   // each thing at its own price (F24)
       return { question: `On ${pe.name}'s shopping list, ${q} ${th} cost sh ${p} each. How much do the ${q} ${th} cost altogether?`, answer: q * p,
         wrong: [[p, `That is the price of one. There are ${q}.`, 'M_LIST_OMITS_QUANTITY'], [q + p, 'Several items at the same price are found by multiplying, not adding.', 'M_COST_ADDS_QUANTITY'], [q * p + p, 'Count the items again: only ' + q + ' are bought.', 'M_LIST_OMITS_QUANTITY'], [q * p - p, 'Count the items again: ' + q + ' are bought.', 'M_LIST_OMITS_QUANTITY']],
         hints: ['Find the cost of one item and the number of items.', 'Multiply the price by the number of items.'], steps: [`${q} x ${p} = ${q * p}.`, `They cost sh ${commas(q * p)}.`], chk: (x) => x === q * p };

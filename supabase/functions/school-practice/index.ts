@@ -222,18 +222,7 @@ var allOnFrom = (env2) => env2?.DEV === true && env2?.VITE_HOREB_ALL_FAMILIES ==
 var mode = allOnFrom(void 0) || globalThis.process?.env?.HOREB_ALL_FAMILIES === "1" && globalThis.process?.env?.NODE_ENV !== "production" ? "all" : "reviewed";
 var isSigned = (def) => def.core === true || def.reviewed === true;
 
-// src/ai-tutor/content/families/kenya.js
-var GIRLS = ["Wanjiru", "Achieng", "Amina", "Nyambura", "Halima", "Chebet", "Wambui", "Akinyi", "Njeri", "Asha", "Nyaboke", "Zawadi", "Muthoni", "Naliaka", "Cherono", "Makena", "Mwende", "Nekesa", "Fatuma"];
-var BOYS = ["Juma", "Kiprono", "Otieno", "Baraka", "Mutua", "Omondi", "Kamau", "Kioko", "Mugambi", "Wafula", "Barasa", "Kipchoge", "Mwangi", "Ochieng", "Hassan", "Karimi", "Onyango", "Musa"];
-var asPerson = (name, girl) => ({ name, she: girl ? "she" : "he", her: girl ? "her" : "his", herObj: girl ? "her" : "him", She: girl ? "She" : "He", Her: girl ? "Her" : "His" });
-var person = () => Math.random() < 0.5 ? asPerson(pick(GIRLS), true) : asPerson(pick(BOYS), false);
-var twoPeople = () => {
-  const a = person();
-  let b = person();
-  while (b.name === a.name) b = person();
-  return [a, b];
-};
-var sh = (n) => `sh ${commas(n)}`;
+// src/ai-tutor/content/prices.js
 var PRICES = {
   pencil: [10, 30, 5],
   pen: [20, 50, 5],
@@ -242,6 +231,13 @@ var PRICES = {
   "exercise book": [40, 120, 10],
   "geometry set": [150, 350, 50],
   "school bag": [800, 2500, 100],
+  "story book": [150, 900, 10],
+  "box of chalk": [50, 300, 10],
+  desk: [2500, 6e3, 100],
+  "T-shirt": [300, 1200, 50],
+  "pair of sandals": [200, 800, 50],
+  "pair of shoes": [1200, 4e3, 100],
+  "pineapple": [80, 200, 10],
   mango: [20, 60, 5],
   orange: [10, 30, 5],
   banana: [10, 25, 5],
@@ -276,6 +272,19 @@ var price = (item) => {
   const [lo, hi, step2] = PRICES[item];
   return lo + step2 * randInt(0, Math.floor((hi - lo) / step2));
 };
+
+// src/ai-tutor/content/families/kenya.js
+var GIRLS = ["Wanjiru", "Achieng", "Amina", "Nyambura", "Halima", "Chebet", "Wambui", "Akinyi", "Njeri", "Asha", "Nyaboke", "Zawadi", "Muthoni", "Naliaka", "Cherono", "Makena", "Mwende", "Nekesa", "Fatuma"];
+var BOYS = ["Juma", "Kiprono", "Otieno", "Baraka", "Mutua", "Omondi", "Kamau", "Kioko", "Mugambi", "Wafula", "Barasa", "Kipchoge", "Mwangi", "Ochieng", "Hassan", "Karimi", "Onyango", "Musa"];
+var asPerson = (name, girl) => ({ name, she: girl ? "she" : "he", her: girl ? "her" : "his", herObj: girl ? "her" : "him", She: girl ? "She" : "He", Her: girl ? "Her" : "His" });
+var person = () => Math.random() < 0.5 ? asPerson(pick(GIRLS), true) : asPerson(pick(BOYS), false);
+var twoPeople = () => {
+  const a = person();
+  let b = person();
+  while (b.name === a.name) b = person();
+  return [a, b];
+};
+var sh = (n) => `sh ${commas(n)}`;
 var ROUTES = [["Nairobi", "Nakuru", 160], ["Nairobi", "Mombasa", 480], ["Nairobi", "Kisumu", 350], ["Nairobi", "Eldoret", 310], ["Nairobi", "Thika", 45], ["Nairobi", "Nyeri", 150], ["Nairobi", "Machakos", 60], ["Nakuru", "Kisumu", 185], ["Nakuru", "Eldoret", 155], ["Mombasa", "Malindi", 120], ["Nairobi", "Meru", 225], ["Kisumu", "Kakamega", 50], ["Nairobi", "Garissa", 370], ["Eldoret", "Kitale", 70]];
 var route = () => pick(ROUTES);
 var LONGITUDES = [["Nairobi", 37], ["Mombasa", 40], ["Kisumu", 35], ["Kampala", 33], ["Dar es Salaam", 39], ["Addis Ababa", 39], ["Kinshasa", 15], ["Lagos", 3], ["Dubai", 55], ["Delhi", 77], ["Beijing", 116], ["Tokyo", 140], ["London", 0], ["Accra", 0], ["New York", -74], ["Lima", -77]];
@@ -136326,7 +136335,7 @@ var FAMILIES177 = [
     form: "word",
     rung: 1,
     gen: () => {
-      const q = randInt(2, 9), p = pick([20, 25, 30, 40, 55, 60, 75, 90, 120]), th = pick(["loaves of bread", "packets of milk", "bars of soap", "exercise books", "tins of beans"]), pe = person();
+      const q = randInt(2, 9), [th, p] = pick([["loaves of bread", pick([55, 60, 65, 70, 75])], ["packets of milk", pick([55, 60, 65])], ["bars of soap", pick([60, 75, 90, 120])], ["exercise books", pick([40, 55, 60, 75, 90, 120])], ["tins of beans", pick([90, 120, 140])]]), pe = person();
       return {
         question: `On ${pe.name}'s shopping list, ${q} ${th} cost sh ${p} each. How much do the ${q} ${th} cost altogether?`,
         answer: q * p,
@@ -152410,7 +152419,7 @@ var FAMILIES190 = [
     form: "word",
     rung: 2,
     gen: () => {
-      const item = pick([["box of soap", 800], ["box of chalk", 450], ["bale of cloth", 3e3], ["sack of onions", 2500]]), buy = item[1] + 10 * randInt(0, 30), profit = pick([50, 100, 150, 200, 300]), p = person();
+      const item = pick([["box of soap", 800], ["carton of chalk", 450], ["bale of cloth", 3e3], ["sack of onions", 2500]]), buy = item[1] + 10 * randInt(0, 30), profit = pick([50, 100, 150, 200, 300]), p = person();
       const w17 = [[buy - profit, "You took the profit away. A profit is added to the buying price to get the selling price."], [profit, "This is only the profit. The selling price includes the buying price too."], [buy, "This is the buying price. To make a profit, sell for more than this."], [buy + 2 * profit, "The profit has been added twice."]];
       return {
         question: `${p.name} runs a small shop. A ${item[0]} costs ${sh(buy)} to buy, and ${p.she} wants ${sh(profit)} profit on it. What selling price, in shillings, should be written on the ${item[0].split(" ")[0]}?`,
@@ -156160,10 +156169,10 @@ var FAMILIES194 = [
     form: "word",
     rung: 2,
     gen: () => {
-      const up = Math.random() < 0.55, pct2 = pick([10, 20, 25, 30, 40, 50]), base = pick([2e3, 2500, 3e3, 3500, 4e3, 5e3, 8e3, 12e3]);
+      const up = Math.random() < 0.55, pct2 = pick([10, 20, 25, 30, 40, 50]);
+      const [thing, bases] = pick([["a bag of maize", [3500, 4e3, 5e3]], ["a bicycle tyre set", [2e3, 2500, 3e3, 3500, 4e3]], ["a school uniform", [2e3, 2500, 3e3, 3500, 4e3, 5e3]], ["a bag of fertiliser", [2500, 3e3, 3500, 4e3, 5e3]]]), base = pick(bases);
       const ch2 = base * pct2 / 100, nw = up ? base + ch2 : base - ch2;
       if (Number.isNaN(ch2) || ch2 % 1 !== 0) return null;
-      const thing = pick(["a bag of maize", "a bicycle tyre set", "a school uniform", "a bag of fertiliser"]);
       const w17 = [[ch2, "This is the amount of the change in shillings. The question asks for the percentage."], [round(ch2 / nw * 100, 1), "You divided by the new price. A percentage change is worked out from the original price."], [round(nw / base * 100, 1), "This compares the new price to the old one. Use the change, not the new price."], [round(ch2 / base, 3), "This is the change as a decimal. Multiply by 100 to make it a percentage."]];
       return {
         question: `${person().name} compares prices. Last year ${thing} cost ${sh(base)}. This year it costs ${sh(nw)}. Work out the percentage ${up ? "increase" : "decrease"} in the price.`,
@@ -166399,10 +166408,10 @@ var FAMILIES200 = [
       return (B5 - g) % e !== 0 && n >= 3 && distinct8(n, n + 1, Math.floor(B5 / e), round((B5 - g) / e, 2)) ? { B: B5, g, e, n, p: person() } : null;
     },
     make: ({ B: B5, g, e, n, p }) => ({
-      question: `${p.name} has ${sh(B5)}. ${p.She} buys a school bag for ${sh(g)} and then some exercise books at ${sh(e)} each. Form an inequality for n, the number of books, and solve it. What is the greatest number of books ${p.she} can buy?`,
+      question: `${p.name} has ${sh(B5)}. ${p.She} buys a geometry set for ${sh(g)} and then some exercise books at ${sh(e)} each. Form an inequality for n, the number of books, and solve it. What is the greatest number of books ${p.she} can buy?`,
       answer: n,
-      wrong: [[round((B5 - g) / e, 2), "A number of books must be a whole number. Think about how many whole books fit.", "M_DECIMAL_ANSWER_KEPT"], [n + 1, `That many books would cost more than the money left.`, "M_ROUNDED_UP_PAST_LIMIT"], [Math.floor(B5 / e), "The bag has to be paid for first.", "M_FIXED_COST_LEFT_OUT"]],
-      hints: ["The money spent must be at most the money she has.", "Write bag + books \u2264 money, solve for n, then think about whole books."],
+      wrong: [[round((B5 - g) / e, 2), "A number of books must be a whole number. Think about how many whole books fit.", "M_DECIMAL_ANSWER_KEPT"], [n + 1, `That many books would cost more than the money left.`, "M_ROUNDED_UP_PAST_LIMIT"], [Math.floor(B5 / e), "The geometry set has to be paid for first.", "M_FIXED_COST_LEFT_OUT"]],
+      hints: ["The money spent must be at most the money she has.", "Write set + books \u2264 money, solve for n, then think about whole books."],
       steps: [`${g} + ${e}n \u2264 ${B5}.`, `${e}n \u2264 ${B5 - g}, so n \u2264 ${round((B5 - g) / e, 2)}.`, `Whole books only: the greatest is ${n}.`]
     }),
     check: ({ B: B5, g, e }, a) => g + e * a <= B5 && g + e * (a + 1) > B5

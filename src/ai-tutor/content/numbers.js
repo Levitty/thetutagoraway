@@ -6,6 +6,7 @@
 // ============================================================================
 
 import { accepts, hintLadder, randInt, nonzero, pick, coin, withWorkedExample, withLevels, columnOpModel, columnSteps } from './schema.js';
+import { itemAt, plural, withArticle } from './prices.js';
 
 // Render a number cleanly (trim trailing zeros): 1.50 -> "1.5", 2.0 -> "2".
 const numStr = (x) => {
@@ -912,7 +913,9 @@ export function buildProportion() {
   let n2 = randInt(3, 12);
   while (n2 === n1) n2 = randInt(3, 12);
   const cost1 = unit * n1, value = unit * n2;
-  const item = pick(['exercise books', 'pens', 'mandazi', 'oranges', 'chapati']);
+  // The thing fits its unit price (feedback F24): no 50-shilling mandazi.
+  const one = itemAt(unit, ['exercise book', 'pen', 'mandazi', 'orange', 'chapati', 'mango', 'egg', 'banana', 'pencil', 'ruler']) || 'pen';
+  const item = plural(one);
   const additive = cost1 + (n2 - n1);
   return {
     type: 'proportion', instruction: 'Find the value of ONE first.',
@@ -924,7 +927,7 @@ export function buildProportion() {
     solution: { steps: [
       { text: 'Price of one.', expr: `${cost1} ÷ ${n1} = ${unit}` },
       { text: `Price of ${n2}.`, expr: `${unit} × ${n2} = ${value}` }], answer: `${value}` },
-    misconceptions: additive !== value ? [{ when: `${additive}`, feedback: `Prices don't grow by ADDING the extra count — each ${item.slice(0, -1)} costs ${unit}/-, so scale by multiplying.` }] : [],
+    misconceptions: additive !== value ? [{ when: `${additive}`, feedback: `Prices don't grow by ADDING the extra count — each ${one} costs ${unit}/-, so scale by multiplying.` }] : [],
     verify: { kind: 'fraction', value },
   };
 }
@@ -932,6 +935,8 @@ export function buildProportion() {
 // ---- G8: profit, loss & percentage — always on the COST price ----
 export function buildProfitLoss() {
   const cp = pick([200, 400, 500, 800, 1000, 1200, 2000]);
+  // A thing that really costs cp (feedback F24): no 200-shilling radio.
+  const thing = withArticle(itemAt(cp, ['radio', 'school bag', 'T-shirt', 'pair of sandals', 'pair of shoes', 'hen', 'geometry set', 'story book']) || 'school bag');
   const pct = pick([5, 10, 15, 20, 25, 30]);
   const isProfit = coin();
   const change = (cp * pct) / 100;
@@ -941,7 +946,7 @@ export function buildProfitLoss() {
     const wrongOnSP = Math.round((change / sp) * 100);
     return {
       type: 'profit-percent', instruction: 'Percentage change is measured on the BUYING price.',
-      question: `A trader buys a radio for ${cp}/- and sells it for ${sp}/-. Find the percentage ${isProfit ? 'profit' : 'loss'}.`,
+      question: `A trader buys ${thing} for ${cp}/- and sells it for ${sp}/-. Find the percentage ${isProfit ? 'profit' : 'loss'}.`,
       answer: `${pct}`, accepts: accepts(`${pct}`, `${pct}%`),
       hints: hintLadder(`First find the actual ${isProfit ? 'profit' : 'loss'} in shillings.`,
         `${isProfit ? 'Profit' : 'Loss'} = ${isProfit ? `${sp} − ${cp}` : `${cp} − ${sp}`} = ${change}.`,
@@ -955,7 +960,7 @@ export function buildProfitLoss() {
   }
   return {
     type: 'selling-price', instruction: 'Work out the selling price.',
-    question: `A shopkeeper buys a bag for ${cp}/- and sells it at a ${pct}% ${isProfit ? 'profit' : 'loss'}. Find the selling price.`,
+    question: `A shopkeeper buys ${thing} for ${cp}/- and sells it at a ${pct}% ${isProfit ? 'profit' : 'loss'}. Find the selling price.`,
     answer: `${sp}`, accepts: accepts(`${sp}`, `${sp}/-`),
     hints: hintLadder(`${pct}% of the cost price is the ${isProfit ? 'profit' : 'loss'} in shillings.`,
       `${pct}% of ${cp} = ${change}.`,

@@ -16,15 +16,8 @@ export const twoPeople = () => { const a = person(); let b = person(); while (b.
 // sh 1,250
 export const sh = (n) => `sh ${commas(n)}`;
 
-// item -> [lowest, highest, step] in shillings, per the unit named.
-export const PRICES = {
-  pencil: [10, 30, 5], pen: [20, 50, 5], rubber: [10, 30, 5], ruler: [30, 80, 10], 'exercise book': [40, 120, 10], 'geometry set': [150, 350, 50], 'school bag': [800, 2500, 100],
-  mango: [20, 60, 5], orange: [10, 30, 5], banana: [10, 25, 5], egg: [15, 25, 5], mandazi: [10, 20, 5], chapati: [20, 40, 5], 'loaf of bread': [55, 75, 5], 'bottle of soda': [50, 80, 10],
-  'kg of sugar': [150, 200, 10], 'kg of rice': [130, 220, 10], 'kg of maize flour': [90, 140, 10], 'kg of tomatoes': [80, 140, 10], 'kg of beans': [150, 220, 10], 'litre of milk': [60, 90, 5], 'litre of cooking oil': [300, 400, 10], 'litre of petrol': [170, 200, 5],
-  'bag of maize': [3500, 5500, 100], 'sack of potatoes': [2500, 4500, 100], goat: [5000, 12000, 500], hen: [600, 1200, 50], 'bag of cement': [650, 900, 10],
-  radio: [1500, 5000, 100], 'mobile phone': [6000, 25000, 500], bicycle: [8000, 20000, 500], 'sewing machine': [12000, 30000, 500], television: [18000, 45000, 500], fridge: [30000, 70000, 1000], 'solar panel': [8000, 25000, 500], motorcycle: [120000, 220000, 5000],
-};
-export const price = (item) => { const [lo, hi, step] = PRICES[item]; return lo + step * randInt(0, Math.floor((hi - lo) / step)); };
+// The price table is shared with the authored builders (feedback F24).
+export { PRICES, price } from '../prices.js';
 
 // [town, town, road km], rounded.
 export const ROUTES = [['Nairobi', 'Nakuru', 160], ['Nairobi', 'Mombasa', 480], ['Nairobi', 'Kisumu', 350], ['Nairobi', 'Eldoret', 310], ['Nairobi', 'Thika', 45], ['Nairobi', 'Nyeri', 150], ['Nairobi', 'Machakos', 60], ['Nakuru', 'Kisumu', 185], ['Nakuru', 'Eldoret', 155], ['Mombasa', 'Malindi', 120], ['Nairobi', 'Meru', 225], ['Kisumu', 'Kakamega', 50], ['Nairobi', 'Garissa', 370], ['Eldoret', 'Kitale', 70]];

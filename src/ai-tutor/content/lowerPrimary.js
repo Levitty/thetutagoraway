@@ -10,6 +10,7 @@
 // ============================================================================
 
 import { accepts, hintLadder, randInt, pick, coin, withWorkedExample, withKPs } from './schema.js';
+import { PRICES, price, itemAt, withArticle } from './prices.js';
 import {
   buildHalvesQuarters, buildEighthsOfWhole, buildFractionOfGroup,
   buildLeftRight, buildTurnDirection, buildTurnAmount, buildTurnPractice,
@@ -220,6 +221,11 @@ function buildFractionOfSet({ denominators, maxResult = 10 }) {
 
 /** Kenyan money word problems banded by amount. */
 const coinFlip = () => Math.random() < 0.5;
+// Things a child buys with under 100 shillings, and things a trader buys and
+// sells, each priced from the shared table (prices.js).
+const CHANGE_ITEMS = ['pencil', 'rubber', 'pen', 'ruler', 'exercise book', 'mandazi', 'chapati', 'mango', 'loaf of bread', 'bottle of soda'];
+const TRADE_ITEMS = ['mango', 'orange', 'banana', 'egg', 'pineapple', 'loaf of bread', 'bottle of soda', 'exercise book', 'geometry set', 'pair of sandals', 'box of chalk'];
+
 function buildBandedMoney({ maxAmount, kind }) {
   return () => {
     if (kind === 'count') {           // G1: counting coins
@@ -242,11 +248,14 @@ function buildBandedMoney({ maxAmount, kind }) {
     if (kind === 'change') {          // G2: shopping change
       // Always some change back: paying the exact price gave a key of 0
       // (the class of fault in feedback F26).
-      const price = randInt(10, maxAmount - 10), paid = Math.min(maxAmount, Math.floor(price / 10) * 10 + pick([10, 20, 30]));
-      const value = paid - price;
+      // The thing bought fits its price (feedback F24): no 90-shilling pencil.
+      const cost = randInt(10, maxAmount - 10), paid = Math.min(maxAmount, Math.floor(cost / 10) * 10 + pick([10, 20, 30]));
+      const thing = itemAt(cost, CHANGE_ITEMS) || 'exercise book';
+      const value = paid - cost;
+      const price = cost;
       return {
         type: 'money-change', instruction: 'Work out the change.',
-        question: `A pencil costs ${price} shillings. You pay with ${paid} shillings. How much change do you get?`,
+        question: `${withArticle(thing)[0].toUpperCase()}${withArticle(thing).slice(1)} costs ${price} shillings. You pay with ${paid} shillings. How much change do you get?`,
         answer: `${value}`, accepts: accepts(`${value}`, `${value} shillings`),
         hints: hintLadder('Change = what you paid − the price.', `${paid} − ${price} = ?`),
         solution: { steps: [{ text: 'Subtract the price from what was paid.', expr: `${paid} − ${price} = ${value}` }], answer: `${value}` },
@@ -255,12 +264,15 @@ function buildBandedMoney({ maxAmount, kind }) {
       };
     }
     if (kind === 'profit' || kind === 'loss') {   // G3: profit & loss
-      const buy = randInt(20, maxAmount - 20), diff = randInt(5, Math.min(50, kind === 'profit' ? maxAmount - buy : buy - 5));
+      // The buying price comes from the thing traded (feedback F24: "a mango
+      // for 522 shillings"). The profit or loss stays under 40% of it.
+      const thing = pick(TRADE_ITEMS.filter(it => PRICES[it][1] * 1.4 <= maxAmount));
+      const buy = price(thing), diff = randInt(5, Math.max(5, Math.min(50, Math.floor(buy * 0.4))));
       const sell = kind === 'profit' ? buy + diff : buy - diff;
       const word = kind === 'profit' ? 'profit' : 'loss';
       return {
         type: `money-${word}`, instruction: `Work out the ${word}.`,
-        question: `A trader buys a mango for ${buy} shillings and sells it for ${sell} shillings. What is the ${word}?`,
+        question: `A trader buys ${withArticle(thing)} for ${buy} shillings and sells it for ${sell} shillings. What is the ${word}?`,
         answer: `${diff}`, accepts: accepts(`${diff}`, `${diff} shillings`),
         hints: hintLadder(`${word === 'profit' ? 'Profit = selling price − buying price.' : 'Loss = buying price − selling price.'}`, `${Math.max(sell, buy)} − ${Math.min(sell, buy)} = ?`),
         solution: { steps: [{ text: `Find the difference between buying and selling prices.`, expr: `${Math.max(sell, buy)} − ${Math.min(sell, buy)} = ${diff}` }], answer: `${diff}` },
@@ -269,7 +281,7 @@ function buildBandedMoney({ maxAmount, kind }) {
       };
     }
     // kind === 'budget' (G4): totals within 10,000
-    const items = [['a book', randInt(150, 400)], ['a pen', randInt(20, 80)], ['a bag', randInt(300, 900)]];
+    const items = [['a story book', price('story book')], ['a pen', price('pen')], ['a school bag', price('school bag')]];
     const chosen = items.slice(0, 2);
     const value = chosen.reduce((s, [, p]) => s + p, 0);
     return {

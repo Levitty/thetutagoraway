@@ -326,7 +326,7 @@ export const FAMILIES = [
   // ================================================================ MONEY
   cov({ id: 'g6c.money.selling-price', skill: 'G6_MONEY', cskill: 'MATH.G6.MEASUR.MONEY.BUYING_SELLING_PRICE', outcome: 'MATH.G6.MEASUR.MONEY.b', misMapped: false, reveals: ['M_SELLING_FOR_BUYING'], form: 'word', rung: 2,
     gen: () => {
-      const item = pick([['box of soap', 800], ['box of chalk', 450], ['bale of cloth', 3000], ['sack of onions', 2500]]), buy = item[1] + 10 * randInt(0, 30), profit = pick([50, 100, 150, 200, 300]), p = person();
+      const item = pick([['box of soap', 800], ['carton of chalk', 450], ['bale of cloth', 3000], ['sack of onions', 2500]]), buy = item[1] + 10 * randInt(0, 30), profit = pick([50, 100, 150, 200, 300]), p = person();
       const w = [[buy - profit, 'You took the profit away. A profit is added to the buying price to get the selling price.'], [profit, 'This is only the profit. The selling price includes the buying price too.'], [buy, 'This is the buying price. To make a profit, sell for more than this.'], [buy + 2 * profit, 'The profit has been added twice.']];
       return { question: `${p.name} runs a small shop. A ${item[0]} costs ${sh(buy)} to buy, and ${p.she} wants ${sh(profit)} profit on it. What selling price, in shillings, should be written on the ${item[0].split(' ')[0]}?`, answer: buy + profit, wrong: w,
         hints: ['The buying price is what the trader pays. The selling price is what the customer pays.', 'To make a profit, the selling price must be more than the buying price.'],
