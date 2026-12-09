@@ -272,7 +272,7 @@ export function buildSquare() {
   return {
     type: 'square', instruction: 'Find the square.',
     question: `${n}²`, answer: `${n * n}`, accepts: accepts(`${n * n}`),
-    hints: hintLadder(`${n}² means ${n} × ${n}.`),
+    hints: hintLadder(`${n}² means ${n} × ${n}.`, 'Multiply the number by itself, not by 2.'),
     solution: { steps: [{ text: 'Multiply the number by itself.', expr: `${n} × ${n} = ${n * n}` }], answer: `${n * n}` },
     misconceptions: [{ when: `${2 * n}`, feedback: `${n}² is ${n}×${n}, not ${n}×2.` }],
     verify: { kind: 'fraction', value: n * n },
@@ -305,7 +305,7 @@ export function buildCubeRoot() {
     : {
         type: 'cube', instruction: 'Find the cube.',
         question: `${n}³`, answer: `${n * n * n}`, accepts: accepts(`${n * n * n}`),
-        hints: hintLadder(`${n}³ means ${n} × ${n} × ${n}.`),
+        hints: hintLadder(`${n}³ means ${n} × ${n} × ${n}.`, `Work out ${n} × ${n} first, then multiply that by ${n} again.`),
         solution: { steps: [{ text: 'Multiply the number by itself three times.', expr: `${n} × ${n} × ${n} = ${n * n * n}` }], answer: `${n * n * n}` },
         misconceptions: [{ when: `${3 * n}`, feedback: `${n}³ is ${n}×${n}×${n}, not ${n}×3.` }],
         verify: { kind: 'fraction', value: n * n * n },
@@ -2494,6 +2494,8 @@ export function buildSquaresTables() {
 }
 
 export const NUMBERS_CONTENT = {
+  G6_PATTERNS:           withWorkedExample(buildPatternsG6),
+  G8_NUMBER_BASES:       withWorkedExample(buildNumberBasesG8),
   // G5_ADDITION / G5_SUBTRACTION / G5_MULTIPLICATION / G5_DIVISION now live in
   // grade5.js, banded to the difficulty their names claim. The generic
   // builders below (buildColumnAddSub, buildMultiplyFact, buildDivideFact)
@@ -2566,3 +2568,60 @@ export const NUMBERS_CONTENT = {
 };
 
 export const NUMBERS_SKILL_IDS = Object.keys(NUMBERS_CONTENT);
+
+// ============================================================================
+// F13, 9 Dec 2026: two skills that still served bare legacy questions
+// ("What comes next: 2, 5, 8 ...?", "Convert 13 to binary")
+// with no instruction or steps. Each now has several kinds, two hints, the
+// steps and an answer check.
+// ============================================================================
+const num = (v, extra = []) => ({ answer: `${v}`, accepts: accepts(`${v}`, ...extra) });
+
+export function buildPatternsG6() {
+  const kind = pick(['next-up', 'next-down', 'missing', 'rule']);
+  const step = randInt(2, 9), start = kind === 'next-down' ? randInt(60, 120) : randInt(2, 30);
+  const d = kind === 'next-down' ? -step : step;
+  const seq = Array.from({ length: 6 }, (_, i) => start + d * i);
+  const diffStep = { text: 'Find what changes from one number to the next.', expr: `${seq[1]} ${d > 0 ? '−' : '−'} ${seq[0]} = ${d}` };
+  if (kind === 'rule') return { type: 'pattern-rule', instruction: 'Find the rule of the pattern.', question: `The pattern ${seq.slice(0, 5).join(', ')} goes up by the same amount each time. How much is added each time?`, ...num(step),
+    hints: hintLadder('Compare two numbers next to each other.', 'Subtract a number from the one after it.'),
+    solution: { steps: [diffStep, { text: 'Check it with the next pair.', expr: `${seq[2]} − ${seq[1]} = ${step}` }], answer: `${step}` },
+    misconceptions: [], verify: { kind: 'number', value: step } };
+  if (kind === 'missing') {
+    const gap = randInt(1, 4), shown = seq.slice(0, 6).map((v, i) => (i === gap ? '___' : v));
+    return { type: 'pattern-missing', instruction: 'Find the missing number in the pattern.', question: `Find the missing number: ${shown.join(', ')}.`, ...num(seq[gap]),
+      hints: hintLadder('Find how much the pattern changes each time from two numbers next to each other.', 'Add that to the number just before the gap.'),
+      solution: { steps: [{ text: 'The pattern goes up by the same amount each time.', expr: `${step}` }, { text: 'Add it to the number before the gap.', expr: `${seq[gap - 1]} + ${step} = ${seq[gap]}` }], answer: `${seq[gap]}` },
+      misconceptions: [], verify: { kind: 'number', value: seq[gap] } };
+  }
+  const shown = seq.slice(0, 5), nextV = seq[5];
+  return { type: kind === 'next-up' ? 'pattern-next-up' : 'pattern-next-down', instruction: 'Find the next number in the pattern.',
+    question: `What is the next number in the pattern ${shown.join(', ')}, ...?`, ...num(nextV),
+    hints: hintLadder('Find how much the pattern changes from one number to the next.', d > 0 ? 'Add that amount to the last number.' : 'The numbers get smaller, so take that amount away from the last number.'),
+    solution: { steps: [{ text: 'The change each time.', expr: d > 0 ? `${seq[1]} − ${seq[0]} = ${step}` : `${seq[0]} − ${seq[1]} = ${step}, going down` }, { text: 'Apply it to the last number.', expr: d > 0 ? `${shown[4]} + ${step} = ${nextV}` : `${shown[4]} − ${step} = ${nextV}` }], answer: `${nextV}` },
+    misconceptions: [], verify: { kind: 'number', value: nextV } };
+}
+
+const divSteps = (n, b) => {
+  const steps = []; let v = n;
+  while (v > 0) { steps.push({ text: `Divide by ${b}.`, expr: `${v} ÷ ${b} = ${Math.floor(v / b)} remainder ${v % b}` }); v = Math.floor(v / b); }
+  steps.push({ text: 'Read the remainders from the bottom up.', expr: n.toString(b) });
+  return steps;
+};
+const placeSteps = (n, b) => {
+  const digits = n.toString(b).split('');
+  const terms = digits.map((dg, i) => `${dg} × ${b ** (digits.length - 1 - i)}`);
+  return [{ text: `Each column is worth ${b} times the column to its right.`, expr: terms.join(' + ') }, { text: 'Add.', expr: `= ${n}` }];
+};
+export function buildNumberBasesG8() {
+  const kind = pick(['to-binary', 'from-binary', 'to-five', 'from-five']);
+  const b = kind.endsWith('binary') ? 2 : 5;
+  const n = b === 2 ? randInt(5, 63) : randInt(6, 124);
+  const s = n.toString(b);
+  if (kind.startsWith('to')) return { type: kind, instruction: `Change the number to base ${b}.`, question: `Write ${n} (base ten) in base ${b}.`, ...num(s, [`${s}${b === 2 ? 'two' : 'five'}`]),
+    hints: hintLadder(`Divide by ${b} again and again, writing down each remainder.`, 'Read the remainders from the last one up to the first.'),
+    solution: { steps: divSteps(n, b), answer: s }, misconceptions: [], verify: { kind: 'text', value: s } };
+  return { type: kind, instruction: 'Change the number to base ten.', question: `Write ${s} (base ${b}) in base ten.`, ...num(n),
+    hints: hintLadder(`The right-hand column is worth 1, and each column is worth ${b} times the one to its right.`, 'Multiply each digit by its column value, then add.'),
+    solution: { steps: placeSteps(n, b), answer: `${n}` }, misconceptions: [], verify: { kind: 'number', value: n } };
+}

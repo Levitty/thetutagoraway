@@ -866,6 +866,7 @@ export function buildFormEquation() {
 }
 
 export const ALGEBRA_CONTENT = {
+  G8_SIMULTANEOUS_INTRO: withWorkedExample(buildSimultaneousIntro),
   // Cambridge gap fill — inequalities + the Stage-8 straight-line spine
   G7_INEQUALITIES_INTRO: withWorkedExample(buildInequalityIntro),
   G8_INEQUALITIES:      withWorkedExample(buildInequalitySolve),
@@ -920,3 +921,32 @@ export const ALGEBRA_CONTENT = {
 };
 
 export const ALGEBRA_SKILL_IDS = Object.keys(ALGEBRA_CONTENT);
+
+// ---- Grade 8 simultaneous equations (F13, 9 Dec 2026): two equations in x and
+// y, solved by elimination, with the steps. Replaces the legacy item whose only
+// help was "Use elimination or substitution method".
+export function buildSimultaneousIntro() {
+  const x = randInt(1, 9), y = randInt(1, 9);
+  let a1, b1, a2, b2;
+  do { a1 = randInt(1, 4); b1 = randInt(1, 4); a2 = randInt(1, 4); b2 = randInt(1, 4); } while (a1 * b2 - a2 * b1 === 0);
+  const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y;
+  const t = (a, v) => (a === 1 ? v : `${a}${v}`);
+  const eq = (a, b, c) => `${t(a, 'x')} + ${t(b, 'y')} = ${c}`;
+  const question = `Solve: ${eq(a1, b1, c1)}, ${eq(a2, b2, c2)}`;   // the step-marked form is the g8.eq.eliminate-steps family
+  // Eliminate x: multiply the first by a2 and the second by a1, then subtract.
+  const B1 = b1 * a2, C1 = c1 * a2, B2 = b2 * a1, C2 = c2 * a1;
+  const ans = `x=${x}, y=${y}`;
+  return {
+    type: 'simultaneous', instruction: 'Find x and y. Write your answer as x=…, y=…',
+    question, answer: ans, accepts: accepts(ans, `x = ${x}, y = ${y}`, `(${x},${y})`, `(${x}, ${y})`, `x=${x} y=${y}`),
+    hints: hintLadder('Make the x terms the same in both equations, then subtract one equation from the other so x disappears.',
+      `Multiply the first equation by ${a2} and the second by ${a1}. Subtract, find y, then put y back into one equation to find x.`),
+    solution: { steps: [
+      { text: `Multiply the first equation by ${a2} and the second by ${a1}.`, expr: `${a1 * a2}x + ${B1}y = ${C1};  ${a1 * a2}x + ${B2}y = ${C2}` },
+      { text: 'Subtract to remove x.', expr: `${B1 - B2 === 1 ? '' : B1 - B2 === -1 ? '−' : B1 - B2}y = ${C1 - C2}, so y = ${y}` },
+      { text: 'Put y back into the first equation.', expr: `${t(a1, 'x')} + ${b1 * y} = ${c1}, so x = ${x}` },
+    ], answer: ans },
+    misconceptions: [{ when: `x=${y}, y=${x}`, feedback: 'The values are swapped. Check which letter each number belongs to.' }],
+    verify: { kind: 'text', value: ans },
+  };
+}

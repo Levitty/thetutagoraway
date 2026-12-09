@@ -733,16 +733,17 @@ export function buildPieAndTravel() {
 
 // ---- G8 5.1: bar graphs and line graphs, drawn and interpreted ----
 export function buildBarLineGraphs() {
-  const kind = pick(['bar-read', 'bar-difference', 'scale', 'line-trend', 'line-read']);
+  const kind = pick(['bar-difference', 'bar-total', 'scale', 'line-trend', 'line-read']);
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   const vals = days.map(() => randInt(2, 20));
 
-  if (kind === 'bar-read') {
+  if (kind === 'bar-difference') {
     const i = randInt(0, 4);
     if (vals.filter(v => v === vals[i]).length > 1) return buildBarLineGraphs();
     const value = vals[i];
     return {
-      type: 'bar-read', instruction: 'Read the value off the graph.',
+      // F13 (9 Dec 2026): the question compares two bars, so the instruction says so.
+      type: 'bar-difference', instruction: 'Find the difference between two bars.',
       question: `The bar graph shows books borrowed each day. How many more books were borrowed on the busiest day than on the quietest?`,
       model: { type: 'bar-chart', data: { bars: days.map((d, k) => ({ label: d, value: vals[k] })) } },
       answer: `${Math.max(...vals) - Math.min(...vals)}`,
@@ -763,7 +764,7 @@ export function buildBarLineGraphs() {
     };
   }
 
-  if (kind === 'bar-difference') {
+  if (kind === 'bar-total') {
     const value = vals.reduce((a, b) => a + b, 0);
     return {
       type: 'bar-total', instruction: 'Give the total.',
@@ -857,6 +858,7 @@ export function buildBarLineGraphs() {
 }
 
 export const STATISTICS_CONTENT = {
+  G6_PIE_CHARTS:          withWorkedExample(buildPieChartsG6),
   // Cambridge gap fill
   G7_DATA_REPRESENT:      withWorkedExample(buildDataRepresent),
   G8_PROBABILITY_COMBINED: withWorkedExample(buildCombinedProbability),
@@ -877,3 +879,43 @@ export const STATISTICS_CONTENT = {
 };
 
 export const STATISTICS_SKILL_IDS = Object.keys(STATISTICS_CONTENT);
+
+// ---- Grade 6 pie charts (F13, 9 Dec 2026): a sector's angle, amount or share
+// of the whole, told in sentences so no picture is needed. Totals and angles
+// are drawn so every answer is a whole number.
+export function buildPieChartsG6() {
+  const kind = pick(['amount', 'angle', 'fraction']);
+  const [group, what] = pick([['learners', 'chose football'], ['learners', 'walk to school'], ['families', 'grow maize'], ['people', 'travel by matatu']]);
+  const total = pick([36, 60, 72, 90, 120, 180, 360]);
+  const per = 360 / total;                    // degrees for one ${group}
+  const parts = [2, 3, 4, 5, 6, 8, 10, 12].filter(d => total % d === 0);
+  const d = pick(parts.length ? parts : [4]);
+  const k = randInt(1, d - 1);
+  const amount = total * k / d, deg = amount * per;
+  if (kind === 'amount') {
+    return { type: 'pie-amount', instruction: 'Find the amount the sector stands for.',
+      question: `A pie chart shows ${total} ${group}. The sector for those who ${what} has an angle of ${deg}°. How many ${group} ${what}?`,
+      answer: `${amount}`, accepts: accepts(`${amount}`),
+      hints: hintLadder('The whole circle, 360°, stands for all the ' + group + '.', `Find what fraction of 360° the sector is, then take that fraction of ${total}.`),
+      solution: { steps: [{ text: 'Fraction of the circle.', expr: `${deg}/360 = ${k}/${d}` }, { text: 'Take that fraction of the total.', expr: `${deg} ÷ 360 × ${total} = ${amount}` }], answer: `${amount}` },
+      misconceptions: [{ when: `${deg}`, feedback: 'That is the angle. The question asks how many ' + group + ' it stands for.' }],
+      verify: { kind: 'number', value: amount } };
+  }
+  if (kind === 'angle') {
+    return { type: 'pie-angle', instruction: 'Find the angle of the sector.',
+      question: `In a survey of ${total} ${group}, ${amount} ${what}. On a pie chart of the survey, what angle, in degrees, is the sector for those who ${what}?`,
+      answer: `${deg}`, accepts: accepts(`${deg}`, `${deg}°`, `${deg} degrees`),
+      hints: hintLadder(`All ${total} ${group} share the 360° of the circle.`, `Find the fraction ${amount} out of ${total}, then take that fraction of 360°.`),
+      solution: { steps: [{ text: 'Fraction of the whole.', expr: `${amount}/${total} = ${k}/${d}` }, { text: 'Take that fraction of 360°.', expr: `${k}/${d} × 360° = ${deg}°` }], answer: `${deg}` },
+      misconceptions: [{ when: `${amount}`, feedback: 'That is the number of ' + group + '. The question asks for the angle in degrees.' }],
+      verify: { kind: 'number', value: deg } };
+  }
+  const g = (a, b) => (b ? g(b, a % b) : a), q = g(k, d);
+  const frac = `${k / q}/${d / q}`;
+  return { type: 'pie-fraction', instruction: 'Give the fraction in its simplest form.',
+    question: `On a pie chart, the sector for ${group} who ${what} has an angle of ${deg}°. What fraction of all the ${group} ${what}?`,
+    answer: frac, accepts: accepts(frac),
+    hints: hintLadder('The whole circle is 360°.', `Write ${deg} out of 360 as a fraction, then simplify it.`),
+    solution: { steps: [{ text: 'The sector out of the whole circle.', expr: `${deg}/360` }, { text: 'Simplify.', expr: `${deg}/360 = ${frac}` }], answer: frac },
+    misconceptions: [], verify: { kind: 'fraction', value: k / d } };
+}

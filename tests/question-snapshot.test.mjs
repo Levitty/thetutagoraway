@@ -29,7 +29,9 @@ export const CHANGED = new Set(['G8_SIMULTANEOUS_INTRO', 'G7_TEMPERATURE', 'G9_A
   // F13, 4 Dec 2026: each question teaches its own skill, in full sentences and shillings.
   'G6_UNIT_CONVERSIONS', 'G6_DATA_COLLECTION', 'G7_INTEGERS_MUL_DIV', 'G7_MONEY_TRANSACTIONS', 'G8_SIMPLE_INTEREST', 'G9_RATES_OF_WORK',
   // F24, 7 Dec 2026: the thing bought fits its price (no 500-shilling mango); the sums are the same kind.
-  'G2_MONEY', 'G3_MONEY', 'G4_MONEY', 'G5_MULTIPLICATION', 'G6_MULTIPLICATION', 'G8_RATIO_PROPORTION', 'G8_PROFIT_LOSS']);
+  'G2_MONEY', 'G3_MONEY', 'G4_MONEY', 'G5_MULTIPLICATION', 'G6_MULTIPLICATION', 'G8_RATIO_PROPORTION', 'G8_PROFIT_LOSS',
+  // F13, 9 Dec 2026: the last bare legacy items authored (instruction, two hints, steps); the bar-graph difference says so.
+  'G6_SQUARES', 'G6_PATTERNS', 'G6_LINES', 'G6_SYMMETRY', 'G6_CAPACITY', 'G6_PIE_CHARTS', 'G8_CUBES_CUBE_ROOTS', 'G8_NUMBER_BASES', 'G8_DATA_GRAPHS']);
 
 test('with only reviewed families on, no other skill serves anything different', () => {
   setFamilyMode('reviewed');

@@ -1163,6 +1163,8 @@ export function buildScaleForms() {
 }
 
 export const GEOMETRY_CONTENT = {
+  G6_LINES:      withWorkedExample(buildLinesG6),
+  G6_SYMMETRY:   withWorkedExample(buildSymmetryG6),
   // Cambridge gap fill
   G8_ANGLE_RELATIONSHIPS: withWorkedExample(buildParallelAngles),
   G8_CONGRUENCE:          withWorkedExample(buildCongruenceTest),
@@ -1186,3 +1188,107 @@ export const GEOMETRY_CONTENT = {
 };
 
 export const GEOMETRY_SKILL_IDS = Object.keys(GEOMETRY_CONTENT);
+
+// ---- Grade 6 lines (F13, 9 Dec 2026): the Grade 5 and Grade 6 banks moved here from
+// problemGenerators.js, now served with an instruction, two hints and the steps.
+export const LINES_G5 = [
+  { q: 'Lines that never meet, however far they go, are called ___ lines.', a: 'parallel' },
+  { q: 'Lines that meet at a right angle are called ___ lines.', a: 'perpendicular' },
+  { q: 'Lines that cross each other are called ___ lines.', a: 'intersecting', acc: ['intersecting', 'crossing'] },
+  { q: 'The two rails of a railway line are parallel or perpendicular?', a: 'parallel' },
+  { q: 'At the corner of an exercise book page, the two edges meet at 90°. Are they parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'In the letter T, the two lines are parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'In the letter H, the two upright lines are parallel or perpendicular?', a: 'parallel' },
+  { q: 'Two lines cross, but not at a right angle. Are they parallel, perpendicular or intersecting?', a: 'intersecting' },
+  { q: 'A line that goes straight across, like the horizon, is horizontal or vertical?', a: 'horizontal' },
+  { q: 'A line that goes straight up and down, like a flag pole, is horizontal or vertical?', a: 'vertical' },
+  { q: 'Perpendicular lines meet at an angle of how many degrees?', a: '90', acc: ['90', '90°', 'right angle'] },
+  { q: 'Where two perpendicular lines cross, how many right angles are made?', a: '4' },
+  { q: 'The two long edges of a ruler are parallel or perpendicular?', a: 'parallel' },
+  { q: 'The lines on a page of an exercise book are parallel or perpendicular?', a: 'parallel' },
+  { q: 'A goal post and the ground it stands on meet at a right angle. Are they parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'The two edges of a straight road are parallel or perpendicular?', a: 'parallel' },
+  { q: 'In a plus sign (+), the two lines are parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'In the letter X, the two lines cross but not at a right angle. Are they parallel, perpendicular or intersecting?', a: 'intersecting' },
+  { q: 'In the letter L, the two lines are parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'In the equals sign (=), the two lines are parallel or perpendicular?', a: 'parallel' },
+  { q: 'The edge of a table top and a table leg meet at a right angle. Are they parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'A wall and the floor of a classroom meet. Are they parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'The surface of still water in a basin is horizontal or vertical?', a: 'horizontal' },
+  { q: 'A plumb line (a string with a weight hanging from it) is horizontal or vertical?', a: 'vertical' },
+];
+export const LINES_G6 = [
+  { q: 'The opposite sides of a rectangle are parallel or perpendicular?', a: 'parallel' },
+  { q: 'Two sides of a square that meet at a corner are parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'How many pairs of parallel sides does a rectangle have?', a: '2' },
+  { q: 'How many pairs of parallel sides does a trapezium have?', a: '1' },
+  { q: 'How many pairs of parallel sides does a parallelogram have?', a: '2' },
+  { q: 'A horizontal line and a vertical line meet. Are they parallel or perpendicular?', a: 'perpendicular' },
+  { q: 'How many pairs of parallel sides does a square have?', a: '2' },
+  { q: 'How many pairs of parallel sides does a kite have?', a: '0', acc: ['0', 'none', 'zero'] },
+  { q: 'How many pairs of parallel sides does a rhombus have?', a: '2' },
+  { q: 'How many pairs of parallel sides does a regular hexagon have?', a: '3' },
+  { q: 'How many pairs of parallel sides does a triangle have?', a: '0', acc: ['0', 'none', 'zero'] },
+  { q: 'Which quadrilateral has exactly one pair of parallel sides: a trapezium or a parallelogram?', a: 'trapezium', acc: ['trapezium', 'a trapezium'] },
+  { q: 'The diagonals of a square cross at a right angle. Are they perpendicular or parallel?', a: 'perpendicular' },
+  { q: 'Two lines are both perpendicular to the same line. Are they parallel or perpendicular to each other?', a: 'parallel' },
+];
+const LINE_WORDS = {
+  parallel: 'Parallel lines stay the same distance apart and never meet, like the two rails of a railway.',
+  perpendicular: 'Perpendicular lines meet at a right angle (90°), like the two lines of a plus sign.',
+  intersecting: 'Intersecting lines cross each other, but not at a right angle.',
+  horizontal: 'A horizontal line lies flat, like the horizon or still water.',
+  vertical: 'A vertical line stands straight up and down, like a flag pole or a plumb line.',
+};
+export function buildLinesG6() {
+  const t = pick([...LINES_G5, ...LINES_G6]);
+  const word = LINE_WORDS[t.a];
+  const count = /^\d+$/.test(t.a);
+  const type = /___/.test(t.q) ? 'lines-name' : count ? 'lines-count' : 'lines-choose';
+  const instruction = type === 'lines-name' ? 'Write the missing word.' : count ? 'Give the number.' : 'Choose the right word.';
+  const hints = count
+    ? (/parallel sides/.test(t.q)
+      ? ['A pair of parallel sides is two sides that face each other and never meet.', 'Picture the shape and check each pair of opposite sides.']
+      : ['Picture the corner of an exercise book page, where two edges meet square.', 'A full turn is 360°, and that square corner is a quarter of a turn. Picture two lines crossing like a plus sign and count those corners.'])
+    : ['Some lines never meet, however far they go; some meet at a square corner; some cross at a slant. Some lie flat and some stand straight up.', 'Picture the lines in the question: do they meet, and if they do, is the corner square?'];
+  const steps = [
+    { text: word || (count ? hints[0] : 'Think about how the lines meet.'), expr: '' },
+    { text: `So the answer is ${t.a}.`, expr: '' },
+  ];
+  return { type, instruction, question: t.q, answer: t.a, accepts: t.acc ? accepts(...t.acc) : accepts(t.a),
+    hints: hintLadder(...hints), solution: { steps, answer: t.a }, misconceptions: [], verify: { kind: 'text', value: t.a } };
+}
+
+// ---- Grade 6 symmetry (F13, 9 Dec 2026): lines of symmetry and order of
+// rotational symmetry of shapes and capital letters, with the steps.
+export function buildSymmetryG6() {
+  const n = randInt(5, 12);
+  const shapes = [{ s: 'square', l: 4, r: 4 }, { s: 'equilateral triangle', l: 3, r: 3 }, { s: 'rectangle', l: 2, r: 2 }, { s: 'isosceles triangle', l: 1, r: 1 },
+    { s: 'scalene triangle', l: 0, r: 1 }, { s: 'rhombus', l: 2, r: 2 }, { s: 'kite', l: 1, r: 1 }, { s: 'parallelogram', l: 0, r: 2 }, { s: 'regular pentagon', l: 5, r: 5 },
+    { s: 'regular hexagon', l: 6, r: 6 }, { s: 'regular octagon', l: 8, r: 8 }, { s: `regular polygon with ${n} sides`, l: n, r: n }];
+  const letters = [['A', 1], ['H', 2], ['M', 1], ['T', 1], ['X', 2], ['E', 1], ['B', 1], ['F', 0], ['N', 0], ['Z', 0], ['W', 1], ['U', 1]];
+  const none = ['0', 'none', 'zero', 'no lines'];
+  const kind = pick(['lines', 'order', 'letter']);
+  if (kind === 'lines') {
+    const sh = pick(shapes);
+    return { type: 'sym-lines', instruction: 'Count the lines of symmetry.', question: `How many lines of symmetry does a ${sh.s} have?`,
+      answer: String(sh.l), accepts: sh.l === 0 ? accepts(...none) : accepts(String(sh.l)),
+      hints: hintLadder('A line of symmetry folds the shape so one half lands exactly on the other.', 'Try every fold: corner to corner and side to side. Count the folds that work.'),
+      solution: { steps: [{ text: sh.s.startsWith('regular') ? 'A regular shape has one line of symmetry for each side.' : `Fold the ${sh.s} every way that could work and keep the folds that match exactly.`, expr: '' }, { text: `A ${sh.s} has ${sh.l} line${sh.l === 1 ? '' : 's'} of symmetry.`, expr: '' }], answer: String(sh.l) },
+      misconceptions: [], verify: { kind: 'number', value: sh.l } };
+  }
+  if (kind === 'order') {
+    const sh = pick(shapes);
+    return { type: 'sym-order', instruction: 'Give the order of rotational symmetry.', question: `What is the order of rotational symmetry of a ${sh.s}?`,
+      answer: String(sh.r), accepts: accepts(String(sh.r)),
+      hints: hintLadder('Turn the shape round one full turn about its centre.', 'Count how many times it looks exactly the same. The starting position counts once.'),
+      solution: { steps: [{ text: 'Turn the shape once all the way round and count the matching positions.', expr: '' }, { text: `A ${sh.s} matches itself ${sh.r} time${sh.r === 1 ? '' : 's'}, so its order is ${sh.r}.`, expr: '' }], answer: String(sh.r) },
+      misconceptions: [], verify: { kind: 'number', value: sh.r } };
+  }
+  const [L, k] = pick(letters);
+  return { type: 'sym-letter', instruction: 'Count the lines of symmetry in the letter.', question: `How many lines of symmetry does the capital letter ${L} have?`,
+    answer: String(k), accepts: k === 0 ? accepts(...none) : accepts(String(k)),
+    hints: hintLadder('Imagine folding the letter down the middle, then across the middle.', 'A fold counts only if one half lands exactly on the other.'),
+    solution: { steps: [{ text: `Try folding ${L} up and down, then across.`, expr: '' }, { text: `${L} has ${k} line${k === 1 ? '' : 's'} of symmetry.`, expr: '' }], answer: String(k) },
+    misconceptions: [], verify: { kind: 'number', value: k } };
+}

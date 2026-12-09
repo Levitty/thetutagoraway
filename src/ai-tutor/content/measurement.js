@@ -1044,6 +1044,44 @@ export const MEASUREMENT_CONTENT = {
   G9_ARC_LENGTH:      withWorkedExample(buildArcSector),
   G9_SURFACE_AREA_ADV: withWorkedExample(buildSurfaceAreaAdv),
   G9_VOLUME_ADV:      withWorkedExample(buildVolumeAdv),
+  G6_CAPACITY:        withWorkedExample(buildCapacityG6),
 };
 
 export const MEASUREMENT_SKILL_IDS = Object.keys(MEASUREMENT_CONTENT);
+
+// ---- Grade 6 capacity (F13, 9 Dec 2026): litres and millilitres, in full
+// sentences with an instruction, two hints and the steps. Replaces the legacy
+// capacityQuestion, which served bare questions with no help. Plain litres to
+// millilitres and back are the g6c.cap families' own forms, so they are not here.
+export function buildCapacityG6() {
+  const kind = pick(['mixed-to-ml', 'bottles', 'daily', 'tank-left']);
+  const who = pick(['Wanjiru', 'Otieno', 'Amina', 'Kiprop', 'Achieng', 'Mutua']);
+  const make = (type, instruction, question, value, unit, hints, steps) => ({
+    type, instruction, question, answer: `${value}`,
+    accepts: accepts(`${value}`, `${value} ${unit}`, `${value}${unit === 'litres' ? 'l' : unit === 'millilitres' ? 'ml' : ''}`),
+    hints: hintLadder(...hints), solution: { steps, answer: `${value}` },
+    misconceptions: [], verify: { kind: 'number', value },
+  });
+  if (kind === 'mixed-to-ml') {
+    const l = randInt(1, 6), ml = randInt(1, 9) * 100 + pick([0, 50]), v = l * 1000 + ml;
+    return make('cap-mixed-to-ml', 'Write the capacity in millilitres.', `Write ${l} l ${ml} ml in millilitres.`, v, 'ml',
+      ['Change the litres to millilitres first.', `Then add the ${ml} ml.`],
+      [{ text: 'Change the litres.', expr: `${l} × 1,000 = ${(l * 1000).toLocaleString('en-US')} ml` }, { text: 'Add the millilitres.', expr: `${(l * 1000).toLocaleString('en-US')} + ${ml} = ${v.toLocaleString('en-US')} ml` }]);
+  }
+  if (kind === 'bottles') {
+    const jc = pick([5, 10, 20]), b = pick([250, 500]), n = jc * 1000 / b;
+    return make('cap-bottles', 'Find how many containers are filled.', `A ${jc} litre jerrycan of water is poured into ${b} ml bottles. How many bottles are filled?`, n, 'bottles',
+      ['Change the litres to millilitres so both amounts are in the same unit.', `Then find how many ${b} ml go into that.`],
+      [{ text: 'Same unit first.', expr: `${jc} litres = ${(jc * 1000).toLocaleString('en-US')} ml` }, { text: 'Divide by one bottle.', expr: `${(jc * 1000).toLocaleString('en-US')} ÷ ${b} = ${n}` }]);
+  }
+  if (kind === 'daily') {
+    const d = pick([250, 500, 750]), n = pick([4, 6, 8, 12]), total = d * n, l = total / 1000;
+    return make('cap-daily', 'Find the total in litres.', `${who} drinks ${d} ml of milk every day. How many litres does ${who} drink in ${n} days?`, l, 'litres',
+      ['Find the total in millilitres first.', 'Then change millilitres to litres by dividing by 1,000.'],
+      [{ text: 'Total in millilitres.', expr: `${d} × ${n} = ${total.toLocaleString('en-US')} ml` }, { text: 'Change to litres.', expr: `${total.toLocaleString('en-US')} ÷ 1,000 = ${l} litres` }]);
+  }
+  const t = randInt(2, 9) * 100, u = randInt(20, 80), w = u + 15, left = t - u - w;
+  return make('cap-tank-left', 'Find what is left.', `A water tank holds ${t} litres. ${u} litres are used on Monday and ${w} litres on Tuesday. How many litres are left?`, left, 'litres',
+    ['Find how much was used on the two days together.', 'Take that from what the tank held.'],
+    [{ text: 'Water used.', expr: `${u} + ${w} = ${u + w} litres` }, { text: 'What is left.', expr: `${t} − ${u + w} = ${left} litres` }]);
+}

@@ -57,66 +57,6 @@ const makeWorkedExample = (problem, steps, solution, opts = {}) => ({
 
 // ---- lines, capacity (found by scripts/audit-answers.mjs: these skills had
 //      only 2-3 questions, and capacity asked about grams) ----
-const LINES_G5 = [
-  { q: 'Lines that never meet, however far they go, are called ___ lines.', a: 'parallel' },
-  { q: 'Lines that meet at a right angle are called ___ lines.', a: 'perpendicular' },
-  { q: 'Lines that cross each other are called ___ lines.', a: 'intersecting', acc: ['intersecting', 'crossing'] },
-  { q: 'The two rails of a railway line are parallel or perpendicular?', a: 'parallel' },
-  { q: 'At the corner of an exercise book page, the two edges meet at 90°. Are they parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'In the letter T, the two lines are parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'In the letter H, the two upright lines are parallel or perpendicular?', a: 'parallel' },
-  { q: 'Two lines cross, but not at a right angle. Are they parallel, perpendicular or intersecting?', a: 'intersecting' },
-  { q: 'A line that goes straight across, like the horizon, is horizontal or vertical?', a: 'horizontal' },
-  { q: 'A line that goes straight up and down, like a flag pole, is horizontal or vertical?', a: 'vertical' },
-  { q: 'Perpendicular lines meet at an angle of how many degrees?', a: '90', acc: ['90', '90°', 'right angle'] },
-  { q: 'Where two perpendicular lines cross, how many right angles are made?', a: '4' },
-  { q: 'The two long edges of a ruler are parallel or perpendicular?', a: 'parallel' },
-  { q: 'The lines on a page of an exercise book are parallel or perpendicular?', a: 'parallel' },
-  { q: 'A goal post and the ground it stands on meet at a right angle. Are they parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'The two edges of a straight road are parallel or perpendicular?', a: 'parallel' },
-  { q: 'In a plus sign (+), the two lines are parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'In the letter X, the two lines cross but not at a right angle. Are they parallel, perpendicular or intersecting?', a: 'intersecting' },
-  { q: 'In the letter L, the two lines are parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'In the equals sign (=), the two lines are parallel or perpendicular?', a: 'parallel' },
-  { q: 'The edge of a table top and a table leg meet at a right angle. Are they parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'A wall and the floor of a classroom meet. Are they parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'The surface of still water in a basin is horizontal or vertical?', a: 'horizontal' },
-  { q: 'A plumb line (a string with a weight hanging from it) is horizontal or vertical?', a: 'vertical' },
-];
-const LINES_G6 = [
-  { q: 'The opposite sides of a rectangle are parallel or perpendicular?', a: 'parallel' },
-  { q: 'Two sides of a square that meet at a corner are parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'How many pairs of parallel sides does a rectangle have?', a: '2' },
-  { q: 'How many pairs of parallel sides does a trapezium have?', a: '1' },
-  { q: 'How many pairs of parallel sides does a parallelogram have?', a: '2' },
-  { q: 'A horizontal line and a vertical line meet. Are they parallel or perpendicular?', a: 'perpendicular' },
-  { q: 'How many pairs of parallel sides does a square have?', a: '2' },
-  { q: 'How many pairs of parallel sides does a kite have?', a: '0', acc: ['0', 'none', 'zero'] },
-  { q: 'How many pairs of parallel sides does a rhombus have?', a: '2' },
-  { q: 'How many pairs of parallel sides does a regular hexagon have?', a: '3' },
-  { q: 'How many pairs of parallel sides does a triangle have?', a: '0', acc: ['0', 'none', 'zero'] },
-  { q: 'Which quadrilateral has exactly one pair of parallel sides: a trapezium or a parallelogram?', a: 'trapezium', acc: ['trapezium', 'a trapezium'] },
-  { q: 'The diagonals of a square cross at a right angle. Are they perpendicular or parallel?', a: 'perpendicular' },
-  { q: 'Two lines are both perpendicular to the same line. Are they parallel or perpendicular to each other?', a: 'parallel' },
-];
-const linesQuestion = (bank) => {
-  const t = pick(bank);
-  return { question: t.q, answer: t.a, ...(t.acc ? { accepts: t.acc } : {}),
-    hint: 'One of the two words is for lines that stay the same distance apart for ever, like rails; the other is for lines that meet at a square corner, like a + sign. Decide which the question describes.' };
-};
-const capacityQuestion = (wordProblems) => pick([
-  () => { let l = rand(1, 9) + pick([0, 0.25, 0.5, 0.75]); if (l === 1) l = 1.5; return { question: `How many millilitres are in ${l} litres?`, answer: String(Math.round(l * 1000)), hint: '1 litre = 1000 ml, so multiply the litres by 1000.' }; },
-  () => { const ml = rand(1, 36) * 250; return { question: `How many litres are in ${ml.toLocaleString('en-US')} ml?`, answer: String(ml / 1000), hint: '1000 ml = 1 litre, so divide the millilitres by 1000.' }; },
-  () => { const l = rand(1, 4), ml = rand(1, 9) * 100 + pick([0, 50]); return { question: `Write ${l} l ${ml} ml in millilitres.`, answer: String(l * 1000 + ml), hint: `${l} l = ${l * 1000} ml. Then add the ${ml} ml.` }; },
-  ...(wordProblems ? [
-    () => { const jc = pick([5, 10, 20]), b = pick([250, 500]); return { question: `A ${jc} litre jerrycan of water fills how many ${b} ml bottles?`, answer: String(jc * 1000 / b), hint: `${jc} litres = ${jc * 1000} ml. How many ${b} ml bottles is that?` }; },
-    () => { const d = pick([250, 500, 750]), n = pick([4, 8, 12]); return { question: `Mama uses ${d} ml of milk a day. How many litres does she use in ${n} days?`, answer: String(d * n / 1000), hint: `${d} ml × ${n} = ${d * n} ml. Divide by 1000 for litres.` }; },
-    () => { const t = rand(2, 9) * 100, u = rand(20, 80); return { question: `A tank holds ${t} litres. ${u} litres are used on Monday and ${u + 15} litres on Tuesday. How many litres are left?`, answer: String(t - u - (u + 15)), hint: 'Take both amounts away from what the tank held.' }; },
-  ] : [
-    () => { const c = pick([250, 500]), n = rand(2, 8); return { question: `A cup holds ${c} ml. How many millilitres are in ${n} cups?`, answer: String(c * n), hint: `Multiply ${c} by ${n}.` }; },
-  ]),
-])();
-
 const generators = {
   // ======================== GRADE 5 ========================
 
@@ -292,8 +232,6 @@ const generators = {
     const a = rand(50, 80), b = rand(Math.max(20, 91 - a), 80); return { question: `A triangle has angles of ${a}°, ${b}° and ${180 - a - b}°. Is it acute-angled, right-angled or obtuse-angled?`, answer: 'acute-angled', accepts: ['acute-angled', 'acute angled', 'acute'], hint: 'Are all three angles smaller than 90°?' };
   },
 
-  G5_LINES: () => linesQuestion(LINES_G5),
-  G6_LINES: () => linesQuestion([...LINES_G5, ...LINES_G6]),
 
   G5_LENGTH: () => pick([
     () => { const m = rand(2, 9) + pick([0, 0.5]); return { question: `How many centimetres are in ${m} m?`, answer: String(Math.round(m * 100)), hint: '1 metre = 100 cm, so multiply the metres by 100.' }; },
@@ -322,8 +260,6 @@ const generators = {
     () => { const a = rand(2, 6) * 250, b = rand(2, 6) * 250; return { question: `Otieno bought ${a} g of rice and ${b} g of beans. What is the total mass in grams?`, answer: String(a + b), hint: 'Add the two masses.' }; },
   ])(),
 
-  G5_CAPACITY: () => capacityQuestion(false),
-  G6_CAPACITY: () => capacityQuestion(true),
 
   G5_TIME: () => {
     const h1 = rand(8, 11), m1 = rand(0, 3) * 15;
@@ -486,17 +422,7 @@ const generators = {
     return { question: `Calculate: ${t.q}`, answer: t.a.toString() };
   },
 
-  G6_SQUARES: () => {
-    const n = rand(2, 12);
-    return { question: `${n}² = ?`, answer: (n * n).toString(),
-      hint: `Squaring means multiplying a number by itself: ${n} × ${n}.` };
-  },
 
-  G6_PATTERNS: () => {
-    const start = rand(2, 10), step = rand(2, 5);
-    const seq = Array.from({ length: 5 }, (_, i) => start + step * i);
-    return { question: `What comes next: ${seq.join(', ')}, ...?`, answer: (start + step * 5).toString(), hint: `Look for the common difference` };
-  },
 
   G6_SIMPLE_EQUATIONS: () => {
     const x = rand(2, 15), a = rand(2, 10);
@@ -518,19 +444,6 @@ const generators = {
       hint: 'Angles in a triangle sum to 180°' };
   },
 
-  G6_SYMMETRY: () => {
-    const n = rand(5, 12);
-    const shapes = [{ s: 'square', l: 4, r: 4 }, { s: 'equilateral triangle', l: 3, r: 3 }, { s: 'rectangle', l: 2, r: 2 }, { s: 'isosceles triangle', l: 1, r: 1 },
-      { s: 'scalene triangle', l: 0, r: 1 }, { s: 'rhombus', l: 2, r: 2 }, { s: 'kite', l: 1, r: 1 }, { s: 'parallelogram', l: 0, r: 2 }, { s: 'regular pentagon', l: 5, r: 5 },
-      { s: 'regular hexagon', l: 6, r: 6 }, { s: 'regular octagon', l: 8, r: 8 }, { s: `regular polygon with ${n} sides`, l: n, r: n }];
-    const letters = [['A', 1], ['H', 2], ['M', 1], ['T', 1], ['X', 2], ['E', 1], ['B', 1], ['F', 0], ['N', 0], ['Z', 0], ['W', 1], ['U', 1]];
-    return pick([
-      () => { const sh = pick([...shapes, { s: 'circle', l: 'infinite' }]); const acc = sh.l === 'infinite' ? ['infinite', 'infinitely many', 'infinity', 'unlimited', 'countless', 'many', 'endless', '∞'] : sh.l === 0 ? ['0', 'none', 'zero', 'no lines'] : undefined;
-        return { question: `How many lines of symmetry does a ${sh.s} have?`, answer: String(sh.l), ...(acc ? { accepts: acc } : {}), hint: 'A line of symmetry folds the shape onto itself exactly. Try folding it in your head: count every fold that works.' }; },
-      () => { const sh = pick(shapes); return { question: `What is the order of rotational symmetry of a ${sh.s}?`, answer: String(sh.r), hint: 'Turn it round once. How many times does it look exactly the same (the start counts once)?' }; },
-      () => { const [L, k] = pick(letters); return { question: `How many lines of symmetry does the capital letter ${L} have?`, answer: String(k), ...(k === 0 ? { accepts: ['0', 'none', 'zero'] } : {}), hint: 'Imagine folding the letter. Does one half land exactly on the other?' }; },
-    ])();
-  },
 
   G6_PERIMETER: () => {
     const l = rand(5, 15), w = rand(3, 10);
@@ -580,13 +493,6 @@ const generators = {
       hint: 'Mean = sum of all values ÷ number of values' };
   },
 
-  G6_PIE_CHARTS: () => {
-    const total = pick([36, 72, 100, 120, 180, 360]);
-    const deg = rand(30, 180);
-    const pct = roundTo(deg / 360 * 100, 0);
-    return { question: `A pie chart sector is ${deg}°. If total = ${total}, how many does this sector represent?`, answer: roundTo(deg / 360 * total, 0).toString(),
-      hint: 'Amount = (degrees / 360) × total' };
-  },
 
   // F13: a survey told in sentences, with the steps, not "football=7, volleyball=?".
   G6_DATA_COLLECTION: () => {
@@ -894,12 +800,6 @@ const generators = {
       : { question: `${sig} × 10^${exp} = ?`, answer: num.toString(), hint: `10^${exp} means move the decimal point ${exp} places to the right.` };
   },
 
-  G8_CUBES_CUBE_ROOTS: () => {
-    const n = rand(2, 6);
-    return rand(0, 1)
-      ? { question: `${n}³ = ?`, answer: (n * n * n).toString() }
-      : { question: `∛${n * n * n} = ?`, answer: n.toString() };
-  },
 
   G8_RATIO_PROPORTION: () => {
     const a = rand(2, 6), b = rand(2, 6), total = (a + b) * rand(3, 8);
@@ -929,16 +829,6 @@ const generators = {
       hint: 'SI = (P × R × T) / 100' };
   },
 
-  G8_NUMBER_BASES: () => {
-    const n = rand(2, 63);
-    return pick([
-      { question: `Convert ${n} (base 10) to binary.`, answer: n.toString(2), hint: `Divide by 2 again and again, keeping each remainder; read them from bottom to top.`,
-        workedExample: makeWorkedExample('Convert 13 to binary', ['13 ÷ 2 = 6 remainder 1', '6 ÷ 2 = 3 remainder 0', '3 ÷ 2 = 1 remainder 1', '1 ÷ 2 = 0 remainder 1', 'Read remainders upward: 1101'], '1101') },
-      { question: `Convert ${n.toString(2)} (base 2) to base 10.`, answer: `${n}`, hint: 'The right-hand column is worth 1, and each column is worth 2 times the one to its right. Add the columns that have a 1.' },
-      { question: `Convert ${n % 50 + 5} (base 10) to base 5.`, answer: (n % 50 + 5).toString(5), hint: 'Divide by 5 again and again, keeping each remainder.' },
-      { question: `Convert ${(n % 50 + 5).toString(5)} (base 5) to base 10.`, answer: `${n % 50 + 5}`, hint: 'The right-hand column is worth 1, and each column is worth 5 times the one to its right. Multiply each digit by its column, then add.' },
-    ]);
-  },
 
   G8_EXPAND_BRACKETS: () => {
     const a = rand(2, 5), b = rand(1, 6), c = rand(1, 6);
@@ -963,17 +853,6 @@ const generators = {
       hint: 'Collect x terms on one side, numbers on the other' };
   },
 
-  G8_SIMULTANEOUS_INTRO: () => {
-    const x = rand(1, 6), y = rand(1, 6);
-    const a1 = rand(1, 3), b1 = rand(1, 3);
-    let a2 = rand(1, 3), b2 = rand(1, 3);
-    // Proportional coefficients are parallel or identical lines: no single answer (F30).
-    while (a1 * b2 - a2 * b1 === 0) { a2 = rand(1, 3); b2 = rand(1, 3); }
-    const eq = (a, b) => `${a === 1 ? '' : a}x + ${b === 1 ? '' : b}y = ${a * x + b * y}`;
-    return { question: `Solve: ${eq(a1, b1)}, ${eq(a2, b2)}`, answer: `x=${x}, y=${y}`,
-      accepts: [`x=${x}, y=${y}`, `x=${x},y=${y}`, `(${x},${y})`],
-      hint: 'Use elimination or substitution method' };
-  },
 
   G8_INEQUALITIES: () => {
     const a = rand(2, 5), b = rand(2, 15), bound = rand(3, 10);
